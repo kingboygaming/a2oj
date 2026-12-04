@@ -1,0 +1,213 @@
+/* A2OJ UI integration additions. Scoped; maps to existing tokens. */
+
+/* ---------- Bidirectional scroll reveal fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Skeleton loading (#439-equivalent) ---------- */
+.a2-skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ds-surface-2, var(--surface-strong, #e6ecf6)) 70%, transparent);
+  border-radius: var(--ds-radius-sm, 10px);
+}
+.a2-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-text, #1a2942) 8%, transparent), transparent);
+  animation: a2-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes a2-shimmer { 100% { transform: translateX(100%); } }
+.a2-skeleton-line { height: 12px; margin: 8px 0; }
+.a2-skeleton-title { height: 18px; margin: 8px 0 12px; width: 60%; }
+.a2-skeleton-block { height: 96px; }
+.a2-skeleton-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.a2-skeleton-panel { padding: 16px; border: 1px solid var(--ds-border, var(--line)); border-radius: var(--ds-radius, 16px); background: var(--ds-surface, var(--paper)); }
+@media (prefers-reduced-motion: reduce) { .a2-skeleton::after { animation: none; } }
+
+/* ---------- Login #403-equivalent ---------- */
+.a2-login-field { position: relative; }
+.a2-login-field input {
+  width: 100%; min-height: 44px; padding: 20px 44px 6px 12px; border: 1px solid var(--ds-border, var(--line)); border-radius: 10px;
+  background: var(--ds-surface-2, var(--background)); color: var(--ds-text, var(--navy)); font: inherit; font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.a2-login-field input::placeholder { color: transparent; }
+.a2-login-field label {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none;
+  color: var(--ds-muted, var(--muted)); font-size: 14px; transition: top 150ms ease, transform 150ms ease, font-size 150ms ease, color 150ms ease;
+}
+.a2-login-field input:focus + label,
+.a2-login-field input:not(:placeholder-shown) + label { top: 8px; transform: translateY(0); font-size: 11px; color: var(--ds-accent, var(--teal)); }
+.a2-login-field input:focus { border-color: var(--ds-accent, var(--teal)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-accent, var(--teal)) 22%, transparent); outline: none; }
+.a2-login-field[data-error="true"] input { border-color: var(--ds-danger, #c02525); }
+.a2-login-field[data-error="true"] input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-danger, #c02525) 22%, transparent); }
+.a2-login-field-underline { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ds-danger, #c02525); transform-origin: left; transform: scaleX(0); transition: transform 150ms ease; }
+.a2-login-field[data-error="true"] .a2-login-field-underline { transform: scaleX(1); }
+.a2-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ds-muted, var(--muted)); cursor: pointer; border-radius: 8px; }
+.a2-eye:hover { color: var(--ds-accent, var(--teal)); background: color-mix(in srgb, var(--ds-accent, var(--teal)) 10%, transparent); }
+.a2-eye svg { width: 18px; height: 18px; transition: transform 150ms ease; }
+.a2-eye[data-open="true"] svg { transform: scale(1.06); }
+.a2-login-shake { animation: a2-shake 320ms ease; }
+@keyframes a2-shake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-3px)} 40%,60%{transform:translateX(3px)} }
+.a2-login-submit { position: relative; }
+.a2-login-submit[data-state="success"] { background: var(--ds-success, #087a52) !important; }
+.a2-login-submit svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .a2-login-shake, .a2-skeleton::after { animation: none; }
+  .a2-login-field label, .a2-login-field input, .a2-eye svg { transition: none; }
+}
+
+/* ---------- Avatar crop #069-equivalent ---------- */
+.a2-crop-dialog { max-width: min(560px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--ds-border, var(--line)); border-radius: var(--ds-radius, 16px); background: var(--ds-surface, var(--paper)); color: var(--ds-text, var(--ink)); padding: 20px; }
+.a2-crop-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.a2-crop-stage { position: relative; width: min(360px, 80vw); aspect-ratio: 1; margin: 12px auto; border-radius: 50%; overflow: hidden; background: var(--ds-surface-2, #000); touch-action: none; outline: 2px solid var(--ds-border-strong, var(--line)); }
+.a2-crop-stage:focus-visible { outline: 3px solid var(--ds-accent, var(--teal)); }
+.a2-crop-img { position: absolute; left: 50%; top: 50%; max-width: none; user-select: none; pointer-events: none; transform-origin: center; will-change: transform; }
+.a2-crop-thirds { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 150ms ease; }
+.a2-crop-stage[data-dragging="true"] .a2-crop-thirds { opacity: 1; }
+.a2-crop-thirds::before, .a2-crop-thirds::after { content: ""; position: absolute; inset: 0; }
+.a2-crop-thirds::before { background: linear-gradient(to right, transparent 33.3%, rgb(255 255 255 / 50%) 33.3%, rgb(255 255 255 / 50%) 33.4%, transparent 33.4%, transparent 66.6%, rgb(255 255 255 / 50%) 66.6%, rgb(255 255 255 / 50%) 66.7%, transparent 66.7%); }
+.a2-crop-thirds::after { background: linear-gradient(to bottom, transparent 33.3%, rgb(255 255 255 / 50%) 33.3%, rgb(255 255 255 / 50%) 33.4%, transparent 33.4%, transparent 66.6%, rgb(255 255 255 / 50%) 66.6%, rgb(255 255 255 / 50%) 66.7%, transparent 66.7%); }
+.a2-crop-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
+.a2-crop-controls button, .a2-crop-actions button { min-height: 38px; padding: 0 14px; border: 1px solid var(--ds-border, var(--line)); border-radius: 9px; background: var(--ds-surface-2, #fff); color: inherit; cursor: pointer; }
+.a2-crop-controls button:hover, .a2-crop-actions button:hover { border-color: var(--ds-border-strong, var(--line)); }
+.a2-crop-zoom { width: min(280px, 70vw); }
+.a2-crop-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.a2-crop-actions .a2-primary { background: var(--ds-accent, var(--teal)); color: #fff; border-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .a2-crop-thirds { transition: none; } }
+
+
+/* ---------- Repeatable bidirectional reveal (not scroll-jacking) ---------- */
+[data-reveal="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-emphasized, 400ms) var(--ease-out, ease),
+    transform var(--motion-emphasized, 400ms) var(--ease-out, ease);
+}
+[data-reveal="true"][data-revealed="false"] {
+  opacity: 0;
+  transform: translateY(var(--a2-reveal-y, 18px));
+  transition-delay: var(--a2-reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="true"], [data-reveal="true"][data-revealed="false"] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+@media (scripting: none) {
+  [data-reveal="true"][data-revealed="false"] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Centralized motion tokens ---------- */
+:root {
+  --motion-fast: 140ms;
+  --motion-standard: 220ms;
+  --motion-emphasized: 400ms;
+  --motion-spatial: 520ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --stagger: 60ms;
+  /* keep existing ds tokens aligned */
+  --ds-duration: var(--motion-standard);
+  --ds-ease: var(--ease-out);
+}
+
+/* ---------- Page transitions ---------- */
+.a2-page-transition { animation: a2-page-enter var(--motion-standard) var(--ease-out) both; }
+@keyframes a2-page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .a2-page-transition { animation: none; } }
+
+/* ---------- Background dropdown sizing ---------- */
+.a2-bg-menu {
+  z-index: 200 !important;
+  width: min(24rem, calc(100vw - 1.5rem)) !important;
+  max-width: calc(100vw - 1.5rem) !important;
+  max-height: calc(100dvh - 6rem) !important;
+  padding: 1rem !important;
+  border-radius: 14px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+.site-header { overflow: visible; }
+.ds-header-tools { overflow: visible; }
+@media (max-width: 680px) {
+  .a2-bg-menu { left: 0 !important; right: auto !important; width: min(24rem, calc(100vw - 1rem)) !important; }
+}
+
+/* ---------- Circular nav avatar ---------- */
+.a2-nav-avatar {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  flex-shrink: 0 !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  overflow: hidden !important;
+}
+span.a2-nav-avatar { display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+
+/* record.css squares every .rounded-full inside the header auth area; out-rank it here. */
+.ds-header-auth .a2-nav-avatar,
+.ds-header-auth img.a2-nav-avatar,
+.ds-header-auth span.a2-nav-avatar {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  object-fit: cover !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  aspect-ratio: 1 !important;
+}
+.ds-header-auth [aria-haspopup="menu"] { 
+  border-radius: 999px !important;
+  padding: 1px !important; /* Ensure the button itself has minimal padding to maintain circular shape */
+}
+/* Force circular shape on the avatar button container */
+.ds-header-auth [aria-haspopup="menu"] > * {
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+
+/* ---------- Original RGB LED line ---------- */
+@keyframes a2-rgb-led {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+.site-header::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #ff3b5c 0%, #ff9f1c 16%, #ffe14d 32%, #35d07f 48%, #24c8e8 64%, #5875ff 80%, #bd55e8 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgb(131 91 255 / 55%);
+  animation: a2-rgb-led 9s linear infinite !important;
+  pointer-events: none;
+}
+:root[data-led="off"] .site-header::before { display: none !important; animation: none !important; }
+
+/* restrained RGB line on intended borders (not flooding) */
+:root[data-led="on"] main section[class*="rounded"][class*="border"]::before,
+:root[data-led="on"] main article[class*="rounded"][class*="border"]::before,
+:root[data-led="on"] main form[class*="rounded"][class*="border"]::before,
+:root[data-led="on"] main details[class*="rounded"][class*="border"]::before,
+:root[data-led="on"] main a[class*="rounded"][class*="border"]::before,
+:root[data-led="on"] main div[class*="rounded"][class*="border"]::before {
+  animation: a2-rgb-led 11s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before, main ::before { animation: none !important; }
+}
+

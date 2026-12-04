@@ -69,10 +69,10 @@ export function UserMenu({ user, rank, nameColorClass }: UserMenuProps) {
           <img
             src={`/api/users/${encodeURIComponent(user.username)}/avatar`}
             alt=""
-            className="size-8 shrink-0 rounded-full object-cover"
+            className="a2-nav-avatar size-8 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--amber)] font-semibold text-[var(--navy)]">
+          <span className="a2-nav-avatar flex size-8 shrink-0 items-center justify-center rounded-full overflow-hidden bg-[var(--amber)] font-semibold text-[var(--navy)]">
             {initials}
           </span>
         )}
@@ -149,14 +149,6 @@ export function UserMenu({ user, rank, nameColorClass }: UserMenuProps) {
             >
               Contest
             </Link>
-            <Link
-              role="menuitem"
-              href="/gacha"
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--navy)]/5 focus-visible:outline-2 focus-visible:outline-[var(--teal)]"
-            >
-              Gacha và bộ sưu tập
-            </Link>
             {user.role === "ADMIN" && (
               <Link
                 role="menuitem"
@@ -188,3 +180,4 @@ export function UserMenu({ user, rank, nameColorClass }: UserMenuProps) {
     </div>
   );
 }
+
