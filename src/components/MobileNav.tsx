@@ -52,6 +52,13 @@ const groups = [
     ],
   },
   {
+    label: "Cài đặt",
+    links: [
+      { href: "/settings", label: "Tài khoản", icon: UserRound },
+      { href: "/settings/ui", label: "Giao diện", icon: Gamepad2 },
+    ],
+  },
+  {
     label: "Giải trí",
     links: [
       { href: "/world", label: "Thế giới", icon: Gamepad2 },
