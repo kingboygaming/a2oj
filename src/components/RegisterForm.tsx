@@ -43,51 +43,55 @@ export function RegisterForm() {
       className="mt-5 space-y-4"
     >
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
+        <label htmlFor="register-display-name" className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
           Tên hiển thị (Họ và tên)
         </label>
         <input
+          id="register-display-name"
           required
           minLength={2}
           maxLength={60}
           autoComplete="name"
           placeholder="Nguyễn Văn A"
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-all focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20"
+          className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-[border-color,box-shadow] focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20"
           value={displayName}
           onChange={(event) => setDisplayName(event.target.value)}
         />
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
+        <label htmlFor="register-username" className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
           Tên đăng nhập
         </label>
         <input
+          id="register-username"
           required
           minLength={3}
           maxLength={24}
           pattern="[A-Za-z0-9_]+"
           autoComplete="username"
           placeholder="username"
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-all focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20 font-mono"
+          aria-describedby="register-username-hint"
+          className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-[border-color,box-shadow] focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20 font-mono"
           value={username}
           onChange={(event) => setUsername(event.target.value.toLowerCase())}
         />
-        <span className="mt-1 block text-[11px] text-[var(--muted)]">
+        <span id="register-username-hint" className="mt-1 block text-[11px] text-[var(--muted)]">
           3–24 ký tự; chỉ dùng chữ thường, số và dấu gạch dưới.
         </span>
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
+        <label htmlFor="register-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5">
           Mật khẩu
         </label>
         <input
+          id="register-password"
           required
           type="password"
           minLength={8}
           maxLength={72}
           autoComplete="new-password"
           placeholder="Tối thiểu 8 ký tự"
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-all focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20"
+          className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder-[var(--muted)] transition-[border-color,box-shadow] focus:border-[var(--teal)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
@@ -100,7 +104,7 @@ export function RegisterForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-[var(--teal)] py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--teal)]/25 transition-all hover:opacity-95 hover:shadow-xl hover:shadow-[var(--teal)]/30 active:scale-[0.99] disabled:opacity-50"
+        className="ds-btn ds-btn-primary w-full"
       >
         {pending ? "Đang tạo tài khoản..." : "Hoàn tất đăng ký"}
       </button>

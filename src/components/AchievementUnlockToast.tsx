@@ -49,7 +49,7 @@ export function AchievementUnlockToast({ achievements }: { achievements: RankBad
   }, [active]);
 
   if (!active) return null;
-  return <div className="pointer-events-none fixed right-4 top-20 z-[100] w-[min(22rem,calc(100vw-2rem))]" aria-live="polite" aria-atomic="true">
+  return <div className="pointer-events-none fixed right-4 top-20 z-[200] w-[min(22rem,calc(100vw-2rem))]" aria-live="polite" aria-atomic="true">
     <div key={active.key} className={`rounded-xl border-2 bg-[#20242c] p-4 text-white shadow-2xl ${exitingKey === active.key ? "achievement-toast-exit" : "achievement-toast-enter"} ${rarityStyle[active.rarity] ?? "border-slate-400/50"}`}>
       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-200">Đã mở khóa thành tựu!</p>
       <div className="mt-2 flex items-center gap-3">

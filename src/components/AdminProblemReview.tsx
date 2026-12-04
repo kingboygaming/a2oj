@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check, Pencil } from "lucide-react";
 
 type PendingProblem = {
   id: string;
@@ -47,47 +48,78 @@ export function AdminProblemReview({
   }
 
   return (
-    <div>
-      <ul className="divide-y divide-[var(--line)]">
-        {problems.map((problem) => (
-          <li
-            key={problem.id}
-            className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
-          >
-            <div className="min-w-0">
-              <Link
-                href={`/problems/${problem.slug}`}
-                className="font-medium text-[var(--teal)] hover:underline"
-              >
-                {problem.title}
-              </Link>
-              <p className="mt-1 text-xs text-[var(--muted)]">
-                {problem.slug} · @{problem.author.username} ({problem.author.displayName})
-                {" · "}{problem._count.testCases} test ·{" "}
-                {new Date(problem.createdAt).toLocaleDateString("vi-VN")}
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <Link
-                href={`/admin/problems/${problem.id}/edit`}
-                className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--navy)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
-              >
-                Chỉnh sửa
-              </Link>
-              <button
-                type="button"
-                disabled={pendingId !== null}
-                onClick={() => approve(problem.id)}
-                className="rounded-md bg-[var(--teal)] px-3 py-2 text-sm font-medium text-white hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
-              >
-                {pendingId === problem.id ? "Đang duyệt..." : "Duyệt và xuất bản"}
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div className="ds-admin-review">
+      <div
+        className="ds-ledger-wrap"
+        role="region"
+        tabIndex={0}
+        aria-label="Đề chờ duyệt, cuộn ngang"
+      >
+        <table className="ds-ledger ds-admin-pending-table">
+          <caption className="sr-only">
+            Đề đóng góp đang chờ duyệt, sắp xếp theo thời gian gửi
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Đề</th>
+              <th scope="col">Tác giả</th>
+              <th scope="col" className="num">Test</th>
+              <th scope="col">Ngày gửi</th>
+              <th scope="col">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            {problems.map((problem) => (
+              <tr key={problem.id}>
+                <td>
+                  <Link href={`/problems/${problem.slug}`} className="ds-ledger-title">
+                    {problem.title}
+                  </Link>
+                  <span className="ds-ledger-slug">{problem.slug}</span>
+                </td>
+                <td>
+                  <Link
+                    href={`/users/${encodeURIComponent(problem.author.username)}`}
+                    className="ds-admin-author"
+                  >
+                    @{problem.author.username}
+                  </Link>
+                  <span className="ds-admin-author-name">
+                    {problem.author.displayName}
+                  </span>
+                </td>
+                <td className="num">{problem._count.testCases}</td>
+                <td className="ds-admin-date">
+                  {new Date(problem.createdAt).toLocaleDateString("vi-VN")}
+                </td>
+                <td>
+                  <div className="ds-admin-row-actions">
+                    <Link
+                      href={`/admin/problems/${problem.id}/edit`}
+                      className="ds-btn ds-btn-ghost ds-btn-sm"
+                    >
+                      <Pencil aria-hidden="true" />
+                      Chỉnh sửa
+                    </Link>
+                    <button
+                      type="button"
+                      disabled={pendingId !== null}
+                      onClick={() => approve(problem.id)}
+                      className="ds-btn ds-btn-primary ds-btn-sm"
+                    >
+                      <Check aria-hidden="true" />
+                      {pendingId === problem.id ? "Đang duyệt…" : "Duyệt và xuất bản"}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       {error && (
-        <p role="alert" className="border-t border-[var(--line)] px-5 py-3 text-sm text-rose-700">
+        <p role="alert" className="ds-admin-error">
           {error}
         </p>
       )}

@@ -100,7 +100,7 @@ export default async function MarketPage() {
 
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="ds-page">
       <MarketplaceClient
         initialListings={initialListings}
         userPoints={account?.gachaTickets ?? 0}

@@ -101,6 +101,9 @@ model User {
   worldRedeemCodesCreated             WorldRedeemCode[]         @relation("WorldRedeemCodeCreator")
   worldRedeemRedemptions              WorldRedeemRedemption[]   @relation("WorldRedeemRedemptionUser")
   worldAdminAuditLogs                 WorldAdminAuditLog[]      @relation("WorldAdminAuditLogAdmin")
+  playerCivilization       PlayerCivilization?
+  civilizationResearches   CivilizationResearch[]
+  civilizationMilestones   CivilizationMilestoneProgress[]
 
 }
 
@@ -549,6 +552,8 @@ model WorldBase {
   activeResearchKey     String?
   activeResearchLevel   Int?
   researchCompletesAt   DateTime?
+  activeResearchType       String    @default("WORLD")
+  activeResearchStartedAt  DateTime?
   upgradeType           String?
   upgradeCompletesAt    DateTime?
   infantry              Int      @default(0)
@@ -1072,5 +1077,41 @@ model WorldAdminAuditLog {
 
   @@index([createdAt])
   @@index([adminUserId, createdAt])
+}
+
+model PlayerCivilization {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  civilizationId     String
+  civilizationLevel  Int      @default(1)
+  selectedAt         DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CivilizationResearch {
+  id          String    @id @default(cuid())
+  userId      String
+  techKey     String
+  level       Int       @default(0)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, techKey])
+}
+
+model CivilizationMilestoneProgress {
+  id            String   @id @default(cuid())
+  userId        String
+  stageId       String
+  achievedAt    DateTime @default(now())
+  rewardGranted Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, stageId])
 }
 

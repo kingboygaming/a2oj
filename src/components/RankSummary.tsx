@@ -2,24 +2,131 @@ import type { RankBadge } from "@/lib/ranks";
 import { NameColorPreference } from "@/components/NameColorPreference";
 
 const rarityStyles: Record<string, string> = {
-  COMMON: "bg-slate-100 text-slate-700", UNCOMMON: "bg-emerald-100 text-emerald-800",
-  RARE: "bg-blue-100 text-blue-800", EPIC: "bg-violet-100 text-violet-800",
-  LEGENDARY: "bg-amber-100 text-amber-900", SECRET: "bg-fuchsia-100 text-fuchsia-900",
+  COMMON: "",
+  UNCOMMON: "ds-badge-success",
+  RARE: "ds-badge-info",
+  EPIC: "ds-badge-accent",
+  LEGENDARY: "ds-badge-warning",
+  SECRET: "ds-badge-danger",
 };
 
-export function RankSummary({ summary, showColorPreference = false }: { summary: { points: number; problemPoints: number; contestPoints: number; cePenalty: number; solvedCount: number; rank: { name: string; min: number; color: string; badge: string }; nextRank: { name: string; min: number } | undefined; badges: RankBadge[]; nameColorMode: string; nameColorAchievementId: string | null }; showColorPreference?: boolean }) {
+interface RankSummaryProps {
+  summary: {
+    points: number;
+    problemPoints: number;
+    contestPoints: number;
+    cePenalty: number;
+    solvedCount: number;
+    rank: { name: string; min: number; color: string; badge: string };
+    nextRank: { name: string; min: number } | undefined;
+    badges: RankBadge[];
+    nameColorMode: string;
+    nameColorAchievementId: string | null;
+  };
+  showColorPreference?: boolean;
+}
+
+export function RankSummary({ summary, showColorPreference = false }: RankSummaryProps) {
   const earned = summary.badges.filter((badge) => badge.earned);
   const colorAchievements = earned.filter((badge) => badge.achievementId && badge.nameColorEnabled);
-  const progress = summary.nextRank ? Math.max(0, Math.min(100, Math.round(((summary.points - summary.rank.min) / (summary.nextRank.min - summary.rank.min)) * 100))) : 100;
-  return <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><p className="text-sm text-[var(--muted)]">Rank hiện tại</p><h2 className={`mt-1 text-2xl font-bold ${summary.rank.color}`}>{summary.rank.badge} {summary.rank.name}</h2><p className="mt-1 text-sm"><strong>{summary.points.toLocaleString("vi-VN")}</strong> điểm · {summary.solvedCount} bài AC</p></div>
-      <div className="text-right text-xs text-[var(--muted)]"><p>{summary.problemPoints} điểm từ problem</p>{summary.cePenalty > 0 && <p className="text-rose-600">−{summary.cePenalty} điểm phạt CE</p>}<p>{summary.contestPoints} điểm thưởng contest</p></div>
-    </div>
-    <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--line)]"><div className="h-full rounded-full bg-[var(--teal)] transition-all" style={{ width: `${progress}%` }} /></div>
-    <p className="mt-2 text-xs text-[var(--muted)]">{summary.nextRank ? `${(summary.nextRank.min - summary.points).toLocaleString("vi-VN")} điểm nữa để lên ${summary.nextRank.name}` : "Bạn đã đạt rank cao nhất!"}</p>
-    <div className="mt-5"><h3 className="text-sm font-semibold">Huy hiệu ({earned.length}/{summary.badges.length})</h3><div className="mt-2 flex flex-wrap gap-2">{summary.badges.map((badge) => <span key={badge.key} title={badge.description} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs ${badge.earned ? "border-amber-300 bg-amber-50 text-amber-900" : "border-[var(--line)] text-[var(--muted)] opacity-55"}`}><span>{badge.icon}</span>{badge.title}<span className={`rounded-full px-1.5 py-0.5 text-[9px] uppercase ${rarityStyles[badge.rarity] ?? "bg-slate-100 text-slate-700"}`}>{badge.rarity}</span></span>)}</div></div>
-    {showColorPreference && <NameColorPreference mode={summary.nameColorMode} achievementId={summary.nameColorAchievementId} achievements={colorAchievements} />}
-    <p className="mt-4 text-[11px] text-[var(--muted)]">AC lần đầu ở phần luyện tập: Dễ +3, Trung bình +8, Khó +15. CE liên tiếp cùng bài luyện tập: −10, −20, −40...; lượt khác CE sẽ đặt lại chuỗi. Contest bật tính rank thưởng top 3: +100, +70, +50 điểm.</p>
-  </section>;
+  const progress = summary.nextRank
+    ? Math.max(0, Math.min(100, Math.round(((summary.points - summary.rank.min) / (summary.nextRank.min - summary.rank.min)) * 100)))
+    : 100;
+
+  return (
+    <section className="ds-section-block ds-rank" aria-labelledby="rank-heading">
+      <div className="ds-section-head">
+        <div>
+          <p className="ds-eyebrow">Thứ bậc</p>
+          <h2 id="rank-heading">Hạng hiện tại</h2>
+        </div>
+        <span className="ds-section-index">
+          {summary.points.toLocaleString("vi-VN")} điểm
+        </span>
+      </div>
+
+      <div className="ds-rank-body">
+        <p className={`ds-rank-name ${summary.rank.color}`}>
+          <span aria-hidden="true">{summary.rank.badge}</span> {summary.rank.name}
+        </p>
+        <p className="ds-rank-meta">
+          <strong>{summary.solvedCount}</strong> bài AC ·{" "}
+          <strong>{summary.points.toLocaleString("vi-VN")}</strong> điểm tích lũy
+        </p>
+
+        <dl className="ds-rank-figures">
+          <div>
+            <dt>Từ problem</dt>
+            <dd>{summary.problemPoints}</dd>
+          </div>
+          <div>
+            <dt>Từ contest</dt>
+            <dd>{summary.contestPoints}</dd>
+          </div>
+          <div>
+            <dt>Phạt CE</dt>
+            <dd className={summary.cePenalty > 0 ? "ds-rank-penalty" : undefined}>
+              {summary.cePenalty > 0 ? `−${summary.cePenalty}` : "0"}
+            </dd>
+          </div>
+        </dl>
+
+        <div
+          className="ds-progress ds-rank-progress"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-label={`Tiến độ lên ${summary.nextRank ? summary.nextRank.name : "rank cao nhất"}`}
+        >
+          <span className="ds-progress-bar" style={{ width: `${progress}%` }} />
+        </div>
+        <p className="ds-progress-note">
+          {summary.nextRank
+            ? `Còn ${(summary.nextRank.min - summary.points).toLocaleString("vi-VN")} điểm để lên ${summary.nextRank.name}`
+            : "Đã đạt rank cao nhất"}
+        </p>
+
+        <div className="ds-rank-badges-block">
+          <div className="ds-rank-badges-head">
+            <h3>Huy hiệu</h3>
+            <span>
+              {earned.length}/{summary.badges.length} đã mở
+            </span>
+          </div>
+          <ul className="ds-rank-badges">
+            {summary.badges.map((badge) => (
+              <li
+                key={badge.key}
+                title={badge.description}
+                className={badge.earned ? "ds-rank-badge" : "ds-rank-badge ds-rank-badge-locked"}
+              >
+                <span aria-hidden="true">{badge.icon}</span>
+                <span className="ds-rank-badge-title">{badge.title}</span>
+                <span
+                  className={`ds-badge ds-badge-sm ${rarityStyles[badge.rarity] ?? ""}`}
+                >
+                  {badge.rarity}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {showColorPreference && (
+          <div className="ds-rank-colour">
+            <NameColorPreference
+              mode={summary.nameColorMode}
+              achievementId={summary.nameColorAchievementId}
+              achievements={colorAchievements}
+            />
+          </div>
+        )}
+
+        <p className="ds-rank-note">
+          AC lần đầu ở phần luyện tập: Dễ +3, Trung bình +8, Khó +15. CE liên tiếp cùng bài luyện tập: −10, −20, −40...; lượt khác CE sẽ đặt lại chuỗi. Contest bật tính rank thưởng top 3: +100, +70, +50 điểm.
+        </p>
+      </div>
+    </section>
+  );
 }

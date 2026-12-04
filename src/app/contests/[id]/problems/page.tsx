@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  Check,
+  ClipboardList,
+  Clock3,
+  Crosshair,
+  FileText,
+  FolderOpen,
+  Info,
+  LockKeyhole,
+  Terminal,
+} from "lucide-react";
 import { notFound } from "next/navigation";
 import { ContestNavigation } from "@/components/ContestNavigation";
+import { DifficultyBadge } from "@/components/Badge";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PublishContestProblemButton } from "@/components/PublishContestProblemButton";
@@ -8,6 +21,11 @@ import { ContestPasswordForm } from "@/components/ContestPasswordForm";
 import { hasContestAccess } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Đề bài kỳ thi · A2OJ",
+  description: "Danh sách bài tập trong kỳ thi và trạng thái giải của bạn.",
+};
 
 export default async function ContestProblemsPage({
   params,
@@ -47,18 +65,36 @@ export default async function ContestProblemsPage({
   const isOrganizer = user?.role === "ADMIN" || user?.id === contest.authorId;
   const passwordUnlocked = isOrganizer || await hasContestAccess(contest.id, contest.passwordHash);
   const beforeStart = !practice && new Date() < contest.startAt;
+
   if ((!passwordUnlocked || beforeStart) && !isOrganizer) {
     return (
-      <div>
-        <p className="text-sm text-[var(--teal)]">Contest</p>
-        <h1 className="text-2xl font-semibold text-[var(--navy)]">{contest.title}</h1>
+      <div className="ds-page">
+        <header className="ds-page-header">
+          <div>
+            <p className="ds-eyebrow">Contest</p>
+            <h1>{contest.title}</h1>
+            <p className="ds-page-subtitle">Đề bài</p>
+          </div>
+        </header>
         <ContestNavigation slug={contest.slug} active="problems" practice={practice} />
-        {contest.passwordHash && !passwordUnlocked && <ContestPasswordForm contestId={contest.id} />}
-        {beforeStart && (
-          <p className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5 text-sm text-[var(--muted)]">
-            Đề bài sẽ mở lúc {contest.startAt.toLocaleString("vi-VN")}.
-          </p>
-        )}
+        <section className="ds-panel">
+          <div className="ds-panel-header">
+            <h2 className="flex items-center gap-2">
+              {contest.passwordHash && !passwordUnlocked
+                ? <LockKeyhole className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+                : <Clock3 className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />}
+              Đề bài chưa mở
+            </h2>
+          </div>
+          <div className="ds-panel-body ds-stack">
+            {beforeStart && (
+              <p className="text-[var(--ds-small)] text-[var(--ds-muted)]">
+                Đề bài sẽ mở lúc {contest.startAt.toLocaleString("vi-VN")}.
+              </p>
+            )}
+            {contest.passwordHash && !passwordUnlocked && <ContestPasswordForm contestId={contest.id} />}
+          </div>
+        </section>
       </div>
     );
   }
@@ -75,138 +111,152 @@ export default async function ContestProblemsPage({
     : new Set<string>();
 
   return (
-    <div>
-      <p className="text-sm text-[var(--teal)]">Contest</p>
-      <h1 className="text-2xl font-semibold text-[var(--navy)]">{contest.title}</h1>
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Contest</p>
+          <h1>{contest.title}</h1>
+          <p className="ds-page-subtitle">
+            Đề bài · {contest.problems.length} bài · {practice ? "Practice" : "Contest"}
+          </p>
+        </div>
+      </header>
       <ContestNavigation slug={contest.slug} active="problems" practice={practice} />
+
       {practice && (
-        <p className="mt-4 rounded-lg border border-[var(--teal)]/30 bg-[var(--teal)]/10 p-3 text-sm text-[var(--teal)]">
+        <p
+          role="status"
+          className="ds-panel flex items-start gap-2.5 border-l-2 border-l-[color:var(--ds-accent)] p-3 text-[var(--ds-small)] text-[var(--ds-accent)]"
+        >
+          <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           Chế độ Practice · bài nộp được chấm độc lập, không ảnh hưởng bảng xếp hạng.
         </p>
       )}
-      {user && !practice && (
-        <p className="mt-4 text-sm text-[var(--muted)]">
-          Đã AC {acceptedProblemIds.size}/{contest.problems.length} bài trong contest này.
-        </p>
+
+      {((user && !practice) || (user?.role === "ADMIN" && contest.endAt <= new Date())) && (
+        <div className="ds-toolbar text-[var(--ds-small)] text-[var(--ds-muted)]">
+          {user && !practice && (
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="size-3.5 text-[var(--ds-success)]" aria-hidden="true" />
+              Đã AC {acceptedProblemIds.size}/{contest.problems.length} bài trong contest này.
+            </span>
+          )}
+          {user?.role === "ADMIN" && contest.endAt <= new Date() && (
+            <span>
+              Contest đã kết thúc. Có thể đưa từng bài vào kho đề công khai bên dưới.
+            </span>
+          )}
+        </div>
       )}
-      {user?.role === "ADMIN" && contest.endAt <= new Date() && (
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Contest đã kết thúc. Có thể đưa từng bài vào kho đề công khai bên dưới.
-        </p>
-      )}
-      <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-        <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-[var(--surface-strong)] text-[var(--cream)]">
-            <tr>
-              <th className="px-3 py-2">#</th>
-              <th className="px-3 py-2">Bài</th>
-              <th className="px-3 py-2">Độ khó</th>
-              <th className="px-3 py-2">Điểm</th>
-              {user && !practice && <th className="px-3 py-2">Trạng thái</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {contest.problems.map((contestProblem) => {
-              const accepted = acceptedProblemIds.has(contestProblem.problem.id);
-              const displayName = contestProblem.customTitle || contestProblem.problem.title;
-              const effectiveJudgeType =
-                contestProblem.judgeType || contestProblem.problem.judgeType || "STANDARD";
-              const effectiveIoMode =
-                contestProblem.ioMode || contestProblem.problem.ioMode || "STDIO";
-              const effectiveInputFile =
-                effectiveIoMode === "FILE"
-                  ? contestProblem.inputFile ||
-                    contestProblem.problem.inputFile ||
-                    `${contestProblem.problem.slug.toUpperCase()}.INP`
-                  : null;
-              const effectiveOutputFile =
-                effectiveIoMode === "FILE"
-                  ? contestProblem.outputFile ||
-                    contestProblem.problem.outputFile ||
-                    `${contestProblem.problem.slug.toUpperCase()}.OUT`
-                  : null;
-              return (
-                <tr key={contestProblem.problemId} className="border-t border-[var(--line)] transition hover:bg-[var(--background)]">
-                  <td className="px-3 py-3 font-semibold">{contestProblem.letter}</td>
-                  <td className="px-3 py-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/problems/${contestProblem.problem.slug}?contest=${contest.id}${practice ? "&practice=1" : ""}`}
-                        className="font-medium text-[var(--teal)] hover:underline"
-                      >
-                        {displayName}
-                      </Link>
-                      {effectiveIoMode === "FILE" ? (
-                        <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 font-mono text-[11px] text-amber-700 dark:text-amber-300">
-                          📁 {effectiveInputFile} / {effectiveOutputFile}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded bg-slate-500/10 px-1.5 py-0.5 font-mono text-[11px] text-slate-500">
-                          stdin/stdout
-                        </span>
-                      )}
-                      {effectiveJudgeType === "HEURISTIC" && (
-                        <span className="inline-flex items-center rounded bg-purple-500/10 px-1.5 py-0.5 text-[11px] font-medium text-purple-700 dark:text-purple-300">
-                          🎯 Heuristic
-                        </span>
-                      )}
-                      {user?.role === "ADMIN" && contest.endAt <= new Date() && contestProblem.problem.contestOnly && (
-                        <PublishContestProblemButton
-                          contestId={contest.id}
-                          problemId={contestProblem.problem.id}
-                        />
-                      )}
+
+      <section className="ds-panel">
+        <div className="ds-panel-header">
+          <h2 className="flex items-center gap-2">
+            <ClipboardList className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+            Danh sách bài
+          </h2>
+          <span className="ds-badge">{contest.problems.length} bài</span>
+        </div>
+        <div className="ds-table-wrap" tabIndex={0} role="region" aria-label="Bảng có thể cuộn ngang">
+          <table className="ds-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Bài</th>
+                <th scope="col">Độ khó</th>
+                <th scope="col" className="num">Điểm</th>
+                {user && !practice && <th scope="col">Trạng thái</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {contest.problems.map((contestProblem) => {
+                const accepted = acceptedProblemIds.has(contestProblem.problem.id);
+                const displayName = contestProblem.customTitle || contestProblem.problem.title;
+                const effectiveJudgeType =
+                  contestProblem.judgeType || contestProblem.problem.judgeType || "STANDARD";
+                const effectiveIoMode =
+                  contestProblem.ioMode || contestProblem.problem.ioMode || "STDIO";
+                const effectiveInputFile =
+                  effectiveIoMode === "FILE"
+                    ? contestProblem.inputFile ||
+                      contestProblem.problem.inputFile ||
+                      `${contestProblem.problem.slug.toUpperCase()}.INP`
+                    : null;
+                const effectiveOutputFile =
+                  effectiveIoMode === "FILE"
+                    ? contestProblem.outputFile ||
+                      contestProblem.problem.outputFile ||
+                      `${contestProblem.problem.slug.toUpperCase()}.OUT`
+                    : null;
+                return (
+                  <tr key={contestProblem.problemId}>
+                    <td className="ds-mono font-semibold">{contestProblem.letter}</td>
+                    <td>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/problems/${contestProblem.problem.slug}?contest=${contest.id}${practice ? "&practice=1" : ""}`}
+                          className="font-medium text-[var(--ds-accent)] hover:underline"
+                        >
+                          <FileText className="mr-1 inline size-3.5 align-[-2px]" aria-hidden="true" />
+                          {displayName}
+                        </Link>
+                        {effectiveIoMode === "FILE" ? (
+                          <span className="ds-badge ds-badge-sm ds-mono" title="File IO">
+                            <FolderOpen className="size-3.5" aria-hidden="true" />
+                            {effectiveInputFile} / {effectiveOutputFile}
+                          </span>
+                        ) : (
+                          <span className="ds-badge ds-badge-sm ds-mono">
+                            <Terminal className="size-3.5" aria-hidden="true" />
+                            stdin/stdout
+                          </span>
+                        )}
+                        {effectiveJudgeType === "HEURISTIC" && (
+                          <span className="ds-badge ds-badge-sm ds-badge-info">
+                            <Crosshair className="size-3.5" aria-hidden="true" />
+                            Heuristic
+                          </span>
+                        )}
+                        {user?.role === "ADMIN" && contest.endAt <= new Date() && contestProblem.problem.contestOnly && (
+                          <PublishContestProblemButton
+                            contestId={contest.id}
+                            problemId={contestProblem.problem.id}
+                          />
+                        )}
+                      </div>
+                    </td>
+                    <td><DifficultyBadge difficulty={contestProblem.problem.difficulty as "EASY" | "MEDIUM" | "HARD"} /></td>
+                    <td className="num">{contestProblem.points}</td>
+                    {user && !practice && (
+                      <td>
+                        {accepted ? (
+                          <span className="ds-badge ds-badge-success">
+                            <Check className="size-3.5" aria-hidden="true" />
+                            AC
+                          </span>
+                        ) : (
+                          <span className="ds-badge">Chưa AC</span>
+                        )}
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+              {contest.problems.length === 0 && (
+                <tr>
+                  <td colSpan={user && !practice ? 5 : 4}>
+                    <div className="ds-empty">
+                      <span className="ds-empty-mark" aria-hidden="true"><ClipboardList /></span>
+                      <p>Contest chưa có đề bài.</p>
                     </div>
                   </td>
-                  <td className="px-3 py-3">
-                    <DifficultyBadge difficulty={contestProblem.problem.difficulty} />
-                  </td>
-                  <td className="px-3 py-3">{contestProblem.points}</td>
-                  {user && !practice && (
-                    <td className="px-3 py-3">
-                      {accepted ? (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-400 ring-1 ring-inset ring-emerald-500/30">✓ AC</span>
-                        ) : (
-                          <span className="inline-flex items-center rounded-md bg-slate-500/10 px-2 py-0.5 text-xs text-slate-400 ring-1 ring-inset ring-slate-500/20">Chưa AC</span>
-                        )}
-                    </td>
-                  )}
                 </tr>
-              );
-            })}
-            {contest.problems.length === 0 && (
-              <tr>
-                <td
-                  colSpan={user && !practice ? 5 : 4}
-                  className="px-3 py-8 text-center text-sm text-[var(--muted)]"
-                >
-                  Contest chưa có đề bài.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
 
-function DifficultyBadge({ difficulty }: { difficulty: string }) {
-  if (difficulty === "EASY")
-    return (
-      <span className="inline-flex items-center rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400 ring-1 ring-inset ring-emerald-500/30">
-        Dễ
-      </span>
-    );
-  if (difficulty === "MEDIUM")
-    return (
-      <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-400 ring-1 ring-inset ring-amber-500/30">
-        Trung bình
-      </span>
-    );
-  return (
-    <span className="inline-flex items-center rounded-md bg-rose-500/10 px-2 py-0.5 text-xs font-semibold text-rose-400 ring-1 ring-inset ring-rose-500/30">
-      Khó
-    </span>
-  );
-}

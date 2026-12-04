@@ -1,0 +1,790 @@
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://26.140.97.49:3000
+- Environments: .env
+✓ Ready in 935ms
+✓ Running next.config.ts took 72ms
+
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+○ Compiling /world ...
+ GET /world 200 in 2.1s (next.js: 493ms, application-code: 1589ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/world" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head headRenderTree={{...}}>
+                    <__next_viewport_boundary__>
+                    <MetadataWrapper>
+                      <__next_metadata_boundary__>
+                        <div
+                          hidden={true}
+-                         bis_skin_checked="1"
+                        >
+                    ...
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="vi" className="geist_a715...">
+                          <body
+                            spellCheck={false}
+                            className="min-h-full flex flex-col"
+-                           __processed_683457e6-a29b-45c0-a4ae-b6c281cd3f51__="true"
+-                           bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWll..."
+                          >
+                            <BackgroundRenderer>
+                            <Header>
+                              <header className="site-heade...">
+                                <div
+                                  className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:..."
+-                                 bis_skin_checked="1"
+                                >
+                                  <div
+                                    className="flex items-center gap-3"
+-                                   bis_skin_checked="1"
+                                  >
+                                    <LinkComponent>
+                                      <LinkComponent href="/" prefetch={true} className="group flex...">
+                                        <a className="group flex..." ref={function} onClick={function onClick} ...>
+                                          <div
+                                            className="flex size-9 items-center justify-center rounded-xl bg-gradient-..."
+-                                           bis_skin_checked="1"
+                                          >
+                                          <div
+                                            className="hidden sm:block"
+-                                           bis_skin_checked="1"
+                                          >
+                                            <div
+                                              className="text-base font-bold tracking-tight text-[var(--cream)] group-..."
+-                                             bis_skin_checked="1"
+                                            >
++                                             A2OJ
+                                            <div
+                                              className="text-[11px] text-[var(--cream)]/60 leading-none"
+-                                             bis_skin_checked="1"
+                                            >
++                                             Chuyên Tin
+                                  <nav aria-label="Điều hướng..." className="flex min-w...">
+                                    <div
+                                      className={"flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-w..."}
+-                                     bis_skin_checked="1"
+                                    >
+                                    <EntertainmentMenu>
+                                      <div
+                                        ref={{current:null}}
+                                        className="relative shrink-0"
+-                                       bis_skin_checked="1"
+                                      >
+                                  <div
+                                    className="flex shrink-0 items-center gap-2"
+-                                   bis_skin_checked="1"
+                                  >
+                                    <div
+                                      className="flex items-center gap-1"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <BackgroundPicker>
+                                        <div
+                                          className="relative"
+                                          ref={{current:null}}
+-                                         bis_skin_checked="1"
+                                        >
+                                      <SoundToggle>
+                                        <div
+                                          className="relative"
+                                          ref={{current:null}}
+-                                         bis_skin_checked="1"
+                                        >
+                                          <div
+                                            className="flex items-center rounded-md border border-white/15 bg-transpar..."
+-                                           bis_skin_checked="1"
+                                          >
+                                      ...
+                                    <div
+                                      className="flex items-center gap-2"
+-                                     bis_skin_checked="1"
+                                    >
+                                      <LoginDialog>
+                                        <button>
+                                        <dialog ref={{current:null}} aria-labelledby="login-dial..." data-closing={false} ...>
+                                          <div
+                                            onClick={function onClick}
+                                            className="flex min-h-full items-center justify-center"
+-                                           bis_skin_checked="1"
+                                          >
+                                            <section ref={{current:null}} onAnimationEnd={function onAnimationEnd} ...>
+                                              <button>
+                                              <h2>
+                                              <p>
+                                              <LoginForm>
+                                                <form onSubmit={function onSubmit} className="mt-5 space...">
+                                                  <div
+-                                                   bis_skin_checked="1"
+                                                  >
+                                                  <div
+-                                                   bis_skin_checked="1"
+                                                  >
+                                                  ...
+                                              ...
+                                      ...
+                              ...
+                            ...
+                              <SegmentViewNode type="template" pagePath="template.tsx">
+                                <SegmentTrieNode>
+                                <Template>
+                                  <div
+                                    className="route-transition"
+-                                   bis_skin_checked="1"
+                                  >
+                                    ...
+                                      <SegmentViewNode type="page" pagePath="world/page...">
+                                        <SegmentTrieNode>
+                                        <WorldPage>
+                                          <div
+                                            className="mx-auto max-w-3xl rounded-2xl border border-[var(--line)] bg-[v..."
+-                                           bis_skin_checked="1"
+                                          >
+                                      ...
+                              ...
+                            ...
+                  ...
+ 
+ GET /world 200 in 89ms (next.js: 5ms, application-code: 84ms)
+ GET /world 200 in 195ms (next.js: 4ms, application-code: 191ms)
+ GET /world 200 in 234ms (next.js: 17ms, application-code: 217ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/world" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="vi"
+                          className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__varia..."
+-                         data-darkreader-mode="dynamic"
+-                         data-darkreader-scheme="dark"
+                        >
+                          ...
+                            <div className="flex items...">
+                              <BackgroundPicker>
+                                <div className="relative" ref={{current:null}}>
+                                  <button ref={{current:null}} type="button" onClick={function toggleMenu} ...>
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                      <circle>
+                                      <circle>
+                                      <circle>
+                                      <circle>
+                                      <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878.752.118 1.562-.4..."
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                              ...
+                                <div className="flex items...">
+                                  <button type="button" onClick={function toggleMute} aria-label="Tắt âm thanh" ...>
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                      <path
+                                        d="M11 5 6 9H2v6h4l5 4V5Z"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                      <path
+                                        d="M15.54 8.46a5 5 0 0 1 0 7.07"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                      <path
+                                        d="M19.07 4.93a10 10 0 0 1 0 14.14"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                  ...
+                              <LedToggle>
+                                <button type="button" onClick={function toggleLed} aria-pressed={true} ...>
+                                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
+                                    <path
+                                      d="M10 2.5v3m0 9v3m7.5-7.5h-3m-9 0h-3m12.3-5.3-2.1 2.1m-6.4 6.4-2.1 2.1m10.6 0-2..."
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeWidth="1.5"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                    <circle
+                                      cx="10"
+                                      cy="10"
+                                      r="3.1"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                  ...
+                              <ThemeToggle>
+                                <button type="button" onClick={function cycleTheme} aria-label="Giao diện ..." ...>
+                                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                    <circle
+                                      cx="12"
+                                      cy="12"
+                                      r="4"
+                                      stroke="currentColor"
+                                      strokeWidth="1.7"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                    <path
+                                      d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19...."
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeWidth="1.7"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                  ...
+ 
+ GET /login 200 in 114ms (next.js: 54ms, application-code: 60ms)
+ GET /world 200 in 114ms (next.js: 3ms, application-code: 111ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/world" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="vi"
+                          className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__varia..."
+-                         data-darkreader-mode="dynamic"
+-                         data-darkreader-scheme="dark"
+                        >
+                          ...
+                            <div className="flex items...">
+                              <BackgroundPicker>
+                                <div className="relative" ref={{current:null}}>
+                                  <button ref={{current:null}} type="button" onClick={function toggleMenu} ...>
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                      <circle>
+                                      <circle>
+                                      <circle>
+                                      <circle>
+                                      <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878.752.118 1.562-.4..."
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                              ...
+                                <div className="flex items...">
+                                  <button type="button" onClick={function toggleMute} aria-label="Tắt âm thanh" ...>
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                      <path
+                                        d="M11 5 6 9H2v6h4l5 4V5Z"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                      <path
+                                        d="M15.54 8.46a5 5 0 0 1 0 7.07"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                      <path
+                                        d="M19.07 4.93a10 10 0 0 1 0 14.14"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+-                                       style={{--darkreader-inline-stroke:"currentColor"}}
+-                                       data-darkreader-inline-stroke=""
+                                      >
+                                  ...
+                              <LedToggle>
+                                <button type="button" onClick={function toggleLed} aria-pressed={true} ...>
+                                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
+                                    <path
+                                      d="M10 2.5v3m0 9v3m7.5-7.5h-3m-9 0h-3m12.3-5.3-2.1 2.1m-6.4 6.4-2.1 2.1m10.6 0-2..."
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeWidth="1.5"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                    <circle
+                                      cx="10"
+                                      cy="10"
+                                      r="3.1"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                  ...
+                              <ThemeToggle>
+                                <button type="button" onClick={function cycleTheme} aria-label="Giao diện ..." ...>
+                                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                    <circle
+                                      cx="12"
+                                      cy="12"
+                                      r="4"
+                                      stroke="currentColor"
+                                      strokeWidth="1.7"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                                    <path
+                                      d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19...."
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeWidth="1.7"
+-                                     style={{--darkreader-inline-stroke:"currentColor"}}
+-                                     data-darkreader-inline-stroke=""
+                                    >
+                  ...
+ 
+ GET /login 200 in 51ms (next.js: 7ms, application-code: 44ms)
+ GET /register 200 in 72ms (next.js: 28ms, application-code: 44ms)
+ POST /api/auth/register 201 in 677ms (next.js: 124ms, application-code: 553ms)
+ GET / 200 in 340ms (next.js: 18ms, application-code: 323ms)
+ GET / 200 in 202ms (next.js: 4ms, application-code: 198ms)
+ GET /world 200 in 635ms (next.js: 8ms, application-code: 628ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /api/world/entities?all=1 200 in 313ms (next.js: 150ms, application-code: 163ms)
+ GET /api/world 200 in 676ms (next.js: 83ms, application-code: 593ms)
+ GET /api/world/entities?all=1 200 in 77ms (next.js: 6ms, application-code: 71ms)
+ GET /api/world 200 in 336ms (next.js: 6ms, application-code: 330ms)
+ GET /api/world/entities?all=1 200 in 73ms (next.js: 5ms, application-code: 68ms)
+ GET /api/world 200 in 405ms (next.js: 5ms, application-code: 400ms)
+ GET /api/world/entities?all=1 200 in 58ms (next.js: 5ms, application-code: 53ms)
+ GET /api/world 200 in 392ms (next.js: 7ms, application-code: 386ms)
+ GET /api/world/entities?all=1 200 in 87ms (next.js: 9ms, application-code: 78ms)
+ GET /api/world 200 in 439ms (next.js: 4ms, application-code: 434ms)
+ GET /api/world/entities?all=1 200 in 76ms (next.js: 9ms, application-code: 67ms)
+ GET /api/world 200 in 371ms (next.js: 5ms, application-code: 366ms)
+ GET /api/world/entities?all=1 200 in 52ms (next.js: 5ms, application-code: 46ms)
+ GET /api/world 200 in 540ms (next.js: 7ms, application-code: 533ms)
+ GET /api/world/entities?all=1 200 in 86ms (next.js: 4ms, application-code: 82ms)
+ GET /api/world 200 in 576ms (next.js: 7ms, application-code: 569ms)
+ GET /api/world/entities?all=1 200 in 60ms (next.js: 9ms, application-code: 51ms)
+ GET /api/world 200 in 421ms (next.js: 8ms, application-code: 412ms)
+ GET /api/world/entities?all=1 200 in 88ms (next.js: 21ms, application-code: 67ms)
+ GET /api/world 200 in 406ms (next.js: 5ms, application-code: 401ms)
+ GET /api/world/entities?all=1 200 in 80ms (next.js: 13ms, application-code: 68ms)
+ GET /api/world 200 in 410ms (next.js: 9ms, application-code: 401ms)
+ GET /api/world/entities?all=1 200 in 97ms (next.js: 10ms, application-code: 87ms)
+ GET /api/world 200 in 439ms (next.js: 4ms, application-code: 436ms)
+ GET /api/world/entities?all=1 200 in 62ms (next.js: 5ms, application-code: 56ms)
+ GET /api/world 200 in 363ms (next.js: 4ms, application-code: 359ms)
+ GET /api/world/entities?all=1 200 in 3.1s (next.js: 1703ms, application-code: 1388ms)
+ GET /api/world 200 in 640ms (next.js: 13ms, application-code: 626ms)
+✓ Compiled in 532ms
+✓ Compiled in 322ms
+ GET / 200 in 852ms (next.js: 12ms, application-code: 840ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="vi"
+                          className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__varia..."
+-                         data-darkreader-mode="dynamic"
+-                         data-darkreader-scheme="dark"
+                        >
+                          <body spellCheck={false} className="min-h-full...">
+                            <BackgroundRenderer>
+                            ...
+                              <div className="flex shrin...">
+                                <div className="flex items...">
+                                  <BackgroundPicker>
+                                    <div className="relative" ref={{current:null}}>
+                                      <button ref={{current:null}} type="button" onClick={function toggleMenu} ...>
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                          <circle>
+                                          <circle>
+                                          <circle>
+                                          <circle>
+                                          <path
+                                            d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878.752.118 1.56..."
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+-                                           style={{--darkreader-inline-stroke:"currentColor"}}
+-                                           data-darkreader-inline-stroke=""
+                                          >
+                                  ...
+                                    <div className="flex items...">
+                                      <button type="button" onClick={function toggleMute} aria-label="Tắt âm thanh" ...>
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                          <path
+                                            d="M11 5 6 9H2v6h4l5 4V5Z"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+-                                           style={{--darkreader-inline-stroke:"currentColor"}}
+-                                           data-darkreader-inline-stroke=""
+                                          >
+                                          <path
+                                            d="M15.54 8.46a5 5 0 0 1 0 7.07"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+-                                           style={{--darkreader-inline-stroke:"currentColor"}}
+-                                           data-darkreader-inline-stroke=""
+                                          >
+                                          <path
+                                            d="M19.07 4.93a10 10 0 0 1 0 14.14"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+-                                           style={{--darkreader-inline-stroke:"currentColor"}}
+-                                           data-darkreader-inline-stroke=""
+                                          >
+                                      ...
+                                  <LedToggle>
+                                    <button type="button" onClick={function toggleLed} aria-pressed={true} ...>
+                                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
+                                        <path
+                                          d="M10 2.5v3m0 9v3m7.5-7.5h-3m-9 0h-3m12.3-5.3-2.1 2.1m-6.4 6.4-2.1 2.1m10.6..."
+                                          stroke="currentColor"
+                                          strokeLinecap="round"
+                                          strokeWidth="1.5"
+-                                         style={{--darkreader-inline-stroke:"currentColor"}}
+-                                         data-darkreader-inline-stroke=""
+                                        >
+                                        <circle
+                                          cx="10"
+                                          cy="10"
+                                          r="3.1"
+                                          stroke="currentColor"
+                                          strokeWidth="1.5"
+-                                         style={{--darkreader-inline-stroke:"currentColor"}}
+-                                         data-darkreader-inline-stroke=""
+                                        >
+                                      ...
+                                  <ThemeToggle>
+                                    <button type="button" onClick={function cycleTheme} aria-label="Giao diện ..." ...>
+                                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                                        <circle
+                                          cx="12"
+                                          cy="12"
+                                          r="4"
+                                          stroke="currentColor"
+                                          strokeWidth="1.7"
+-                                         style={{--darkreader-inline-stroke:"currentColor"}}
+-                                         data-darkreader-inline-stroke=""
+                                        >
+                                        <path
+                                          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93..."
+                                          stroke="currentColor"
+                                          strokeLinecap="round"
+                                          strokeWidth="1.7"
+-                                         style={{--darkreader-inline-stroke:"currentColor"}}
+-                                         data-darkreader-inline-stroke=""
+                                        >
+                                <UserMenu user={{id:"cmx0b2...", ...}} rank={{name:"Newbie", ...}} ...>
+                                  <div ref={{current:null}} className="relative">
+                                    <button type="button" aria-expanded={false} aria-haspopup="menu" ...>
+                                      <span>
+                                      <span>
+                                      <svg aria-hidden="true" className={"size-4 s..."} viewBox="0 0 20 20" fill="none">
+                                        <path
+                                          d="m5 7.5 5 5 5-5"
+                                          stroke="currentColor"
+                                          strokeWidth="1.7"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+-                                         style={{--darkreader-inline-stroke:"currentColor"}}
+-                                         data-darkreader-inline-stroke=""
+                                        >
+                                    ...
+                            ...
+                              <SegmentViewNode type="page" pagePath="page.tsx">
+                                <SegmentTrieNode>
+                                <HomePage>
+                                  <div className="space-y-5">
+                                    <div className="grid items...">
+                                      <section
+                                        aria-labelledby="announcements-heading"
+                                        className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
+                                        style={{
++                                         backgroundColor: "var(--paper, #111827)"
+-                                         background-color: "var(--paper, #111827)"
+-                                         --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkreader-b..."
+                                        }}
+-                                       data-darkreader-inline-bgcolor=""
+                                      >
+                                      <aside className="space-y-4">
+                                        <section
+                                          className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
+                                          style={{
++                                           backgroundColor: "var(--paper, #111827)"
+-                                           background-color: "var(--paper, #111827)"
+-                                           --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkreader..."
+                                          }}
+-                                         data-darkreader-inline-bgcolor=""
+                                        >
+                                        <section
+                                          className="rounded-lg border border-[var(--line)] p-4 shadow-sm"
+                                          style={{
++                                           backgroundColor: "var(--paper, #111827)"
+-                                           background-color: "var(--paper, #111827)"
+-                                           --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkreader..."
+                                          }}
+-                                         data-darkreader-inline-bgcolor=""
+                                        >
+                                          <h2>
+                                          <div className="mt-3 grid ...">
+                                            <QuickLink>
+                                              <LinkComponent>
+                                                <LinkComponent href="/problems" className="rounded-md..." style={{...}}>
+                                                  <a
+                                                    className="rounded-md border border-[var(--line)] px-2.5 py-2 text..."
+                                                    style={{
++                                                     backgroundColor: "var(--background, #0f172a)"
+-                                                     background-color: "var(--background, #0f172a)"
+-                                                     --darkreader-inline-bgcolor: "var(--darkreader-bg--background, v..."
+                                                    }}
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/problems"
+-                                                   data-darkreader-inline-bgcolor=""
+                                                  >
++                                                   Bài tập
+                                            <QuickLink>
+                                              <LinkComponent>
+                                                <LinkComponent href="/contests" className="rounded-md..." style={{...}}>
+                                                  <a
+                                                    className="rounded-md border border-[var(--line)] px-2.5 py-2 text..."
+                                                    style={{
++                                                     backgroundColor: "var(--background, #0f172a)"
+-                                                     background-color: "var(--background, #0f172a)"
+-                                                     --darkreader-inline-bgcolor: "var(--darkreader-bg--background, v..."
+                                                    }}
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/contests"
+-                                                   data-darkreader-inline-bgcolor=""
+                                                  >
++                                                   Kỳ thi
+                                            <QuickLink>
+                                              <LinkComponent>
+                                                <LinkComponent href="/status" className="rounded-md..." style={{...}}>
+                                                  <a
+                                                    className="rounded-md border border-[var(--line)] px-2.5 py-2 text..."
+                                                    style={{
++                                                     backgroundColor: "var(--background, #0f172a)"
+-                                                     background-color: "var(--background, #0f172a)"
+-                                                     --darkreader-inline-bgcolor: "var(--darkreader-bg--background, v..."
+                                                    }}
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/status"
+-                                                   data-darkreader-inline-bgcolor=""
+                                                  >
++                                                   Bài nộp
+                                            <QuickLink>
+                                              <LinkComponent>
+                                                <LinkComponent href="/problems/new" className="rounded-md..." ...>
+                                                  <a
+                                                    className="rounded-md border border-[var(--line)] px-2.5 py-2 text..."
+                                                    style={{
++                                                     backgroundColor: "var(--background, #0f172a)"
+-                                                     background-color: "var(--background, #0f172a)"
+-                                                     --darkreader-inline-bgcolor: "var(--darkreader-bg--background, v..."
+                                                    }}
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/problems/new"
+-                                                   data-darkreader-inline-bgcolor=""
+                                                  >
++                                                   Đóng góp đề
+                                    <section>
+                                    <section aria-labelledby="highlights...">
+                                      <div>
+                                      <div className="grid items...">
+                                        <div>
+                                        <DataCard>
+                                          <section
+                                            className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border ..."
+                                            style={{
++                                             backgroundColor: "var(--paper, #111827)"
+-                                             background-color: "var(--paper, #111827)"
+-                                             --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkread..."
+                                            }}
+-                                           data-darkreader-inline-bgcolor=""
+                                          >
+                                        <DataCard>
+                                          <section
+                                            className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border ..."
+                                            style={{
++                                             backgroundColor: "var(--paper, #111827)"
+-                                             background-color: "var(--paper, #111827)"
+-                                             --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkread..."
+                                            }}
+-                                           data-darkreader-inline-bgcolor=""
+                                          >
+                                        <DataCard>
+                                          <section
+                                            className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border ..."
+                                            style={{
++                                             backgroundColor: "var(--paper, #111827)"
+-                                             background-color: "var(--paper, #111827)"
+-                                             --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkread..."
+                                            }}
+-                                           data-darkreader-inline-bgcolor=""
+                                          >
+                                    <section
+                                      className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
+                                      style={{
++                                       backgroundColor: "var(--paper, #111827)"
+-                                       background-color: "var(--paper, #111827)"
+-                                       --darkreader-inline-bgcolor: "var(--darkreader-bg--paper, var(--darkreader-bac..."
+                                      }}
+-                                     data-darkreader-inline-bgcolor=""
+                                    >
+                              ...
+                            ...
+                  ...
+ 
+ GET /world 200 in 474ms (next.js: 12ms, application-code: 462ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /api/world/entities?all=1 200 in 77ms (next.js: 7ms, application-code: 71ms)
+ GET /api/world 200 in 397ms (next.js: 8ms, application-code: 389ms)
+ GET /api/world/entities?all=1 200 in 56ms (next.js: 6ms, application-code: 50ms)
+ GET /api/world 200 in 449ms (next.js: 6ms, application-code: 443ms)
+ GET /api/world/entities?all=1 200 in 82ms (next.js: 7ms, application-code: 76ms)
+ GET /api/world 200 in 532ms (next.js: 4ms, application-code: 528ms)
+ GET /api/world/entities?all=1 200 in 93ms (next.js: 17ms, application-code: 76ms)
+ GET /api/world 200 in 417ms (next.js: 4ms, application-code: 413ms)
+ GET /api/world/entities?all=1 200 in 57ms (next.js: 9ms, application-code: 48ms)
+ GET /api/world 200 in 501ms (next.js: 7ms, application-code: 494ms)
+ GET /api/world/entities?all=1 200 in 105ms (next.js: 8ms, application-code: 96ms)
+ GET /api/world 200 in 581ms (next.js: 15ms, application-code: 566ms)
+ GET /api/world/entities?all=1 200 in 831ms (next.js: 671ms, application-code: 161ms)
+ GET /api/world 200 in 312ms (next.js: 6ms, application-code: 306ms)
+ GET /api/world/entities?all=1 200 in 99ms (next.js: 9ms, application-code: 90ms)
+ GET /api/world 200 in 505ms (next.js: 6ms, application-code: 498ms)

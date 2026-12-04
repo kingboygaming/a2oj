@@ -29,28 +29,48 @@ export type RankBadge = {
 
 export async function recordNewAchievementUnlocks(userId: string, badges: RankBadge[]) {
   const earnedBadges = badges.filter((badge) => badge.earned);
+  const earnedKeys = earnedBadges.map((badge) => badge.key);
 
-  return prisma.$transaction(async (transaction) => {
-    const user = await transaction.user.findUniqueOrThrow({
+  // Fast path: avoid opening an interactive write transaction on every page render
+  // when notifications are already initialized and no new badges are missing.
+  const [user, existing] = await Promise.all([
+    prisma.user.findUniqueOrThrow({
       where: { id: userId },
       select: { achievementNotificationsInitialized: true },
-    });
-    const firstVisit = !user.achievementNotificationsInitialized;
-    // Updating this row serializes concurrent page requests for the same user
-    // before checking and inserting one-time unlock records.
-    await transaction.user.update({
-      where: { id: userId },
+    }),
+    earnedKeys.length
+      ? prisma.achievementUnlock.findMany({
+          where: { userId, achievementKey: { in: earnedKeys } },
+          select: { achievementKey: true },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  const existingKeys = new Set(existing.map((item) => item.achievementKey));
+  const missingBadges = earnedBadges.filter((badge) => !existingKeys.has(badge.key));
+
+  if (user.achievementNotificationsInitialized && missingBadges.length === 0) {
+    return [] as RankBadge[];
+  }
+
+  return prisma.$transaction(async (transaction) => {
+    // Atomically claim first-visit initialization so concurrent requests serialize
+    // on the User row only when initialization is still pending.
+    const claimedInit = await transaction.user.updateMany({
+      where: { id: userId, achievementNotificationsInitialized: false },
       data: { achievementNotificationsInitialized: true },
     });
-    if (!earnedBadges.length) return [] as RankBadge[];
-    const existing = await transaction.achievementUnlock.findMany({
-      where: { userId, achievementKey: { in: earnedBadges.map((badge) => badge.key) } },
+    const firstVisit = claimedInit.count > 0;
+    if (!missingBadges.length) return [] as RankBadge[];
+
+    const txExisting = await transaction.achievementUnlock.findMany({
+      where: { userId, achievementKey: { in: missingBadges.map((badge) => badge.key) } },
       select: { achievementKey: true },
     });
-    const existingKeys = new Set(existing.map((item) => item.achievementKey));
+    const txExistingKeys = new Set(txExisting.map((item) => item.achievementKey));
     const newlyEarned: RankBadge[] = [];
-    for (const badge of earnedBadges) {
-      if (existingKeys.has(badge.key)) continue;
+    for (const badge of missingBadges) {
+      if (txExistingKeys.has(badge.key)) continue;
       try {
         await transaction.achievementUnlock.create({ data: { userId, achievementKey: badge.key } });
         if (!firstVisit) newlyEarned.push(badge);

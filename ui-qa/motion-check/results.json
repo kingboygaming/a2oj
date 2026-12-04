@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-12-03T04:33:32.676Z",
+  "normal": {
+    "url": "http://localhost:3000/",
+    "media": {
+      "reducedMotion": false
+    },
+    "header": {
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "background-color",
+      "transitionDuration": "0.15s",
+      "position": "sticky",
+      "zIndex": "110"
+    },
+    "route": null,
+    "button": {
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "transform, background-color, border-color",
+      "transitionDuration": "0.15s, 0.15s, 0.15s",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "navLink": {
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "color, background-color, box-shadow",
+      "transitionDuration": "0.15s, 0.15s, 0.15s",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "primaryNav": {
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "all",
+      "transitionDuration": "0s",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    "animatedProps": [
+      "offset",
+      "easing",
+      "composite",
+      "transform",
+      "opacity",
+      "computedOffset"
+    ],
+    "forbiddenAnimatedProps": [],
+    "transitionAllCount": 422,
+    "activeTransitionAllCount": 0,
+    "activeTransitionAllSamples": [],
+    "maxTransitionDuration": 0.3
+  },
+  "reduced": {
+    "url": "http://localhost:3000/",
+    "media": {
+      "reducedMotion": true
+    },
+    "header": {
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "background-color",
+      "transitionDuration": "1e-05s",
+      "position": "sticky",
+      "zIndex": "110"
+    },
+    "route": null,
+    "button": {
+      "animationName": "none",
+      "animationDuration": "1e-05s",
+      "transitionProperty": "transform, background-color, border-color",
+      "transitionDuration": "1e-05s",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "navLink": {
+      "animationName": "none",
+      "animationDuration": "1e-05s",
+      "transitionProperty": "color, background-color, box-shadow",
+      "transitionDuration": "1e-05s",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "primaryNav": {
+      "animationName": "none",
+      "animationDuration": "1e-05s",
+      "transitionProperty": "all",
+      "transitionDuration": "1e-05s",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    "animatedProps": [],
+    "forbiddenAnimatedProps": [],
+    "transitionAllCount": 422,
+    "activeTransitionAllCount": 422,
+    "activeTransitionAllSamples": [
+      {
+        "tag": "div",
+        "cls": "",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "canvas",
+        "cls": "",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "div",
+        "cls": "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "span",
+        "cls": "ds-brand-mark",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "span",
+        "cls": "flex flex-col",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "span",
+        "cls": "ds-brand-name",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "span",
+        "cls": "ds-brand-sub",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "nav",
+        "cls": "u417-nav ds-primary-nav text-sm",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "svg",
+        "cls": "",
+        "property": "all",
+        "duration": 0.00001
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "property": "all",
+        "duration": 0.00001
+      }
+    ],
+    "maxTransitionDuration": 0.00001
+  }
+}

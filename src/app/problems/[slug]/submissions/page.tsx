@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, ListFilter } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProblemSubmissionsList } from "@/components/ProblemSubmissionsList";
 import { getCurrentUser } from "@/lib/auth";
@@ -7,6 +9,11 @@ import { prisma } from "@/lib/prisma";
 import { getRankColorClasses } from "@/lib/ranks";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Danh sách bài nộp · A2OJ",
+  description: "Các lượt nộp của một bài tập và trạng thái chấm điểm.",
+};
 
 export default async function ProblemSubmissionsPage({
   params,
@@ -71,23 +78,28 @@ export default async function ProblemSubmissionsPage({
   const rankColors = await getRankColorClasses(items.map((item) => item.user.id));
 
   return (
-    <div>
-      <Link
-        href={`/problems/${problem.slug}${contestParam ? `?contest=${contestParam}` : ""}`}
-        className="text-sm font-medium text-[var(--teal)] hover:underline"
-      >
-        ← {problem.title}
-      </Link>
-      <header className="mt-4">
-        <p className="font-mono text-xs text-[var(--muted)]">{problem.slug}</p>
-        <h1 className="mt-1 text-2xl font-semibold text-[var(--navy)]">
-          Danh sách bài nộp
-        </h1>
-        <p className="mt-1 text-sm text-[var(--muted)]">
-          {total} bài nộp{contestContext ? " trong contest" : " ngoài contest"} · trang {page}/{totalPages}. Mã nguồn chỉ hiển thị với
-          chủ bài nộp và giáo viên/quản trị viên.
-        </p>
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <Link
+            href={`/problems/${problem.slug}${contestParam ? `?contest=${contestParam}` : ""}`}
+            className="mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:underline"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            {problem.title}
+          </Link>
+          <p className="ds-eyebrow ds-mono">{problem.slug}</p>
+          <h1 className="flex items-center gap-2">
+            <ListFilter className="size-5 text-[var(--ds-accent)]" aria-hidden="true" />
+            Danh sách bài nộp
+          </h1>
+          <p className="ds-page-subtitle">
+            {total} bài nộp{contestContext ? " trong contest" : " ngoài contest"} · trang {page}/{totalPages}. Mã nguồn chỉ hiển thị với
+            chủ bài nộp và giáo viên/quản trị viên.
+          </p>
+        </div>
       </header>
+
       <ProblemSubmissionsList
         submissions={items}
         rankColors={rankColors}

@@ -1,89 +1,157 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { ChevronDown, Compass, Gift, Globe2, ShoppingBag, Swords } from "lucide-react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 
 const entertainmentLinks = [
   {
     href: "/world",
     label: "Thế giới",
-    description: "Xây căn cứ, sản xuất tài nguyên và dự sự kiện",
-    icon: "🌍",
+    description: "Xây căn cứ và tham gia sự kiện",
+    icon: Globe2,
   },
   {
     href: "/chess",
     label: "Chess Arena",
-    description: "Đấu cờ vua trực tiếp trên cùng máy",
-    icon: "♟️",
+    description: "Đấu cờ vua trực tiếp",
+    icon: Swords,
   },
   {
     href: "/battle",
     label: "Đấu bài PvP",
-    description: "Tạo phòng hoặc nhập mã tham gia",
-    icon: "🎴",
+    description: "Tạo phòng hoặc tham gia",
+    icon: Swords,
   },
   {
     href: "/market",
-    label: "Chợ Thẻ & Shop Điểm",
-    description: "Trao đổi thẻ và mua sắm bằng điểm AC",
-    icon: "🏛️",
+    label: "Chợ thẻ & Shop",
+    description: "Trao đổi thẻ và điểm AC",
+    icon: ShoppingBag,
+  },
+  {
+    href: "/gacha",
+    label: "Gacha",
+    description: "Quay thưởng và bộ sưu tập thẻ",
+    icon: Gift,
   },
 ];
 
 export function EntertainmentMenu() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const hasActiveLink = entertainmentLinks.some(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  );
 
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useClickOutside<HTMLDivElement>({
     enabled: open,
     onClose: () => setOpen(false),
   });
 
+  // Reveal the panel with a spring when opened; move keyboard focus into it.
+  useEffect(() => {
+    if (!open) return;
+    const panel = menuRef.current;
+    const first = panel?.querySelector<HTMLAnchorElement>('a[role="menuitem"]');
+    first?.focus();
+  }, [open, menuRef]);
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (!open) return;
+      const panel = menuRef.current;
+      const items = panel?.querySelectorAll<HTMLAnchorElement>('a[role="menuitem"]');
+      if (!items?.length) return;
+
+      const current = document.activeElement;
+      const currentIndex = Array.from(items).indexOf(current as HTMLAnchorElement);
+      let next = currentIndex;
+
+      switch (e.key) {
+        case "ArrowDown":
+          e.preventDefault();
+          next = Math.min(currentIndex + 1, items.length - 1);
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          next = Math.max(currentIndex - 1, 0);
+          break;
+        case "Home":
+          e.preventDefault();
+          next = 0;
+          break;
+        case "End":
+          e.preventDefault();
+          next = items.length - 1;
+          break;
+        case "Escape":
+          e.preventDefault();
+          setOpen(false);
+          triggerRef.current?.focus();
+          return;
+        default:
+          return;
+      }
+
+      items[next]?.focus();
+    },
+    [open, menuRef],
+  );
+
   return (
     <div ref={menuRef} className="relative shrink-0">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={handleKeyDown}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--cream)]/85 transition-all hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
+        aria-controls="entertainment-dropdown"
+        className="ds-nav-link"
+        data-menu="true"
+        data-active={hasActiveLink}
       >
-        <span className="text-xs" aria-hidden="true">🎮</span>
-        <span>Giải trí</span>
-        <span
-          className={`text-[10px] transition-transform duration-200 ${
-            open ? "rotate-180 text-[var(--teal)]" : ""
-          }`}
+        <Compass aria-hidden="true" />
+        <span>Khám phá</span>
+        <ChevronDown
           aria-hidden="true"
-        >
-          ⌄
-        </span>
+          data-open={open}
+          className="u413-chevron"
+        />
       </button>
 
       {open && (
-        <div className="absolute right-0 sm:left-0 top-full z-[130] mt-2 w-64 origin-top-left rounded-xl border border-[var(--line)] bg-[var(--surface-strong)] p-1.5 text-[var(--cream)] shadow-2xl backdrop-blur-xl animate-in fade-in-0 zoom-in-95 duration-150">
-          <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--cream)]/50">
-            Khu vực giải trí
-          </div>
-          {entertainmentLinks.map((link) => (
+        <div
+          id="entertainment-dropdown"
+          role="menu"
+          className="u413-panel ds-mobile-panel"
+          style={{ left: 0, right: "auto", width: 280 }}
+        >
+          <div className="ds-mobile-group-label">Khu vực giải trí</div>
+          {entertainmentLinks.map(({ href, label, description, icon: Icon }, index) => (
             <Link
-              key={link.href}
-              href={link.href}
+              key={href}
+              href={href}
               prefetch={true}
               onClick={() => setOpen(false)}
-              className="group flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-white/10"
+              className="u413-item ds-mobile-link"
+              role="menuitem"
+              aria-current={pathname === href ? "page" : undefined}
+              style={{
+                "--u413-item-duration": "140ms",
+                "--u413-item-delay": `${index * 60}ms`,
+              } as React.CSSProperties}
             >
-              <span className="text-xl shrink-0 mt-0.5" aria-hidden="true">
-                {link.icon}
+              <Icon aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block font-semibold">{label}</span>
+                <span className="block text-xs text-[var(--ds-muted)]">{description}</span>
               </span>
-              <div className="min-w-0">
-                <div className="font-semibold text-sm text-[var(--cream)] group-hover:text-[var(--teal)] transition-colors">
-                  {link.label}
-                </div>
-                <div className="text-xs text-[var(--cream)]/60 leading-snug mt-0.5">
-                  {link.description}
-                </div>
-              </div>
             </Link>
           ))}
         </div>

@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { CardStudio, type EditableCard } from "@/components/CardStudio";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Chỉnh sửa thẻ bài | A2OJ",
+  description: "Cập nhật nội dung, chỉ số, hiệu ứng hoặc ảnh của thẻ trong A2OJ Card Studio.",
+};
 
 export default async function EditAdminCardPage({
   params,
@@ -55,16 +62,20 @@ export default async function EditAdminCardPage({
   };
 
   return (
-    <div>
-      <Link href="/admin/cards" className="text-sm font-medium text-[var(--teal)] hover:underline">
-        ← Quay lại quản lý thẻ
-      </Link>
-      <header className="mb-6 mt-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">A2OJ Card Studio</p>
-        <h1 className="mt-1 text-3xl font-semibold text-[var(--navy)]">Chỉnh sửa: {card.name}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          Cập nhật nội dung, chỉ số, hiệu ứng hoặc ảnh. ATK/DEF cơ bản tối đa 5000; hiệu ứng buff trong trận vẫn có thể vượt mức này.
-        </p>
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">A2OJ Card Studio</p>
+          <h1>Chỉnh sửa: {card.name}</h1>
+          <p className="ds-page-subtitle max-w-2xl">
+            Cập nhật nội dung, chỉ số, hiệu ứng hoặc ảnh. ATK/DEF cơ bản tối đa 5000; hiệu ứng buff
+            trong trận vẫn có thể vượt mức này.
+          </p>
+        </div>
+        <Link href="/admin/cards" className="ds-btn ds-btn-ghost">
+          <ArrowLeft aria-hidden="true" />
+          Quay lại quản lý thẻ
+        </Link>
       </header>
       <CardStudio key={card.id} initialCard={initialCard} />
     </div>

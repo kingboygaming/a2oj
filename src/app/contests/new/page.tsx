@@ -1,17 +1,31 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LockKeyhole, Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { canManageContests, getCurrentUser } from "@/lib/auth";
 import { ContestForm } from "@/components/ContestForm";
-import Link from "next/link";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Tạo kỳ thi mới · A2OJ",
+  description: "Thiết lập kỳ thi, danh sách bài và cấu hình chấm điểm.",
+};
 
 export default async function NewContestPage() {
   const user = await getCurrentUser();
   if (!user || !canManageContests(user.role)) {
     return (
-      <p className="text-sm">
-        Chỉ giáo viên được tạo contest. <Link href="/login">Đăng nhập</Link>
-      </p>
+      <section className="ds-panel ds-empty">
+        <span className="ds-empty-mark" aria-hidden="true"><LockKeyhole /></span>
+        <h3>Cần quyền giáo viên</h3>
+        <p>
+          Chỉ giáo viên được tạo contest.{" "}
+          <Link href="/login" className="text-[var(--ds-accent)] hover:underline">
+            Đăng nhập
+          </Link>
+        </p>
+      </section>
     );
   }
 
@@ -35,11 +49,20 @@ export default async function NewContestPage() {
   })]);
 
   return (
-    <div className="max-w-3xl">
-      <h1 className="text-2xl font-semibold text-[var(--navy)]">Tạo kỳ thi mới</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">
-        Thiết lập thời gian, bài tập, cấu hình số test chấm và thêm các bài thi độc lập.
-      </p>
+    <div className="ds-page max-w-3xl">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Contest · Quản lý</p>
+          <h1 className="flex items-center gap-2">
+            <Plus className="size-5 text-[var(--ds-accent)]" aria-hidden="true" />
+            Tạo kỳ thi mới
+          </h1>
+          <p className="ds-page-subtitle">
+            Thiết lập thời gian, bài tập, cấu hình số test chấm và thêm các bài thi độc lập.
+          </p>
+        </div>
+      </header>
+
       <ContestForm availableProblems={problems} specialCards={specialCards} />
     </div>
   );

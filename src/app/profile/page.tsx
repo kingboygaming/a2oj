@@ -1,13 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import {
+  BookOpen,
+  Clock3,
+  FileText,
+  GraduationCap,
+  Pencil,
+  Plus,
+  Settings2,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { VerdictBadge } from "@/components/VerdictBadge";
+import { DifficultyBadge } from "@/components/Badge";
 import Image from "next/image";
 import { getUserRankSummary } from "@/lib/ranks";
 import { RankSummary } from "@/components/RankSummary";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Hồ sơ của tôi · A2OJ",
+  description: "Thống kê giải bài, thẻ trưng bày và bài đóng góp của bạn.",
+};
 
 const ROLE_LABELS: Record<string, string> = {
   STUDENT: "Học sinh",
@@ -70,20 +88,9 @@ export default async function ProfilePage() {
   const nameColor = rankSummary.nameColor;
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">
-            Hồ sơ
-          </p>
-          <Link
-            href="/settings/profile"
-            className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm font-medium text-[var(--teal)] hover:bg-[var(--navy)]/5"
-          >
-            Cài đặt trang cá nhân
-          </Link>
-        </div>
-        <div className="mt-3 flex items-center gap-4">
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div className="flex min-w-0 items-center gap-4">
           {profile.avatarMimeType ? (
             <Image
               src={`/api/users/${encodeURIComponent(user.username)}/avatar`}
@@ -91,217 +98,231 @@ export default async function ProfilePage() {
               width={56}
               height={56}
               unoptimized
-              className="size-14 shrink-0 rounded-full border border-[var(--line)] bg-white object-cover"
+              className="size-14 shrink-0 rounded-full border border-[color:var(--ds-border)] bg-[var(--ds-surface-2)] object-cover"
             />
           ) : (
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[var(--amber)] text-xl font-semibold text-[var(--navy)]">
+            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-[var(--ds-surface-2)] text-xl font-semibold text-[var(--ds-accent)] ring-1 ring-inset ring-[color:var(--ds-border)]">
               {user.displayName.trim().charAt(0).toUpperCase() || "?"}
             </span>
           )}
           <div className="min-w-0">
-            <h1 className={`truncate text-2xl font-semibold ${nameColor}`}>
+            <p className="ds-eyebrow">Hồ sơ</p>
+            <h1 className={`truncate ${nameColor ?? "text-[var(--ds-text-strong)]"}`}>
               {user.displayName}
             </h1>
-            <p className="mt-0.5 text-sm text-[var(--muted)]">@{user.username}</p>
-            <span className="mt-2 inline-flex rounded-full bg-[var(--teal)]/10 px-2.5 py-1 text-xs font-medium text-[var(--teal)]">
-              {ROLE_LABELS[user.role] ?? user.role}
-            </span>
-          </div>
-        </div>
-        <div className="mt-4 space-y-1 text-sm">
-          {profile.school && <p><span className="font-medium">Trường học:</span> {profile.school}</p>}
-          {profile.bio && <p className="whitespace-pre-wrap text-[var(--muted)]">{profile.bio}</p>}
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Stat label="Bài tập thường đã AC" value={solvedProblems.length} />
-          <Stat label="Bài contest đã AC" value={contestSolvedCount} />
-          <Stat label="Lần nộp" value={submissionCount} />
-        </div>
-        <Link
-          href={`/users/${encodeURIComponent(user.username)}`}
-          className="mt-4 inline-flex text-sm font-medium text-[var(--teal)] hover:underline"
-        >
-          Xem hồ sơ công khai
-        </Link>
-      </section>
-
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-semibold text-[var(--navy)]">Thẻ trưng bày</h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Thẻ này hiển thị trên hồ sơ công khai của bạn.
+            <p className="ds-page-subtitle">
+              @{user.username} · <span className="ds-badge ds-badge-sm">{ROLE_LABELS[user.role] ?? user.role}</span>
             </p>
           </div>
-          <Link href="/gacha" className="text-sm font-medium text-[var(--teal)] hover:underline">
+        </div>
+        <div className="ds-page-actions">
+          <Link href="/settings/profile" className="ds-btn ds-btn-sm">
+            <Settings2 aria-hidden="true" />
+            Cài đặt trang cá nhân
+          </Link>
+          <Link
+            href={`/users/${encodeURIComponent(user.username)}`}
+            className="ds-btn ds-btn-sm"
+          >
+            <UserRound aria-hidden="true" />
+            Hồ sơ công khai
+          </Link>
+        </div>
+      </header>
+
+      <div className="ds-stat-grid">
+        <div className="ds-stat">
+          <span className="ds-stat-label">Bài thường đã AC</span>
+          <span className="ds-stat-value">{solvedProblems.length}</span>
+        </div>
+        <div className="ds-stat">
+          <span className="ds-stat-label">Bài contest đã AC</span>
+          <span className="ds-stat-value">{contestSolvedCount}</span>
+        </div>
+        <div className="ds-stat">
+          <span className="ds-stat-label">Lần nộp</span>
+          <span className="ds-stat-value">{submissionCount}</span>
+        </div>
+        <div className="ds-stat">
+          <span className="ds-stat-label">Bài đóng góp</span>
+          <span className="ds-stat-value">{myContributedProblems.length}</span>
+        </div>
+      </div>
+
+      {(profile.school || profile.bio) && (
+        <section className="ds-panel">
+          <div className="ds-panel-header">
+            <h2 className="flex items-center gap-2">
+              <UserRound className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+              Giới thiệu
+            </h2>
+          </div>
+          <div className="ds-panel-body ds-stack text-[var(--ds-small)]">
+            {profile.school && (
+              <p className="inline-flex items-center gap-2">
+                <GraduationCap className="size-4 text-[var(--ds-muted)]" aria-hidden="true" />
+                <span><span className="font-semibold">Trường học:</span> {profile.school}</span>
+              </p>
+            )}
+            {profile.bio && <p className="whitespace-pre-wrap text-[var(--ds-muted)]">{profile.bio}</p>}
+          </div>
+        </section>
+      )}
+
+      <section className="ds-panel">
+        <div className="ds-panel-header">
+          <h2 className="flex items-center gap-2">
+            <Sparkles className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+            Thẻ trưng bày
+          </h2>
+          <Link href="/gacha" className="ds-btn ds-btn-sm">
             Quản lý bộ sưu tập
           </Link>
         </div>
-        {profile.featuredGachaCard ? (
-          <div className="mt-4 flex items-center gap-4">
-            <Image
-              src={`/api/gacha/cards/${profile.featuredGachaCard.id}/image`}
-              alt={profile.featuredGachaCard.name}
-              width={112}
-              height={144}
-              unoptimized
-              className="h-36 w-28 rounded-lg border border-[var(--line)] object-cover"
-            />
-            <div>
-              <p className="font-semibold text-[var(--navy)]">{profile.featuredGachaCard.name}</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--teal)]">
-                {profile.featuredGachaCard.rarity}
-              </p>
-              {profile.featuredGachaCard.description && (
-                <p className="mt-2 text-sm text-[var(--muted)]">
-                  {profile.featuredGachaCard.description}
+        <div className="ds-panel-body">
+          <p className="ds-page-subtitle">Thẻ này hiển thị trên hồ sơ công khai của bạn.</p>
+          {profile.featuredGachaCard ? (
+            <div className="mt-4 flex items-center gap-4">
+              <Image
+                src={`/api/gacha/cards/${profile.featuredGachaCard.id}/image`}
+                alt={profile.featuredGachaCard.name}
+                width={112}
+                height={144}
+                unoptimized
+                className="h-36 w-28 rounded-[var(--ds-radius-sm)] border border-[var(--ds-border)] object-cover"
+              />
+              <div className="min-w-0">
+                <p className="font-semibold text-[var(--ds-text-strong)]">{profile.featuredGachaCard.name}</p>
+                <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--ds-accent)]">
+                  {profile.featuredGachaCard.rarity}
                 </p>
-              )}
+                {profile.featuredGachaCard.description && (
+                  <p className="mt-2 text-[var(--ds-small)] text-[var(--ds-muted)]">
+                    {profile.featuredGachaCard.description}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        ) : (
-          <p className="mt-4 text-sm text-[var(--muted)]">
-            Chưa chọn thẻ nào. Hãy vào gacha, mở bộ sưu tập và chọn “Trưng bày trên hồ sơ”.
-          </p>
-        )}
+          ) : (
+            <p className="mt-4 text-[var(--ds-small)] text-[var(--ds-muted)]">
+              Chưa chọn thẻ nào. Hãy vào gacha, mở bộ sưu tập và chọn “Trưng bày trên hồ sơ”.
+            </p>
+          )}
+        </div>
       </section>
 
       <RankSummary summary={rankSummary} showColorPreference />
 
       {myContributedProblems.length > 0 && (
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-semibold text-[var(--navy)]">Bài tập đã đóng góp</h2>
-            <Link href="/problems/new" className="text-sm text-[var(--teal)] hover:underline">
-              + Đóng góp đề mới
+        <section className="ds-panel">
+          <div className="ds-panel-header">
+            <h2 className="flex items-center gap-2">
+              <FileText className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+              Bài tập đã đóng góp
+            </h2>
+            <Link href="/problems/new" className="ds-btn ds-btn-sm">
+              <Plus aria-hidden="true" />
+              Đóng góp đề mới
             </Link>
           </div>
-          <ul className="mt-3 divide-y divide-[var(--line)]">
+          <div className="ds-list">
             {myContributedProblems.map((problem) => (
-              <li
-                key={problem.id}
-                className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm"
-              >
+              <div key={problem.id} className="ds-row">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs text-[var(--muted)]">
-                    {problem.slug}
-                  </span>
+                  <span className="ds-mono ds-row-meta">{problem.slug}</span>
                   <Link
                     href={`/problems/${problem.slug}`}
-                    className="font-medium hover:text-[var(--teal)] hover:underline"
+                    className="ds-row-title hover:text-[var(--ds-accent)] hover:underline"
                   >
                     {problem.title}
                   </Link>
-                  <span className="text-xs text-[var(--muted)]">
-                    {problem.difficulty === "EASY"
-                      ? "Dễ"
-                      : problem.difficulty === "MEDIUM"
-                        ? "Trung bình"
-                        : "Khó"}
-                  </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                      problem.published
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-amber-100 text-amber-900"
-                    }`}
-                  >
+                  <DifficultyBadge difficulty={problem.difficulty as "EASY" | "MEDIUM" | "HARD"} />
+                  <span className={`ds-badge ds-badge-sm ${problem.published ? "ds-badge-success" : "ds-badge-warning"}`}>
                     {problem.published ? "Đã duyệt" : "Chờ duyệt"}
                   </span>
                 </div>
                 {!problem.published && (
-                  <Link
-                    href={`/problems/${problem.slug}/edit`}
-                    className="rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100"
-                  >
+                  <Link href={`/problems/${problem.slug}/edit`} className="ds-btn ds-btn-sm">
+                    <Pencil aria-hidden="true" />
                     Chỉnh sửa
                   </Link>
                 )}
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
       )}
 
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="font-semibold text-[var(--navy)]">Bài đã giải</h2>
-          <Link href="/problems" className="text-sm text-[var(--teal)] hover:underline">
+      <section className="ds-panel">
+        <div className="ds-panel-header">
+          <h2 className="flex items-center gap-2">
+            <BookOpen className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+            Bài đã giải
+          </h2>
+          <Link href="/problems" className="ds-btn ds-btn-sm">
             Danh sách bài tập
           </Link>
         </div>
         {solvedProblems.length === 0 ? (
-          <p className="mt-3 text-sm text-[var(--muted)]">
-            Chưa có bài nào được chấm AC.
-          </p>
+          <div className="ds-empty">
+            <span className="ds-empty-mark" aria-hidden="true"><BookOpen /></span>
+            <p>Chưa có bài nào được chấm AC.</p>
+          </div>
         ) : (
-          <ul className="mt-3 divide-y divide-[var(--line)]">
+          <div className="ds-list">
             {solvedProblems.map((problem) => (
-              <li key={problem.id} className="py-2.5">
-                <Link
-                  href={`/problems/${problem.slug}`}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 hover:text-[var(--teal)]"
-                >
-                  <span className="font-mono text-xs text-[var(--muted)]">
-                    {problem.slug}
-                  </span>
-                  <span className="text-sm font-medium">{problem.title}</span>
-                  <span className="text-xs text-[var(--muted)]">
-                    {problem.difficulty === "EASY"
-                      ? "Dễ"
-                      : problem.difficulty === "MEDIUM"
-                        ? "Trung bình"
-                        : "Khó"}
-                  </span>
-                </Link>
-              </li>
+              <Link
+                key={problem.id}
+                href={`/problems/${problem.slug}`}
+                className="ds-row"
+              >
+                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="ds-mono ds-row-meta">{problem.slug}</span>
+                  <span className="ds-row-title">{problem.title}</span>
+                  <DifficultyBadge difficulty={problem.difficulty as "EASY" | "MEDIUM" | "HARD"} />
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         )}
       </section>
 
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="font-semibold text-[var(--navy)]">Bài nộp gần đây</h2>
-          <Link href="/submissions" className="text-sm text-[var(--teal)] hover:underline">
+      <section className="ds-panel">
+        <div className="ds-panel-header">
+          <h2 className="flex items-center gap-2">
+            <Clock3 className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+            Bài nộp gần đây
+          </h2>
+          <Link href="/submissions" className="ds-btn ds-btn-sm">
             Xem tất cả
           </Link>
         </div>
         {recentSubmissions.length === 0 ? (
-          <p className="mt-3 text-sm text-[var(--muted)]">Bạn chưa nộp bài nào.</p>
+          <div className="ds-empty">
+            <span className="ds-empty-mark" aria-hidden="true"><Clock3 /></span>
+            <p>Bạn chưa nộp bài nào.</p>
+          </div>
         ) : (
-          <ul className="mt-3 divide-y divide-[var(--line)]">
+          <div className="ds-list">
             {recentSubmissions.map((submission) => (
-              <li
-                key={submission.id}
-                className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
-              >
+              <div key={submission.id} className="ds-row">
                 <Link
                   href={`/submissions/${submission.id}`}
-                  className="min-w-0 truncate font-medium text-[var(--teal)] hover:underline"
+                  className="min-w-0 truncate ds-row-title text-[var(--ds-accent)] hover:underline"
                 >
                   {submission.problem.slug} · {submission.problem.title}
                 </Link>
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3">
                   <VerdictBadge verdict={submission.verdict} />
-                  <span className="text-xs text-[var(--muted)]">
+                  <span className="ds-mono ds-row-meta">
                     {submission.createdAt.toLocaleDateString("vi-VN")}
                   </span>
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </section>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg border border-[var(--line)] bg-white px-4 py-3">
-      <p className="text-2xl font-semibold text-[var(--navy)]">{value}</p>
-      <p className="text-xs text-[var(--muted)]">{label}</p>
     </div>
   );
 }

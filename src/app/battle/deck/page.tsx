@@ -88,10 +88,10 @@ export default function BattleDeckPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-slate-950 p-4 text-slate-100 sm:p-7">
+    <section className="mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-slate-950 p-4 text-slate-100 sm:p-7" aria-label="Bộ bài PvP">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href="/battle" className="text-sm font-semibold text-cyan-300 hover:underline">← Quay lại PvP</Link>
+          <Link href="/battle" className="inline-flex min-h-6 items-center text-sm font-semibold text-cyan-300 hover:underline">← Quay lại PvP</Link>
           <h1 className="mt-3 text-2xl font-black">Bộ bài PvP</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
             Thẻ Quái vật, Phép và Bẫy nhận từ Gacha có thể dùng trong PvP. Chọn từ {MIN_BATTLE_DECK_SIZE} đến {MAX_BATTLE_DECK_SIZE} lá; số bản sao không vượt quá số đang sở hữu.
@@ -114,7 +114,7 @@ export default function BattleDeckPage() {
         </button>
       </div>
 
-      {error && <p role="alert" className="mt-4 rounded-lg border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-200">{error} {error.includes("đăng nhập") && <Link href="/login" className="font-bold underline">Đăng nhập</Link>}</p>}
+      {error && <p role="alert" className="mt-4 rounded-lg border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-200">{error} {error.includes("đăng nhập") && <Link href="/login" className="inline-flex min-h-6 items-center font-bold underline">Đăng nhập</Link>}</p>}
       {message && <p role="status" className="mt-4 rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-200">{message}</p>}
 
       {loading ? (
@@ -165,6 +165,6 @@ export default function BattleDeckPage() {
       {total >= MIN_BATTLE_DECK_SIZE && total <= MAX_BATTLE_DECK_SIZE && (
         <Link href="/battle" className="mt-5 inline-flex rounded-lg border border-cyan-300/30 px-4 py-2 text-sm font-bold text-cyan-200 hover:bg-cyan-300/10">Vào sảnh đấu →</Link>
       )}
-    </main>
+    </section>
   );
 }

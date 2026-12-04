@@ -1,0 +1,628 @@
+{
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-04T10:59:47.070Z",
+  "pages": [
+    {
+      "route": "/",
+      "status": 200,
+      "links": 25
+    },
+    {
+      "route": "/problems",
+      "status": 200,
+      "links": 24
+    },
+    {
+      "route": "/problems/a-cong-b",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/problems/a-cong-b/submissions",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/contests",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/contests/luyen-tap-tuan-1",
+      "status": 200,
+      "links": 26
+    },
+    {
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "status": 200,
+      "links": 27
+    },
+    {
+      "route": "/contests/luyen-tap-tuan-1/submissions",
+      "status": 200,
+      "links": 25
+    },
+    {
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "status": 200,
+      "links": 25
+    },
+    {
+      "route": "/status",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/leaderboard",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/users",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/users/gv",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/profile",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/settings",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/settings/profile",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/settings/security",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/settings/email",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/settings/graphics",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/submissions",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/wiki",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/wiki/roadmap",
+      "status": 200,
+      "links": 24
+    },
+    {
+      "route": "/wiki/new",
+      "status": 307,
+      "links": 0
+    },
+    {
+      "route": "/contests/practice",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/gacha",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/world",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/market",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/chess",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/chess/leaderboard",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/battle",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/battle/deck",
+      "status": 200,
+      "links": 21
+    },
+    {
+      "route": "/account/verify-email",
+      "status": 200,
+      "links": 22
+    },
+    {
+      "route": "/admin",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/problems",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/users",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/contests",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/news",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/cards",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/achievements",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/gacha",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/world",
+      "status": 404,
+      "links": 0
+    },
+    {
+      "route": "/admin/submissions",
+      "status": 404,
+      "links": 0
+    }
+  ],
+  "uniqueLinks": 37,
+  "links": [
+    {
+      "href": "/",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/_next/static/chunks/%5Broot-of-the-server%5D__1tuvzhg8u2ow1._.css",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0qva5cupmdgep._.js",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/battle",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/battle/deck",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/battle"
+      ]
+    },
+    {
+      "href": "/chess",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/chess/leaderboard",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/chess"
+      ]
+    },
+    {
+      "href": "/contests",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/contests/luyen-tap-tuan-1",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/contests",
+        "/contests/luyen-tap-tuan-1",
+        "/contests/luyen-tap-tuan-1/problems",
+        "/contests/luyen-tap-tuan-1/submissions"
+      ]
+    },
+    {
+      "href": "/contests/luyen-tap-tuan-1?practice=1",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1",
+        "/contests/practice"
+      ]
+    },
+    {
+      "href": "/contests/luyen-tap-tuan-1/leaderboard",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1",
+        "/contests/luyen-tap-tuan-1/problems",
+        "/contests/luyen-tap-tuan-1/submissions",
+        "/contests/luyen-tap-tuan-1/leaderboard"
+      ]
+    },
+    {
+      "href": "/contests/luyen-tap-tuan-1/problems",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1",
+        "/contests/luyen-tap-tuan-1/problems",
+        "/contests/luyen-tap-tuan-1/submissions",
+        "/contests/luyen-tap-tuan-1/leaderboard"
+      ]
+    },
+    {
+      "href": "/contests/luyen-tap-tuan-1/submissions",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1",
+        "/contests/luyen-tap-tuan-1/problems",
+        "/contests/luyen-tap-tuan-1/submissions",
+        "/contests/luyen-tap-tuan-1/leaderboard"
+      ]
+    },
+    {
+      "href": "/contests/practice",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/favicon.ico?favicon.117ezoe8m31dk.ico",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/gacha",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/leaderboard",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/login",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/market",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/problems",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/problems/a-cong-b",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b/submissions"
+      ]
+    },
+    {
+      "href": "/problems/a-cong-b?contest=cmw0rncs6000l7xj8wbiu3lgq",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1/problems"
+      ]
+    },
+    {
+      "href": "/problems/new",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/problems/so-nguyen-to",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems"
+      ]
+    },
+    {
+      "href": "/problems/tong-1-n",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems"
+      ]
+    },
+    {
+      "href": "/problems/tong-1-n?contest=cmw0rncs6000l7xj8wbiu3lgq",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/contests/luyen-tap-tuan-1/problems"
+      ]
+    },
+    {
+      "href": "/profile",
+      "status": 307,
+      "location": "/login",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/register",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/settings/email",
+      "status": 307,
+      "location": "/login",
+      "sources": [
+        "/account/verify-email"
+      ]
+    },
+    {
+      "href": "/status",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/users",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/wiki",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/wiki/roadmap",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    },
+    {
+      "href": "/wiki/roadmap/roadmap-stage-01",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/wiki/roadmap"
+      ]
+    },
+    {
+      "href": "/wiki/roadmap/roadmap-stage-02",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/wiki/roadmap"
+      ]
+    },
+    {
+      "href": "/wiki/roadmap/roadmap-stage-03",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/wiki/roadmap"
+      ]
+    },
+    {
+      "href": "/world",
+      "status": 200,
+      "location": "",
+      "sources": [
+        "/",
+        "/problems",
+        "/problems/a-cong-b",
+        "/problems/a-cong-b/submissions",
+        "/contests"
+      ]
+    }
+  ],
+  "failures": []
+}

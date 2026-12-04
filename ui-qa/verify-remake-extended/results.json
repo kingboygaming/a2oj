@@ -1,0 +1,1565 @@
+{
+  "cycle": 4,
+  "mode": "extended",
+  "routeCount": 10,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-01T15:19:49.078Z",
+  "results": [
+    {
+      "slug": "home-1440x900",
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Tổng quan A2OJ",
+        "url": "http://localhost:3000/",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1926,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 245,
+            "h": 20,
+            "label": "so-nguyen-toKiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 154,
+            "h": 20,
+            "label": "tong-1-nTổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 129,
+            "h": 20,
+            "label": "a-cong-bA cộng B"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 109,
+            "h": 20,
+            "label": "Luyện tập tuần 1"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Tổng quan A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Thông báo"
+          },
+          {
+            "level": "H2",
+            "text": "Lịch A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Truy cập nhanh"
+          },
+          {
+            "level": "H2",
+            "text": "Thành tích & hoạt động nổi bật"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H3",
+            "text": "Coder tích cực"
+          },
+          {
+            "level": "H3",
+            "text": "Bài tập mới"
+          },
+          {
+            "level": "H3",
+            "text": "Lớp học / Kỳ thi mới"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài nộp nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 44,
+          "incomplete": 0,
+          "passes": 45,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/home-1440x900.png"
+    },
+    {
+      "slug": "register-1440x900",
+      "route": "/register",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/register-1440x900.png"
+    },
+    {
+      "slug": "gacha-1440x900",
+      "route": "/gacha",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/gacha",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1025,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "size-4 accent-[var(--teal)]",
+            "w": 16,
+            "h": 16,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Gacha"
+          },
+          {
+            "level": "H2",
+            "text": "Quái vật cơ bản A2OJ"
+          },
+          {
+            "level": "H3",
+            "text": "Tỉ lệ trong banner"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ sưu tập"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/gacha-1440x900.png"
+    },
+    {
+      "slug": "world-1440x900",
+      "route": "/world",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/world",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Thế giới 3D"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 53,
+          "incomplete": 0,
+          "passes": 36,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/world-1440x900.png"
+    },
+    {
+      "slug": "market-1440x900",
+      "route": "/market",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/market",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none",
+            "w": 575,
+            "h": 20,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chợ Thẻ Bài & Tiền Tệ A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 1
+        },
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodeCount": 2
+          }
+        ]
+      },
+      "screenshot": "ui-qa/verify-remake-extended/market-1440x900.png"
+    },
+    {
+      "slug": "chess-1440x900",
+      "route": "/chess",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Chess Arena | A2OJ",
+        "url": "http://localhost:3000/chess",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1330,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 121,
+            "client": 1,
+            "label": "Độ khó Stockfish"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chess Arena"
+          },
+          {
+            "level": "H2",
+            "text": "Thời gian mỗi bên"
+          },
+          {
+            "level": "H3",
+            "text": "SIÊU CHỚP"
+          },
+          {
+            "level": "H3",
+            "text": "CHỚP"
+          },
+          {
+            "level": "H3",
+            "text": "CỜ CHỚP"
+          },
+          {
+            "level": "H2",
+            "text": "Ghép ngẫu nhiên"
+          },
+          {
+            "level": "H2",
+            "text": "Tạo phòng công khai"
+          },
+          {
+            "level": "H2",
+            "text": "Các phòng đang mở"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 49,
+          "incomplete": 0,
+          "passes": 40,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/chess-1440x900.png"
+    },
+    {
+      "slug": "battle-1440x900",
+      "route": "/battle",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/battle",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 71,
+            "client": 1,
+            "label": "Mã phòng"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đấu bài PvP"
+          },
+          {
+            "level": "H2",
+            "text": "Tạo phòng mới"
+          },
+          {
+            "level": "H2",
+            "text": "Tham gia phòng"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ bài của bạn"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 0,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/battle-1440x900.png"
+    },
+    {
+      "slug": "wiki-1440x900",
+      "route": "/wiki",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/wiki",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1440,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 429,
+            "client": 331,
+            "label": "https://github.com/VNOI-Admin/vnoi_wiki/tree/master/languages/cpp"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 515,
+            "client": 331,
+            "label": "https://wiki.vnoi.info/algo/data-structures/prefix-sum-and-difference-array.md"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 337,
+            "client": 331,
+            "label": "https://wiki.vnoi.info/algo/basic/bitwise-operators"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 383,
+            "client": 331,
+            "label": "https://wiki.vnoi.info/algo/data-structures/lca-binlift.md"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A2OJ Wiki"
+          },
+          {
+            "level": "H2",
+            "text": "Lộ trình học thuật toán từ cơ bản đến nâng cao"
+          },
+          {
+            "level": "H2",
+            "text": "Bài viết trong A2OJ"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài viết nội bộ"
+          },
+          {
+            "level": "H2",
+            "text": "C++ STL"
+          },
+          {
+            "level": "H3",
+            "text": "C++ trên VNOI Wiki"
+          },
+          {
+            "level": "H3",
+            "text": "Greedy và comparator trong STL"
+          },
+          {
+            "level": "H3",
+            "text": "Prefix sum và difference array"
+          },
+          {
+            "level": "H3",
+            "text": "Danh mục bài viết VNOI Wiki"
+          },
+          {
+            "level": "H2",
+            "text": "Lập trình thi đấu"
+          },
+          {
+            "level": "H3",
+            "text": "Lộ trình học thuật toán"
+          },
+          {
+            "level": "H3",
+            "text": "Toán tử bit"
+          },
+          {
+            "level": "H3",
+            "text": "Quay lui"
+          },
+          {
+            "level": "H3",
+            "text": "LCA với Binary Lifting"
+          },
+          {
+            "level": "H3",
+            "text": "VNOI Wiki"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 53,
+          "incomplete": 0,
+          "passes": 36,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/wiki-1440x900.png"
+    },
+    {
+      "slug": "account-verify-email-1440x900",
+      "route": "/account/verify-email",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/account/verify-email",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "underline underline-offset-4 hover:text-[var(--ds-text-strong)]",
+            "w": 83,
+            "h": 17,
+            "label": "cài đặt email"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Xác minh email"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/account-verify-email-1440x900.png"
+    },
+    {
+      "slug": "admin-1440x900",
+      "route": "/admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Bảng điều khiển quản trị | A2OJ",
+        "url": "http://localhost:3000/admin",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "404 — Không tìm thấy trang"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 54,
+          "incomplete": 0,
+          "passes": 35,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/admin-1440x900.png"
+    },
+    {
+      "slug": "home-390x844",
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Tổng quan A2OJ",
+        "url": "http://localhost:3000/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 2995,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "Hạng Thí sinh AC Penalty (phút) Chưa có thí sinh nào được xếp hạng."
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "Hạng Thí sinh AC Penalty (phút)"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Hạng Thí sinh AC Penalty (phút)"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "Penalty (phút)"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "Chưa có thí sinh nào được xếp hạng."
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Chưa có thí sinh nào được xếp hạng."
+          },
+          {
+            "tag": "td",
+            "cls": "py-8 text-center text-[var(--ds-muted)]",
+            "right": 657,
+            "label": "Chưa có thí sinh nào được xếp hạng."
+          }
+        ],
+        "clippedText": [
+          {
+            "tag": "span",
+            "cls": "truncate text-sm font-medium text-[var(--ds-text-strong)]",
+            "scroll": 109,
+            "client": 34,
+            "label": "Quy chế nộp bài"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 245,
+            "h": 20,
+            "label": "so-nguyen-toKiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 154,
+            "h": 20,
+            "label": "tong-1-nTổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 129,
+            "h": 20,
+            "label": "a-cong-bA cộng B"
+          },
+          {
+            "tag": "a",
+            "cls": "block truncate text-sm font-medium text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)]",
+            "w": 109,
+            "h": 20,
+            "label": "Luyện tập tuần 1"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Tổng quan A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Thông báo"
+          },
+          {
+            "level": "H2",
+            "text": "Lịch A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Truy cập nhanh"
+          },
+          {
+            "level": "H2",
+            "text": "Thành tích & hoạt động nổi bật"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H3",
+            "text": "Coder tích cực"
+          },
+          {
+            "level": "H3",
+            "text": "Bài tập mới"
+          },
+          {
+            "level": "H3",
+            "text": "Lớp học / Kỳ thi mới"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài nộp nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 43,
+          "incomplete": 0,
+          "passes": 46,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/home-390x844.png"
+    },
+    {
+      "slug": "register-390x844",
+      "route": "/register",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/register-390x844.png"
+    },
+    {
+      "slug": "gacha-390x844",
+      "route": "/gacha",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/gacha",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1600,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "size-4 accent-[var(--teal)]",
+            "w": 16,
+            "h": 16,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Gacha"
+          },
+          {
+            "level": "H2",
+            "text": "Quái vật cơ bản A2OJ"
+          },
+          {
+            "level": "H3",
+            "text": "Tỉ lệ trong banner"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ sưu tập"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/gacha-390x844.png"
+    },
+    {
+      "slug": "world-390x844",
+      "route": "/world",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/world",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Thế giới 3D"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 53,
+          "incomplete": 0,
+          "passes": 36,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/world-390x844.png"
+    },
+    {
+      "slug": "market-390x844",
+      "route": "/market",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/market",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1273,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "span",
+            "cls": "truncate",
+            "scroll": 139,
+            "client": 14,
+            "label": "Chợ Thẻ Rao Bán (0)"
+          },
+          {
+            "tag": "span",
+            "cls": "truncate",
+            "scroll": 140,
+            "client": 14,
+            "label": "Kho Thẻ Của Bạn (0)"
+          },
+          {
+            "tag": "span",
+            "cls": "truncate",
+            "scroll": 82,
+            "client": 14,
+            "label": "Gacha Shop"
+          },
+          {
+            "tag": "span",
+            "cls": "truncate",
+            "scroll": 136,
+            "client": 14,
+            "label": "Đổi Điểm ➔ A2 Coin"
+          },
+          {
+            "tag": "span",
+            "cls": "truncate",
+            "scroll": 118,
+            "client": 14,
+            "label": "Lịch Sử Giao Dịch"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none",
+            "w": 271,
+            "h": 20,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chợ Thẻ Bài & Tiền Tệ A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 1
+        },
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodeCount": 2
+          }
+        ]
+      },
+      "screenshot": "ui-qa/verify-remake-extended/market-390x844.png"
+    },
+    {
+      "slug": "chess-390x844",
+      "route": "/chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Chess Arena | A2OJ",
+        "url": "http://localhost:3000/chess",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 2301,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 121,
+            "client": 1,
+            "label": "Độ khó Stockfish"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chess Arena"
+          },
+          {
+            "level": "H2",
+            "text": "Thời gian mỗi bên"
+          },
+          {
+            "level": "H3",
+            "text": "SIÊU CHỚP"
+          },
+          {
+            "level": "H3",
+            "text": "CHỚP"
+          },
+          {
+            "level": "H3",
+            "text": "CỜ CHỚP"
+          },
+          {
+            "level": "H2",
+            "text": "Ghép ngẫu nhiên"
+          },
+          {
+            "level": "H2",
+            "text": "Tạo phòng công khai"
+          },
+          {
+            "level": "H2",
+            "text": "Các phòng đang mở"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 49,
+          "incomplete": 0,
+          "passes": 40,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/chess-390x844.png"
+    },
+    {
+      "slug": "battle-390x844",
+      "route": "/battle",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/battle",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1247,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 71,
+            "client": 1,
+            "label": "Mã phòng"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đấu bài PvP"
+          },
+          {
+            "level": "H2",
+            "text": "Tạo phòng mới"
+          },
+          {
+            "level": "H2",
+            "text": "Tham gia phòng"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ bài của bạn"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 0,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/battle-390x844.png"
+    },
+    {
+      "slug": "wiki-390x844",
+      "route": "/wiki",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/wiki",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 2402,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 429,
+            "client": 320,
+            "label": "https://github.com/VNOI-Admin/vnoi_wiki/tree/master/languages/cpp"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 515,
+            "client": 320,
+            "label": "https://wiki.vnoi.info/algo/data-structures/prefix-sum-and-difference-array.md"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 337,
+            "client": 320,
+            "label": "https://wiki.vnoi.info/algo/basic/bitwise-operators"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 323,
+            "client": 320,
+            "label": "https://wiki.vnoi.info/vi/algo/basic/backtracking"
+          },
+          {
+            "tag": "p",
+            "cls": "mt-3 truncate font-mono text-[11px] text-[var(--ds-accent)] group-hover:underline",
+            "scroll": 383,
+            "client": 320,
+            "label": "https://wiki.vnoi.info/algo/data-structures/lca-binlift.md"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A2OJ Wiki"
+          },
+          {
+            "level": "H2",
+            "text": "Lộ trình học thuật toán từ cơ bản đến nâng cao"
+          },
+          {
+            "level": "H2",
+            "text": "Bài viết trong A2OJ"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài viết nội bộ"
+          },
+          {
+            "level": "H2",
+            "text": "C++ STL"
+          },
+          {
+            "level": "H3",
+            "text": "C++ trên VNOI Wiki"
+          },
+          {
+            "level": "H3",
+            "text": "Greedy và comparator trong STL"
+          },
+          {
+            "level": "H3",
+            "text": "Prefix sum và difference array"
+          },
+          {
+            "level": "H3",
+            "text": "Danh mục bài viết VNOI Wiki"
+          },
+          {
+            "level": "H2",
+            "text": "Lập trình thi đấu"
+          },
+          {
+            "level": "H3",
+            "text": "Lộ trình học thuật toán"
+          },
+          {
+            "level": "H3",
+            "text": "Toán tử bit"
+          },
+          {
+            "level": "H3",
+            "text": "Quay lui"
+          },
+          {
+            "level": "H3",
+            "text": "LCA với Binary Lifting"
+          },
+          {
+            "level": "H3",
+            "text": "VNOI Wiki"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 53,
+          "incomplete": 0,
+          "passes": 36,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/wiki-390x844.png"
+    },
+    {
+      "slug": "account-verify-email-390x844",
+      "route": "/account/verify-email",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/account/verify-email",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "underline underline-offset-4 hover:text-[var(--ds-text-strong)]",
+            "w": 83,
+            "h": 17,
+            "label": "cài đặt email"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Xác minh email"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/account-verify-email-390x844.png"
+    },
+    {
+      "slug": "admin-390x844",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Bảng điều khiển quản trị | A2OJ",
+        "url": "http://localhost:3000/admin",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "404 — Không tìm thấy trang"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 54,
+          "incomplete": 0,
+          "passes": 35,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/verify-remake-extended/admin-390x844.png"
+    }
+  ]
+}

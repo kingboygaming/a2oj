@@ -1,10 +1,30 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  ClipboardCheck,
+  Dices,
+  FileText,
+  Globe,
+  Images,
+  Swords,
+  Trophy,
+  UsersRound,
+} from "lucide-react";
 import { AdminProblemReview } from "@/components/AdminProblemReview";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Bảng điều khiển quản trị | A2OJ",
+  description: "Tổng quan và các công cụ quản trị nội dung A2OJ.",
+};
 
 export default async function AdminPage() {
   const user = await getCurrentUser();
@@ -34,102 +54,136 @@ export default async function AdminPage() {
     ]);
 
   const stats = [
-    { label: "Tài khoản", value: userCount },
-    { label: "Bài tập đã đăng", value: publishedCount },
-    { label: "Đề chờ duyệt", value: pendingCount },
-    { label: "Bài nộp", value: submissionCount },
-    { label: "Contest", value: contestCount },
+    { label: "Tài khoản", value: userCount, meta: "đã đăng ký" },
+    { label: "Bài tập đã đăng", value: publishedCount, meta: `${problemCount} đề trong hệ thống` },
+    { label: "Đề chờ duyệt", value: pendingCount, meta: "cần xem xét" },
+    { label: "Bài nộp", value: submissionCount, meta: "lượt nộp" },
+    { label: "Contest", value: contestCount, meta: "kỳ đã tạo" },
   ];
 
+  const modules: { title: string; detail: string; href: string; icon: ReactNode }[] = [
+    { title: "Bài tập", detail: `${problemCount} đề · ${publishedCount} đã xuất bản`, href: "/admin/problems", icon: <BookOpen aria-hidden="true" /> },
+    { title: "Đăng tin", detail: "Tạo thông báo hiển thị trên trang chủ", href: "/admin/news", icon: <FileText aria-hidden="true" /> },
+    { title: "Quản lý tài khoản", detail: `${userCount} tài khoản`, href: "/admin/users", icon: <UsersRound aria-hidden="true" /> },
+    { title: "Bài nộp", detail: `${submissionCount} lượt nộp · quản lý lịch sử`, href: "/admin/submissions", icon: <ClipboardCheck aria-hidden="true" /> },
+    { title: "Quản lý contest", detail: `${contestCount} kỳ thi`, href: "/admin/contests", icon: <CalendarDays aria-hidden="true" /> },
+    { title: "Thành tựu", detail: "Tạo huy hiệu, điều kiện mở khóa và màu tên", href: "/admin/achievements", icon: <Trophy aria-hidden="true" /> },
+    { title: "Gacha", detail: "Banner, thẻ và tỉ lệ rơi", href: "/admin/gacha", icon: <Dices aria-hidden="true" /> },
+    { title: "Card Studio", detail: "Tạo thẻ sưu tầm và thẻ chiến đấu PvP", href: "/admin/cards/new", icon: <Swords aria-hidden="true" /> },
+    { title: "Quản lý thẻ", detail: "Chỉnh sửa thẻ và chỉ số đã tạo", href: "/admin/cards", icon: <Images aria-hidden="true" /> },
+    { title: "Sự kiện thế giới", detail: "Lịch, điều kiện tham gia và phần thưởng", href: "/admin/world", icon: <Globe aria-hidden="true" /> },
+  ];
+
+  const today = new Date().toLocaleDateString("vi-VN", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <div className="space-y-8">
-      <header>
-        <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">
-          Khu vực quản trị
-        </p>
-        <h1 className="mt-1 text-3xl font-semibold text-[var(--navy)]">
-          Bảng điều khiển
-        </h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Xin chào {user.displayName}. Quản lý nội dung và hoạt động của A2OJ tại đây.
-        </p>
+    <div className="ds-page ds-admin">
+      <header className="ds-chapter ds-admin-head">
+        <div className="min-w-0">
+          <p className="ds-chapter-mark">
+            <strong>Chương 09</strong>
+            <span aria-hidden="true">/</span>
+            <span>Sổ quản trị</span>
+          </p>
+          <h1>Bảng điều khiển</h1>
+          <p className="ds-chapter-sub">
+            Xin chào {user.displayName}. Kiểm duyệt đề, theo dõi hoạt động và mở các
+            công cụ quản trị nội dung của A2OJ.
+          </p>
+        </div>
+        <div className="ds-chapter-aside">
+          <span className="ds-stamp ds-stamp-accent">Quyền quản trị viên</span>
+          <p className="ds-chapter-position">{today}</p>
+          <p className="ds-admin-head-note">
+            Số liệu bên dưới phản ánh trạng thái hiện tại của hệ thống khi trang được
+            mở.
+          </p>
+        </div>
       </header>
 
-      <section aria-label="Thống kê tổng quan" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4"
-          >
-            <p className="text-sm text-[var(--muted)]">{stat.label}</p>
-            <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--navy)]">
-              {stat.value}
-            </p>
+      <section className="ds-index-section" aria-labelledby="admin-stats-heading">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow">Tình hình hiện tại</p>
+            <h2 id="admin-stats-heading">Số liệu vận hành</h2>
           </div>
-        ))}
+          <span className="ds-section-index">Cập nhật theo yêu cầu</span>
+        </div>
+
+        <div className="ds-figures ds-admin-figures">
+          {stats.map((stat) => (
+            <div key={stat.label} className="ds-figure">
+              <span className="ds-figure-label">{stat.label}</span>
+              <span className="ds-figure-value">{stat.value.toLocaleString("vi-VN")}</span>
+              <span className="ds-figure-meta">{stat.meta}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
+      <section className="ds-index-section" aria-labelledby="admin-pending-heading">
+        <div className="ds-section-head">
           <div>
-            <h2 className="font-semibold text-[var(--navy)]">Đề đóng góp chờ duyệt</h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Kiểm tra nội dung và test case trước khi xuất bản.
-            </p>
+            <p className="ds-eyebrow">Hàng chờ duyệt</p>
+            <h2 id="admin-pending-heading">Đề đóng góp chờ duyệt</h2>
           </div>
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">
-            {pendingCount} đề
+          <span className="ds-stamp ds-stamp-warning">
+            {pendingCount.toLocaleString("vi-VN")} đề
           </span>
         </div>
+
+        <p className="ds-admin-section-note">
+          Kiểm tra nội dung và test case trước khi xuất bản. Đề đã duyệt sẽ xuất hiện
+          trong problemset dành cho người học.
+        </p>
+
         {pendingProblems.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-[var(--muted)]">
-            Hiện không có đề nào cần duyệt.
-          </p>
+          <div className="ds-empty">
+            <div className="ds-empty-mark" aria-hidden="true">
+              <ClipboardCheck />
+            </div>
+            <h3>Không có đề chờ duyệt</h3>
+            <p>Hiện không có đề nào cần duyệt.</p>
+          </div>
         ) : (
           <AdminProblemReview problems={pendingProblems} />
         )}
       </section>
 
-      <section aria-label="Các khu vực quản trị" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-10">
-        <AdminModule title="Bài tập" detail={`${problemCount} đề · ${publishedCount} đã xuất bản`} href="/admin/problems" />
-        <AdminModule title="Đăng tin" detail="Tạo thông báo hiển thị trên trang chủ" href="/admin/news" />
-        <AdminModule title="Quản lý tài khoản" detail={`${userCount} tài khoản`} href="/admin/users" />
-        <AdminModule title="Bài nộp" detail={`${submissionCount} lượt nộp · quản lý lịch sử`} href="/admin/submissions" />
-        <AdminModule title="Quản lý contest" detail={`${contestCount} kỳ thi`} href="/admin/contests" />
-        <AdminModule title="Thành tựu" detail="Tạo huy hiệu, điều kiện mở khóa và màu tên" href="/admin/achievements" />
-        <AdminModule title="Gacha" detail="Banner, thẻ và tỉ lệ rơi" href="/admin/gacha" />
-        <AdminModule title="Card Studio" detail="Tạo thẻ sưu tầm và thẻ chiến đấu PvP" href="/admin/cards/new" />
-        <AdminModule title="Quản lý thẻ" detail="Chỉnh sửa thẻ và chỉ số đã tạo" href="/admin/cards" />
-        <AdminModule title="Sự kiện thế giới" detail="Lịch, điều kiện tham gia và phần thưởng" href="/admin/world" />
+      <section className="ds-index-section" aria-labelledby="admin-modules-heading">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow">Danh mục</p>
+            <h2 id="admin-modules-heading">Công cụ quản trị</h2>
+          </div>
+          <span className="ds-section-index">
+            {modules.length.toLocaleString("vi-VN")} khu vực
+          </span>
+        </div>
+
+        <ul className="ds-admin-modules">
+          {modules.map((module, index) => (
+            <li key={module.title}>
+              <Link href={module.href} className="ds-admin-module">
+                <span className="ds-admin-module-head">
+                  <span className="ds-admin-module-icon">{module.icon}</span>
+                  <span className="ds-admin-module-ord" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </span>
+                <span className="ds-admin-module-title">{module.title}</span>
+                <span className="ds-admin-module-detail">{module.detail}</span>
+                <ArrowUpRight className="ds-admin-module-arrow" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
-  );
-}
-
-function AdminModule({
-  title,
-  detail,
-  href,
-}: {
-  title: string;
-  detail: string;
-  href?: string;
-}) {
-  const className =
-    "rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 transition-colors hover:border-[var(--teal)]";
-  const content = (
-    <>
-      <h2 className="font-semibold text-[var(--navy)]">{title}</h2>
-      <p className="mt-1 text-sm text-[var(--muted)]">{detail}</p>
-      {!href && <p className="mt-3 text-xs text-[var(--muted)]">Công cụ quản lý sẽ được bổ sung.</p>}
-    </>
-  );
-
-  return href ? (
-    <Link href={href} className={className}>
-      {content}
-    </Link>
-  ) : (
-    <div className={className}>{content}</div>
   );
 }

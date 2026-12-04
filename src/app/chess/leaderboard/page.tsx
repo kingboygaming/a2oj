@@ -98,7 +98,7 @@ export default async function ChessLeaderboardPage({
     : null;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-5">
+    <section className="mx-auto max-w-5xl space-y-5" aria-label="Bảng xếp hạng Elo cờ vua">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-500">
@@ -151,7 +151,7 @@ export default async function ChessLeaderboardPage({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]" role="region" tabIndex={0} aria-label="Bảng xếp hạng Elo, cuộn ngang">
           <table className="w-full min-w-[640px] text-left text-sm">
             <caption className="sr-only">Bảng xếp hạng Elo cờ vua toàn trường</caption>
             <thead className="bg-[var(--background)] text-xs text-[var(--muted)]">
@@ -274,7 +274,7 @@ export default async function ChessLeaderboardPage({
         trong 30 ván đầu, sau đó K=24. Chỉ tài khoản học sinh tham gia trận rated mới xuất
         hiện trên bảng xếp hạng.
       </p>
-    </main>
+    </section>
   );
 }
 

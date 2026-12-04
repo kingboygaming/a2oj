@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 
 export function PreviousPageButton({ fallbackHref }: { fallbackHref: string }) {
   const router = useRouter();
@@ -15,9 +16,10 @@ export function PreviousPageButton({ fallbackHref }: { fallbackHref: string }) {
           router.push(fallbackHref);
         }
       }}
-      className="mb-4 inline-flex items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-medium text-[var(--navy)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
+      className="ds-btn ds-btn-secondary mb-4"
     >
-      ← Quay lại
+      <ArrowLeft aria-hidden="true" />
+      Quay lại
     </button>
   );
 }

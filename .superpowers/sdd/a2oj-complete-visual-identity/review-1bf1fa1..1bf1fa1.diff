@@ -1,0 +1,78 @@
+# Review package: 1bf1fa140b5eb82be89a5a36cc90070965d4519b..1bf1fa140b5eb82be89a5a36cc90070965d4519b
+
+## Commits
+
+## Files changed
+ src/app/layout.tsx   | 21 +++++++++++----------
+ src/app/template.tsx |  5 ++++-
+ 2 files changed, 15 insertions(+), 11 deletions(-)
+
+## Diff
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 233b94f..1a7cd72 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,38 +1,39 @@
+ import type { Metadata } from "next";
+-import { Geist, Geist_Mono } from "next/font/google";
++import { Inter, JetBrains_Mono } from "next/font/google";
+ import { Header } from "@/components/Header";
+ import { BackgroundRenderer } from "@/components/BackgroundRenderer";
+ import "./globals.css";
++import "./ui-system.css";
+ 
+-const geistSans = Geist({
+-  variable: "--font-geist-sans",
++const inter = Inter({
++  variable: "--font-inter",
+   subsets: ["latin"],
+ });
+ 
+-const geistMono = Geist_Mono({
+-  variable: "--font-geist-mono",
++const jetbrainsMono = JetBrains_Mono({
++  variable: "--font-jetbrains-mono",
+   subsets: ["latin"],
+ });
+ 
+ export const metadata: Metadata = {
+   title: "A2OJ ΓÇö Online Judge khß╗æi chuy├¬n Tin",
+   description: "Nß╗Öp b├ái, contest v├á ─æ├│ng g├│p ─æß╗ü cho lß╗¢p / khß╗æi chuy├¬n Tin",
+ };
+ 
+ export default function RootLayout({ children }: LayoutProps<"/">) {
+   return (
+     <html
+       lang="vi"
+-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
++      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+     >
+       <body spellCheck={false} className="min-h-full flex flex-col">
+         <BackgroundRenderer />
+         <Header />
+-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+-        <footer className="border-t border-[var(--line)] py-4 text-center text-xs text-[var(--muted)]">
+-          A2OJ ┬╖ Next.js + Prisma ┬╖ mock/local judge cho quy m├┤ lß╗¢p hß╗ìc
+-        </footer>
++        <main id="main-content" className="flex-1">
++          {children}
++        </main>
++        <footer>A2OJ ┬╖ Next.js + Prisma ┬╖ mock/local judge cho quy m├┤ lß╗¢p hß╗ìc</footer>
+       </body>
+     </html>
+   );
+ }
+diff --git a/src/app/template.tsx b/src/app/template.tsx
+index bce50b0..83fd5c5 100644
+--- a/src/app/template.tsx
++++ b/src/app/template.tsx
+@@ -1,5 +1,8 @@
+ import type { ReactNode } from "react";
+ 
+ export default function Template({ children }: { children: ReactNode }) {
+-  return <div className="route-transition">{children}</div>;
++  // No wrapper element: the design-system shell container selectors
++  // (`body > main`, `body > footer`) in src/app/ui-system.css expect the
++  // routed content to sit directly inside <body>.
++  return <>{children}</>;
+ }

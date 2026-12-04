@@ -1,0 +1,1384 @@
+{
+  "cycle": 3,
+  "mode": "core",
+  "routeCount": 3,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-04T07:36:28.985Z",
+  "results": [
+    {
+      "slug": "contest-problems-1920x1080",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-1920x1080.png"
+    },
+    {
+      "slug": "settings-graphics-1920x1080",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1181,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-1920x1080.png"
+    },
+    {
+      "slug": "submissions-page-1920x1080",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-1920x1080.png"
+    },
+    {
+      "slug": "contest-problems-1440x900",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 45,
+          "incomplete": 1,
+          "passes": 44,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/contest-problems-1440x900.png"
+    },
+    {
+      "slug": "settings-graphics-1440x900",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1001,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 1,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-1440x900.png"
+    },
+    {
+      "slug": "submissions-page-1440x900",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/submissions-page-1440x900.png"
+    },
+    {
+      "slug": "contest-problems-1366x768",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-1366x768.png"
+    },
+    {
+      "slug": "settings-graphics-1366x768",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 877,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-1366x768.png"
+    },
+    {
+      "slug": "submissions-page-1366x768",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-1366x768.png"
+    },
+    {
+      "slug": "contest-problems-1024x768",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-1024x768.png"
+    },
+    {
+      "slug": "settings-graphics-1024x768",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 861,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-1024x768.png"
+    },
+    {
+      "slug": "submissions-page-1024x768",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-1024x768.png"
+    },
+    {
+      "slug": "contest-problems-768x1024",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-768x1024.png"
+    },
+    {
+      "slug": "settings-graphics-768x1024",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1117,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-768x1024.png"
+    },
+    {
+      "slug": "submissions-page-768x1024",
+      "route": "/submissions",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-768x1024.png"
+    },
+    {
+      "slug": "contest-problems-430x932",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 932,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ "
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 582,
+            "label": "ĐỘ KHÓ"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "ĐIỂM"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 582,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-success   ds-difficulty",
+            "right": 520,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 491,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 463,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 477,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 491,
+            "label": "span"
+          },
+          {
+            "tag": "td",
+            "cls": "num",
+            "right": 657,
+            "label": "100"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "B Tổng 1 đến n STDIN/STDOUT DỄ 100"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-430x932.png"
+    },
+    {
+      "slug": "settings-graphics-430x932",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 189,
+            "h": 16,
+            "display": "inline",
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-430x932.png"
+    },
+    {
+      "slug": "submissions-page-430x932",
+      "route": "/submissions",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 932,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-430x932.png"
+    },
+    {
+      "slug": "contest-problems-390x844",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ "
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 426,
+            "label": "BÀI"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 582,
+            "label": "ĐỘ KHÓ"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "ĐIỂM"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 426,
+            "label": "A cộng B STDIN/STDOUT"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-wrap items-center gap-2",
+            "right": 412,
+            "label": "A cộng B STDIN/STDOUT"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 582,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-success   ds-difficulty",
+            "right": 520,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 491,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 463,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 477,
+            "label": "span"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 1,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/contest-problems-390x844.png"
+    },
+    {
+      "slug": "settings-graphics-390x844",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 992,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-390x844.png"
+    },
+    {
+      "slug": "submissions-page-390x844",
+      "route": "/submissions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-patch/submissions-page-390x844.png"
+    },
+    {
+      "slug": "contest-problems-360x800",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 800,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ "
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "# BÀI ĐỘ KHÓ ĐIỂM"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 426,
+            "label": "BÀI"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 582,
+            "label": "ĐỘ KHÓ"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "ĐIỂM"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100 B Tổng 1 đến n STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B STDIN/STDOUT DỄ 100"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 426,
+            "label": "A cộng B STDIN/STDOUT"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-wrap items-center gap-2",
+            "right": 412,
+            "label": "A cộng B STDIN/STDOUT"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 582,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-success   ds-difficulty",
+            "right": 520,
+            "label": "DỄ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 491,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 463,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 477,
+            "label": "span"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/contest-problems-360x800.png"
+    },
+    {
+      "slug": "settings-graphics-360x800",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 948,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/settings-graphics-360x800.png"
+    },
+    {
+      "slug": "submissions-page-360x800",
+      "route": "/submissions",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 800,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/ledger-patch/submissions-page-360x800.png"
+    }
+  ]
+}

@@ -399,9 +399,9 @@ export function ContributeForm({
 
       <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 space-y-3">
         <div>
-          <label className="text-sm font-semibold text-[var(--navy)]">
+          <h2 className="text-sm font-semibold text-[var(--navy)]">
             Phương thức chấm điểm (Judge Type)
-          </label>
+          </h2>
           <p className="text-xs text-[var(--muted)]">
             Chọn cách hệ thống chấm bài và tính điểm cho các test case.
           </p>
@@ -508,9 +508,9 @@ export function ContributeForm({
       {/* Phương thức nhập / xuất (I/O) */}
       <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 space-y-3">
         <div>
-          <label className="text-sm font-semibold text-[var(--navy)]">
+          <h2 className="text-sm font-semibold text-[var(--navy)]">
             Phương thức nhập / xuất dữ liệu
-          </label>
+          </h2>
           <p className="text-xs text-[var(--muted)]">
             Tùy chọn chấm bằng luồng chuẩn (stdin, stdout) hoặc nhập xuất qua file (.INP, .OUT).
           </p>
@@ -755,7 +755,7 @@ export function ContributeForm({
         </div>
       </div>
 
-      {error && <p className="text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
       <button
         disabled={pending}
         className="rounded-md bg-[var(--surface-strong)] px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"

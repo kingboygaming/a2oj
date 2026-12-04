@@ -1,0 +1,1643 @@
+{
+  "cycle": 1,
+  "mode": "core",
+  "routeCount": 7,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-03T03:22:15.074Z",
+  "results": [
+    {
+      "slug": "contests-1440x900",
+      "route": "/contests",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Kỳ thi — A2OJ",
+        "url": "http://localhost:3000/contests",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "caption",
+            "cls": "sr-only",
+            "scroll": 278,
+            "client": 1,
+            "label": "Các kỳ thi nội bộ A2OJ theo thời gian bắt đầu"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scroll": 41,
+            "client": 1,
+            "label": "Chi tiết"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 237,
+            "h": 20,
+            "label": "Luyện tập tuần 1"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 1,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contests-1440x900.png"
+    },
+    {
+      "slug": "contest-detail-1440x900",
+      "route": "/contests/luyen-tap-tuan-1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Chi tiết kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "text-[var(--ds-accent)] underline underline-offset-2",
+            "w": 45,
+            "h": 19,
+            "label": "Đề bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Tham gia kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 51,
+          "incomplete": 1,
+          "passes": 38,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-detail-1440x900.png"
+    },
+    {
+      "slug": "contest-problems-1440x900",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-medium text-[var(--ds-accent)] hover:underline",
+            "w": 74,
+            "h": 20,
+            "label": "A cộng B"
+          },
+          {
+            "tag": "a",
+            "cls": "font-medium text-[var(--ds-accent)] hover:underline",
+            "w": 97,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 47,
+          "incomplete": 1,
+          "passes": 42,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-problems-1440x900.png"
+    },
+    {
+      "slug": "contest-leaderboard-1440x900",
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/leaderboard",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 47,
+          "incomplete": 1,
+          "passes": 42,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-leaderboard-1440x900.png"
+    },
+    {
+      "slug": "standings-1440x900",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/standings-1440x900.png"
+    },
+    {
+      "slug": "users-1440x900",
+      "route": "/users",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/users-1440x900.png"
+    },
+    {
+      "slug": "user-profile-1440x900",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 18,
+            "client": 12,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 12,
+            "h": 12,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/user-profile-1440x900.png"
+    },
+    {
+      "slug": "contests-390x844",
+      "route": "/contests",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Kỳ thi — A2OJ",
+        "url": "http://localhost:3000/contests",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 1177,
+            "label": "Các kỳ thi nội bộ A2OJ theo thời gian bắt đầu Kỳ thi Trạng thái Chấm điểm Bài Đă"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 1177,
+            "label": "Kỳ thi Trạng thái Chấm điểm Bài Đăng ký Bắt đầu Kết thúc Giảng viên Chi tiết"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 1177,
+            "label": "Kỳ thi Trạng thái Chấm điểm Bài Đăng ký Bắt đầu Kết thúc Giảng viên Chi tiết"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 467,
+            "label": "Trạng thái"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 556,
+            "label": "Chấm điểm"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 602,
+            "label": "Bài"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 676,
+            "label": "Đăng ký"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 831,
+            "label": "Bắt đầu"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 993,
+            "label": "Kết thúc"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 1079,
+            "label": "Giảng viên"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 1177,
+            "label": "Chi tiết"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "right": 1091,
+            "label": "Chi tiết"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 1177,
+            "label": "Luyện tập tuần 1 Contest nội bộ khối 10 chuyên Tin. 90 phút, 2 bài. ĐÃ KẾT THÚC "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 1177,
+            "label": "Luyện tập tuần 1 Contest nội bộ khối 10 chuyên Tin. 90 phút, 2 bài. ĐÃ KẾT THÚC "
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 467,
+            "label": "ĐÃ KẾT THÚC ĐÃ KẾT THÚC 00:00:00"
+          }
+        ],
+        "clippedText": [
+          {
+            "tag": "caption",
+            "cls": "sr-only",
+            "scroll": 278,
+            "client": 1,
+            "label": "Các kỳ thi nội bộ A2OJ theo thời gian bắt đầu"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scroll": 41,
+            "client": 1,
+            "label": "Chi tiết"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 220,
+            "h": 20,
+            "label": "Luyện tập tuần 1"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 0,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contests-390x844.png"
+    },
+    {
+      "slug": "contest-detail-390x844",
+      "route": "/contests/luyen-tap-tuan-1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Chi tiết kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1012,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "text-[var(--ds-accent)] underline underline-offset-2",
+            "w": 45,
+            "h": 19,
+            "label": "Đề bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Tham gia kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 51,
+          "incomplete": 0,
+          "passes": 38,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-detail-390x844.png"
+    },
+    {
+      "slug": "contest-problems-390x844",
+      "route": "/contests/luyen-tap-tuan-1/problems",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đề bài kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/problems",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "# Bài Độ khó Điểm A A cộng B stdin/stdout Dễ 100 B Tổng 1 đến n stdin/stdout Dễ "
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "# Bài Độ khó Điểm"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "# Bài Độ khó Điểm"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 438,
+            "label": "Bài"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 576,
+            "label": "Độ khó"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "Điểm"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B stdin/stdout Dễ 100 B Tổng 1 đến n stdin/stdout Dễ 100"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "A A cộng B stdin/stdout Dễ 100"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 438,
+            "label": "A cộng B stdin/stdout"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-wrap items-center gap-2",
+            "right": 424,
+            "label": "A cộng B stdin/stdout"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 576,
+            "label": "Dễ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-success   ds-difficulty",
+            "right": 513,
+            "label": "Dễ"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 481,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 467,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 474,
+            "label": "span"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-medium text-[var(--ds-accent)] hover:underline",
+            "w": 74,
+            "h": 20,
+            "label": "A cộng B"
+          },
+          {
+            "tag": "a",
+            "cls": "font-medium text-[var(--ds-accent)] hover:underline",
+            "w": 97,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách bài"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 0,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-problems-390x844.png"
+    },
+    {
+      "slug": "contest-leaderboard-390x844",
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng kỳ thi · A2OJ",
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/leaderboard",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "# Thí sinh A B AC Penalty Chưa có bài nộp trong contest."
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "# Thí sinh A B AC Penalty"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "# Thí sinh A B AC Penalty"
+          },
+          {
+            "tag": "th",
+            "cls": "ds-mono text-center",
+            "right": 401,
+            "label": "B"
+          },
+          {
+            "tag": "th",
+            "cls": "text-center",
+            "right": 498,
+            "label": "AC"
+          },
+          {
+            "tag": "th",
+            "cls": "text-center",
+            "right": 657,
+            "label": "Penalty"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "Chưa có bài nộp trong contest."
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Chưa có bài nộp trong contest."
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 657,
+            "label": "Chưa có bài nộp trong contest."
+          },
+          {
+            "tag": "div",
+            "cls": "ds-empty",
+            "right": 643,
+            "label": "Chưa có bài nộp trong contest."
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 432,
+            "label": "Chưa có bài nộp trong contest."
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 0,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/contest-leaderboard-390x844.png"
+    },
+    {
+      "slug": "standings-390x844",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1269,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/standings-390x844.png"
+    },
+    {
+      "slug": "users-390x844",
+      "route": "/users",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 852,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/users-390x844.png"
+    },
+    {
+      "slug": "user-profile-390x844",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 2988,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[700px] select-none",
+            "right": 788,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--muted)]",
+            "right": 788,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 417,
+            "label": "Th6"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 484,
+            "label": "Th7"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 539,
+            "label": "Th8"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 606,
+            "label": "Th9"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 664,
+            "label": "Th10"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 716,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 788,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 788,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 396,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "right": 396,
+            "label": "2026-05-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "right": 396,
+            "label": "2026-05-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "right": 396,
+            "label": "2026-05-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "right": 396,
+            "label": "2026-05-20: 0 bài"
+          }
+        ],
+        "clippedText": [
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "scroll": 16,
+            "client": 10,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-2.5 after:absolute after:-inset-1.5 after:content-[''] sm:size-3 rounded-[2px] transition-colors duration-",
+            "w": 10,
+            "h": 10,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 51,
+          "incomplete": 1,
+          "passes": 38,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task6-baseline/user-profile-390x844.png"
+    }
+  ]
+}

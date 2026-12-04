@@ -1,0 +1,542 @@
+{
+  "cycle": 1,
+  "mode": "core",
+  "routeCount": 3,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-04T14:13:11.333Z",
+  "results": [
+    {
+      "slug": "home-1440x900",
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Tổng quan A2OJ",
+        "url": "http://localhost:3000/",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 2573,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Sân chơi thuật toán A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Thông báo"
+          },
+          {
+            "level": "H2",
+            "text": "Coder tích cực"
+          },
+          {
+            "level": "H2",
+            "text": "Góc học tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Bài tập mới"
+          },
+          {
+            "level": "H2",
+            "text": "Kỳ thi gần đây"
+          },
+          {
+            "level": "H2",
+            "text": "Khám phá A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài nộp nào"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 44,
+          "incomplete": 2,
+          "passes": 45,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/home-1440x900.png"
+    },
+    {
+      "slug": "problems-1440x900",
+      "route": "/problems",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1305,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Mục lục đề bài"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 41,
+          "incomplete": 2,
+          "passes": 48,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/problems-1440x900.png"
+    },
+    {
+      "slug": "login-1440x900",
+      "route": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1320,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 2,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/login-1440x900.png"
+    },
+    {
+      "slug": "home-390x844",
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Tổng quan A2OJ",
+        "url": "http://localhost:3000/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 4230,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Sân chơi thuật toán A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Thông báo"
+          },
+          {
+            "level": "H2",
+            "text": "Coder tích cực"
+          },
+          {
+            "level": "H2",
+            "text": "Góc học tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Bài tập mới"
+          },
+          {
+            "level": "H2",
+            "text": "Kỳ thi gần đây"
+          },
+          {
+            "level": "H2",
+            "text": "Khám phá A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          },
+          {
+            "level": "H3",
+            "text": "Chưa có bài nộp nào"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 44,
+          "incomplete": 1,
+          "passes": 45,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/home-390x844.png"
+    },
+    {
+      "slug": "problems-390x844",
+      "route": "/problems",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1850,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-ledger ds-ledger-problems",
+            "right": 734,
+            "label": "STT BÀI TẬP ĐỘ KHÓ BÀI NỘP 01 Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 734,
+            "label": "STT BÀI TẬP ĐỘ KHÓ BÀI NỘP"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 734,
+            "label": "STT BÀI TẬP ĐỘ KHÓ BÀI NỘP"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 410,
+            "label": "BÀI TẬP"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 626,
+            "label": "ĐỘ KHÓ"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 734,
+            "label": "BÀI NỘP"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 734,
+            "label": "01 Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 02 Tổng 1 đến n ICPC ton"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 734,
+            "label": "01 Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 410,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to"
+          },
+          {
+            "tag": "div",
+            "cls": "ds-ledger-cell",
+            "right": 398,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to"
+          },
+          {
+            "tag": "div",
+            "cls": "ds-ledger-heading",
+            "right": 398,
+            "label": "Kiểm tra số nguyên tố ICPC"
+          },
+          {
+            "tag": "div",
+            "cls": "ds-ledger-sub",
+            "right": 398,
+            "label": "so-nguyen-to"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 626,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-warning   ds-difficulty",
+            "right": 547,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 472,
+            "label": "span"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Mục lục đề bài"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 40,
+          "incomplete": 1,
+          "passes": 49,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/problems-390x844.png"
+    },
+    {
+      "slug": "login-390x844",
+      "route": "/login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1556,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          },
+          {
+            "level": "H2",
+            "text": "HỌC TẬP"
+          },
+          {
+            "level": "H2",
+            "text": "CỘNG ĐỒNG"
+          },
+          {
+            "level": "H2",
+            "text": "ĐÓNG GÓP"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 1,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/motion-qa/login-390x844.png"
+    }
+  ]
+}

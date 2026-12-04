@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CalendarRange, Flame, Trophy } from "lucide-react";
 
 export type DailyActivityMap = Record<string, { count: number; acCount: number }>;
 
@@ -93,130 +94,153 @@ export function ActivityHeatmap({
     return { weeks: generatedWeeks, monthLabels: months, activeDaysCount: activeDays };
   }, [data]);
 
+  function showTooltip(target: HTMLElement, day: (typeof weeks)[number][number]) {
+    const rect = target.getBoundingClientRect();
+    setHovered({
+      formattedDate: day.date.toLocaleDateString("vi-VN", {
+        weekday: "short",
+        day: "numeric",
+        month: "numeric",
+        year: "numeric",
+      }),
+      count: day.count,
+      acCount: day.acCount,
+      x: rect.left + rect.width / 2,
+      y: rect.top,
+    });
+  }
+
   function getLevel(count: number, acCount: number, isFuture: boolean) {
-    if (isFuture) return "bg-transparent border border-dashed border-[var(--line)]/20 opacity-20 cursor-default";
-    if (count === 0) return "bg-[var(--line)]/25 hover:bg-[var(--line)]/50";
-    if (acCount > 0 && count >= 8) return "bg-emerald-400 text-white shadow-sm shadow-emerald-400/40 ring-1 ring-emerald-300";
-    if (count >= 6) return "bg-emerald-500 text-white shadow-sm shadow-emerald-500/30";
-    if (count >= 3) return "bg-emerald-600/80 text-white";
-    return "bg-emerald-800/60 text-emerald-200";
+    if (isFuture) {
+      return "cursor-default border border-dashed border-[var(--ds-border)] opacity-40";
+    }
+    if (count === 0) {
+      return "bg-[color-mix(in_srgb,var(--ds-muted)_16%,transparent)] hover:bg-[color-mix(in_srgb,var(--ds-muted)_30%,transparent)]";
+    }
+    if (acCount > 0 && count >= 8) {
+      return "bg-[var(--ds-success)] ring-1 ring-[var(--ds-success)] ring-offset-1 ring-offset-[var(--ds-surface)]";
+    }
+    if (count >= 6) return "bg-[color-mix(in_srgb,var(--ds-success)_72%,transparent)]";
+    if (count >= 3) return "bg-[color-mix(in_srgb,var(--ds-success)_48%,transparent)]";
+    return "bg-[color-mix(in_srgb,var(--ds-success)_28%,transparent)]";
   }
 
   return (
-    <div className={`rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-5 sm:p-6 shadow-sm ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)]/50 pb-4 mb-4">
+    <section
+      className={`ds-section-block ds-heatmap ${className}`}
+      aria-labelledby="activity-heading"
+    >
+      <div className="ds-section-head">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xl" aria-hidden="true">🟩</span>
-            <h2 className="text-base sm:text-lg font-bold text-[var(--navy)]">
-              Biểu đồ đóng góp & nộp bài
-            </h2>
-          </div>
-          <p className="mt-0.5 text-xs text-[var(--muted)]">
-            Hoạt động giải bài tập và nộp bài trong 52 tuần gần nhất
-          </p>
+          <p className="ds-eyebrow">52 tuần gần nhất</p>
+          <h2 id="activity-heading" className="flex items-center gap-2">
+            <CalendarRange className="text-[var(--ds-accent)]" aria-hidden="true" />
+            Biểu đồ đóng góp &amp; nộp bài
+          </h2>
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs">
-          <div className="flex items-center gap-1.5 rounded-lg border border-[var(--line)]/60 bg-[var(--background)]/60 px-2.5 py-1.5">
-            <span className="text-amber-500 text-sm">🔥</span>
-            <span>Chuỗi: <strong className="text-[var(--navy)]">{currentStreak} ngày</strong></span>
-          </div>
-          <div className="flex items-center gap-1.5 rounded-lg border border-[var(--line)]/60 bg-[var(--background)]/60 px-2.5 py-1.5">
-            <span className="text-yellow-500 text-sm">⭐</span>
-            <span>Kỷ lục: <strong className="text-[var(--navy)]">{longestStreak} ngày</strong></span>
-          </div>
+        <div className="ds-heatmap-streaks">
+          <span className="ds-stamp ds-stamp-warning">
+            <Flame className="size-3" aria-hidden="true" />
+            Chuỗi {currentStreak} ngày
+          </span>
+          <span className="ds-stamp ds-stamp-accent">
+            <Trophy className="size-3" aria-hidden="true" />
+            Kỷ lục {longestStreak} ngày
+          </span>
         </div>
       </div>
 
-      <div className="relative overflow-x-auto pb-2 [scrollbar-width:thin]">
-        <div className="inline-block min-w-[700px] select-none">
-          <div className="relative mb-2 h-4 text-[10px] font-medium text-[var(--muted)]">
-            {monthLabels.map(({ label, weekIndex }) => (
-              <span key={`${label}-${weekIndex}`} className="absolute" style={{ left: `${weekIndex * 13.5 + 24}px` }}>
-                {label}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex gap-1.5">
-            <div className="flex flex-col justify-between pr-1.5 text-[10px] font-medium text-[var(--muted)] leading-[11px] py-0.5">
-              <span>T2</span>
-              <span>T4</span>
-              <span>T6</span>
-              <span>CN</span>
-            </div>
-
-            <div className="flex gap-1">
-              {weeks.map((week, wIndex) => (
-                <div key={wIndex} className="flex flex-col gap-1">
-                  {week.map((day) => (
-                    <button
-                      key={day.dateStr}
-                      type="button"
-                      disabled={day.isFuture}
-                      onMouseEnter={(e) => {
-                        if (day.isFuture) return;
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        setHovered({
-                          formattedDate: day.date.toLocaleDateString("vi-VN", {
-                            weekday: "short",
-                            day: "numeric",
-                            month: "numeric",
-                            year: "numeric",
-                          }),
-                          count: day.count,
-                          acCount: day.acCount,
-                          x: rect.left + rect.width / 2,
-                          y: rect.top,
-                        });
-                      }}
-                      onMouseLeave={() => setHovered(null)}
-                      className={`size-2.5 sm:size-3 rounded-[2px] transition-all duration-150 ${getLevel(day.count, day.acCount, day.isFuture)} ${
-                        day.isToday ? "ring-2 ring-[var(--teal)] ring-offset-1 ring-offset-[var(--paper)]" : ""
-                      }`}
-                      aria-label={`${day.dateStr}: ${day.count} bài`}
-                    />
-                  ))}
-                </div>
+      <div className="ds-heatmap-body">
+        <div
+          className="ds-heatmap-scroll"
+          role="region"
+          tabIndex={0}
+          aria-label="Biểu đồ hoạt động theo ngày, cuộn ngang"
+        >
+          <div className="inline-block min-w-[1260px] select-none">
+            <div className="relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]">
+              {monthLabels.map(({ label, weekIndex }) => (
+                <span key={`${label}-${weekIndex}`} className="absolute" style={{ left: `${weekIndex * 24 + 26}px` }}>
+                  {label}
+                </span>
               ))}
             </div>
+
+            <div className="flex gap-0">
+              <div className="flex flex-col justify-between pr-2 py-0.5 text-[10px] font-medium leading-4 text-[var(--ds-muted)]">
+                <span>T2</span>
+                <span>T4</span>
+                <span>T6</span>
+                <span>CN</span>
+              </div>
+
+              <div className="flex gap-0">
+                {weeks.map((week, wIndex) => (
+                  <div key={wIndex} className="flex flex-col gap-0">
+                    {week.map((day) => (
+                      <button
+                        key={day.dateStr}
+                        type="button"
+                        disabled={day.isFuture}
+                        onMouseEnter={(e) => {
+                          if (!day.isFuture) showTooltip(e.currentTarget, day);
+                        }}
+                        onMouseLeave={() => setHovered(null)}
+                        onFocus={(e) => {
+                          if (!day.isFuture) showTooltip(e.currentTarget, day);
+                        }}
+                        onBlur={() => setHovered(null)}
+                        className="ds-heatmap-day"
+                        aria-label={`${day.dateStr}: ${day.count} bài`}
+                      >
+                        <span
+                          className={`ds-heatmap-cell ${getLevel(day.count, day.acCount, day.isFuture)} ${
+                            day.isToday ? "ring-2 ring-[var(--ds-accent)] ring-offset-1 ring-offset-[var(--ds-surface)]" : ""
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {hovered && (
+          <div
+            className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-[var(--ds-radius-sm)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)] px-3 py-1.5 text-xs text-[var(--ds-text)] shadow-lg"
+            style={{ left: `${hovered.x}px`, top: `${hovered.y - 8}px` }}
+          >
+            <div className="font-semibold text-[var(--ds-text-strong)]">{hovered.formattedDate}</div>
+            <div className="mt-0.5 text-[11px] text-[var(--ds-muted)]">
+              {hovered.count === 0 ? "Không có bài nộp" : (
+                <>
+                  <span className="font-semibold text-[var(--ds-accent)]">{hovered.count}</span> bài nộp
+                  {hovered.acCount > 0 && <span className="font-medium text-[var(--ds-success)]"> ({hovered.acCount} AC)</span>}
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="ds-heatmap-foot">
+          <div className="ds-heatmap-totals">
+            <span>Tổng: <strong>{totalSubmissionsInYear.toLocaleString("vi-VN")}</strong> lượt</span>
+            <span>Hoạt động: <strong>{activeDaysCount}</strong>/365 ngày</span>
+          </div>
+          <div className="ds-heatmap-legend">
+            <span>Ít</span>
+            <span className="ds-heatmap-swatch" data-level="0" />
+            <span className="ds-heatmap-swatch" data-level="1" />
+            <span className="ds-heatmap-swatch" data-level="2" />
+            <span className="ds-heatmap-swatch" data-level="3" />
+            <span className="ds-heatmap-swatch" data-level="4" />
+            <span>Nhiều</span>
           </div>
         </div>
       </div>
-
-      {hovered && (
-        <div
-          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-[var(--line)] bg-[var(--surface-strong)] px-3 py-1.5 text-xs text-[var(--cream)] shadow-xl"
-          style={{ left: `${hovered.x}px`, top: `${hovered.y - 8}px` }}
-        >
-          <div className="font-semibold text-white">{hovered.formattedDate}</div>
-          <div className="mt-0.5 text-[11px] text-[var(--muted)]">
-            {hovered.count === 0 ? "Không có bài nộp" : (
-              <>
-                <span className="font-semibold text-[var(--teal)]">{hovered.count}</span> bài nộp
-                {hovered.acCount > 0 && <span className="text-emerald-400 font-medium"> ({hovered.acCount} AC)</span>}
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)]/40 pt-3 text-xs text-[var(--muted)]">
-        <div className="flex items-center gap-3">
-          <span>Tổng: <strong className="text-[var(--navy)]">{totalSubmissionsInYear.toLocaleString("vi-VN")}</strong> lượt</span>
-          <span>Hoạt động: <strong className="text-[var(--navy)]">{activeDaysCount}</strong>/365 ngày</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px]">Ít</span>
-          <span className="size-2.5 rounded-[2px] bg-[var(--line)]/25" />
-          <span className="size-2.5 rounded-[2px] bg-emerald-800/60" />
-          <span className="size-2.5 rounded-[2px] bg-emerald-600/80" />
-          <span className="size-2.5 rounded-[2px] bg-emerald-500" />
-          <span className="size-2.5 rounded-[2px] bg-emerald-400 shadow-sm shadow-emerald-400/50" />
-          <span className="text-[10px]">Nhiều</span>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

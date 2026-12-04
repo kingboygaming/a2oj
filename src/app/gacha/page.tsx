@@ -79,11 +79,27 @@ export default async function GachaPage() {
   const featuredCardId = account?.featuredGachaCardId ?? null;
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <header className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--teal)]">A2OJ Collectibles</p>
-        <h1 className="mt-1 text-3xl font-bold text-[var(--navy)]">Gacha</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">Nhận lượt quay khi giải bài, thử vận may ở banner và xây dựng bộ sưu tập thẻ của riêng bạn.</p>
+    <div className="ds-page ds-gacha-page">
+      <header className="ds-chapter ds-gacha-head">
+        <div className="min-w-0">
+          <p className="ds-chapter-mark">
+            <strong>Chương 08</strong>
+            <span aria-hidden="true">/</span>
+            <span>Sổ sưu tầm</span>
+          </p>
+          <h1>Vòng quay Gacha</h1>
+          <p className="ds-chapter-sub">
+            Mỗi lượt quay là một dòng mới trong sổ sưu tầm: nhận vé khi giải bài, thử
+            vận may ở banner, rồi đưa thẻ chiến đấu vào bộ bài PvP.
+          </p>
+        </div>
+        <div className="ds-chapter-aside">
+          <p className="ds-chapter-position">A2OJ · Collectibles register</p>
+          <p className="ds-gacha-head-note">
+            Vé chỉ tiêu khi bạn chủ động quay. Kết quả và pity được ghi nhận theo
+            từng banner.
+          </p>
+        </div>
       </header>
       <GachaPageClient
         banners={availableBanners.map((banner) => ({

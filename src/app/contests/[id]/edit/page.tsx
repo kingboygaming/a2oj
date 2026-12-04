@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, LockKeyhole, Pencil, ShieldAlert } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { canManageContests, getCurrentUser } from "@/lib/auth";
 import { ContestForm } from "@/components/ContestForm";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Chỉnh sửa kỳ thi · A2OJ",
+  description: "Cập nhật cấu hình và danh sách bài của kỳ thi.",
+};
 
 export default async function EditContestPage({
   params,
@@ -16,9 +23,16 @@ export default async function EditContestPage({
 
   if (!user || !canManageContests(user.role)) {
     return (
-      <p className="text-sm">
-        Chỉ ban tổ chức mới được chỉnh sửa kỳ thi. <Link href="/login">Đăng nhập</Link>
-      </p>
+      <section className="ds-panel ds-empty">
+        <span className="ds-empty-mark" aria-hidden="true"><LockKeyhole /></span>
+        <h3>Cần quyền ban tổ chức</h3>
+        <p>
+          Chỉ ban tổ chức mới được chỉnh sửa kỳ thi.{" "}
+          <Link href="/login" className="text-[var(--ds-accent)] hover:underline">
+            Đăng nhập
+          </Link>
+        </p>
+      </section>
     );
   }
 
@@ -44,9 +58,11 @@ export default async function EditContestPage({
 
   if (user.role !== "ADMIN" && contest.authorId !== user.id) {
     return (
-      <div className="rounded-xl border border-rose-300 bg-rose-50 p-6 text-center text-sm text-rose-700">
-        Bạn không có quyền chỉnh sửa kỳ thi do người khác tạo.
-      </div>
+      <section className="ds-panel ds-empty">
+        <span className="ds-empty-mark" aria-hidden="true"><ShieldAlert /></span>
+        <h3>Không có quyền truy cập</h3>
+        <p>Bạn không có quyền chỉnh sửa kỳ thi do người khác tạo.</p>
+      </section>
     );
   }
 
@@ -76,17 +92,26 @@ export default async function EditContestPage({
   })]);
 
   return (
-    <div className="max-w-3xl">
-      <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-        <Link href={`/contests/${contest.slug}`} className="hover:underline">
-          ← Quay lại {contest.title}
-        </Link>
-      </div>
-
-      <h1 className="mt-2 text-2xl font-semibold text-[var(--navy)]">Chỉnh sửa kỳ thi</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">
-        Cập nhật thời gian, tiêu đề, số lượng test chấm hoặc cấu trúc danh sách bài tập.
-      </p>
+    <div className="ds-page max-w-3xl">
+      <header className="ds-page-header">
+        <div>
+          <Link
+            href={`/contests/${contest.slug}`}
+            className="mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:underline"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            Quay lại {contest.title}
+          </Link>
+          <p className="ds-eyebrow">Contest · Quản lý</p>
+          <h1 className="flex items-center gap-2">
+            <Pencil className="size-5 text-[var(--ds-accent)]" aria-hidden="true" />
+            Chỉnh sửa kỳ thi
+          </h1>
+          <p className="ds-page-subtitle">
+            Cập nhật thời gian, tiêu đề, số lượng test chấm hoặc cấu trúc danh sách bài tập.
+          </p>
+        </div>
+      </header>
 
       <ContestForm
         availableProblems={availableProblems}

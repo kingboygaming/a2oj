@@ -1,0 +1,1876 @@
+{
+  "generatedAt": "2026-12-04T07:45:33.953Z",
+  "base": "http://localhost:3000",
+  "results": [
+    {
+      "name": "theme-dark-home-1440",
+      "route": "/",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1995,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1849
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/theme-dark-home-1440.png"
+    },
+    {
+      "name": "theme-light-home-1440",
+      "route": "/",
+      "w": 1440,
+      "h": 900,
+      "theme": "light",
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "light",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1995,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1849
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/theme-light-home-1440.png"
+    },
+    {
+      "name": "theme-lgbt-home-1440",
+      "route": "/",
+      "w": 1440,
+      "h": 900,
+      "theme": "lgbt",
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "lgbt",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1995,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1849
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/theme-lgbt-home-1440.png"
+    },
+    {
+      "name": "theme-light-problems-1440",
+      "route": "/problems",
+      "w": 1440,
+      "h": 900,
+      "theme": "light",
+      "metrics": {
+        "url": "http://localhost:3000/problems",
+        "theme": "light",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1060,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 913
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Danh sách bài tập"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/theme-light-problems-1440.png"
+    },
+    {
+      "name": "theme-lgbt-problems-1440",
+      "route": "/problems",
+      "w": 1440,
+      "h": 900,
+      "theme": "lgbt",
+      "metrics": {
+        "url": "http://localhost:3000/problems",
+        "theme": "lgbt",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1060,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 913
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Danh sách bài tập"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/theme-lgbt-problems-1440.png"
+    },
+    {
+      "name": "rail-1920-home",
+      "route": "/",
+      "w": 1920,
+      "h": 1080,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1920,
+          "h": 1080
+        },
+        "doc": {
+          "scrollW": 1920,
+          "scrollH": 1995,
+          "bodyScrollW": 1920
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 998
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 869,
+          "clientH": 869,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1684,
+          "h": 1849
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-1920-home.png"
+    },
+    {
+      "name": "rail-1280-home",
+      "route": "/",
+      "w": 1280,
+      "h": 800,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1280,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 1280,
+          "scrollH": 1989,
+          "bodyScrollW": 1280
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 718
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 605,
+          "clientH": 589,
+          "scrollable": true
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1044,
+          "h": 1842
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "53.76px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-1280-home.png"
+    },
+    {
+      "name": "breakpoint-1279-home",
+      "route": "/",
+      "w": 1279,
+      "h": 800,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1279,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 1279,
+          "scrollH": 2009,
+          "bodyScrollW": 1279
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1279,
+          "h": 111
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 111,
+          "w": 1279,
+          "h": 1834
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "53.718px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/breakpoint-1279-home.png"
+    },
+    {
+      "name": "breakpoint-1150-home",
+      "route": "/",
+      "w": 1150,
+      "h": 800,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1150,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 1150,
+          "scrollH": 1973,
+          "bodyScrollW": 1150
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1150,
+          "h": 111
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 111,
+          "w": 1150,
+          "h": 1798
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "48.3px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/breakpoint-1150-home.png"
+    },
+    {
+      "name": "breakpoint-1100-home",
+      "route": "/",
+      "w": 1100,
+      "h": 800,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1100,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 1100,
+          "scrollH": 2682,
+          "bodyScrollW": 1100
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1100,
+          "h": 65
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 65,
+          "w": 1100,
+          "h": 2554
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "46.2px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/breakpoint-1100-home.png"
+    },
+    {
+      "name": "mobile-768-home",
+      "route": "/",
+      "w": 768,
+      "h": 1024,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 768,
+          "h": 1024
+        },
+        "doc": {
+          "scrollW": 768,
+          "scrollH": 2721,
+          "bodyScrollW": 768
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 65
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 65,
+          "w": 768,
+          "h": 2592
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32.256px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-768-home.png"
+    },
+    {
+      "name": "mobile-430-home",
+      "route": "/",
+      "w": 430,
+      "h": 932,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 430,
+          "h": 932
+        },
+        "doc": {
+          "scrollW": 430,
+          "scrollH": 2845,
+          "bodyScrollW": 430
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 430,
+          "h": 2653
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-430-home.png"
+    },
+    {
+      "name": "mobile-390-home",
+      "route": "/",
+      "w": 390,
+      "h": 844,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "doc": {
+          "scrollW": 390,
+          "scrollH": 2963,
+          "bodyScrollW": 390
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 390,
+          "h": 2771
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-390-home.png"
+    },
+    {
+      "name": "mobile-360-home",
+      "route": "/",
+      "w": 360,
+      "h": 800,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 360,
+          "scrollH": 2963,
+          "bodyScrollW": 360
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 360,
+          "h": 2771
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-360-home.png"
+    },
+    {
+      "name": "mobile-drawer-390-home",
+      "route": "/",
+      "w": 390,
+      "h": 844,
+      "action": "drawer",
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "doc": {
+          "scrollW": 390,
+          "scrollH": 2963,
+          "bodyScrollW": 390
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 390,
+          "h": 2771
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": true,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-drawer-390-home.png"
+    },
+    {
+      "name": "mobile-drawer-360-home",
+      "route": "/",
+      "w": 360,
+      "h": 800,
+      "action": "drawer",
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "doc": {
+          "scrollW": 360,
+          "scrollH": 2963,
+          "bodyScrollW": 360
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 360,
+          "h": 2771
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "00Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": true,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/mobile-drawer-360-home.png"
+    },
+    {
+      "name": "rail-active-problems-1440",
+      "route": "/problems",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/problems",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1060,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 913
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Danh sách bài tập"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-problems-1440.png"
+    },
+    {
+      "name": "rail-active-problem-detail-1440",
+      "route": "/problems/a-cong-b",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1636,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1490
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "A cộng B"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-problem-detail-1440.png"
+    },
+    {
+      "name": "rail-active-roadmap-1440",
+      "route": "/wiki/roadmap",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/wiki/roadmap",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1593,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1446
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "05 Lộ trình"
+        ],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "44px",
+        "h1Text": "Lộ trình học thuật toán"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-roadmap-1440.png"
+    },
+    {
+      "name": "rail-active-contest-practice-1440",
+      "route": "/contests/practice",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/contests/practice",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 754
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "03 Luyện tập"
+        ],
+        "activeTab": [
+          "Contest"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Practice Contest"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-contest-practice-1440.png"
+    },
+    {
+      "name": "rail-active-contest-leaderboard-1440",
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/leaderboard",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 944,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 798
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "03 Kỳ thi"
+        ],
+        "activeTab": [
+          "Contest"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Luyện tập tuần 1"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-contest-leaderboard-1440.png"
+    },
+    {
+      "name": "rail-active-user-1440",
+      "route": "/users/gv",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/users/gv",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 2015,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1869
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "06 Thành viên"
+        ],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Cô Minh"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-user-1440.png"
+    },
+    {
+      "name": "rail-active-wiki-1440",
+      "route": "/wiki",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/wiki",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1713,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1567
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "05 Sổ tay Wiki"
+        ],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "A2OJ Wiki"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-wiki-1440.png"
+    },
+    {
+      "name": "rail-active-settings-1440",
+      "route": "/settings",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/login",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1001,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 854
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Đăng nhập A2OJ"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/rail-active-settings-1440.png"
+    },
+    {
+      "name": "home-1440",
+      "route": "/",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1995,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1849
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "00 Bảng điều khiển"
+        ],
+        "activeTab": [
+          "Tổng quan"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Sổ đăng bộ đấu trường"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/home-1440.png"
+    },
+    {
+      "name": "problems-1440",
+      "route": "/problems",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/problems",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1060,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 913
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Danh sách bài tập"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/problems-1440.png"
+    },
+    {
+      "name": "problem-detail-1440",
+      "route": "/problems/a-cong-b",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1636,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1490
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "01 Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "A cộng B"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/problem-detail-1440.png"
+    },
+    {
+      "name": "contest-leaderboard-1440",
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/leaderboard",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 944,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 798
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "03 Kỳ thi"
+        ],
+        "activeTab": [
+          "Contest"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Luyện tập tuần 1"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/contest-leaderboard-1440.png"
+    },
+    {
+      "name": "roadmap-1440",
+      "route": "/wiki/roadmap",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/wiki/roadmap",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 1593,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 1446
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "05 Lộ trình"
+        ],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "44px",
+        "h1Text": "Lộ trình học thuật toán"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/roadmap-1440.png"
+    },
+    {
+      "name": "market-1440",
+      "route": "/market",
+      "w": 1440,
+      "h": 900,
+      "metrics": {
+        "url": "http://localhost:3000/market",
+        "theme": "dark",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollW": 1440,
+          "scrollH": 956,
+          "bodyScrollW": 1440
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 83
+        },
+        "rail": {
+          "x": 0,
+          "y": 82,
+          "w": 236,
+          "h": 818
+        },
+        "railVisible": true,
+        "railScroll": {
+          "scrollH": 689,
+          "clientH": 689,
+          "scrollable": false
+        },
+        "main": {
+          "x": 236,
+          "y": 83,
+          "w": 1204,
+          "h": 810
+        },
+        "mainMarginLeft": "236px",
+        "activeRail": [
+          "13 Chợ thẻ"
+        ],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "54px",
+        "h1Text": "Chợ thẻ & tiền tệ"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/market-1440.png"
+    },
+    {
+      "name": "profile-390",
+      "route": "/profile",
+      "w": 390,
+      "h": 844,
+      "metrics": {
+        "url": "http://localhost:3000/login",
+        "theme": "dark",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "doc": {
+          "scrollW": 390,
+          "scrollH": 992,
+          "bodyScrollW": 390
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 390,
+          "h": 800
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [],
+        "activeTab": [],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Đăng nhập A2OJ"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/profile-390.png"
+    },
+    {
+      "name": "problem-detail-390",
+      "route": "/problems/a-cong-b",
+      "w": 390,
+      "h": 844,
+      "metrics": {
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "theme": "dark",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "doc": {
+          "scrollW": 390,
+          "scrollH": 2413,
+          "bodyScrollW": 390
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 390,
+          "h": 2221
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "01Kho bài tập"
+        ],
+        "activeTab": [
+          "Bài tập"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "A cộng B"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/problem-detail-390.png"
+    },
+    {
+      "name": "contest-leaderboard-390",
+      "route": "/contests/luyen-tap-tuan-1/leaderboard",
+      "w": 390,
+      "h": 844,
+      "metrics": {
+        "url": "http://localhost:3000/contests/luyen-tap-tuan-1/leaderboard",
+        "theme": "dark",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "doc": {
+          "scrollW": 390,
+          "scrollH": 1021,
+          "bodyScrollW": 390
+        },
+        "overflow": false,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 61
+        },
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "railVisible": false,
+        "railScroll": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollable": false
+        },
+        "main": {
+          "x": 0,
+          "y": 61,
+          "w": 390,
+          "h": 830
+        },
+        "mainMarginLeft": "0px",
+        "activeRail": [
+          "03Kỳ thi"
+        ],
+        "activeTab": [
+          "Contest"
+        ],
+        "drawerVisible": false,
+        "bodyFont": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Font": "\"JetBrains Mono\", \"JetBrains Mono Fallback\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+        "h1Size": "32px",
+        "h1Text": "Luyện tập tuần 1"
+      },
+      "screenshot": "artifacts/a2oj-design-redesign/design-exploration/contest-leaderboard-390.png"
+    }
+  ]
+}

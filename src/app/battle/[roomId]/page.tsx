@@ -825,7 +825,7 @@ export default function BattleRoomPage() {
           setHand(startingHand);
           setDrawIndex(5);
           setDeckReady(true);
-        } catch (fallbackError) {
+        } catch {
           setDeckLoadError(cause instanceof Error ? cause.message : "Không tải được bộ bài PvP.");
           setDeckReady(true);
         }
@@ -1842,9 +1842,10 @@ export default function BattleRoomPage() {
                     <AnimatePresence>
                       {isSelectedCard && (
                         <motion.div
-                          initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.95 }}
+                          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.95 }}
+                          transition={{ duration: prefersReducedMotion ? 0.01 : 0.16, ease: "easeOut" }}
                           className="absolute bottom-full left-1/2 z-50 mb-2 w-40 -translate-x-1/2 rounded-xl border border-amber-300/50 bg-slate-950/95 p-2 shadow-xl shadow-amber-950/40 backdrop-blur"
                           onClick={(event) => event.stopPropagation()}
                         >
@@ -2202,15 +2203,24 @@ export default function BattleRoomPage() {
           <div className="grid size-32 shrink-0 place-items-center [perspective:900px]">
             <motion.div
               className="relative size-24 rounded-full"
-              style={{ transformStyle: "preserve-3d" }}
-              animate={{
-                rotateY: coinResult ? 1440 + (coinResult.side === "tails" ? 180 : 0) : 0,
-                rotateZ: coinAnimating ? [0, 12, -12, 8, -8, 0] : 0,
+              style={{
+                transformStyle: "preserve-3d",
+                ...(prefersReducedMotion && coinResult?.side === "tails"
+                  ? { transform: "rotateY(180deg)" }
+                  : {}),
               }}
-              transition={{
-                rotateY: { duration: coinAnimating ? 1.8 : 0.35, ease: "easeOut" },
-                rotateZ: { duration: coinAnimating ? 1.8 : 0.25, ease: "easeInOut" },
-              }}
+              animate={prefersReducedMotion
+                ? { opacity: 1 }
+                : {
+                    rotateY: coinResult ? 1440 + (coinResult.side === "tails" ? 180 : 0) : 0,
+                    rotateZ: coinAnimating ? [0, 12, -12, 8, -8, 0] : 0,
+                  }}
+              transition={prefersReducedMotion
+                ? { duration: 0.01 }
+                : {
+                    rotateY: { duration: coinAnimating ? 1.8 : 0.35, ease: "easeOut" },
+                    rotateZ: { duration: coinAnimating ? 1.8 : 0.25, ease: "easeInOut" },
+                  }}
             >
               <div
                 className="absolute inset-0 grid place-items-center rounded-full border-4 border-amber-200 bg-gradient-to-br from-amber-300 to-amber-600 text-center font-black text-amber-950 shadow-[0_0_35px_rgba(251,191,36,0.3)]"
@@ -2454,7 +2464,12 @@ export default function BattleRoomPage() {
         {hand.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-700 p-6 text-center text-xs text-slate-500">Không còn bài trên tay.</p>
         ) : (
-          <div className="flex gap-2 overflow-x-auto px-1 pb-2">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label="Bài trên tay, cuộn ngang"
+            className="flex gap-2 overflow-x-auto px-1 pb-2"
+          >
             <AnimatePresence initial={false}>
               {hand.map((card) => (
                 <HandCard
@@ -2475,10 +2490,11 @@ export default function BattleRoomPage() {
         {toast && (
           <motion.div
             role="status"
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8 }}
-            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-cyan-300/20 bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-100 shadow-xl"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.18, ease: "easeOut" }}
+            className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 rounded-xl border border-cyan-300/20 bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-100 shadow-xl"
           >
             {toast}
           </motion.div>

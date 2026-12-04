@@ -1,0 +1,213 @@
+{
+  "cycle": 3,
+  "mode": "core",
+  "routeCount": 2,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-04T07:09:46.956Z",
+  "results": [
+    {
+      "slug": "problem-submissions-1440x900",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-check/problem-submissions-1440x900.png"
+    },
+    {
+      "slug": "users-1440x900",
+      "route": "/users",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 1,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-check/users-1440x900.png"
+    },
+    {
+      "slug": "problem-submissions-390x844",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-check/problem-submissions-390x844.png"
+    },
+    {
+      "slug": "users-390x844",
+      "route": "/users",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 947,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/ledger-check/users-390x844.png"
+    }
+  ]
+}

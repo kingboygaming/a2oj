@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-03T04:34:03.022Z",
+  "before": {
+    "primary": [
+      {
+        "href": "/problems",
+        "label": "Bài tập"
+      },
+      {
+        "href": "/status",
+        "label": "Bài nộp"
+      },
+      {
+        "href": "/contests",
+        "label": "Contest"
+      },
+      {
+        "href": "/wiki",
+        "label": "Wiki"
+      },
+      {
+        "href": "/leaderboard",
+        "label": "Xếp hạng"
+      }
+    ],
+    "hasGacha": false,
+    "hasContribute": false
+  },
+  "dropdown": {
+    "open": true,
+    "panelTop": 74,
+    "panelBottom": 334,
+    "headerBottom": 64,
+    "links": [
+      {
+        "href": "/world",
+        "label": "Thế giớiXây căn cứ và tham gia sự kiện"
+      },
+      {
+        "href": "/chess",
+        "label": "Chess ArenaĐấu cờ vua trực tiếp"
+      },
+      {
+        "href": "/battle",
+        "label": "Đấu bài PvPTạo phòng hoặc tham gia"
+      },
+      {
+        "href": "/market",
+        "label": "Chợ thẻ & ShopTrao đổi thẻ và điểm AC"
+      },
+      {
+        "href": "/gacha",
+        "label": "GachaQuay thưởng và bộ sưu tập thẻ"
+      }
+    ]
+  },
+  "gachaPage": {
+    "entertainmentActive": true
+  },
+  "duplicateIds": [],
+  "checks": {
+    "noDuplicateIdsOnLogin": true,
+    "gachaActiveOnGachaPage": true,
+    "gachaRemovedFromPrimary": true,
+    "contributeRemovedFromPrimary": true,
+    "entertainmentOpened": true,
+    "dropdownNotClipped": true,
+    "gachaInEntertainment": true,
+    "noContributeInEntertainment": true
+  }
+}

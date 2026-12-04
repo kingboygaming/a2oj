@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-03T04:51:37.194Z",
+  "results": [
+    {
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "home",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "problems",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "user-profile",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "390x844",
+      "route": "home",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "390x844",
+      "route": "problems",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "390x844",
+      "route": "user-profile",
+      "meta": {
+        "theme": "dark",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "home",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "problems",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "user-profile",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "390x844",
+      "route": "home",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "390x844",
+      "route": "problems",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "viewport": "390x844",
+      "route": "user-profile",
+      "meta": {
+        "theme": "light",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "1440x900",
+      "route": "home",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "1440x900",
+      "route": "problems",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "1440x900",
+      "route": "user-profile",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "390x844",
+      "route": "home",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "390x844",
+      "route": "problems",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    },
+    {
+      "theme": "lgbt",
+      "viewport": "390x844",
+      "route": "user-profile",
+      "meta": {
+        "theme": "lgbt",
+        "overflow": false,
+        "h1": 1
+      },
+      "violations": []
+    }
+  ]
+}

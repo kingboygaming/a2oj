@@ -1,4 +1,10 @@
-import { Card } from "@/components/Card";
+import {
+  Award,
+  CheckCircle2,
+  Coins,
+  Flame,
+  ListChecks,
+} from "lucide-react";
 
 interface ProfileOverviewStatsProps {
   totalSolved: number;
@@ -22,110 +28,55 @@ export function ProfileOverviewStats({
       ? Math.round((totalSolved / totalSubmissions) * 100)
       : 0;
 
+  const stats = [
+    {
+      label: "Bài đã AC",
+      value: totalSolved.toLocaleString("vi-VN"),
+      meta: `Tỉ lệ AC: ${acRate}%`,
+      icon: CheckCircle2,
+    },
+    {
+      label: "Tổng bài nộp",
+      value: totalSubmissions.toLocaleString("vi-VN"),
+      meta: "Lượt gửi lên Judge",
+      icon: ListChecks,
+    },
+    {
+      label: "Chuỗi code",
+      value: `${currentStreak} ngày`,
+      meta: "Liên tiếp có bài nộp",
+      icon: Flame,
+    },
+    {
+      label: "Ví A2 Coin",
+      value: a2Coins.toLocaleString("vi-VN"),
+      meta: "Marketplace & Shop",
+      icon: Coins,
+    },
+    {
+      label: "Điểm chuyên cần",
+      value: activityPoints.toLocaleString("vi-VN"),
+      meta: "Đổi sang A2 Coin (1:10)",
+      icon: Award,
+    },
+  ];
+
   return (
-    <div className={`grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 ${className}`}>
-      {/* 1. AC Problems */}
-      <Card
-        hover
-        variant="glass"
-        className="group relative overflow-hidden p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            Bài đã AC
-          </span>
-          <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 text-sm font-bold shadow-inner">
-            ✓
-          </span>
+    <div
+      className={`ds-stat-grid ds-stat-grid-5 ${className}`}
+      role="group"
+      aria-label="Tổng quan hoạt động của thí sinh"
+    >
+      {stats.map(({ label, value, meta, icon: Icon }) => (
+        <div key={label} className="ds-stat min-w-0">
+          <div className="ds-stat-head">
+            <span className="ds-stat-label">{label}</span>
+            <Icon className="size-3.5 shrink-0 text-[var(--ds-accent)]" aria-hidden />
+          </div>
+          <span className="ds-stat-value mt-2 block">{value}</span>
+          <p className="ds-stat-meta">{meta}</p>
         </div>
-        <div className="text-2xl sm:text-3xl font-extrabold text-[var(--navy)] group-hover:text-[var(--teal)] transition-colors tabular-nums">
-          {totalSolved.toLocaleString("vi-VN")}
-        </div>
-        <p className="mt-1 text-xs text-[var(--muted)]">
-          Tỉ lệ AC: <strong className="text-emerald-400 font-semibold">{acRate}%</strong>
-        </p>
-      </Card>
-
-      {/* 2. Total Submissions */}
-      <Card
-        hover
-        variant="glass"
-        className="group relative overflow-hidden p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            Tổng bài nộp
-          </span>
-          <span className="flex size-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 text-sm font-bold shadow-inner">
-            ⚡
-          </span>
-        </div>
-        <div className="text-2xl sm:text-3xl font-extrabold text-[var(--navy)] group-hover:text-[var(--teal)] transition-colors tabular-nums">
-          {totalSubmissions.toLocaleString("vi-VN")}
-        </div>
-        <p className="mt-1 text-xs text-[var(--muted)]">Lượt gửi lên Judge</p>
-      </Card>
-
-      {/* 3. Streak */}
-      <Card
-        hover
-        variant="glass"
-        className="group relative overflow-hidden p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            Chuỗi code
-          </span>
-          <span className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 text-sm font-bold shadow-inner animate-pulse">
-            🔥
-          </span>
-        </div>
-        <div className="text-2xl sm:text-3xl font-extrabold text-amber-500 tabular-nums">
-          {currentStreak}{" "}
-          <span className="text-sm font-medium text-[var(--muted)]">ngày</span>
-        </div>
-        <p className="mt-1 text-xs text-[var(--muted)]">Liên tiếp có bài nộp</p>
-      </Card>
-
-      {/* 4. A2 Coin */}
-      <Card
-        hover
-        variant="glass"
-        className="group relative overflow-hidden p-4 sm:p-5 border-amber-500/30"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-500">
-            Ví A2 Coin
-          </span>
-          <span className="flex size-8 items-center justify-center rounded-xl bg-amber-500 text-white font-black text-xs shadow-md">
-            A2
-          </span>
-        </div>
-        <div className="text-2xl sm:text-3xl font-black text-amber-500 tabular-nums">
-          {a2Coins.toLocaleString("vi-VN")}
-        </div>
-        <p className="mt-1 text-xs text-amber-500/70">Tiền tệ Marketplace & Shop</p>
-      </Card>
-
-      {/* 5. Attendance Points */}
-      <Card
-        hover
-        variant="glass"
-        className="group relative overflow-hidden p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            Điểm chuyên cần
-          </span>
-          <span className="flex size-8 items-center justify-center rounded-xl bg-yellow-500/15 text-yellow-400 text-sm font-bold shadow-inner">
-            🪙
-          </span>
-        </div>
-        <div className="text-2xl sm:text-3xl font-extrabold text-yellow-500 tabular-nums">
-          {activityPoints.toLocaleString("vi-VN")}
-        </div>
-        <p className="mt-1 text-xs text-[var(--muted)]">Đổi sang A2 Coin (1:10)</p>
-      </Card>
+      ))}
     </div>
   );
 }

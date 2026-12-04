@@ -1,0 +1,40 @@
+
+> a2clttoj@0.1.0 dev
+> node scripts/prepare-stockfish-assets.mjs && next dev
+
+Prepared Stockfish 19 single-threaded assets in D:\a2clttoj\public\chess-engine.
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://26.140.97.49:3000
+- Environments: .env
+✓ Ready in 897ms
+✓ Running next.config.ts took 78ms
+
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+○ Compiling / ...
+ GET / 200 in 1244ms (next.js: 336ms, application-code: 907ms)
+ GET / 200 in 377ms (next.js: 10ms, application-code: 367ms)
+ GET / 200 in 288ms (next.js: 7ms, application-code: 282ms)
+ GET / 200 in 168ms (next.js: 5ms, application-code: 163ms)
+ GET / 200 in 331ms (next.js: 3ms, application-code: 328ms)
+ GET / 200 in 269ms (next.js: 4ms, application-code: 265ms)
+ GET / 200 in 246ms (next.js: 4ms, application-code: 242ms)
+ GET / 200 in 263ms (next.js: 6ms, application-code: 257ms)
+ GET /gacha 200 in 498ms (next.js: 211ms, application-code: 287ms)
+ GET /login 200 in 191ms (next.js: 33ms, application-code: 158ms)
+ GET / 200 in 335ms (next.js: 3ms, application-code: 332ms)
+ GET / 200 in 280ms (next.js: 5ms, application-code: 275ms)
+ GET /problems 200 in 600ms (next.js: 32ms, application-code: 568ms)
+ GET /problems 200 in 384ms (next.js: 18ms, application-code: 366ms)
+ GET /problems 200 in 306ms (next.js: 5ms, application-code: 301ms)
+ GET /problems 200 in 555ms (next.js: 13ms, application-code: 542ms)
+ GET /problems 200 in 534ms (next.js: 18ms, application-code: 516ms)
+ GET /problems 200 in 426ms (next.js: 4ms, application-code: 422ms)
+ GET /problems 200 in 319ms (next.js: 4ms, application-code: 315ms)
+ GET /problems 200 in 255ms (next.js: 3ms, application-code: 252ms)
+ GET / 200 in 411ms (next.js: 7ms, application-code: 403ms)
+ GET / 200 in 390ms (next.js: 4ms, application-code: 386ms)
+✓ Compiled in 1414ms
+
+D:\a2clttoj>

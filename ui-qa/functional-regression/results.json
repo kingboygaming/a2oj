@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-03T04:34:28.003Z",
+  "base": "http://localhost:3000",
+  "session": "ui-functional-regression-8f31c0",
+  "totals": {
+    "pass": 6,
+    "fail": 0,
+    "skipped": 2
+  },
+  "results": [
+    {
+      "name": "mobile menu opens and navigates",
+      "status": "pass",
+      "pass": true,
+      "detail": "expanded=true links=12 destination=/problems",
+      "pageErrors": []
+    },
+    {
+      "name": "register page renders without submitting",
+      "status": "pass",
+      "pass": true,
+      "detail": "h1=Đăng ký tài khoản forms=1",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "name": "teacher login succeeds with account identity and no admin control",
+      "status": "pass",
+      "pass": true,
+      "detail": "url=/ account=@gv profile=/profile adminLink=false",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "name": "problem filters apply",
+      "status": "pass",
+      "pass": true,
+      "detail": "/problems?q=a-cong-b&difficulty=&tag=&solved=",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "name": "problem pagination query is handled",
+      "status": "skipped",
+      "pass": true,
+      "detail": "No pagination controls rendered; page=2 clamped to available data (rows=3)",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "name": "submission list views render",
+      "status": "pass",
+      "pass": true,
+      "detail": "routes=/status, /submissions, /problems/a-cong-b/submissions",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "name": "submission detail view",
+      "status": "skipped",
+      "pass": true,
+      "detail": "No submission rows exist in the current mock dataset; no detail URL to open."
+    },
+    {
+      "name": "student login succeeds without admin problem management",
+      "status": "pass",
+      "pass": true,
+      "detail": "url=/ account=@hs profile=/profile adminLink=false",
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}

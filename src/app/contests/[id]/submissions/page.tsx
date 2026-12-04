@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, ClipboardList } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ContestNavigation } from "@/components/ContestNavigation";
 import { VerdictBadge } from "@/components/VerdictBadge";
@@ -6,6 +8,12 @@ import { prisma } from "@/lib/prisma";
 import { getContestScoringProblems, getVnoiProblemScore } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Bài nộp kỳ thi · A2OJ",
+  description: "Lịch sử bài nộp và kết quả chấm trong kỳ thi.",
+};
+
 const PAGE_SIZE = 50;
 
 export default async function ContestSubmissionsPage({
@@ -72,57 +80,111 @@ export default async function ContestSubmissionsPage({
   );
 
   return (
-    <div>
-      <p className="text-sm text-[var(--teal)]">Contest</p>
-      <h1 className="text-2xl font-semibold text-[var(--navy)]">{contest.title}</h1>
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Contest</p>
+          <h1>{contest.title}</h1>
+          <p className="ds-page-subtitle">Lịch sử bài nộp · {total} lượt nộp</p>
+        </div>
+      </header>
       <ContestNavigation slug={contest.slug} active="submissions" />
-      <h2 className="mt-5 text-xl font-semibold text-[var(--navy)]">Lịch sử bài nộp</h2>
-      <p className="mt-1 text-sm text-[var(--muted)]">{total} lượt nộp · trang {page}/{totalPages}</p>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-        <table className="w-full min-w-[700px] text-left text-sm">
-          <thead className="bg-[var(--surface-strong)] text-[var(--cream)]">
-            <tr>
-              <th className="px-3 py-2">Thời gian</th>
-              <th className="px-3 py-2">Thí sinh</th>
-              <th className="px-3 py-2">Bài</th>
-              <th className="px-3 py-2">Ngôn ngữ</th>
-              <th className="px-3 py-2">Kết quả</th>
-              <th className="px-3 py-2 text-right">Điểm</th>
-              <th className="px-3 py-2 text-right">Thời gian chạy</th>
-            </tr>
-          </thead>
-          <tbody>
-            {submissions.length === 0 ? (
-              <tr><td colSpan={7} className="px-3 py-8 text-center text-[var(--muted)]">Chưa có bài nộp trong contest.</td></tr>
-            ) : submissions.map((submission) => {
-              const contestProblem = contestProblems.get(submission.problemId);
-              const scoreConfig = scoreConfigs.get(submission.problemId);
-              const displayScore =
-                contest.scoringMode === "VNOI" && scoreConfig
-                  ? `${getVnoiProblemScore(submission.score, scoreConfig.maxTestPoints, scoreConfig.points)}/${scoreConfig.points}`
-                  : (contestProblem?.judgeType ?? submission.problem.judgeType) === "HEURISTIC"
-                    ? submission.score
-                    : "—";
-              return (
-                <tr key={submission.id} className="border-t border-[var(--line)]">
-                  <td className="whitespace-nowrap px-3 py-2 text-xs text-[var(--muted)]">{submission.createdAt.toLocaleString("vi-VN")}</td>
-                  <td className="whitespace-nowrap px-3 py-2"><Link href={`/users/${encodeURIComponent(submission.user.username)}`} className="hover:text-[var(--teal)] hover:underline">{submission.user.displayName}</Link></td>
-                  <td className="px-3 py-2"><Link href={`/problems/${submission.problem.slug}`} className="font-medium text-[var(--teal)] hover:underline">{contestProblem?.letter}. {contestProblem?.customTitle || submission.problem.title}</Link></td>
-                  <td className="whitespace-nowrap px-3 py-2">{submission.language === "CPP" ? "C++17" : "Python 3"}</td>
-                  <td className="px-3 py-2"><Link href={`/submissions/${submission.id}`}><VerdictBadge verdict={submission.verdict} /></Link></td>
-                  <td className="px-3 py-2 text-right tabular-nums">{displayScore}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{submission.timeMs === null ? "—" : `${submission.timeMs} ms`}</td>
+
+      <section className="ds-panel">
+        <div className="ds-panel-header">
+          <h2 className="flex items-center gap-2">
+            <ClipboardList className="size-4 text-[var(--ds-accent)]" aria-hidden="true" />
+            Lịch sử bài nộp
+          </h2>
+          <span className="ds-badge">Trang {page}/{totalPages}</span>
+        </div>
+        <div className="ds-table-wrap" tabIndex={0} role="region" aria-label="Bảng có thể cuộn ngang">
+          <table className="ds-table">
+            <thead>
+              <tr>
+                <th scope="col">Thời gian</th>
+                <th scope="col">Thí sinh</th>
+                <th scope="col">Bài</th>
+                <th scope="col">Ngôn ngữ</th>
+                <th scope="col">Kết quả</th>
+                <th scope="col" className="num">Điểm</th>
+                <th scope="col" className="num">Thời gian chạy</th>
+              </tr>
+            </thead>
+            <tbody>
+              {submissions.length === 0 ? (
+                <tr>
+                  <td colSpan={7}>
+                    <div className="ds-empty">
+                      <span className="ds-empty-mark" aria-hidden="true"><ClipboardList /></span>
+                      <p>Chưa có bài nộp trong contest.</p>
+                    </div>
+                  </td>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      {totalPages > 1 && <nav className="mt-4 flex justify-between text-sm" aria-label="Phân trang bài nộp contest">
-        {page > 1 ? <Link href={`?page=${page - 1}`} className="text-[var(--teal)] hover:underline">← Trang trước</Link> : <span />}
-        <span className="text-[var(--muted)]">{page}/{totalPages}</span>
-        {page < totalPages ? <Link href={`?page=${page + 1}`} className="text-[var(--teal)] hover:underline">Trang sau →</Link> : <span />}
-      </nav>}
+              ) : submissions.map((submission) => {
+                const contestProblem = contestProblems.get(submission.problemId);
+                const scoreConfig = scoreConfigs.get(submission.problemId);
+                const displayScore =
+                  contest.scoringMode === "VNOI" && scoreConfig
+                    ? `${getVnoiProblemScore(submission.score, scoreConfig.maxTestPoints, scoreConfig.points)}/${scoreConfig.points}`
+                    : (contestProblem?.judgeType ?? submission.problem.judgeType) === "HEURISTIC"
+                      ? submission.score
+                      : "—";
+                return (
+                  <tr key={submission.id}>
+                    <td className="ds-mono whitespace-nowrap text-[var(--ds-small)] text-[var(--ds-muted)]">
+                      {submission.createdAt.toLocaleString("vi-VN")}
+                    </td>
+                    <td className="whitespace-nowrap">
+                      <Link
+                        href={`/users/${encodeURIComponent(submission.user.username)}`}
+                        className="hover:text-[var(--ds-accent)] hover:underline"
+                      >
+                        {submission.user.displayName}
+                      </Link>
+                    </td>
+                    <td>
+                      <Link
+                        href={`/problems/${submission.problem.slug}`}
+                        className="font-medium text-[var(--ds-accent)] hover:underline"
+                      >
+                        {contestProblem?.letter}. {contestProblem?.customTitle || submission.problem.title}
+                      </Link>
+                    </td>
+                    <td className="whitespace-nowrap ds-muted">
+                      {submission.language === "CPP" ? "C++17" : "Python 3"}
+                    </td>
+                    <td>
+                      <Link href={`/submissions/${submission.id}`} aria-label={`Xem chi tiết bài nộp của ${submission.user.displayName}`}>
+                        <VerdictBadge verdict={submission.verdict} />
+                      </Link>
+                    </td>
+                    <td className="num">{displayScore}</td>
+                    <td className="num">{submission.timeMs === null ? "—" : `${submission.timeMs} ms`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {totalPages > 1 && (
+          <nav className="ds-panel-footer flex items-center justify-between gap-3" aria-label="Phân trang bài nộp contest">
+            {page > 1 ? (
+              <Link href={`?page=${page - 1}`} className="ds-btn ds-btn-sm">
+                <ChevronLeft aria-hidden="true" />
+                Trang trước
+              </Link>
+            ) : <span />}
+            <span className="ds-muted ds-mono">{page}/{totalPages}</span>
+            {page < totalPages ? (
+              <Link href={`?page=${page + 1}`} className="ds-btn ds-btn-sm">
+                Trang sau
+                <ChevronRight aria-hidden="true" />
+              </Link>
+            ) : <span />}
+          </nav>
+        )}
+      </section>
     </div>
   );
 }

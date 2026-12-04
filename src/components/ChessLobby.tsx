@@ -1063,7 +1063,7 @@ export function ChessLobby({
 
   if (roomSession && activeTimeControl) {
     return (
-      <main className="mx-auto w-full max-w-7xl text-slate-100">
+      <section className="mx-auto w-full max-w-7xl text-slate-100" aria-label="Phòng cờ vua">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
@@ -1186,13 +1186,13 @@ export function ChessLobby({
             onGameAction={sendGameAction}
           />
         )}
-      </main>
+      </section>
     );
   }
 
   if (localGame) {
     return (
-      <main className="mx-auto w-full max-w-7xl">
+      <section className="mx-auto w-full max-w-7xl" aria-label="Ván cờ cục bộ">
         <button
           className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-slate-900 px-3 text-sm font-semibold text-slate-300 hover:bg-slate-800"
           onClick={() => setLocalGame(null)}
@@ -1214,12 +1214,12 @@ export function ChessLobby({
               : "Người chơi 2"
           }
         />
-      </main>
+      </section>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl text-slate-100">
+    <section className="mx-auto w-full max-w-5xl text-slate-100" aria-label="Sảnh cờ vua">
       <header className="mb-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -1247,7 +1247,7 @@ export function ChessLobby({
         <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-white">Thời gian mỗi bên</h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-400">
               Số sau dấu + là thời gian cộng thêm mỗi nước.
             </p>
           </div>
@@ -1353,7 +1353,7 @@ export function ChessLobby({
               />
             </label>
           </div>
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-slate-400">
             Giới hạn 1–180 phút và 0–60 giây cộng thêm.
           </p>
         </div>
@@ -1515,7 +1515,7 @@ export function ChessLobby({
         <div className="flex items-center justify-between border-b border-white/8 px-4 py-4 sm:px-5">
           <div>
             <h2 className="font-bold text-white">Các phòng đang mở</h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-400">
               Phòng tự biến mất khi chủ phòng rời sảnh.
             </p>
           </div>
@@ -1532,7 +1532,7 @@ export function ChessLobby({
                 : "Cần cấu hình Supabase Realtime để tạo và xem phòng online."}
             </p>
             {realtimeStatus === "offline" && (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-400">
                 Khai báo NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_ANON_KEY (hoặc NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).
               </p>
             )}
@@ -1540,7 +1540,7 @@ export function ChessLobby({
         ) : openRooms.filter((room) => room.playerId !== playerId).length === 0 ? (
           <div className="px-5 py-10 text-center">
             <p className="text-sm font-semibold text-slate-300">Chưa có phòng phù hợp</p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-400">
               Mở phòng hoặc bấm ghép ngẫu nhiên để chờ đối thủ.
             </p>
           </div>
@@ -1569,7 +1569,7 @@ export function ChessLobby({
                           </span>
                         )}
                       </p>
-                      <p className="mt-1 font-mono text-xs text-slate-500">
+                      <p className="mt-1 font-mono text-xs text-slate-400">
                         {timeControl?.label ?? "5 + 0"} · {timeControl?.name ?? "Blitz"} · Phòng{" "}
                         {room.roomId}
                       </p>
@@ -1599,6 +1599,6 @@ export function ChessLobby({
           </ul>
         )}
       </section>
-    </main>
+    </section>
   );
 }

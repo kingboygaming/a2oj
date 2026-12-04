@@ -395,9 +395,10 @@ export function ContestForm({
             />
           </label>
 
-          <label className="block text-sm">
+          <label htmlFor="contest-name" className="block text-sm">
             Tên kỳ thi
             <input
+              id="contest-name"
               required
               minLength={3}
               placeholder="vd: Kỳ thi Lập trình Tin học Trẻ"
@@ -408,9 +409,10 @@ export function ContestForm({
           </label>
         </div>
 
-        <label className="block text-sm">
+        <label htmlFor="contest-description" className="block text-sm">
           Mô tả kỳ thi
           <textarea
+            id="contest-description"
             required
             rows={3}
             placeholder="Nội dung, thể lệ, đối tượng tham gia kỳ thi..."
@@ -421,9 +423,10 @@ export function ContestForm({
         </label>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <label className="text-sm">
+          <label htmlFor="contest-start" className="text-sm">
             Thời gian bắt đầu
             <input
+              id="contest-start"
               required
               type="datetime-local"
               className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 text-sm"
@@ -432,9 +435,10 @@ export function ContestForm({
             />
           </label>
 
-          <label className="text-sm">
+          <label htmlFor="contest-end" className="text-sm">
             Thời gian kết thúc
             <input
+              id="contest-end"
               required
               type="datetime-local"
               className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 text-sm"
@@ -617,8 +621,9 @@ export function ContestForm({
                   </div>
 
                   <div className="flex items-center gap-2 pt-1 border-t border-[var(--line)]/60 text-xs">
-                    <span className="text-[var(--muted)] whitespace-nowrap">Tên hiển thị trong contest:</span>
+                    <label htmlFor={`contest-problem-title-${id}`} className="text-[var(--muted)] whitespace-nowrap">Tên hiển thị trong contest:</label>
                     <input
+                      id={`contest-problem-title-${id}`}
                       type="text"
                       placeholder={`Mặc định: "${p?.title ?? id}"`}
                       className="w-full rounded border border-[var(--line)] px-2.5 py-1 text-xs"
@@ -635,8 +640,8 @@ export function ContestForm({
 
                   {/* Cấu hình Nhập / Xuất & Bộ chấm */}
                   <div className="grid gap-2 pt-2 border-t border-[var(--line)]/60 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[var(--muted)] font-medium">Bộ chấm bài thi:</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2" role="group" aria-labelledby={`contest-judge-label-${id}`}>
+                      <span id={`contest-judge-label-${id}`} className="text-[var(--muted)] font-medium">Bộ chấm bài thi:</span>
                       {p?.judgeType === "INTERACTIVE" ? (
                         <label className="flex items-center gap-1">
                           <input type="radio" name={`judge-type-${id}`} checked readOnly />
@@ -670,8 +675,8 @@ export function ContestForm({
                       </div>}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[var(--muted)] font-medium">Nhập / xuất bài thi:</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2" role="group" aria-labelledby={`contest-io-label-${id}`}>
+                      <span id={`contest-io-label-${id}`} className="text-[var(--muted)] font-medium">Nhập / xuất bài thi:</span>
                       {(problemJudgeTypes[id] ?? p?.judgeType) === "INTERACTIVE" ? (
                         <span className="text-cyan-700">Interactive stdin/stdout</span>
                       ) : <div className="flex items-center gap-3">
@@ -886,8 +891,8 @@ export function ContestForm({
 
             {/* Bộ chấm bài */}
             <div className="rounded border border-[var(--line)] bg-gray-50/50 p-3 text-xs space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[var(--navy)]">Bộ chấm bài:</span>
+              <div className="flex flex-wrap items-center justify-between gap-2" role="group" aria-labelledby={`new-prob-judge-label-${problemIndex}`}>
+                <span id={`new-prob-judge-label-${problemIndex}`} className="font-semibold text-[var(--navy)]">Bộ chấm bài:</span>
                 <div className="flex items-center gap-3">
                   <label className="flex items-center gap-1 cursor-pointer">
                     <input
@@ -944,8 +949,8 @@ export function ContestForm({
 
             {/* Phương thức vào / ra */}
             <div className="rounded border border-[var(--line)] bg-gray-50/50 p-3 text-xs space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[var(--navy)]">Phương thức nhập / xuất:</span>
+              <div className="flex flex-wrap items-center justify-between gap-2" role="group" aria-labelledby={`new-prob-io-label-${problemIndex}`}>
+                <span id={`new-prob-io-label-${problemIndex}`} className="font-semibold text-[var(--navy)]">Phương thức nhập / xuất:</span>
                 <div className="flex items-center gap-3">
                   <label className="flex items-center gap-1 cursor-pointer">
                     <input

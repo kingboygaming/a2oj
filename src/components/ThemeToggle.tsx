@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { Palette } from "lucide-react";
 import {
   getBgConfigSnapshot,
   getServerBgConfigSnapshot,
@@ -51,10 +52,10 @@ export function ThemeToggle() {
         saveError ||
         `Giao diện ${THEME_LABEL[themeMode]} · chuyển sang ${THEME_LABEL[NEXT_THEME[themeMode]]}`
       }
-      className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-white/15 text-[var(--cream)] transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-[var(--ds-border-strong)] text-[var(--ds-text)] transition-colors duration-150 hover:bg-[var(--ds-surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-accent)]"
     >
       {themeMode === "lgbt" ? (
-        <span aria-hidden="true" className="text-base leading-none">🌈</span>
+        <Palette aria-hidden="true" className="size-4" />
       ) : themeMode === "dark" ? (
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
           <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />

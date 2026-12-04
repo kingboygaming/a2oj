@@ -15,6 +15,7 @@ import { mergeWorldEntities, mergeWorldSnapshot } from "@/lib/world-merge";
 import { Minimap } from "@/components/Minimap";
 import { FPSCounter } from "@/components/FPSCounter";
 import { WorldObjectPanel } from "@/components/world3d/interaction/WorldObjectPanel";
+import type { RemoteBaseInfo } from "@/components/world3d/interaction/RemoteCastlesSystem";
 import { TroopDispatchStatus, ActiveMarchesHud } from "@/components/world3d/army/TroopDispatchStatus";
 import type { WorldMapObject } from "@/lib/world-map-objects";
 import { worldToRender } from "@/lib/world-coordinates";
@@ -57,6 +58,14 @@ const WorldEngine = dynamic(
 );
 const WorldScene = dynamic(
   () => import("@/components/world3d/WorldScene").then((m) => ({ default: m.WorldScene })),
+  { ssr: false }
+);
+const WorldScene2D = dynamic(
+  () => import("@/components/world2d/WorldScene2D").then((m) => ({ default: m.WorldScene2D })),
+  { ssr: false }
+);
+const WorldContent2D = dynamic(
+  () => import("@/components/world2d/WorldContent2D").then((m) => ({ default: m.WorldContent2D })),
   { ssr: false }
 );
 
@@ -161,12 +170,27 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
   const hydrateQuality = useGraphicsStore((s) => s.hydrateQuality);
   const { viewMode, setViewMode, focusOn } = useCameraStore();
   const setViewRadiusMeters = useViewStore((s) => s.setViewRadiusMeters);
+  const [renderMode, setRenderMode] = useState<"3d" | "2d">("3d");
   // Keep the game flush with the real header height (not a hardcoded 64px).
   useHeaderHeight();
 
-  // Apply the persisted graphics preset after hydration (see useGraphicsStore).
+  // Apply the persisted graphics preset and optional 2D renderer preference after hydration.
   useEffect(() => {
     hydrateQuality();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const queryRenderer = params.get("renderer");
+      if (queryRenderer === "2d" || queryRenderer === "3d") {
+        setRenderMode(queryRenderer);
+        return;
+      }
+      const saved = localStorage.getItem("a2k-renderer");
+      if (saved === "2d" || saved === "3d") {
+        setRenderMode(saved);
+      }
+    } catch {
+      // Ignore storage/URL read errors
+    }
   }, [hydrateQuality]);
 
   // UI click outside & keyboard controls
@@ -611,94 +635,102 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
     ) * (1 + snapshot.base.militaryTier * 0.25),
   );
 
+  const worldSceneProps = {
+    baseData: {
+      factoryLevel: snapshot.base.factoryLevel,
+      warehouseLevel: snapshot.base.warehouseLevel,
+      castleLevel: snapshot.base.castleLevel,
+      wallLevel: snapshot.base.wall.level,
+      playerName: snapshot.base.playerName,
+      coordinateX: snapshot.base.coordinateX,
+      coordinateZ: snapshot.base.coordinateZ,
+      buildings: snapshot.buildings,
+      castleUpgradeCompletesAt: snapshot.base.castleUpgradeCompletesAt,
+      training: {
+        trainingType: snapshot.base.army.trainingType,
+        trainingCount: snapshot.base.army.trainingCount,
+        trainingCompletesAt: snapshot.base.army.trainingCompletesAt,
+      },
+      activeScout: activeScout ? { completesAt: activeScout.completesAt, targetName: activeScout.targetName } : null,
+      activeResearch: snapshot.base.activeResearch
+        ? {
+            key: snapshot.base.activeResearch.key,
+            name: WORLD_RESEARCH_DEFINITIONS[snapshot.base.activeResearch.key]?.name,
+            completesAt: snapshot.base.activeResearch.completesAt,
+          }
+        : null,
+      hospital: snapshot.base.hospital
+        ? {
+            healingType: snapshot.base.hospital.healingType,
+            healingCount: snapshot.base.hospital.healingCount,
+            healingCompletesAt: snapshot.base.hospital.healingCompletesAt,
+          }
+        : null,
+      onActivityComplete: () => {
+        void refresh().catch(() => {});
+      },
+      army: {
+        infantry: snapshot.base.army.infantry,
+        archers: snapshot.base.army.archers,
+        cavalry: snapshot.base.army.cavalry,
+        marchActive: snapshot.base.army.marchActive,
+      },
+    },
+    selectedWorldObjectId: selectedWorldObject?.id ?? null,
+    mapObjectStates: snapshot.mapObjects,
+    mapObjects: snapshot.mapObjectDefinitions,
+    nearbyBases: snapshot.nearbyBases,
+    explorationRegions: snapshot.exploration.regions,
+    scoutMissions: snapshot.exploration.missions,
+    selectedBaseUserId: selectedRemoteBase?.userId ?? null,
+    currentUserId: snapshot.userId,
+    selectedPlotIndex,
+    placementType,
+    placementDisabled: Boolean(busy),
+    onPlacePlot: (plotIndex: number, type: WorldBuildingType) => {
+      if (busy) return;
+      void buildingAction("BUILD", plotIndex, type);
+    },
+    onSelectWorldObject: (object: WorldMapObject) => {
+      setSelectedWorldObject(object);
+      setSelectedRemoteBase(null);
+      setShowPanel(false);
+    },
+    onSelectBase: (base: RemoteBaseInfo) => {
+      setSelectedRemoteBase(base);
+      setSelectedWorldObject(null);
+      setShowPanel(false);
+    },
+    onSelectCastle: () => {
+      setSelectedPlotIndex(null);
+      setSelectedRemoteBase(null);
+      setPlacementType(null);
+      setActiveTab("base");
+      setShowPanel(true);
+    },
+    onSelectBuilding: (plotIndex: number) => {
+      setSelectedWorldObject(null);
+      setSelectedRemoteBase(null);
+      setSelectedPlotIndex(plotIndex);
+      setPlacementType(null);
+      setActiveTab("build");
+      setShowPanel(true);
+    },
+  };
+
   return (
     <div className="world-fullscreen world-viewport relative w-full overflow-hidden">
-      {/* ── 3D Viewport ── */}
+      {/* ── World Viewport (3D default, 2D optional) ── */}
       <div className="absolute inset-0">
-        <WorldEngine className="h-full w-full">
-          <WorldScene
-            baseData={{
-              factoryLevel: snapshot.base.factoryLevel,
-              warehouseLevel: snapshot.base.warehouseLevel,
-              castleLevel: snapshot.base.castleLevel,
-              wallLevel: snapshot.base.wall.level,
-              playerName: snapshot.base.playerName,
-              coordinateX: snapshot.base.coordinateX,
-              coordinateZ: snapshot.base.coordinateZ,
-              buildings: snapshot.buildings,
-              castleUpgradeCompletesAt: snapshot.base.castleUpgradeCompletesAt,
-              training: {
-                trainingType: snapshot.base.army.trainingType,
-                trainingCount: snapshot.base.army.trainingCount,
-                trainingCompletesAt: snapshot.base.army.trainingCompletesAt,
-              },
-              activeScout: activeScout ? { completesAt: activeScout.completesAt, targetName: activeScout.targetName } : null,
-              activeResearch: snapshot.base.activeResearch
-                ? {
-                    key: snapshot.base.activeResearch.key,
-                    name: WORLD_RESEARCH_DEFINITIONS[snapshot.base.activeResearch.key]?.name,
-                    completesAt: snapshot.base.activeResearch.completesAt,
-                  }
-                : null,
-              hospital: snapshot.base.hospital
-                ? {
-                    healingType: snapshot.base.hospital.healingType,
-                    healingCount: snapshot.base.hospital.healingCount,
-                    healingCompletesAt: snapshot.base.hospital.healingCompletesAt,
-                  }
-                : null,
-              onActivityComplete: () => {
-                void refresh().catch(() => {});
-              },
-              army: {
-                infantry: snapshot.base.army.infantry,
-                archers: snapshot.base.army.archers,
-                cavalry: snapshot.base.army.cavalry,
-                marchActive: snapshot.base.army.marchActive,
-              },
-            }}
-            selectedWorldObjectId={selectedWorldObject?.id ?? null}
-            mapObjectStates={snapshot.mapObjects}
-            mapObjects={snapshot.mapObjectDefinitions}
-            nearbyBases={snapshot.nearbyBases}
-            explorationRegions={snapshot.exploration.regions}
-            scoutMissions={snapshot.exploration.missions}
-            selectedBaseUserId={selectedRemoteBase?.userId ?? null}
-            currentUserId={snapshot.userId}
-            selectedPlotIndex={selectedPlotIndex}
-            placementType={placementType}
-            placementDisabled={Boolean(busy)}
-            onPlacePlot={(plotIndex, type) => {
-              if (busy) return;
-              void buildingAction("BUILD", plotIndex, type);
-            }}
-            onSelectWorldObject={(object) => {
-              setSelectedWorldObject(object);
-              setSelectedRemoteBase(null);
-              setShowPanel(false);
-            }}
-            onSelectBase={(base) => {
-              setSelectedRemoteBase(base);
-              setSelectedWorldObject(null);
-              setShowPanel(false);
-            }}
-            onSelectCastle={() => {
-              setSelectedPlotIndex(null);
-              setSelectedRemoteBase(null);
-              setPlacementType(null);
-              setActiveTab("base");
-              setShowPanel(true);
-            }}
-            onSelectBuilding={(plotIndex) => {
-              setSelectedWorldObject(null);
-              setSelectedRemoteBase(null);
-              setSelectedPlotIndex(plotIndex);
-              setPlacementType(null);
-              setActiveTab("build");
-              setShowPanel(true);
-            }}
-          />
-        </WorldEngine>
+        {renderMode === "2d" ? (
+          <WorldScene2D>
+            <WorldContent2D {...worldSceneProps} />
+          </WorldScene2D>
+        ) : (
+          <WorldEngine className="h-full w-full">
+            <WorldScene {...worldSceneProps} />
+          </WorldEngine>
+        )}
       </div>
 
       {viewMode === "world" && selectedWorldObject && (
@@ -917,7 +949,7 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
         <div className="pointer-events-auto flex flex-col gap-1.5">
           {/* Wood */}
           <div className="flex items-center gap-2 rounded-xl border border-amber-500/25 bg-black/65 px-3 py-1.5 backdrop-blur-md">
-            <span className="text-base">🪵</span>
+            <img src="/assets/prototype/ui_icon_wood.png" alt="Gỗ" className="h-6 w-6 object-contain" />
             <div>
               <p className="text-xs font-bold leading-none text-white">{displayWood.toLocaleString("vi-VN")}</p>
               <p className="mt-0.5 text-[10px] leading-none text-amber-300/60">+{snapshot.base.woodPerHour}/h</p>
@@ -925,14 +957,14 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
           </div>
           {/* Stone */}
           <div className="flex items-center gap-2 rounded-xl border border-slate-400/25 bg-black/65 px-3 py-1.5 backdrop-blur-md">
-            <span className="text-base">🪨</span>
+            <img src="/assets/prototype/ui_icon_stone.png" alt="Đá" className="h-6 w-6 object-contain" />
             <div>
               <p className="text-xs font-bold leading-none text-white">{displayStone.toLocaleString("vi-VN")}</p>
               <p className="mt-0.5 text-[10px] leading-none text-slate-400/60">+{snapshot.base.stonePerHour}/h</p>
             </div>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-lime-500/25 bg-black/65 px-3 py-1.5 backdrop-blur-md">
-            <span className="text-base">🌾</span>
+            <img src="/assets/prototype/ui_icon_food.png" alt="Lương thực" className="h-6 w-6 object-contain" />
             <div>
               <p className="text-xs font-bold leading-none text-white">
                 {displayFood.toLocaleString("vi-VN")} / {snapshot.base.capacity.toLocaleString("vi-VN")}
@@ -941,8 +973,14 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
             </div>
           </div>
           <div className="flex items-center gap-3 rounded-xl border border-cyan-500/20 bg-black/65 px-3 py-1.5 text-[10px] font-bold text-white/75 backdrop-blur-md">
-            <span>⛓️ {snapshot.base.iron.toLocaleString("vi-VN")} sắt</span>
-            <span>💎 {snapshot.base.rare.toLocaleString("vi-VN")} hiếm</span>
+            <span className="inline-flex items-center gap-1">
+              <img src="/assets/prototype/ui_icon_iron.png" alt="Sắt" className="h-4 w-4 object-contain" />
+              {snapshot.base.iron.toLocaleString("vi-VN")} sắt
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <img src="/assets/prototype/ui_icon_rare.png" alt="Hiếm" className="h-4 w-4 object-contain" />
+              {snapshot.base.rare.toLocaleString("vi-VN")} hiếm
+            </span>
           </div>
           {/* Total army power */}
           <div className="flex items-center gap-2 rounded-xl border border-teal-500/20 bg-black/65 px-3 py-1.5 font-bold text-white backdrop-blur-md">
@@ -1037,6 +1075,22 @@ export function WorldPageClient3D({ initialSnapshot }: { initialSnapshot: WorldS
               className="rounded-xl border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-black/80 active:scale-95"
             >
               {viewMode === "world" ? "🏰 Thành phố" : "🗺️ Thế giới"}
+            </button>
+
+            {/* Renderer mode toggle (3D default / 2D) */}
+            <button
+              type="button"
+              onClick={() => {
+                const next = renderMode === "3d" ? "2d" : "3d";
+                setRenderMode(next);
+                try {
+                  localStorage.setItem("a2k-renderer", next);
+                } catch {}
+              }}
+              title="Chuyển chế độ hiển thị 3D / 2D"
+              className="rounded-xl border border-white/15 bg-black/65 px-2.5 py-1.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-black/80 active:scale-95"
+            >
+              {renderMode === "2d" ? "🖼️ 2D" : "🧊 3D"}
             </button>
 
             {/* Graphics quality */}

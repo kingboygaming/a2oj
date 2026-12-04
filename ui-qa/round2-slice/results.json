@@ -1,0 +1,210 @@
+{
+  "cycle": 1,
+  "mode": "core",
+  "routeCount": 1,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-03T06:12:14.340Z",
+  "results": [
+    {
+      "slug": "contests-1440x900",
+      "route": "/contests",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Kỳ thi — A2OJ",
+        "url": "http://localhost:3000/contests",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1139,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 47,
+          "incomplete": 2,
+          "passes": 42,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/round2-slice/contests-1440x900.png"
+    },
+    {
+      "slug": "contests-390x844",
+      "route": "/contests",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Kỳ thi — A2OJ",
+        "url": "http://localhost:3000/contests",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1332,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-ledger ds-ledger-contests",
+            "right": 956,
+            "label": "CÁC KỲ THI NỘI BỘ A2OJ THEO THỜI GIAN BẮT ĐẦU STT KỲ THI TRẠNG THÁI BÀI ĐĂNG KÝ "
+          },
+          {
+            "tag": "caption",
+            "cls": "ds-ledger-caption",
+            "right": 956,
+            "label": "CÁC KỲ THI NỘI BỘ A2OJ THEO THỜI GIAN BẮT ĐẦU"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 956,
+            "label": "STT KỲ THI TRẠNG THÁI BÀI ĐĂNG KÝ THỜI GIAN CHI TIẾT"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 956,
+            "label": "STT KỲ THI TRẠNG THÁI BÀI ĐĂNG KÝ THỜI GIAN CHI TIẾT"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 639,
+            "label": "TRẠNG THÁI"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 678,
+            "label": "BÀI"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 744,
+            "label": "ĐĂNG KÝ"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 883,
+            "label": "THỜI GIAN"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 956,
+            "label": "CHI TIẾT"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 956,
+            "label": "01 Luyện tập tuần 1 ICPC @gv Contest nội bộ khối 10 chuyên Tin. 90 phút, 2 bài. "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 956,
+            "label": "01 Luyện tập tuần 1 ICPC @gv Contest nội bộ khối 10 chuyên Tin. 90 phút, 2 bài. "
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 639,
+            "label": "ĐÃ KẾT THÚC ĐÃ KẾT THÚC 00:00:00"
+          },
+          {
+            "tag": "div",
+            "cls": "ds-status-cell",
+            "right": 630,
+            "label": "ĐÃ KẾT THÚC ĐÃ KẾT THÚC 00:00:00"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-stamp",
+            "right": 496,
+            "label": "ĐÃ KẾT THÚC"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 414,
+            "label": "svg"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Kỳ thi"
+          },
+          {
+            "level": "H2",
+            "text": "Luyện tập tuần 1"
+          },
+          {
+            "level": "H2",
+            "text": "Danh sách kỳ thi"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 46,
+          "incomplete": 1,
+          "passes": 43,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/round2-slice/contests-390x844.png"
+    }
+  ]
+}

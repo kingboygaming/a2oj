@@ -156,8 +156,8 @@ export function RoadmapStageForm({
       <label className="block text-sm font-medium">Tài liệu tham khảo (mỗi dòng: Tên | URL)
         <textarea name="resources" rows={4} defaultValue={stage?.resources.map((item) => `${item.label} | ${item.href}`).join("\n")} placeholder="VNOI Wiki | https://wiki.vnoi.info/" className="mt-1 w-full rounded-md border border-[var(--line)] bg-transparent px-3 py-2 font-mono text-sm" />
       </label>
-      {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
-      <button disabled={pending} className="rounded-md bg-[var(--teal)] px-4 py-2 font-medium text-white disabled:opacity-60">
+      {error && <p role="alert" className="text-sm text-[var(--ds-danger)]">{error}</p>}
+      <button disabled={pending} className="ds-btn ds-btn-primary">
         {pending ? "Đang lưu..." : "Lưu chặng học"}
       </button>
     </form>

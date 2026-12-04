@@ -10,15 +10,15 @@ export function SubmissionScopeToggle({
   return (
     <nav
       aria-label="Phạm vi bài nộp"
-      className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--paper)] p-1"
+      className="inline-flex gap-1 rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-1"
     >
       <Link
         href="/status"
         aria-current={mine ? undefined : "page"}
-        className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+        className={`inline-flex min-h-11 items-center justify-center rounded-[var(--ds-radius-sm)] px-3 py-1.5 text-sm transition-colors ${
           mine
-            ? "text-[var(--muted)] hover:bg-white"
-            : "bg-[var(--surface-strong)] font-medium text-[var(--cream)]"
+            ? "text-[var(--ds-muted)] hover:bg-[var(--ds-surface-hover)] hover:text-[var(--ds-text)]"
+            : "bg-[var(--ds-surface-hover)] font-semibold text-[var(--ds-text-strong)]"
         }`}
       >
         Toàn hệ thống
@@ -26,10 +26,10 @@ export function SubmissionScopeToggle({
       <Link
         href={loggedIn ? "/status?myself=1" : "/login"}
         aria-current={mine ? "page" : undefined}
-        className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+        className={`inline-flex min-h-11 items-center justify-center rounded-[var(--ds-radius-sm)] px-3 py-1.5 text-sm transition-colors ${
           mine
-            ? "bg-[var(--surface-strong)] font-medium text-[var(--cream)]"
-            : "text-[var(--muted)] hover:bg-white"
+            ? "bg-[var(--ds-surface-hover)] font-semibold text-[var(--ds-text-strong)]"
+            : "text-[var(--ds-muted)] hover:bg-[var(--ds-surface-hover)] hover:text-[var(--ds-text)]"
         }`}
       >
         Bài nộp của tôi

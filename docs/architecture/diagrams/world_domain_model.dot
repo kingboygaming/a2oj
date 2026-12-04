@@ -1,0 +1,55 @@
+digraph WorldDomainModel {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=10];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8];
+
+  note [shape=note, fillcolor="#ffffff", label="Subset of prisma/schema.prisma (53 models). Only world-centric models shown. All nodes IMPLEMENTED."];
+
+  User [fillcolor="#bbf7d0", label="User\nid, a2Coins, sessionVersion"];
+  WorldBase [fillcolor="#bbf7d0", label="WorldBase\nuserId unique, castleLevel, wallLevel\nactiveResearchKey/Level/completesAt\nmarchActive, version"];
+  WorldBuilding [fillcolor="#bbf7d0", label="WorldBuilding\nbaseId, plotIndex, buildingType\nunique(baseId,plotIndex)"];
+  WorldResearch [fillcolor="#bbf7d0", label="WorldResearch\nunique(baseId,researchKey)\ncompleted level"];
+  WorldBuildingReward [fillcolor="#bbf7d0", label="WorldBuildingReward\nunique(buildingId,level)\nexactly-once ledger"];
+  WorldExploration [fillcolor="#bbf7d0", label="WorldExploration\nunique(baseId,regionX,regionZ)\nFog of War"];
+  WorldScoutMission [fillcolor="#bbf7d0", label="WorldScoutMission\nstatus, completesAt, rewards"];
+  WorldMarch [fillcolor="#bbf7d0", label="WorldMarch\nevent march, status, arrivesAt"];
+  WorldMapMarch [fillcolor="#bbf7d0", label="WorldMapMarch\nuserId, targetId, status"];
+  WorldItemStack [fillcolor="#bbf7d0", label="WorldItemStack\nunique(userId,itemKey)"];
+  WorldResourceNode [fillcolor="#bbf7d0", label="WorldResourceNode\nownerUserId, remaining, version"];
+  WorldRogueCamp [fillcolor="#bbf7d0", label="WorldRogueCamp\ntier, availableAt, version"];
+  WorldBaseAttack [fillcolor="#bbf7d0", label="WorldBaseAttack\nattackerUserId, defenderUserId\nstatus, arrivesAt"];
+  WorldBaseOccupation [fillcolor="#bbf7d0", label="WorldBaseOccupation\nattackId unique, controllerUserId"];
+  WorldEvent [fillcolor="#bbf7d0", label="WorldEvent\nstatus, bossHp, startsAt/endsAt"];
+  WorldEventParticipation [fillcolor="#bbf7d0", label="WorldEventParticipation\nunique(eventId,userId)"];
+  WorldJob [fillcolor="#bbf7d0", label="WorldJob\nuniqueKey, status, lockedAt"];
+  WorldAlliance [fillcolor="#bbf7d0", label="WorldAlliance\ntag unique, memberCount"];
+  WorldAllianceMember [fillcolor="#bbf7d0", label="WorldAllianceMember\nuserId unique"];
+  WorldTerritory [fillcolor="#bbf7d0", label="WorldTerritory\ncontrollerAllianceId"];
+  WorldRedeemCode [fillcolor="#bbf7d0", label="WorldRedeemCode\ncodeHash unique, usedCount"];
+  WorldRedeemRedemption [fillcolor="#bbf7d0", label="WorldRedeemRedemption\nunique(codeId,userId,sequence)"];
+  WorldAdminAuditLog [fillcolor="#bbf7d0", label="WorldAdminAuditLog\nadminUserId, action"];
+  PointTransaction [fillcolor="#bbf7d0", label="PointTransaction\ncurrency A2_COIN"];
+
+  User -> WorldBase [label="1-1 onDelete Cascade"];
+  WorldBase -> WorldBuilding [label="1-n"];
+  WorldBase -> WorldResearch [label="1-n"];
+  WorldBase -> WorldBuildingReward [label="1-n"];
+  WorldBase -> WorldExploration [label="1-n"];
+  WorldBase -> WorldScoutMission [label="1-n"];
+  WorldBase -> WorldMarch [label="1-n via userId"];
+  User -> WorldItemStack [label="1-n"];
+  User -> WorldMapMarch [label="1-n"];
+  User -> WorldResourceNode [label="ownerUserId"];
+  User -> WorldBaseAttack [label="attacker or defender"];
+  WorldBaseAttack -> WorldBaseOccupation [label="1-1 attackId"];
+  WorldEvent -> WorldEventParticipation [label="1-n"];
+  WorldEvent -> WorldJob [label="1-n"];
+  WorldEvent -> WorldMarch [label="1-n"];
+  WorldAlliance -> WorldAllianceMember [label="1-n"];
+  WorldAlliance -> WorldTerritory [label="controller"];
+  WorldRedeemCode -> WorldRedeemRedemption [label="1-n"];
+  User -> WorldRedeemRedemption [label="1-n"];
+  User -> WorldAdminAuditLog [label="1-n admin"];
+  User -> PointTransaction [label="1-n"];
+}

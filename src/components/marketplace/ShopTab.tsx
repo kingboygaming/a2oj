@@ -1,8 +1,55 @@
 "use client";
 
-import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
+import { Backpack, Box, Crown, Ticket, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/Button";
+
+type Pack = {
+  id: string;
+  tag: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  price: number;
+};
+
+const PACKS: Pack[] = [
+  {
+    id: "single_ticket",
+    tag: "Gói cơ bản",
+    icon: Ticket,
+    title: "1 vé quay Gacha",
+    description:
+      "Dùng để quay thẻ tại bất kỳ banner gacha đang hoạt động.",
+    price: 150,
+  },
+  {
+    id: "starter_bundle",
+    tag: "Gói ưu đãi",
+    icon: Backpack,
+    title: "Túi tân thủ · 10 vé",
+    description:
+      "Mười vé quay gacha, tặng kèm một thẻ hiếm (Rare) ngẫu nhiên vào kho.",
+    price: 1200,
+  },
+  {
+    id: "booster_box",
+    tag: "Gói master",
+    icon: Box,
+    title: "Hộp thẻ master",
+    description:
+      "Ba mươi vé quay, kèm chắc chắn một thẻ sử thi (Epic) cho sàn đấu bài.",
+    price: 3200,
+  },
+  {
+    id: "exclusive_legendary",
+    tag: "Độc quyền",
+    icon: Crown,
+    title: "Rương huyền thoại",
+    description:
+      "Chắc chắn nhận một thẻ huyền thoại (Legendary) với chỉ số cực mạnh.",
+    price: 6000,
+  },
+];
 
 export function ShopTab({
   onPurchase,
@@ -10,125 +57,55 @@ export function ShopTab({
   onPurchase: (packId: string) => void;
 }) {
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5">
-        <h2 className="text-lg font-bold text-amber-500 flex items-center gap-2">
-          <span>🎁</span> Cửa Hàng Gacha Shop &amp; Thẻ Bài Độc Quyền
-        </h2>
-        <p className="mt-1 text-xs text-[var(--muted)]">
-          Thanh toán tiện lợi bằng <strong>A2 Coin</strong>. Giải bài tập hoặc đổi điểm chuyên cần để nhận thêm coin!
-        </p>
+    <section className="ds-index-section" aria-labelledby="shop-heading">
+      <div className="ds-section-head">
+        <div>
+          <p className="ds-eyebrow">Quầy hàng</p>
+          <h2 id="shop-heading">Gói Gacha &amp; thẻ độc quyền</h2>
+        </div>
+        <span className="ds-section-index">Thanh toán bằng A2 Coin</span>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Pack 1 */}
-        <Card variant="glass" className="flex flex-col justify-between p-5 group hover:border-sky-500/40">
-          <div>
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-sky-500/15 text-3xl mb-4 group-hover:scale-110 transition-transform">
-              🎫
-            </div>
-            <Badge variant="info" size="sm" className="mb-2">Gói Cơ Bản</Badge>
-            <h3 className="font-bold text-base text-[var(--navy)]">1 Vé Quay Gacha</h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              Dùng để quay thẻ tại bất kỳ banner gacha đang hoạt động.
-            </p>
-          </div>
-          <div className="mt-6 border-t border-[var(--line)]/50 pt-4">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-[var(--muted)]">Giá bán</span>
-              <span className="text-amber-500 font-bold text-base">150 A2C</span>
-            </div>
-            <Button
-              variant="primary"
-              className="w-full text-xs font-bold"
-              onClick={() => onPurchase("single_ticket")}
-            >
-              Mua với 150 A2C
-            </Button>
-          </div>
-        </Card>
+      <div className="ds-market-packs">
+        {PACKS.map((pack) => {
+          const Icon = pack.icon;
+          return (
+            <article key={pack.id} className="ds-market-pack">
+              <div className="ds-market-pack-head">
+                <span className="ds-market-pack-icon" aria-hidden="true">
+                  <Icon />
+                </span>
+                <span className="ds-stamp ds-stamp-accent">{pack.tag}</span>
+              </div>
 
-        {/* Pack 2 */}
-        <Card variant="glass" className="flex flex-col justify-between p-5 group hover:border-emerald-500/40">
-          <div>
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-3xl mb-4 group-hover:scale-110 transition-transform">
-              🎒
-            </div>
-            <Badge variant="success" size="sm" className="mb-2">Gói Ưu Đãi</Badge>
-            <h3 className="font-bold text-base text-[var(--navy)]">Túi Tân Thủ (10 Vé)</h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              Bao gồm 10 vé quay gacha + Tặng kèm 1 thẻ hiếm (Rare) ngẫu nhiên vào kho.
-            </p>
-          </div>
-          <div className="mt-6 border-t border-[var(--line)]/50 pt-4">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-[var(--muted)]">Giá bán</span>
-              <span className="text-amber-500 font-bold text-base">1.200 A2C</span>
-            </div>
-            <Button
-              variant="primary"
-              className="w-full text-xs font-bold"
-              onClick={() => onPurchase("starter_bundle")}
-            >
-              Mua với 1.200 A2C
-            </Button>
-          </div>
-        </Card>
+              <h3 className="ds-market-pack-title">{pack.title}</h3>
+              <p className="ds-market-pack-desc">{pack.description}</p>
 
-        {/* Pack 3 */}
-        <Card variant="glass" className="flex flex-col justify-between p-5 group hover:border-purple-500/40">
-          <div>
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-purple-500/15 text-3xl mb-4 group-hover:scale-110 transition-transform">
-              📦
-            </div>
-            <Badge variant="purple" size="sm" className="mb-2">Gói Master</Badge>
-            <h3 className="font-bold text-base text-[var(--navy)]">Hộp Thẻ Master</h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              Gồm 30 vé quay + chắc chắn nhận 1 Thẻ Sử Thi (Epic) mạnh mẽ cho sàn đấu bài.
-            </p>
-          </div>
-          <div className="mt-6 border-t border-[var(--line)]/50 pt-4">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-[var(--muted)]">Giá bán</span>
-              <span className="text-amber-500 font-bold text-base">3.200 A2C</span>
-            </div>
-            <Button
-              variant="primary"
-              className="w-full text-xs font-bold"
-              onClick={() => onPurchase("booster_box")}
-            >
-              Mua với 3.200 A2C
-            </Button>
-          </div>
-        </Card>
-
-        {/* Pack 4 */}
-        <Card variant="glass" className="flex flex-col justify-between p-5 group hover:border-amber-500/40">
-          <div>
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-amber-500/15 text-3xl mb-4 group-hover:scale-110 transition-transform">
-              👑
-            </div>
-            <Badge variant="warning" size="sm" className="mb-2">Độc Quyền</Badge>
-            <h3 className="font-bold text-base text-[var(--navy)]">Rương Huyền Thoại</h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              Chắc chắn nhận ngay 1 Thẻ Huyền Thoại (Legendary) với chỉ số cực khủng.
-            </p>
-          </div>
-          <div className="mt-6 border-t border-[var(--line)]/50 pt-4">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-[var(--muted)]">Giá bán</span>
-              <span className="text-amber-500 font-bold text-base">6.000 A2C</span>
-            </div>
-            <Button
-              variant="primary"
-              className="w-full text-xs font-bold"
-              onClick={() => onPurchase("exclusive_legendary")}
-            >
-              Mua với 6.000 A2C
-            </Button>
-          </div>
-        </Card>
+              <div className="ds-market-pack-foot">
+                <div className="ds-market-price">
+                  <span className="ds-market-price-label">Giá bán</span>
+                  <span className="ds-market-price-value">
+                    {pack.price.toLocaleString("vi-VN")}
+                    <small>A2C</small>
+                  </span>
+                </div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => onPurchase(pack.id)}
+                >
+                  Mua gói
+                </Button>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </div>
+
+      <p className="ds-ledger-note">
+        Giải bài tập hoặc đổi điểm chuyên cần để có thêm A2 Coin. Gói đã mua được mở
+        ngay trong hộp quà, vật phẩm chuyển thẳng vào kho thẻ.
+      </p>
+    </section>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
-import { Button } from "@/components/Button";
+import { RefreshCw } from "lucide-react";
+
+type MarketTabId = "market" | "inventory" | "shop" | "convert" | "history";
 
 export function MarketplaceHeader({
   coins,
@@ -15,133 +17,86 @@ export function MarketplaceHeader({
   points: number;
   listingsCount: number;
   inventoryCount: number;
-  activeTab: "market" | "inventory" | "shop" | "convert" | "history";
-  onTabChange: (tab: "market" | "inventory" | "shop" | "convert" | "history") => void;
+  activeTab: MarketTabId;
+  onTabChange: (tab: MarketTabId) => void;
   onOpenConvert: () => void;
 }) {
+  const tabs = [
+    { id: "market", label: "Chợ thẻ", count: listingsCount },
+    { id: "inventory", label: "Kho thẻ", count: inventoryCount },
+    { id: "shop", label: "Gacha Shop", count: null },
+    { id: "convert", label: "Đổi điểm", count: null },
+    { id: "history", label: "Lịch sử", count: null },
+  ] as const;
+
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-[var(--paper)] via-[var(--background)] to-[var(--paper)] p-6 sm:p-8">
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-amber-500/10 pointer-events-none" />
-      <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl" aria-hidden="true">🏛️</span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
-              Sàn giao dịch thẻ &amp; Tiền tệ A2 Coin
-            </span>
-          </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--navy)]">
-            Chợ Thẻ Bài &amp; Tiền Tệ A2OJ
-          </h1>
-          <p className="mt-1 text-sm text-[var(--muted)] max-w-xl">
-            Quy đổi Điểm chuyên cần (giải bài AC) sang <strong>A2 Coin</strong> để mua bán thẻ hiếm trên chợ, sắm gói gacha hoặc tách thẻ trùng lấy thêm coin.
+    <>
+      <header className="ds-chapter ds-market-head">
+        <div className="min-w-0">
+          <p className="ds-chapter-mark">
+            <strong>Chương 07</strong>
+            <span aria-hidden="true">/</span>
+            <span>Sổ mậu dịch</span>
+          </p>
+          <h1>Chợ thẻ &amp; tiền tệ</h1>
+          <p className="ds-chapter-sub">
+            Nơi điểm chuyên cần thành A2 Coin, thẻ trùng thành niêm yết và mỗi giao
+            dịch được ghi lại như một dòng trong sổ.
           </p>
         </div>
 
-        {/* Wallets */}
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 shadow-lg shadow-amber-500/10">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-amber-500 text-white font-black text-sm shadow-md">
-              A2
-            </span>
-            <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-500">
-                Ví A2 Coin
-              </span>
-              <strong className="text-xl sm:text-2xl font-black text-amber-500 tabular-nums">
+        <div className="ds-chapter-aside ds-market-aside">
+          <div className="ds-market-wallet">
+            <div data-kind="coin">
+              <span className="ds-market-wallet-label">Ví A2 Coin</span>
+              <span className="ds-market-wallet-value">
                 {coins.toLocaleString("vi-VN")}
-              </strong>
-              <span className="ml-1 text-xs text-amber-500/70 font-bold">A2C</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-sky-500/30 bg-sky-500/10 px-4 py-3">
-            <span className="text-2xl">🪙</span>
-            <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-sky-400">
-                Điểm chuyên cần
               </span>
-              <strong className="text-lg sm:text-xl font-bold text-sky-400 tabular-nums">
+            </div>
+            <div data-kind="point">
+              <span className="ds-market-wallet-label">Điểm chuyên cần</span>
+              <span className="ds-market-wallet-value">
                 {points.toLocaleString("vi-VN")}
-              </strong>
-              <span className="ml-1 text-xs text-sky-400/70">pts</span>
+              </span>
             </div>
           </div>
 
-          <Button
-            variant="primary"
-            size="sm"
+          <button
+            type="button"
             onClick={onOpenConvert}
-            className="font-bold text-xs shadow-md"
+            className="ds-btn ds-btn-primary ds-btn-sm"
           >
-            🔄 Đổi sang A2C
-          </Button>
+            <RefreshCw aria-hidden="true" />
+            Đổi sang A2C
+          </button>
         </div>
-      </div>
+      </header>
 
-      {/* Tab Controls */}
-      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--line)]/50 pt-5">
-        <button
-          type="button"
-          onClick={() => onTabChange("market")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-            activeTab === "market"
-              ? "bg-[var(--teal)] text-white shadow-md shadow-[var(--teal)]/25"
-              : "text-[var(--navy)] hover:bg-[var(--background)]"
-          }`}
-        >
-          <span>🏪</span>
-          <span>Chợ Thẻ Rao Bán ({listingsCount})</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onTabChange("inventory")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-            activeTab === "inventory"
-              ? "bg-[var(--teal)] text-white shadow-md shadow-[var(--teal)]/25"
-              : "text-[var(--navy)] hover:bg-[var(--background)]"
-          }`}
-        >
-          <span>🎴</span>
-          <span>Kho Thẻ Của Bạn ({inventoryCount})</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onTabChange("shop")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-            activeTab === "shop"
-              ? "bg-[var(--teal)] text-white shadow-md shadow-[var(--teal)]/25"
-              : "text-[var(--navy)] hover:bg-[var(--background)]"
-          }`}
-        >
-          <span>🎁</span>
-          <span>Gacha Shop</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onTabChange("convert")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-            activeTab === "convert"
-              ? "bg-[var(--teal)] text-white shadow-md shadow-[var(--teal)]/25"
-              : "text-[var(--navy)] hover:bg-[var(--background)]"
-          }`}
-        >
-          <span>🪙</span>
-          <span>Đổi Điểm ➔ A2 Coin</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onTabChange("history")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-            activeTab === "history"
-              ? "bg-[var(--teal)] text-white shadow-md shadow-[var(--teal)]/25"
-              : "text-[var(--navy)] hover:bg-[var(--background)]"
-          }`}
-        >
-          <span>📜</span>
-          <span>Lịch Sử Giao Dịch</span>
-        </button>
-      </div>
-    </div>
+      <nav className="ds-market-tabs" aria-label="Khu vực chợ thẻ">
+        {tabs.map((tab, index) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onTabChange(tab.id)}
+              aria-pressed={isActive}
+              data-active={isActive}
+              className="ds-market-tab"
+            >
+              <span className="ds-market-tab-ord" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{tab.label}</span>
+              {tab.count !== null && (
+                <span className="ds-market-tab-count">
+                  {tab.count.toLocaleString("vi-VN")}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+    </>
   );
 }

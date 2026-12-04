@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
+import { Hammer, Store } from "lucide-react";
 import { Button } from "@/components/Button";
-import { OwnedCardView, RARITY_BADGES } from "./types";
+import { OwnedCardView } from "./types";
+
+const RARITY_FILTERS = ["ALL", "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"] as const;
 
 export function InventoryTab({
   myCards,
@@ -24,114 +25,139 @@ export function InventoryTab({
   const filteredInventory = myCards.filter((item) => {
     return inventoryRarity === "ALL" || item.card.rarity === inventoryRarity;
   });
+  const totalCards = myCards.reduce((acc, item) => acc + item.count, 0);
 
   return (
-    <div className="space-y-5">
-      <Card variant="glass" className="p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-bold text-base text-[var(--navy)]">Kho Thẻ Của Bạn</h2>
-            <p className="text-xs text-[var(--muted)]">
-              Quản lý thẻ bài sở hữu. Có thể niêm yết thẻ lên Market lấy A2 Coin hoặc tách thẻ trùng để nhận A2 Coin ngay lập tức!
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5 text-xs">
-            {["ALL", "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"].map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => onRarityChange(r)}
-                className={`rounded-lg px-2.5 py-1.5 font-semibold transition-colors ${
-                  inventoryRarity === r
-                    ? "bg-[var(--teal)] text-white"
-                    : "border border-[var(--line)] text-[var(--muted)] hover:bg-[var(--paper)]"
-                }`}
-              >
-                {r}
-              </button>
-            ))}
-          </div>
+    <section className="ds-index-section" aria-labelledby="inventory-heading">
+      <div className="ds-section-head">
+        <div>
+          <p className="ds-eyebrow">Sổ sở hữu</p>
+          <h2 id="inventory-heading">Kho thẻ của bạn</h2>
         </div>
-      </Card>
+        <span className="ds-section-index">
+          {totalCards.toLocaleString("vi-VN")} thẻ ·{" "}
+          {myCards.length.toLocaleString("vi-VN")} loại
+        </span>
+      </div>
+
+      <div className="ds-market-toolbar ds-market-toolbar-filters">
+        <p className="ds-market-toolbar-note">
+          Niêm yết thẻ lên chợ để lấy A2 Coin, hoặc tách thẻ trùng thành coin ngay.
+        </p>
+        <div className="ds-market-filters" role="group" aria-label="Lọc kho thẻ theo độ hiếm">
+          {RARITY_FILTERS.map((rarity) => (
+            <button
+              key={rarity}
+              type="button"
+              onClick={() => onRarityChange(rarity)}
+              aria-pressed={inventoryRarity === rarity}
+              data-active={inventoryRarity === rarity}
+              className="ds-market-filter"
+            >
+              {rarity === "ALL" ? "Tất cả" : rarity}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {filteredInventory.length === 0 ? (
-        <Card variant="glass" className="p-12 text-center">
-          <span className="text-4xl opacity-30">🎴</span>
-          <p className="mt-3 text-base font-semibold text-[var(--navy)]">Chưa có thẻ bài trong kho</p>
-          <p className="mt-1 text-xs text-[var(--muted)]">
-            Hãy ghé thăm Gacha để thử vận may hoặc mua gói từ Cửa Hàng!
+        <div className="ds-empty">
+          <div className="ds-empty-mark" aria-hidden="true">
+            <Store />
+          </div>
+          <h3>Chưa có thẻ bài trong kho</h3>
+          <p>
+            Ghé Gacha để thử vận may, mua gói từ Gacha Shop, hoặc nhận thẻ từ một
+            giao dịch trên chợ.
           </p>
-        </Card>
+        </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="ds-market-catalogue">
           {filteredInventory.map(({ card, count }) => (
-            <Card
-              key={card.id}
-              hover
-              variant="glass"
-              className="flex flex-col justify-between overflow-hidden p-4 group"
-            >
-              <div>
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--background)] mb-3">
-                  {card.imageUrl ? (
-                    <Image
-                      src={card.imageUrl}
-                      alt={card.name}
-                      fill
-                      unoptimized
-                      className="object-cover transition-transform group-hover:scale-105 duration-300"
-                    />
-                  ) : (
-                    <div className="flex size-full flex-col items-center justify-center p-4 text-center">
-                      <span className="text-5xl">{card.icon}</span>
-                      <span className="mt-2 text-xs font-bold text-[var(--navy)]">{card.name}</span>
-                    </div>
-                  )}
-                  <div className="absolute top-2 left-2 flex gap-1">
-                    <Badge variant={RARITY_BADGES[card.rarity] || "default"} size="sm">
-                      {card.rarity}
-                    </Badge>
+            <article key={card.id} className="ds-market-card">
+              <div className="ds-market-plate">
+                {card.imageUrl ? (
+                  <Image
+                    src={card.imageUrl}
+                    alt={card.name}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                    className="ds-market-art"
+                  />
+                ) : (
+                  <div className="ds-market-fallback">
+                    <span aria-hidden="true">{card.icon}</span>
+                    <span>{card.name}</span>
                   </div>
-                  <div className="absolute top-2 right-2 rounded-full bg-slate-900/85 px-2 py-0.5 text-xs font-bold text-amber-400 backdrop-blur-sm border border-amber-500/30">
-                    x{count}
-                  </div>
+                )}
+
+                <span className={`ds-stamp ds-market-rarity ${rarityTone(card.rarity)}`}>
+                  {card.rarity}
+                </span>
+                <span className="ds-market-count" aria-label={`Số lượng ${count}`}>
+                  ×{count}
+                </span>
+              </div>
+
+              <div className="ds-market-card-body">
+                <div className="ds-market-card-head">
+                  <h3 className="ds-market-card-title">{card.name}</h3>
+                  <span className="ds-market-element">{card.element}</span>
                 </div>
 
-                <div className="flex items-center justify-between gap-1 mb-1">
-                  <h3 className="font-bold text-sm text-[var(--navy)] truncate">{card.name}</h3>
-                  <span className="text-[11px] font-mono text-[var(--teal)] shrink-0">
-                    ATK {card.attack}
-                  </span>
-                </div>
+                <p className="ds-market-stats">
+                  <span>ATK <strong>{card.attack}</strong></span>
+                  <span>DEF <strong>{card.defense}</strong></span>
+                </p>
 
-                <p className="text-xs text-[var(--muted)] line-clamp-2 mb-3">
+                <p className="ds-market-desc">
                   {card.description || "Thẻ bài chiến thuật A2OJ."}
                 </p>
               </div>
 
-              <div className="border-t border-[var(--line)]/50 pt-3 space-y-2">
+              <div className="ds-market-card-foot ds-market-card-foot-stack">
                 <Button
                   variant="primary"
                   size="sm"
-                  className="w-full text-xs font-bold"
                   onClick={() => onSelectListCard({ card, count })}
                 >
-                  🏪 Đăng Bán Lên Chợ
+                  <Store aria-hidden="true" />
+                  Đăng bán lên chợ
                 </Button>
                 <Button
                   variant="ghost"
                   size="sm"
                   disabled={dismantlingCardId === card.id}
-                  className="w-full text-xs text-amber-500/80 hover:text-amber-400 hover:bg-amber-500/10"
+                  className="ds-market-dismantle"
                   onClick={() => onDismantleCard(card.id)}
                 >
-                  {dismantlingCardId === card.id ? "Đang tách..." : "🔨 Tách lấy A2 Coin"}
+                  <Hammer aria-hidden="true" />
+                  {dismantlingCardId === card.id
+                    ? "Đang tách…"
+                    : "Tách lấy A2 Coin"}
                 </Button>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
+}
+
+function rarityTone(rarity: string) {
+  switch (rarity) {
+    case "UNCOMMON":
+      return "ds-stamp-success";
+    case "RARE":
+      return "ds-stamp-accent";
+    case "EPIC":
+    case "LEGENDARY":
+      return "ds-stamp-warning";
+    case "SPECIAL":
+      return "ds-stamp-danger";
+    default:
+      return "";
+  }
 }

@@ -1,0 +1,4904 @@
+{
+  "cycle": 1,
+  "mode": "core",
+  "routeCount": 9,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-03T04:41:18.473Z",
+  "results": [
+    {
+      "slug": "standings-1920x1080",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-1920x1080.png"
+    },
+    {
+      "slug": "users-1920x1080",
+      "route": "/users",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-1920x1080.png"
+    },
+    {
+      "slug": "login-1920x1080",
+      "route": "/login",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1129,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-1920x1080.png"
+    },
+    {
+      "slug": "register-1920x1080",
+      "route": "/register",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1129,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-1920x1080.png"
+    },
+    {
+      "slug": "profile-1920x1080",
+      "route": "/profile",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1129,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-1920x1080.png"
+    },
+    {
+      "slug": "settings-1920x1080",
+      "route": "/settings",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1129,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-1920x1080.png"
+    },
+    {
+      "slug": "settings-graphics-1920x1080",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1129,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-1920x1080.png"
+    },
+    {
+      "slug": "user-profile-1920x1080",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1967,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-1920x1080.png"
+    },
+    {
+      "slug": "submissions-page-1920x1080",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-1920x1080.png"
+    },
+    {
+      "slug": "standings-1440x900",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/standings-1440x900.png"
+    },
+    {
+      "slug": "users-1440x900",
+      "route": "/users",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/users-1440x900.png"
+    },
+    {
+      "slug": "login-1440x900",
+      "route": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/login-1440x900.png"
+    },
+    {
+      "slug": "register-1440x900",
+      "route": "/register",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 47,
+          "incomplete": 1,
+          "passes": 42,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/register-1440x900.png"
+    },
+    {
+      "slug": "profile-1440x900",
+      "route": "/profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/profile-1440x900.png"
+    },
+    {
+      "slug": "settings-1440x900",
+      "route": "/settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/settings-1440x900.png"
+    },
+    {
+      "slug": "settings-graphics-1440x900",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 949,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-1440x900.png"
+    },
+    {
+      "slug": "user-profile-1440x900",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1967,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 51,
+          "incomplete": 1,
+          "passes": 38,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-1440x900.png"
+    },
+    {
+      "slug": "submissions-page-1440x900",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-1440x900.png"
+    },
+    {
+      "slug": "standings-1366x768",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 784,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-1366x768.png"
+    },
+    {
+      "slug": "users-1366x768",
+      "route": "/users",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-1366x768.png"
+    },
+    {
+      "slug": "login-1366x768",
+      "route": "/login",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-1366x768.png"
+    },
+    {
+      "slug": "register-1366x768",
+      "route": "/register",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 851,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-1366x768.png"
+    },
+    {
+      "slug": "profile-1366x768",
+      "route": "/profile",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-1366x768.png"
+    },
+    {
+      "slug": "settings-1366x768",
+      "route": "/settings",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-1366x768.png"
+    },
+    {
+      "slug": "settings-graphics-1366x768",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-1366x768.png"
+    },
+    {
+      "slug": "user-profile-1366x768",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 1967,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-1366x768.png"
+    },
+    {
+      "slug": "submissions-page-1366x768",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-1366x768.png"
+    },
+    {
+      "slug": "standings-1024x768",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 784,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-1024x768.png"
+    },
+    {
+      "slug": "users-1024x768",
+      "route": "/users",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-1024x768.png"
+    },
+    {
+      "slug": "login-1024x768",
+      "route": "/login",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-1024x768.png"
+    },
+    {
+      "slug": "register-1024x768",
+      "route": "/register",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 851,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-1024x768.png"
+    },
+    {
+      "slug": "profile-1024x768",
+      "route": "/profile",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-1024x768.png"
+    },
+    {
+      "slug": "settings-1024x768",
+      "route": "/settings",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-1024x768.png"
+    },
+    {
+      "slug": "settings-graphics-1024x768",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 817,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-1024x768.png"
+    },
+    {
+      "slug": "user-profile-1024x768",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 1984,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[1000px] select-none",
+            "right": 1114,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]",
+            "right": 1114,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 1035,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 1114,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 1114,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 1034,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-01: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-02: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-03: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-04: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-05: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-06: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1034,
+            "label": "2026-11-07: 0 bài"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 1054,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 1054,
+            "label": "2026-11-08: 0 bài"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-1024x768.png"
+    },
+    {
+      "slug": "submissions-page-1024x768",
+      "route": "/submissions",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-1024x768.png"
+    },
+    {
+      "slug": "standings-768x1024",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-768x1024.png"
+    },
+    {
+      "slug": "users-768x1024",
+      "route": "/users",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-768x1024.png"
+    },
+    {
+      "slug": "login-768x1024",
+      "route": "/login",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1073,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-768x1024.png"
+    },
+    {
+      "slug": "register-768x1024",
+      "route": "/register",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1073,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-768x1024.png"
+    },
+    {
+      "slug": "profile-768x1024",
+      "route": "/profile",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1073,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-768x1024.png"
+    },
+    {
+      "slug": "settings-768x1024",
+      "route": "/settings",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1073,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-768x1024.png"
+    },
+    {
+      "slug": "settings-graphics-768x1024",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1073,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-768x1024.png"
+    },
+    {
+      "slug": "user-profile-768x1024",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 2164,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[1000px] select-none",
+            "right": 1114,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]",
+            "right": 1114,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 774,
+            "label": "Th8"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 874,
+            "label": "Th9"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 958,
+            "label": "Th10"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 1035,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 1114,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 1114,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 774,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-02: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-03: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-04: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-05: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-06: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 774,
+            "label": "2026-08-07: 0 bài"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-768x1024.png"
+    },
+    {
+      "slug": "submissions-page-768x1024",
+      "route": "/submissions",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-768x1024.png"
+    },
+    {
+      "slug": "standings-430x932",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1211,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-430x932.png"
+    },
+    {
+      "slug": "users-430x932",
+      "route": "/users",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 932,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-430x932.png"
+    },
+    {
+      "slug": "login-430x932",
+      "route": "/login",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1055,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-430x932.png"
+    },
+    {
+      "slug": "register-430x932",
+      "route": "/register",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1055,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-430x932.png"
+    },
+    {
+      "slug": "profile-430x932",
+      "route": "/profile",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1055,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-430x932.png"
+    },
+    {
+      "slug": "settings-430x932",
+      "route": "/settings",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1055,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-430x932.png"
+    },
+    {
+      "slug": "settings-graphics-430x932",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1055,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-430x932.png"
+    },
+    {
+      "slug": "user-profile-430x932",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 2828,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[1000px] select-none",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 498,
+            "label": "Th5"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 578,
+            "label": "Th6"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 677,
+            "label": "Th7"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 758,
+            "label": "Th8"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 858,
+            "label": "Th9"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 942,
+            "label": "Th10"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 1019,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 1098,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 1098,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 438,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 438,
+            "label": "2026-04-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 438,
+            "label": "2026-04-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 438,
+            "label": "2026-04-14: 0 bài"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-430x932.png"
+    },
+    {
+      "slug": "submissions-page-430x932",
+      "route": "/submissions",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 932,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-430x932.png"
+    },
+    {
+      "slug": "standings-390x844",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1269,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/standings-390x844.png"
+    },
+    {
+      "slug": "users-390x844",
+      "route": "/users",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 852,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/users-390x844.png"
+    },
+    {
+      "slug": "login-390x844",
+      "route": "/login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/login-390x844.png"
+    },
+    {
+      "slug": "register-390x844",
+      "route": "/register",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 47,
+          "incomplete": 0,
+          "passes": 42,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/register-390x844.png"
+    },
+    {
+      "slug": "profile-390x844",
+      "route": "/profile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/profile-390x844.png"
+    },
+    {
+      "slug": "settings-390x844",
+      "route": "/settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/settings-390x844.png"
+    },
+    {
+      "slug": "settings-graphics-390x844",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 985,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 169,
+            "h": 16,
+            "label": "Đăng ký tài khoản học sinh"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 0,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-390x844.png"
+    },
+    {
+      "slug": "user-profile-390x844",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 3004,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[1000px] select-none",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 418,
+            "label": "Th4"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 498,
+            "label": "Th5"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 578,
+            "label": "Th6"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 677,
+            "label": "Th7"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 758,
+            "label": "Th8"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 858,
+            "label": "Th9"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 942,
+            "label": "Th10"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 1019,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 1098,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 1098,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 398,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 398,
+            "label": "2026-03-29: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 398,
+            "label": "2026-03-30: 0 bài"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 50,
+          "incomplete": 0,
+          "passes": 39,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-390x844.png"
+    },
+    {
+      "slug": "submissions-page-390x844",
+      "route": "/submissions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-390x844.png"
+    },
+    {
+      "slug": "standings-360x800",
+      "route": "/leaderboard",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Bảng xếp hạng — A2OJ",
+        "url": "http://localhost:3000/leaderboard",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 1290,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [
+          {
+            "tag": "label",
+            "cls": "sr-only",
+            "scroll": 203,
+            "client": 1,
+            "label": "Tìm theo tên hoặc username"
+          }
+        ],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Bảng xếp hạng ACM"
+          },
+          {
+            "level": "H2",
+            "text": "Không tìm thấy thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/standings-360x800.png"
+    },
+    {
+      "slug": "users-360x800",
+      "route": "/users",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Danh sách thí sinh | A2OJ",
+        "url": "http://localhost:3000/users",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 852,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách thí sinh"
+          },
+          {
+            "level": "H2",
+            "text": "Bảng xếp hạng"
+          },
+          {
+            "level": "H2",
+            "text": "Chưa có thí sinh nào"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/users-360x800.png"
+    },
+    {
+      "slug": "login-360x800",
+      "route": "/login",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/login-360x800.png"
+    },
+    {
+      "slug": "register-360x800",
+      "route": "/register",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng ký tài khoản | A2OJ",
+        "url": "http://localhost:3000/register",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 943,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-accent)] hover:underline",
+            "w": 102,
+            "h": 16,
+            "label": "Đăng nhập ngay"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng ký tài khoản"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/register-360x800.png"
+    },
+    {
+      "slug": "profile-360x800",
+      "route": "/profile",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/profile-360x800.png"
+    },
+    {
+      "slug": "settings-360x800",
+      "route": "/settings",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-360x800.png"
+    },
+    {
+      "slug": "settings-graphics-360x800",
+      "route": "/settings/graphics",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Đăng nhập | A2OJ",
+        "url": "http://localhost:3000/login",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Đăng nhập A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/settings-graphics-360x800.png"
+    },
+    {
+      "slug": "user-profile-360x800",
+      "route": "/users/gv",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Hồ sơ thành viên | A2OJ",
+        "url": "http://localhost:3000/users/gv",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 3148,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "div",
+            "cls": "inline-block min-w-[1000px] select-none",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "relative mb-2 h-4 text-[10px] font-medium text-[var(--ds-muted)]",
+            "right": 1098,
+            "label": "Th12 Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 418,
+            "label": "Th4"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 498,
+            "label": "Th5"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 578,
+            "label": "Th6"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 677,
+            "label": "Th7"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 758,
+            "label": "Th8"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 858,
+            "label": "Th9"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 942,
+            "label": "Th10"
+          },
+          {
+            "tag": "span",
+            "cls": "absolute",
+            "right": 1019,
+            "label": "Th11"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1.5",
+            "right": 1098,
+            "label": "T2 T4 T6 CN"
+          },
+          {
+            "tag": "div",
+            "cls": "flex gap-1",
+            "right": 1098,
+            "label": "div"
+          },
+          {
+            "tag": "div",
+            "cls": "flex flex-col gap-1",
+            "right": 378,
+            "label": "div"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 378,
+            "label": "2026-03-22: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "right": 378,
+            "label": "2026-03-23: 0 bài"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-07: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-08: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-09: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-10: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-11: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-12: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-13: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-14: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-15: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-16: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-17: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-18: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-19: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-20: 0 bài"
+          },
+          {
+            "tag": "button",
+            "cls": "relative size-4 rounded-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focu",
+            "w": 16,
+            "h": 16,
+            "label": "2025-12-21: 0 bài"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Cô Minh"
+          },
+          {
+            "level": "H2",
+            "text": "Thông tin hồ sơ"
+          },
+          {
+            "level": "H2",
+            "text": "Biểu đồ đóng góp & nộp bài"
+          },
+          {
+            "level": "H2",
+            "text": "Phân bố kỹ năng thuật toán"
+          },
+          {
+            "level": "H2",
+            "text": "⚪ Newbie"
+          },
+          {
+            "level": "H3",
+            "text": "Huy hiệu (0/9)"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/user-profile-360x800.png"
+    },
+    {
+      "slug": "submissions-page-360x800",
+      "route": "/submissions",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Nhật ký chấm bài — A2OJ",
+        "url": "http://localhost:3000/status?myself=1",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 800,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Yêu cầu đăng nhập"
+          },
+          {
+            "level": "H2",
+            "text": "Đăng nhập để xem lịch sử bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/final-cycle1-b/submissions-page-360x800.png"
+    }
+  ]
+}

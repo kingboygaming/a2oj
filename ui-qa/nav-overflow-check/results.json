@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-12-03T04:33:37.981Z",
+  "results": [
+    {
+      "viewport": "1920x1080",
+      "navVisible": true,
+      "navClientWidth": 552,
+      "navScrollWidth": 552,
+      "navRight": 838,
+      "headerRight": 1320,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 287,
+          "right": 346,
+          "width": 60,
+          "textScroll": 46,
+          "textClient": 46
+        },
+        {
+          "label": "Bài nộp",
+          "left": 346,
+          "right": 410,
+          "width": 64,
+          "textScroll": 50,
+          "textClient": 50
+        },
+        {
+          "label": "Contest",
+          "left": 410,
+          "right": 477,
+          "width": 66,
+          "textScroll": 52,
+          "textClient": 52
+        },
+        {
+          "label": "Wiki",
+          "left": 477,
+          "right": 520,
+          "width": 43,
+          "textScroll": 29,
+          "textClient": 29
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 520,
+          "right": 598,
+          "width": 78,
+          "textScroll": 64,
+          "textClient": 64
+        },
+        {
+          "label": "Giải trí",
+          "left": 598,
+          "right": 675,
+          "width": 77,
+          "textScroll": 43,
+          "textClient": 43
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "1440x900",
+      "navVisible": true,
+      "navClientWidth": 552,
+      "navScrollWidth": 552,
+      "navRight": 838,
+      "headerRight": 1320,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 287,
+          "right": 346,
+          "width": 60,
+          "textScroll": 46,
+          "textClient": 46
+        },
+        {
+          "label": "Bài nộp",
+          "left": 346,
+          "right": 410,
+          "width": 64,
+          "textScroll": 50,
+          "textClient": 50
+        },
+        {
+          "label": "Contest",
+          "left": 410,
+          "right": 477,
+          "width": 66,
+          "textScroll": 52,
+          "textClient": 52
+        },
+        {
+          "label": "Wiki",
+          "left": 477,
+          "right": 520,
+          "width": 43,
+          "textScroll": 29,
+          "textClient": 29
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 520,
+          "right": 598,
+          "width": 78,
+          "textScroll": 64,
+          "textClient": 64
+        },
+        {
+          "label": "Giải trí",
+          "left": 598,
+          "right": 675,
+          "width": 77,
+          "textScroll": 43,
+          "textClient": 43
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "1280x800",
+      "navVisible": true,
+      "navClientWidth": 552,
+      "navScrollWidth": 552,
+      "navRight": 758,
+      "headerRight": 1240,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 207,
+          "right": 266,
+          "width": 60,
+          "textScroll": 46,
+          "textClient": 46
+        },
+        {
+          "label": "Bài nộp",
+          "left": 266,
+          "right": 330,
+          "width": 64,
+          "textScroll": 50,
+          "textClient": 50
+        },
+        {
+          "label": "Contest",
+          "left": 330,
+          "right": 397,
+          "width": 66,
+          "textScroll": 52,
+          "textClient": 52
+        },
+        {
+          "label": "Wiki",
+          "left": 397,
+          "right": 440,
+          "width": 43,
+          "textScroll": 29,
+          "textClient": 29
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 440,
+          "right": 518,
+          "width": 78,
+          "textScroll": 64,
+          "textClient": 64
+        },
+        {
+          "label": "Giải trí",
+          "left": 518,
+          "right": 595,
+          "width": 77,
+          "textScroll": 43,
+          "textClient": 43
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "1101x800",
+      "navVisible": true,
+      "navClientWidth": 453,
+      "navScrollWidth": 453,
+      "navRight": 619,
+      "headerRight": 1101,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 167,
+          "right": 226,
+          "width": 60,
+          "textScroll": 46,
+          "textClient": 46
+        },
+        {
+          "label": "Bài nộp",
+          "left": 226,
+          "right": 290,
+          "width": 64,
+          "textScroll": 50,
+          "textClient": 50
+        },
+        {
+          "label": "Contest",
+          "left": 290,
+          "right": 357,
+          "width": 66,
+          "textScroll": 52,
+          "textClient": 52
+        },
+        {
+          "label": "Wiki",
+          "left": 357,
+          "right": 400,
+          "width": 43,
+          "textScroll": 29,
+          "textClient": 29
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 400,
+          "right": 478,
+          "width": 78,
+          "textScroll": 64,
+          "textClient": 64
+        },
+        {
+          "label": "Giải trí",
+          "left": 478,
+          "right": 555,
+          "width": 77,
+          "textScroll": 43,
+          "textClient": 43
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "1100x800",
+      "navVisible": false,
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "navRight": 0,
+      "headerRight": 1100,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Bài nộp",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Contest",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Wiki",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Giải trí",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "768x1024",
+      "navVisible": false,
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "navRight": 0,
+      "headerRight": 768,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Bài nộp",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Contest",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Wiki",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Giải trí",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    },
+    {
+      "viewport": "390x844",
+      "navVisible": false,
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "navRight": 0,
+      "headerRight": 390,
+      "links": [
+        {
+          "label": "Bài tập",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Bài nộp",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Contest",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Wiki",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Xếp hạng",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        },
+        {
+          "label": "Giải trí",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "textScroll": 0,
+          "textClient": 0
+        }
+      ],
+      "overlaps": [],
+      "clippedText": []
+    }
+  ]
+}

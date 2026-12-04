@@ -3,6 +3,15 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  CodeXml,
+  FileInput,
+  Lock,
+  Play,
+  Target,
+  Terminal,
+  Ticket,
+} from "lucide-react";
 import { CodeEditor, defaultSource } from "./CodeEditor";
 import { VerdictBadge } from "./VerdictBadge";
 import { EditorSettingsPanel } from "./EditorSettingsPanel";
@@ -221,43 +230,48 @@ export function SubmitPanel({
 
   if (!loggedIn) {
     return (
-      <aside className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
-        <p className="text-sm text-[var(--muted)]">Đăng nhập để mở editor và nộp bài.</p>
-        <Link href="/login" className="mt-3 inline-block text-sm font-medium text-[var(--teal)]">
-          Đến trang đăng nhập
-        </Link>
+      <aside className="ds-panel ds-panel-body">
+        <div className="ds-empty">
+          <span className="ds-empty-mark">
+            <Lock aria-hidden="true" />
+          </span>
+          <p>Đăng nhập để mở editor và nộp bài.</p>
+          <Link href="/login" className="ds-btn ds-btn-secondary ds-btn-sm mt-2">
+            Đến trang đăng nhập
+          </Link>
+        </div>
       </aside>
     );
   }
 
   return (
-    <aside className="code-workspace min-w-0 overflow-hidden rounded-2xl border border-slate-700 shadow-xl">
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#111827] px-4 py-3.5 sm:px-5">
+    <aside className="ds-panel min-w-0">
+      <div className="ds-panel-header">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10 font-mono text-sm font-bold text-sky-300">
-            {"</>"}
+          <span className="grid size-9 place-items-center rounded-[var(--ds-radius-sm)] border border-[var(--ds-border)] bg-[var(--ds-accent-soft)] text-[var(--ds-accent)]">
+            <CodeXml aria-hidden="true" />
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-semibold tracking-tight">Live IDE</h2>
-              <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-300">
-                <span className="size-1.5 rounded-full bg-emerald-400" />
-                Ready
+              <h2>Live IDE</h2>
+              <span className="ds-badge ds-badge-success">
+                <span className="ds-badge-dot" />
+                Sẵn sàng
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="ds-page-subtitle mt-0.5">
               Viết code, chạy thử input hoặc kiểm tra toàn bộ sample
             </p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <EditorSettingsPanel />
-          <label className="flex items-center gap-2 text-xs text-slate-400">
+          <label className="flex items-center gap-2 text-xs text-[var(--ds-muted)]">
             Ngôn ngữ
             <select
               value={language}
               onChange={(e) => changeLanguage(e.target.value as Language)}
-              className="rounded-lg border border-white/10 bg-[#1f2937] px-3 py-2 text-sm text-white outline-none transition focus:border-sky-400/60"
+              className="ds-select w-auto min-h-9 text-xs"
             >
               <option value="CPP">C++17</option>
               <option value="PYTHON">Python 3</option>
@@ -267,48 +281,53 @@ export function SubmitPanel({
       </div>
 
       {judgeType === "HEURISTIC" && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 bg-purple-500/10 px-4 py-2.5 text-xs text-purple-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ds-border)] bg-[var(--ds-surface-2)] px-4 py-2.5 text-xs text-[var(--ds-muted)]">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-purple-300">🎯 Chấm Heuristic:</span>
+            <Target aria-hidden="true" className="size-4 text-[var(--ds-accent)]" />
+            <span className="font-semibold text-[var(--ds-text)]">Chấm Heuristic:</span>
             <span>Bài tập tính điểm theo độ lệch xấp xỉ so với kết quả mẫu cho từng test.</span>
           </div>
-          <span className="text-[11px] text-purple-300/80">Có tính điểm thành phần (partial score)</span>
+          <span className="ds-badge ds-badge-info">Có điểm thành phần</span>
         </div>
       )}
 
       {judgeType === "INTERACTIVE" && (
-        <div className="border-b border-cyan-500/20 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-100">
-          <strong className="text-cyan-200">Interactive judge:</strong>{" "}
-          contestant và interactor chạy đồng thời; kết quả do interactor xác định, không so sánh output thông thường.
+        <div className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-2)] px-4 py-2.5 text-xs text-[var(--ds-muted)]">
+          <div className="flex items-center gap-2">
+            <Terminal aria-hidden="true" className="size-4 text-[var(--ds-info)]" />
+            <span><strong className="text-[var(--ds-text)]">Interactive judge:</strong>{" "}
+            contestant và interactor chạy đồng thời; kết quả do interactor xác định, không so sánh output thông thường.</span>
+          </div>
         </div>
       )}
 
       {ioMode === "FILE" && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ds-border)] bg-[var(--ds-surface-2)] px-4 py-2.5 text-xs text-[var(--ds-muted)]">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-amber-300">📁 Chấm File I/O:</span>
+            <FileInput aria-hidden="true" className="size-4 text-[var(--ds-warning)]" />
+            <span className="font-semibold text-[var(--ds-text)]">Chấm File I/O:</span>
             <span>
               Đọc từ{" "}
-              <code className="rounded bg-black/40 px-1.5 py-0.5 font-mono font-bold text-amber-300">{inputFile || "INPUT.INP"}</code>
+              <code className="ds-kbd">{inputFile || "INPUT.INP"}</code>
               {", ghi ra "}
-              <code className="rounded bg-black/40 px-1.5 py-0.5 font-mono font-bold text-amber-300">{outputFile || "OUTPUT.OUT"}</code>
+              <code className="ds-kbd">{outputFile || "OUTPUT.OUT"}</code>
             </span>
           </div>
-          <span className="text-[11px] text-amber-300/80">Bắt buộc đọc từ {inputFile || "INPUT.INP"} và ghi ra {outputFile || "OUTPUT.OUT"}</span>
+          <span className="ds-badge ds-badge-warning">File I/O</span>
         </div>
       )}
 
-      <div className="p-3 sm:p-5">
-        <section className="overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]">
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#111827] px-3 py-2.5">
+      <div className="ds-panel-body">
+        <section className="overflow-hidden rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)]">
+          <div className="flex items-center justify-between border-b border-[var(--ds-border)] bg-[var(--ds-bg-raised)] px-3 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-sky-400" />
-              <span className="font-mono text-xs font-medium text-slate-200">
+              <CodeXml aria-hidden="true" className="size-4 text-[var(--ds-accent)]" />
+              <span className="ds-mono text-xs font-medium text-[var(--ds-text)]">
                 {language === "CPP" ? "main.cpp" : "main.py"}
               </span>
             </div>
-            <span className="text-[10px] uppercase tracking-wider text-slate-500">
-              Source code
+            <span className="text-[10px] uppercase tracking-wider text-[var(--ds-muted)]">
+              Mã nguồn
             </span>
           </div>
         <CodeEditor
@@ -327,17 +346,17 @@ export function SubmitPanel({
         />
         </section>
         <div className="mt-4 grid gap-3 xl:grid-cols-2">
-          <section className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]">
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#111827] px-3 py-2.5">
-              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <span className="font-mono text-sky-300">›_</span>
+          <section className="min-w-0 overflow-hidden rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)]">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--ds-border)] bg-[var(--ds-bg-raised)] px-3 py-2.5">
+              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ds-muted)]">
+                <Terminal aria-hidden="true" className="size-4 text-[var(--ds-accent)]" />
                 Input
               </h3>
               <select
                 aria-label="Chọn input mẫu"
                 value={selectedSample}
                 onChange={(event) => changeSample(event.target.value)}
-                className="max-w-48 rounded-md border border-white/10 bg-[#1f2937] px-2 py-1.5 text-xs text-white outline-none focus:border-sky-400/60"
+                className="ds-select max-w-48 min-h-8 px-2 py-1 text-xs"
               >
                 {samples.map((sample, index) => (
                   <option key={sample.id} value={sample.id}>
@@ -357,27 +376,27 @@ export function SubmitPanel({
               }}
               aria-label="Dữ liệu đầu vào"
               spellCheck={false}
-              className="min-h-36 w-full resize-y bg-transparent p-3 font-mono text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:ring-0"
+              className="min-h-36 w-full resize-y bg-transparent p-3 font-mono text-xs leading-5 text-[var(--ds-text)] outline-none placeholder:text-[var(--ds-muted)] focus:ring-0"
               placeholder="Nhập dữ liệu đầu vào..."
             />
             {selectedSample !== "custom" &&
               samples.find((sample) => sample.id === selectedSample) && (
-                <p className="border-t border-white/5 px-3 py-2 text-[11px] text-slate-500">
+                <p className="border-t border-[var(--ds-border)] px-3 py-2 text-[11px] text-[var(--ds-muted)]">
                   Input mẫu. Có thể sửa để chạy dữ liệu riêng.
                 </p>
               )}
           </section>
-          <section className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]">
-            <h3 className="flex items-center gap-2 border-b border-white/10 bg-[#111827] px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-300">
-              <span className="font-mono text-emerald-300">●</span>
+          <section className="min-w-0 overflow-hidden rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)]">
+            <h3 className="flex items-center gap-2 border-b border-[var(--ds-border)] bg-[var(--ds-bg-raised)] px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--ds-muted)]">
+              <Terminal aria-hidden="true" className="size-4 text-[var(--ds-success)]" />
               Output
             </h3>
             <div
               aria-live="polite"
               className={`min-h-36 overflow-auto whitespace-pre-wrap p-3 font-mono text-xs leading-5 ${
                 runResult?.verdict === "CE"
-                  ? "text-rose-200"
-                  : "text-slate-200"
+                  ? "text-[var(--ds-danger)]"
+                  : "text-[var(--ds-text)]"
               }`}
             >
               {runPending
@@ -390,30 +409,30 @@ export function SubmitPanel({
             </div>
             {runResult && (
               <p
-                className={`border-t border-white/5 px-3 py-2 text-[11px] ${
-                  runResult.verdict === "OK" ? "text-emerald-300" : "text-rose-300"
+                className={`border-t border-[var(--ds-border)] px-3 py-2 text-[11px] ${
+                  runResult.verdict === "OK" ? "text-[var(--ds-success)]" : "text-[var(--ds-danger)]"
                 }`}
               >
                 {runResult.verdict} · {runResult.timeMs} ms
               </p>
             )}
             {runResult?.error && runResult.verdict !== "CE" && (
-              <pre className="max-h-24 overflow-auto whitespace-pre-wrap border-t border-rose-400/10 bg-rose-400/5 px-3 py-2 text-xs text-rose-200">
+              <pre className="max-h-24 overflow-auto whitespace-pre-wrap border-t border-[var(--ds-border)] bg-[color-mix(in_srgb,var(--ds-danger)_8%,transparent)] px-3 py-2 text-xs text-[var(--ds-danger)]">
                 {runResult.error}
               </pre>
             )}
             {runResult &&
             selectedSample !== "custom" &&
             samples.find((sample) => sample.id === selectedSample) && (
-              <div className="mt-3 border-t border-white/10 pt-2">
+              <div className="mt-3 border-t border-[var(--ds-border)] pt-2 px-3 pb-3">
                 {judgeType === "INTERACTIVE" ? (
-                  <p className="text-xs font-medium text-white/65">
+                  <p className="text-xs font-medium text-[var(--ds-muted)]">
                     Kết quả phiên tương tác: {runResult.verdict === "OK" ? "Interactor chấp nhận" : runResult.verdict === "WA" ? "Interactor từ chối" : runResult.verdict}
                   </p>
                 ) : (
                   <>
-                    <p className="text-xs font-medium text-white/65">Output mong đợi</p>
-                    <pre className="mt-1 max-h-24 overflow-auto whitespace-pre-wrap text-xs text-white/75">
+                    <p className="text-xs font-medium text-[var(--ds-muted)]">Output mong đợi</p>
+                    <pre className="mt-1 max-h-24 overflow-auto whitespace-pre-wrap text-xs text-[var(--ds-text)]">
                       {samples.find((sample) => sample.id === selectedSample)?.output}
                     </pre>
                   </>
@@ -425,8 +444,8 @@ export function SubmitPanel({
                       normalizeOutput(
                         samples.find((sample) => sample.id === selectedSample)?.output ?? "",
                       )
-                        ? "text-emerald-300"
-                        : "text-amber-200"
+                        ? "text-[var(--ds-success)]"
+                        : "text-[var(--ds-warning)]"
                     }`}
                   >
                     {normalizeOutput(runResult.output) ===
@@ -442,13 +461,13 @@ export function SubmitPanel({
           </section>
         </div>
         {runAllPending && (
-          <p role="status" className="mt-3 text-xs text-white/65">
+          <p role="status" className="mt-3 text-xs text-[var(--ds-muted)]">
           Đang biên dịch và chạy lần lượt {samples.length} sample...
           </p>
         )}
         {sampleRunResults && (
           <section className="mt-4 space-y-3" aria-live="polite">
-          <h3 className="text-sm font-medium">
+          <h3 className="text-sm font-medium text-[var(--ds-text)]">
             Kết quả:{" "}
             {
               sampleRunResults.filter((item) => {
@@ -471,11 +490,11 @@ export function SubmitPanel({
             return (
               <article
                 key={sampleId}
-                className="rounded-md border border-white/10 bg-[#0b1220] p-3"
+                className="rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)] p-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <h4 className="font-medium">{sample?.label || `Sample ${index + 1}`}</h4>
-                  <span className={matched ? "text-emerald-300" : "text-rose-300"}>
+                  <h4 className="font-medium text-[var(--ds-text)]">{sample?.label || `Sample ${index + 1}`}</h4>
+                  <span className={matched ? "text-[var(--ds-success)]" : "text-[var(--ds-danger)]"}>
                     {sampleResult.verdict} · {sampleResult.timeMs} ms
                     {sampleResult.verdict === "OK"
                       ? matched
@@ -487,21 +506,21 @@ export function SubmitPanel({
                 {judgeType !== "INTERACTIVE" && (
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   <div>
-                    <p className="mb-1 text-[10px] uppercase text-white/50">Output của bạn</p>
-                    <pre className="max-h-32 overflow-auto whitespace-pre-wrap text-xs">
+                    <p className="mb-1 text-[10px] uppercase text-[var(--ds-muted)]">Output của bạn</p>
+                    <pre className="max-h-32 overflow-auto whitespace-pre-wrap text-xs text-[var(--ds-text)]">
                       {sampleResult.output || "(Không có output)"}
                     </pre>
                   </div>
                   <div>
-                    <p className="mb-1 text-[10px] uppercase text-white/50">Output mong đợi</p>
-                    <pre className="max-h-32 overflow-auto whitespace-pre-wrap text-xs">
+                    <p className="mb-1 text-[10px] uppercase text-[var(--ds-muted)]">Output mong đợi</p>
+                    <pre className="max-h-32 overflow-auto whitespace-pre-wrap text-xs text-[var(--ds-text)]">
                       {sample?.output ?? ""}
                     </pre>
                   </div>
                   </div>
                 )}
                 {sampleResult.error && (
-                  <pre className="mt-2 max-h-24 overflow-auto whitespace-pre-wrap text-xs text-rose-200">
+                  <pre className="mt-2 max-h-24 overflow-auto whitespace-pre-wrap text-xs text-[var(--ds-danger)]">
                     {sampleResult.error}
                   </pre>
                 )}
@@ -511,12 +530,12 @@ export function SubmitPanel({
           </section>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-md bg-rose-950/60 p-2 text-sm text-rose-200">
+          <p role="alert" className="mt-3 rounded-[var(--ds-radius-sm)] border border-[color-mix(in_srgb,var(--ds-danger)_35%,transparent)] bg-[color-mix(in_srgb,var(--ds-danger)_10%,transparent)] p-2 text-sm text-[var(--ds-danger)]">
             {error}
           </p>
         )}
         {draft.error && (
-          <p role="alert" className="mt-3 rounded-md bg-amber-950/60 p-2 text-sm text-amber-200">
+          <p role="alert" className="mt-3 rounded-[var(--ds-radius-sm)] border border-[color-mix(in_srgb,var(--ds-warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--ds-warning)_10%,transparent)] p-2 text-sm text-[var(--ds-warning)]">
             {draft.error}
           </p>
         )}
@@ -525,53 +544,56 @@ export function SubmitPanel({
             type="button"
             onClick={runCode}
             disabled={runPending || runAllPending || pending}
-            className="rounded-md border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 disabled:opacity-50"
+            className="ds-btn ds-btn-secondary disabled:opacity-50"
           >
-            {runPending ? "Đang chạy..." : "▶ Chạy thử"}
+            <Play aria-hidden="true" />
+            {runPending ? "Đang chạy..." : "Chạy thử"}
           </button>
           {samples.length > 0 && (
             <button
               type="button"
               onClick={runAllSamples}
               disabled={runPending || runAllPending || pending}
-              className="rounded-md border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 disabled:opacity-50"
+              className="ds-btn ds-btn-secondary disabled:opacity-50"
             >
-              {runAllPending ? "Đang chạy sample..." : `▶ Chạy tất cả sample (${samples.length})`}
+              <Play aria-hidden="true" />
+              {runAllPending ? "Đang chạy sample..." : `Chạy tất cả sample (${samples.length})`}
             </button>
           )}
           <button
             type="button"
             onClick={submit}
             disabled={pending || runPending || runAllPending}
-            className="rounded-md bg-[var(--amber)] px-4 py-2 text-sm font-semibold text-[var(--navy)] disabled:opacity-50"
+            className="ds-btn ds-btn-primary disabled:opacity-50"
           >
             {pending ? "Đang chấm..." : "Nộp bài"}
           </button>
         </div>
       {result && (
-        <div className="mt-3 rounded-lg border border-white/10 bg-[#1f2937] p-3 text-sm">
-          <div className="flex items-center justify-between">
+        <div className="mt-3 rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface-2)] p-3 text-sm">
+          <div className="flex items-center justify-between gap-2">
             <VerdictBadge verdict={result.verdict} />
-            <span className="font-mono text-xs">
+            <span className="ds-mono text-xs text-[var(--ds-muted)]">
               {result.score} điểm · {result.timeMs ?? 0} ms
             </span>
           </div>
           {["QUEUED", "RUNNING"].includes(result.verdict) ? (
-            <p role="status" className="mt-2 text-xs text-[var(--muted)]">
+            <p role="status" className="mt-2 text-xs text-[var(--ds-muted)]">
               {result.verdict === "QUEUED" ? "Đang chờ đến lượt chấm..." : "Đang chấm bài..."}
             </p>
           ) : (
-            <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap text-xs text-[var(--muted)]">
+            <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap text-xs text-[var(--ds-muted)]">
               {result.log}
             </pre>
           )}
           {result.gachaReward && (
-            <p className="mt-2 rounded-md bg-amber-400/10 px-2.5 py-2 text-xs font-medium text-amber-200">
-              🎟 Nhận {result.gachaReward.ticketsAwarded} lượt gacha
-              {result.gachaReward.card ? ` và thẻ đặc biệt ${result.gachaReward.card.name}!` : "."}
+            <p className="mt-2 flex items-center gap-2 rounded-[var(--ds-radius-sm)] border border-[color-mix(in_srgb,var(--ds-warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--ds-warning)_10%,transparent)] px-2.5 py-2 text-xs font-medium text-[var(--ds-warning)]">
+              <Ticket aria-hidden="true" className="size-4 shrink-0" />
+              <span>Nhận {result.gachaReward.ticketsAwarded} lượt gacha
+              {result.gachaReward.card ? ` và thẻ đặc biệt ${result.gachaReward.card.name}!` : "."}</span>
             </p>
           )}
-          <Link href={`/submissions/${result.id}`} className="mt-2 inline-block text-xs text-emerald-300">
+          <Link href={`/submissions/${result.id}`} className="mt-2 inline-block text-xs font-medium text-[var(--ds-accent)] hover:underline">
             Chi tiết submission
           </Link>
         </div>

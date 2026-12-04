@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft, FileCode } from "lucide-react";
 import { ContributeForm } from "@/components/ContributeForm";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Chỉnh sửa bài tập | A2OJ",
+  description: "Cập nhật nội dung, giới hạn và test case của một đề bài A2OJ.",
+};
 
 export default async function EditProblemPage({
   params,
@@ -40,49 +47,61 @@ export default async function EditProblemPage({
     : "/admin/problems";
 
   return (
-    <div className="max-w-3xl">
-      <Link
-        href={returnUrl}
-        className="text-sm font-medium text-[var(--teal)] hover:underline"
-      >
-        {contestContext ? `← Quay lại ${contestContext.title}` : "← Quay lại danh sách bài tập"}
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-[var(--navy)]">
-        Chỉnh sửa bài tập
-      </h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">
-        Cập nhật nội dung, giới hạn và test case. Trạng thái xuất bản của đề sẽ được giữ nguyên.
-      </p>
-      <ContributeForm
-        problem={{
-          id: problem.id,
-          slug: problem.slug,
-          title: problem.title,
-          statement: problem.statement,
-          difficulty: problem.difficulty,
-          tags: problem.tags,
-          timeLimitMs: problem.timeLimitMs,
-          memoryLimitMb: problem.memoryLimitMb,
-          judgeType: problem.judgeType,
-          interactorSource: problem.interactorSource,
-          scoringMode: problem.scoringMode,
-          heuristicTolerancePercent: problem.heuristicTolerancePercent,
-          achievementBadgeTitle: problem.achievementBadgeTitle,
-          achievementBadgeDescription: problem.achievementBadgeDescription,
-          achievementScoreThreshold: problem.achievementScoreThreshold,
-          ioMode: problem.ioMode,
-          inputFile: problem.inputFile,
-          outputFile: problem.outputFile,
-          statementPdfPath: problem.statementPdfPath,
-          testCases: problem.testCases.map(({ input, output, isSample, points }) => ({
-            input,
-            output,
-            isSample,
-            points,
-          })),
-        }}
-        returnUrl={returnUrl}
-      />
+    <div className="ds-page max-w-3xl">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Quản trị nội dung</p>
+          <h1>Chỉnh sửa bài tập</h1>
+          <p className="ds-page-subtitle">
+            Cập nhật nội dung, giới hạn và test case. Trạng thái xuất bản của đề sẽ được giữ nguyên.
+          </p>
+        </div>
+        <Link href={returnUrl} className="ds-btn ds-btn-ghost">
+          <ArrowLeft aria-hidden="true" />
+          {contestContext ? `Quay lại ${contestContext.title}` : "Quay lại danh sách bài tập"}
+        </Link>
+      </header>
+      <section aria-label="Nội dung đề bài" className="ds-panel">
+        <div className="ds-panel-header">
+          <h2>{problem.title}</h2>
+          <span className="ds-badge ds-badge-accent">
+            <FileCode aria-hidden="true" className="h-3.5 w-3.5" />
+            {problem.slug}
+          </span>
+        </div>
+        <div className="ds-panel-body">
+          <ContributeForm
+            problem={{
+              id: problem.id,
+              slug: problem.slug,
+              title: problem.title,
+              statement: problem.statement,
+              difficulty: problem.difficulty,
+              tags: problem.tags,
+              timeLimitMs: problem.timeLimitMs,
+              memoryLimitMb: problem.memoryLimitMb,
+              judgeType: problem.judgeType,
+              interactorSource: problem.interactorSource,
+              scoringMode: problem.scoringMode,
+              heuristicTolerancePercent: problem.heuristicTolerancePercent,
+              achievementBadgeTitle: problem.achievementBadgeTitle,
+              achievementBadgeDescription: problem.achievementBadgeDescription,
+              achievementScoreThreshold: problem.achievementScoreThreshold,
+              ioMode: problem.ioMode,
+              inputFile: problem.inputFile,
+              outputFile: problem.outputFile,
+              statementPdfPath: problem.statementPdfPath,
+              testCases: problem.testCases.map(({ input, output, isSample, points }) => ({
+                input,
+                output,
+                isSample,
+                points,
+              })),
+            }}
+            returnUrl={returnUrl}
+          />
+        </div>
+      </section>
     </div>
   );
 }

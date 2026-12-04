@@ -9,19 +9,18 @@ interface CardProps {
 }
 
 export function Card({ children, className = "", hover = false, glow = false, variant = "default" }: CardProps) {
-  const baseStyles = "rounded-xl border transition-all duration-300";
-  
   const variantStyles = {
-    default: "border-[var(--line)] bg-[var(--paper)]",
-    glass: "border-white/10 bg-gradient-to-br from-[var(--paper)]/80 to-[var(--paper)]/40 backdrop-blur-sm",
-    gradient: "border-[var(--line)] bg-gradient-to-br from-[var(--paper)] to-[var(--background)]"
+    default: "ds-panel",
+    glass: "ds-panel",
+    gradient: "ds-panel"
   };
 
-  const hoverStyles = hover ? "hover:border-[var(--teal)]/50 hover:shadow-xl hover:shadow-[var(--teal)]/10 hover:-translate-y-0.5" : "";
-  const glowStyles = glow ? "shadow-lg shadow-[var(--teal)]/20" : "shadow-sm";
+  const extra = [hover ? "ds-card-hover" : "", glow ? "ds-card-glow" : "", className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className={`${baseStyles} ${variantStyles[variant]} ${hoverStyles} ${glowStyles} ${className}`}>
+    <div className={`${variantStyles[variant]} ${extra}`.trim()}>
       {children}
     </div>
   );
@@ -36,10 +35,10 @@ interface CardHeaderProps {
 
 export function CardHeader({ children, className = "", icon, badge }: CardHeaderProps) {
   return (
-    <div className={`flex items-center justify-between gap-3 border-b border-[var(--line)]/50 px-5 py-4 ${className}`}>
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+    <div className={`ds-panel-header ${className}`.trim()}>
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         {icon && (
-          <span className="flex-shrink-0 text-xl" aria-hidden="true">
+          <span className="flex-shrink-0 font-mono text-sm text-[var(--ds-accent)]" aria-hidden="true">
             {icon}
           </span>
         )}
@@ -56,7 +55,7 @@ interface CardContentProps {
 }
 
 export function CardContent({ children, className = "" }: CardContentProps) {
-  return <div className={`px-5 py-4 ${className}`}>{children}</div>;
+  return <div className={`ds-panel-body ${className}`.trim()}>{children}</div>;
 }
 
 interface CardFooterProps {
@@ -66,7 +65,7 @@ interface CardFooterProps {
 
 export function CardFooter({ children, className = "" }: CardFooterProps) {
   return (
-    <div className={`flex items-center justify-between border-t border-[var(--line)]/50 px-5 py-3 text-sm ${className}`}>
+    <div className={`ds-panel-footer flex items-center justify-between ${className}`.trim()}>
       {children}
     </div>
   );

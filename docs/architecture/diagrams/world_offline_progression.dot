@@ -1,0 +1,38 @@
+digraph OfflineProgression {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=10];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8];
+
+  legend [shape=note, fillcolor="#ffffff", label="IMPLEMENTED=green | PROPOSED/PENDING APPROVAL=orange | UNKNOWN=white"];
+  Client [fillcolor="#bbf7d0", label="Client GET /api/world\nor SSR /world page"];
+  Cron [fillcolor="#bbf7d0", label="/api/cron/world\nCRON_SECRET"];
+  Snapshot [fillcolor="#bbf7d0", label="loadWorldSnapshot(userId,now)"];
+  Scheduler [fillcolor="#bbf7d0", label="processScheduledWorldJobs(now)\nalso called from actions"];
+  Advance [fillcolor="#bbf7d0", label="advanceWorld(userId,now)\nensureBase + production + training/healing"];
+  Reward [fillcolor="#bbf7d0", label="WorldBuildingReward ledger\nunique(buildingId,level)"];
+  ResearchSettle [fillcolor="#bbf7d0", label="processWorldResearch(now)\ntake 100, atomic claim, upsert level"];
+  OtherJobs [fillcolor="#bbf7d0", label="map ops, scout, marches\nbase attacks, WorldJob settle"];
+  WorldResearchTable [fillcolor="#bbf7d0", label="WorldResearch\ncompleted level"];
+  WorldBaseTable [fillcolor="#bbf7d0", label="WorldBase\nactiveResearchKey/Level\nresearchCompletesAt, version"];
+  Realtime [fillcolor="#bbf7d0", label="Supabase hints\nclient refetch"];
+
+  ProposedType [fillcolor="#fed7aa", label="activeResearchType\nPROPOSED / PENDING APPROVAL\nNOT in schema"];
+  ProposedCivResearch [fillcolor="#fed7aa", label="CivilizationResearch completion\nPROPOSED / PENDING APPROVAL\nNOT implemented"];
+
+  Client -> Snapshot;
+  Cron -> Scheduler;
+  Snapshot -> Scheduler;
+  Snapshot -> Advance;
+  Scheduler -> ResearchSettle;
+  Scheduler -> OtherJobs;
+  ResearchSettle -> Advance [style=dashed, label="calls for candidate"];
+  ResearchSettle -> WorldBaseTable [label="atomic clear pointer"];
+  ResearchSettle -> WorldResearchTable [label="upsert level"];
+  Advance -> WorldBaseTable [label="version guard"];
+  Advance -> Reward [label="createMany, idempotent"];
+  OtherJobs -> Realtime [label="best effort hints"];
+
+  ResearchSettle -> ProposedType [style=dotted, label="future branch"];
+  ProposedType -> ProposedCivResearch [style=dotted];
+}

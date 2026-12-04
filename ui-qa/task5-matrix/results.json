@@ -1,0 +1,1816 @@
+{
+  "cycle": 1,
+  "mode": "core",
+  "routeCount": 3,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-03T03:28:53.043Z",
+  "results": [
+    {
+      "slug": "problems-1920x1080",
+      "route": "/problems",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-1920x1080.png"
+    },
+    {
+      "slug": "problem-detail-1920x1080",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1411,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-1920x1080.png"
+    },
+    {
+      "slug": "problem-submissions-1920x1080",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "doc": {
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "bodyScrollWidth": 1920
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-1920x1080.png"
+    },
+    {
+      "slug": "problems-1440x900",
+      "route": "/problems",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 910,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 43,
+          "incomplete": 1,
+          "passes": 46,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problems-1440x900.png"
+    },
+    {
+      "slug": "problem-detail-1440x900",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 1411,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 2,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problem-detail-1440x900.png"
+    },
+    {
+      "slug": "problem-submissions-1440x900",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-1440x900.png"
+    },
+    {
+      "slug": "problems-1366x768",
+      "route": "/problems",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 910,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-1366x768.png"
+    },
+    {
+      "slug": "problem-detail-1366x768",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 1411,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-1366x768.png"
+    },
+    {
+      "slug": "problem-submissions-1366x768",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1366
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-1366x768.png"
+    },
+    {
+      "slug": "problems-1024x768",
+      "route": "/problems",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 910,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-1024x768.png"
+    },
+    {
+      "slug": "problem-detail-1024x768",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 1660,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-1024x768.png"
+    },
+    {
+      "slug": "problem-submissions-1024x768",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "doc": {
+          "scrollWidth": 1024,
+          "scrollHeight": 768,
+          "bodyScrollWidth": 1024
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-1024x768.png"
+    },
+    {
+      "slug": "problems-768x1024",
+      "route": "/problems",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-768x1024.png"
+    },
+    {
+      "slug": "problem-detail-768x1024",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1653,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-768x1024.png"
+    },
+    {
+      "slug": "problem-submissions-768x1024",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "doc": {
+          "scrollWidth": 768,
+          "scrollHeight": 1024,
+          "bodyScrollWidth": 768
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-768x1024.png"
+    },
+    {
+      "slug": "problems-430x932",
+      "route": "/problems",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1100,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 547,
+            "label": "Độ khó"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "Bài nộp"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng 1 đến n ICPC tong-1-n "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 547,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-warning   ds-difficulty",
+            "right": 462,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "td",
+            "cls": "num ds-muted whitespace-nowrap",
+            "right": 657,
+            "label": "0"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 631,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 622,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 622,
+            "label": "path"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Tổng 1 đến n ICPC tong-1-n Dễ 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 547,
+            "label": "Dễ"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-430x932.png"
+    },
+    {
+      "slug": "problem-detail-430x932",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 1949,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-430x932.png"
+    },
+    {
+      "slug": "problem-submissions-430x932",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "doc": {
+          "scrollWidth": 430,
+          "scrollHeight": 932,
+          "bodyScrollWidth": 430
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-430x932.png"
+    },
+    {
+      "slug": "problems-390x844",
+      "route": "/problems",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1118,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 547,
+            "label": "Độ khó"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "Bài nộp"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng 1 đến n ICPC tong-1-n "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 547,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-warning   ds-difficulty",
+            "right": 462,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "td",
+            "cls": "num ds-muted whitespace-nowrap",
+            "right": 657,
+            "label": "0"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 631,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 622,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 622,
+            "label": "path"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Tổng 1 đến n ICPC tong-1-n Dễ 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 547,
+            "label": "Dễ"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 42,
+          "incomplete": 0,
+          "passes": 47,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problems-390x844.png"
+    },
+    {
+      "slug": "problem-detail-390x844",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 2025,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "math",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109-10^9 \\le a, b \\le 10^9"
+          },
+          {
+            "tag": "semantics",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109-10^9 \\le a, b \\le 10^9"
+          },
+          {
+            "tag": "mrow",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109"
+          },
+          {
+            "tag": "msup",
+            "cls": "",
+            "right": 424,
+            "label": "109"
+          },
+          {
+            "tag": "mn",
+            "cls": "",
+            "right": 416,
+            "label": "10"
+          },
+          {
+            "tag": "mn",
+            "cls": "",
+            "right": 423,
+            "label": "9"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 1,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problem-detail-390x844.png"
+    },
+    {
+      "slug": "problem-submissions-390x844",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 52,
+          "incomplete": 0,
+          "passes": 37,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-390x844.png"
+    },
+    {
+      "slug": "problems-360x800",
+      "route": "/problems",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Danh sách bài tập · A2OJ",
+        "url": "http://localhost:3000/problems",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 1118,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "table",
+            "cls": "ds-table",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Bài tập Độ khó Bài nộp"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "right": 547,
+            "label": "Độ khó"
+          },
+          {
+            "tag": "th",
+            "cls": "num",
+            "right": 657,
+            "label": "Bài nộp"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0 Tổng 1 đến n ICPC tong-1-n "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "right": 657,
+            "label": "Kiểm tra số nguyên tố ICPC so-nguyen-to Trung bình 0"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "right": 547,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-badge ds-badge-warning   ds-difficulty",
+            "right": 462,
+            "label": "Trung bình"
+          },
+          {
+            "tag": "span",
+            "cls": "ds-difficulty-dots",
+            "right": 372,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 365,
+            "label": "span"
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 372,
+            "label": "span"
+          },
+          {
+            "tag": "td",
+            "cls": "num ds-muted whitespace-nowrap",
+            "right": 657,
+            "label": "0"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 631,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 622,
+            "label": "path"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 137,
+            "h": 20,
+            "label": "Kiểm tra số nguyên tố"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 80,
+            "h": 20,
+            "label": "Tổng 1 đến n"
+          },
+          {
+            "tag": "a",
+            "cls": "font-semibold text-[var(--ds-text-strong)] hover:text-[var(--ds-accent)] hover:underline",
+            "w": 56,
+            "h": 20,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài tập"
+          },
+          {
+            "level": "H2",
+            "text": "Bộ lọc"
+          },
+          {
+            "level": "H2",
+            "text": "Kết quả"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problems-360x800.png"
+    },
+    {
+      "slug": "problem-detail-360x800",
+      "route": "/problems/a-cong-b",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Chi tiết bài tập · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 2025,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "math",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109-10^9 \\le a, b \\le 10^9"
+          },
+          {
+            "tag": "semantics",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109-10^9 \\le a, b \\le 10^9"
+          },
+          {
+            "tag": "mrow",
+            "cls": "",
+            "right": 424,
+            "label": "−109≤a,b≤109"
+          },
+          {
+            "tag": "mi",
+            "cls": "",
+            "right": 373,
+            "label": "b"
+          },
+          {
+            "tag": "mo",
+            "cls": "",
+            "right": 391,
+            "label": "≤"
+          },
+          {
+            "tag": "msup",
+            "cls": "",
+            "right": 424,
+            "label": "109"
+          },
+          {
+            "tag": "mn",
+            "cls": "",
+            "right": 416,
+            "label": "10"
+          },
+          {
+            "tag": "mn",
+            "cls": "",
+            "right": 423,
+            "label": "9"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "A cộng B"
+          },
+          {
+            "level": "H2",
+            "text": "Input"
+          },
+          {
+            "level": "H2",
+            "text": "Output"
+          },
+          {
+            "level": "H2",
+            "text": "Ghi chú"
+          },
+          {
+            "level": "H2",
+            "text": "Ví dụ mẫu"
+          },
+          {
+            "level": "H2",
+            "text": "Bài nộp gần đây"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-detail-360x800.png"
+    },
+    {
+      "slug": "problem-submissions-360x800",
+      "route": "/problems/a-cong-b/submissions",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "Danh sách bài nộp · A2OJ",
+        "url": "http://localhost:3000/problems/a-cong-b/submissions",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 800,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "a",
+            "cls": "mb-3 inline-flex items-center gap-1.5 text-[var(--ds-small)] text-[var(--ds-muted)] hover:text-[var(--ds-accent)] hover:",
+            "w": 84,
+            "h": 23,
+            "label": "A cộng B"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Danh sách bài nộp"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task5-matrix/problem-submissions-360x800.png"
+    }
+  ]
+}

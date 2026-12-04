@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Card } from "@/components/Card";
+import { X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { MarketListingView, OwnedCardView } from "./types";
 
@@ -33,20 +33,55 @@ export function TradeOfferModal({
   isSubmitting: boolean;
   coins: number;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  const submittingRef = useRef(isSubmitting);
+  const isOpen = Boolean(tradeTargetListing);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    closeRef.current = onClose;
+    submittingRef.current = isSubmitting;
+  }, [onClose, isSubmitting]);
 
   useEffect(() => {
-    if (!tradeTargetListing) return;
+    if (!isOpen || !mounted) return;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const dialog = dialogRef.current;
+    const getFocusable = () =>
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]:not([tabindex="-1"])'
+        ) ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
+    getFocusable()[0]?.focus();
+
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && !isSubmitting) {
-        onClose();
+      if (e.key === "Escape" && !submittingRef.current) {
+        closeRef.current();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!dialog?.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
     window.addEventListener("keydown", handleKeyDown);
@@ -54,106 +89,111 @@ export function TradeOfferModal({
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (trigger?.isConnected) trigger.focus();
     };
-  }, [tradeTargetListing, isSubmitting, onClose]);
+  }, [isOpen, mounted]);
 
   if (!tradeTargetListing || !mounted) return null;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex min-h-dvh w-screen items-center justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-md animate-in fade-in-0 duration-200"
+      className="ds-modal-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isSubmitting) {
           onClose();
         }
       }}
     >
-      <div className="relative my-auto w-full max-w-lg">
-        <Card variant="glass" className="w-full p-6 shadow-2xl border-white/20">
-          <div className="flex items-start justify-between gap-3 mb-2">
-            <div>
-              <h3 className="text-lg font-bold text-[var(--navy)]">
-                Đề nghị đổi lấy: {tradeTargetListing.card.name}
-              </h3>
-              <p className="mt-0.5 text-xs text-[var(--muted)]">
-                Chọn một thẻ từ kho của bạn để gửi đề nghị trao đổi tới @{tradeTargetListing.seller.username}.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={isSubmitting}
-              className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--navy)] transition-colors text-xl leading-none"
-              aria-label="Đóng"
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="trade-offer-title"
+        className="ds-modal ds-modal-wide"
+      >
+        <div className="ds-modal-head">
+          <div className="min-w-0">
+            <p className="ds-eyebrow">Đề nghị trao đổi</p>
+            <h3 id="trade-offer-title">
+              Đổi lấy: {tradeTargetListing.card.name}
+            </h3>
+            <p className="ds-modal-sub">
+              Chọn một thẻ trong kho của bạn để gửi tới{" "}
+              @{tradeTargetListing.seller.username}.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isSubmitting}
+            className="ds-modal-close"
+            aria-label="Đóng"
+          >
+            <X aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="ds-modal-body">
+          <div className="ds-field">
+            <label htmlFor="trade-offer-card">Thẻ bài của bạn đem đổi</label>
+            <select
+              id="trade-offer-card"
+              value={offeredCardId}
+              onChange={(e) => onOfferedCardChange(e.target.value)}
+              className="ds-select"
             >
-              &times;
-            </button>
+              <option value="">-- Chọn một thẻ bài --</option>
+              {myCards.map((item) => (
+                <option key={item.card.id} value={item.card.id}>
+                  [{item.card.rarity}] {item.card.name} (Có {item.count})
+                </option>
+              ))}
+            </select>
           </div>
 
-          <div className="mt-4 space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
-                Chọn thẻ bài của bạn đem đổi
-              </label>
-              <select
-                value={offeredCardId}
-                onChange={(e) => onOfferedCardChange(e.target.value)}
-                className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--navy)] focus:outline-none focus:border-[var(--teal)]"
-              >
-                <option value="">-- Chọn một thẻ bài --</option>
-                {myCards.map((item) => (
-                  <option key={item.card.id} value={item.card.id}>
-                    [{item.card.rarity}] {item.card.name} (Có {item.count})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
-                Đính kèm thêm A2 Coin (Tuỳ chọn)
-              </label>
-              <input
-                type="number"
-                min="0"
-                max={coins}
-                value={offeredCoins}
-                onChange={(e) => onOfferedCoinsChange(Number(e.target.value))}
-                className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--navy)] focus:outline-none focus:border-[var(--teal)] font-mono"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
-                Lời nhắn cho người bán
-              </label>
-              <input
-                type="text"
-                placeholder="Mình đổi thẻ này được không bạn?"
-                value={tradeMessage}
-                onChange={(e) => onTradeMessageChange(e.target.value)}
-                className="w-full rounded-xl border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--navy)] focus:outline-none focus:border-[var(--teal)]"
-              />
-            </div>
+          <div className="ds-field">
+            <label htmlFor="trade-offer-coins">
+              Đính kèm thêm A2 Coin (tuỳ chọn)
+            </label>
+            <input
+              id="trade-offer-coins"
+              type="number"
+              min="0"
+              max={coins}
+              value={offeredCoins}
+              onChange={(e) => onOfferedCoinsChange(Number(e.target.value))}
+              className="ds-input ds-modal-number"
+            />
           </div>
 
-          <div className="mt-6 flex justify-end gap-2 border-t border-[var(--line)]/50 pt-4">
-            <Button variant="ghost" size="sm" onClick={onClose} disabled={isSubmitting}>
-              Đóng
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={onSubmit}
-              disabled={!offeredCardId || isSubmitting}
-            >
-              {isSubmitting ? "Đang gửi..." : "Gửi Đề Nghị Đổi"}
-            </Button>
+          <div className="ds-field">
+            <label htmlFor="trade-offer-message">Lời nhắn cho người bán</label>
+            <input
+              id="trade-offer-message"
+              type="text"
+              placeholder="Mình đổi thẻ này được không bạn?"
+              value={tradeMessage}
+              onChange={(e) => onTradeMessageChange(e.target.value)}
+              className="ds-input"
+            />
           </div>
-        </Card>
+        </div>
+
+        <div className="ds-modal-foot">
+          <Button variant="ghost" size="sm" onClick={onClose} disabled={isSubmitting}>
+            Đóng
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onSubmit}
+            disabled={!offeredCardId || isSubmitting}
+          >
+            {isSubmitting ? "Đang gửi…" : "Gửi đề nghị đổi"}
+          </Button>
+        </div>
       </div>
     </div>,
     document.body
   );
 }
-

@@ -30,18 +30,20 @@ export function ContestCountdownBadge({
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    setNow(Date.now());
-    const interval = setInterval(() => {
-      setNow(Date.now());
-    }, 1000);
-    return () => clearInterval(interval);
+    const update = () => setNow(Date.now());
+    const timeout = window.setTimeout(update, 0);
+    const interval = window.setInterval(update, 1000);
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+    };
   }, []);
 
   // During SSR or initial mount
   if (now === null) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111927] px-3 py-1 font-mono text-xs font-semibold text-white shadow-inner">
-        <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <span className="ds-badge ds-badge-lg ds-mono">
+        <span className="ds-badge-dot text-[var(--ds-muted)]" />
         --:--:--
       </span>
     );
@@ -49,33 +51,35 @@ export function ContestCountdownBadge({
 
   const isBefore = now < startMs;
   const isRunning = now >= startMs && now <= endMs;
-  const isFinished = now > endMs;
 
   let timerString = "";
-  let dotColor = "bg-emerald-400";
+  let statusClass = "";
+  let pulsing = false;
   let statusText = "";
 
   if (isBefore) {
     // Đang đếm ngược tới lúc bắt đầu
     const secUntilStart = Math.floor((startMs - now) / 1000);
     timerString = formatDuration(secUntilStart);
-    dotColor = "bg-amber-400 animate-pulse";
+    statusClass = "ds-badge-warning";
+    pulsing = true;
     statusText = "Bắt đầu sau:";
   } else if (isRunning) {
     // Đang diễn ra: đếm ngược tới kết thúc (chuẩn Codeforces/Themis: hiển thị số âm tới kết thúc -hh:mm:ss)
     const secUntilEnd = Math.floor((endMs - now) / 1000);
     timerString = `-${formatDuration(secUntilEnd)}`;
-    dotColor = "bg-emerald-400 animate-pulse";
+    statusClass = "ds-badge-success";
+    pulsing = true;
   } else {
     // Đã kết thúc
     timerString = "00:00:00";
-    dotColor = "bg-slate-400";
+    statusClass = "";
     statusText = "Đã kết thúc";
   }
 
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full bg-[#0d1522] border border-slate-700/60 px-3.5 py-1 font-mono text-xs font-semibold text-white shadow-sm"
+      className={`ds-badge ds-badge-lg ds-mono ${statusClass}`}
       title={
         isBefore
           ? `Chưa bắt đầu (còn ${timerString})`
@@ -84,8 +88,12 @@ export function ContestCountdownBadge({
           : "Kỳ thi đã kết thúc"
       }
     >
-      <span className={`h-2.5 w-2.5 rounded-full ${dotColor}`}></span>
-      {statusText && <span className="text-[10px] uppercase font-sans text-slate-400 mr-0.5">{statusText}</span>}
+      <span className={`ds-badge-dot ${pulsing ? "ds-badge-pulse" : ""}`} />
+      {statusText && (
+        <span className="font-sans text-[10px] uppercase tracking-wide text-[var(--ds-muted)]">
+          {statusText}
+        </span>
+      )}
       <span className="tracking-wider">{timerString}</span>
     </span>
   );

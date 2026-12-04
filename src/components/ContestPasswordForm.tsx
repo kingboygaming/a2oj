@@ -34,8 +34,8 @@ export function ContestPasswordForm({ contestId }: { contestId: string }) {
   }
 
   return (
-    <form onSubmit={unlock} className="mt-4 max-w-md space-y-3 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
-      <label className="block text-sm font-medium text-[var(--navy)]">
+    <form onSubmit={unlock} className="ds-field mt-4 max-w-md rounded-[var(--ds-radius)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4">
+      <label className="block text-sm font-medium text-[var(--ds-text)]">
         Contest này cần mật khẩu
         <input
           required
@@ -44,14 +44,14 @@ export function ContestPasswordForm({ contestId }: { contestId: string }) {
           maxLength={128}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-3 py-2"
+          className="ds-input mt-1"
         />
       </label>
-      {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--ds-danger)]">{error}</p>}
       <button
         type="submit"
         disabled={pending || !password}
-        className="rounded-md bg-[var(--surface-strong)] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+        className="ds-btn ds-btn-primary self-start disabled:opacity-60"
       >
         {pending ? "Đang xác nhận..." : "Mở contest"}
       </button>

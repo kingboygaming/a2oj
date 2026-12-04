@@ -1,0 +1,776 @@
+
+> a2clttoj@0.1.0 lint
+> eslint
+
+
+D:\a2clttoj\public\chess-engine\stockfish-19-lite-single.js
+  12:1      warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:236    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:551    error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:590    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:744    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:794    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:844    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:934    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:1029   error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:1048   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:1338   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:1734   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:2047   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:2215   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:2650   error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:3031   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3296   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3532   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3598   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3671   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3788   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:3884   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:4081   warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:4327   warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:4570   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:4615   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:4711   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:4792   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:4871   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:5078   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:5157   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:6523   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:6547   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:6810   warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:6976   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:7090   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:7162   warning  'r' is assigned a value but never used                                 @typescript-eslint/no-unused-vars
+  12:7187   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:7599   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:7666   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:7848   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:8134   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:8245   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:8666   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:8666   error    Unexpected aliasing of 'this' to local variable                        @typescript-eslint/no-this-alias
+  12:8839   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:8921   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:9008   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:9080   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:9149   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:9382   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:9628   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:10352  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:10718  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:10969  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:11336  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:11569  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:12150  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:12238  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:12815  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:13209  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:13446  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:13691  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:13726  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:13824  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:13893  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:14007  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:14165  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:14400  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:14646  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:14841  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:14920  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:15131  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:15245  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:15895  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:16147  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:16803  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:17718  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:17878  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:18341  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:18684  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:18721  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:18826  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:18858  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19027  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19062  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19247  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19388  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19590  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19808  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:19843  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:20378  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:20512  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:21063  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:21311  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:21820  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:22196  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:22305  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:22572  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:22643  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:22850  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:23071  error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:23552  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:23579  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:23608  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  12:23715  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:23873  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:24066  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:24071  error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:24378  error    A `require()` style import is forbidden                                @typescript-eslint/no-require-imports
+  12:25666  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:26087  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:26461  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:26931  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:27030  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:27094  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  12:27761  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\probe-image.mjs
+   2:8  warning  'fs' is defined but never used                     @typescript-eslint/no-unused-vars
+  23:5  warning  'segmentStart' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  24:7  warning  'segments' is assigned a value but never used      @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\process-existing.mjs
+  117:12  warning  'vOpa' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\separate-assets-v2.mjs
+  60:9  warning  'samples' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\separate-assets.mjs
+  27:9   warning  'samples' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  29:13  warning  'data' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  29:19  warning  'info' is assigned a value but never used     @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\test-hospital-system.ts
+   10:3   warning  'worldHospitalCapacity' is defined but never used  @typescript-eslint/no-unused-vars
+   11:3   warning  'worldHospitalLevel' is defined but never used     @typescript-eslint/no-unused-vars
+  153:13  error    Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  186:11  warning  'march' is assigned a value but never used         @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\scripts\test-parallel-training.ts
+   24:3   warning  'advanceWorld' is defined but never used  @typescript-eslint/no-unused-vars
+  405:22  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  412:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\a2clttoj\src\app\api\contests\[id]\route.ts
+  47:25  warning  '_passwordHash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\app\api\contests\route.ts
+  17:58  warning  '_passwordHash' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\app\api\shop\purchase\route.ts
+  129:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\a2clttoj\src\app\battle\[roomId]\page.tsx
+  828:18  warning  'fallbackError' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\app\contests\[id]\leaderboard\page.tsx
+  143:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\a2clttoj\src\app\leaderboard\page.tsx
+  185:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  330:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\a2clttoj\src\components\BackgroundPicker.tsx
+  3:10  warning  'useEffect' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\EditorSettingsPanel.tsx
+  49:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\EditorSettingsPanel.tsx:49:5
+  47 |   // Load from localStorage on mount (client-only)
+  48 |   useEffect(() => {
+> 49 |     setTheme(loadEditorTheme());
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  50 |     setKeymap(loadEditorKeymap());
+  51 |     setFontSize(loadEditorFontSize());
+  52 |   }, []);  react-hooks/set-state-in-effect
+
+D:\a2clttoj\src\components\GlobalAcmLeaderboard.tsx
+  155:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\a2clttoj\src\components\MarketplaceClient.tsx
+  37:24  warning  'setTransactions' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\Minimap.tsx
+  121:6  warning  React Hook useEffect has a missing dependency: 'viewRadiusUnits'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\a2clttoj\src\components\SoundToggle.tsx
+  29:33  error  Error: Expected the first argument to be an inline function expression
+
+Expected the first argument to be an inline function expression.
+
+D:\a2clttoj\src\components\SoundToggle.tsx:29:33
+  27 |
+  28 | export function SoundToggle() {
+> 29 |   const subscribe = useCallback(subscribeToSoundChanges, []);
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^^ Expected the first argument to be an inline function expression
+  30 |   const muted = useSyncExternalStore(subscribe, getSoundSnapshot, getServerSoundSnapshot);
+  31 |
+  32 |   const [open, setOpen] = useState(false);                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/use-memo
+  44:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\SoundToggle.tsx:44:5
+  42 |
+  43 |   useEffect(() => {
+> 44 |     setVolume(Math.round(getSoundVolume() * 100));
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  45 |     setHasCustomAc(Boolean(getCustomSound("ac")));
+  46 |     setHasCustomWa(Boolean(getCustomSound("wa")));
+  47 |   }, [open]);  react-hooks/set-state-in-effect
+
+D:\a2clttoj\src\components\UserMenu.tsx
+  69:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\a2clttoj\src\components\WorldPageClient.tsx
+   72:42  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\a2clttoj\src\components\WorldPageClient.tsx:72:42
+  70 |   const [isError, setIsError] = useState(false);
+  71 |
+> 72 |   const lastSyncedServerTimeRef = useRef(Date.now());
+     |                                          ^^^^^^^^^^ Cannot call impure function
+  73 |   const [nowMs, setNowMs] = useState(() => Date.now());
+  74 |
+  75 |   useEffect(() => {                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/purity
+   86:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\WorldPageClient.tsx:86:7
+  84 |     if (!activeScout) return;
+  85 |     if (nowMs >= activeScout.completesAt) {
+> 86 |       setScoutReports((prev) => {
+     |       ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  87 |         const next = {
+  88 |           ...prev,
+  89 |           [activeScout.targetUserId]: activeScout.report,  react-hooks/set-state-in-effect
+  105:44  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\WorldPageClient.tsx:105:44
+  103 |   }, [nowMs, activeScout, snapshot.userId]);
+  104 |
+> 105 |   const elapsedHours = Math.max(0, nowMs - lastSyncedServerTimeRef.current) / 3_600_000;
+      |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  106 |   const displayWood = Math.min(
+  107 |     snapshot.base.capacity,
+  108 |     Math.floor(snapshot.base.wood + elapsedHours * snapshot.base.woodPerHour),                                                                                                                                                                                                                                              react-hooks/refs
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx
+   184:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx:184:9
+  182 |       const queryRenderer = params.get("renderer");
+  183 |       if (queryRenderer === "2d" || queryRenderer === "3d") {
+> 184 |         setRenderMode(queryRenderer);
+      |         ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  185 |         return;
+  186 |       }
+  187 |       const saved = localStorage.getItem("a2k-renderer");  react-hooks/set-state-in-effect
+   215:42  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx:215:42
+  213 |   // refresh button all share the same in-flight request.
+  214 |   const refreshInFlight = useRef<Promise<void> | null>(null);
+> 215 |   const lastSyncedServerTimeRef = useRef(Date.now());
+      |                                          ^^^^^^^^^^ Cannot call impure function
+  216 |   const seenRewardsRef = useRef<Set<string>>(
+  217 |     new Set((initialSnapshot.base.buildingRewards ?? []).map((reward) => reward.id)),
+  218 |   );                                                                                                                                                                                                                                                                                                 react-hooks/purity
+   249:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx:249:7
+  247 |     if (!activeScout) return;
+  248 |     if (nowMs >= activeScout.completesAt) {
+> 249 |       setScoutReports((prev) => {
+      |       ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  250 |         const next = {
+  251 |           ...prev,
+  252 |           [activeScout.targetUserId]: activeScout.report,                            react-hooks/set-state-in-effect
+   268:44  error    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx:268:44
+  266 |   }, [nowMs, activeScout, snapshot.userId]);
+  267 |
+> 268 |   const elapsedHours = Math.max(0, nowMs - lastSyncedServerTimeRef.current) / 3_600_000;
+      |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  269 |   const displayWood = Math.min(
+  270 |     snapshot.base.capacity,
+  271 |     Math.floor(snapshot.base.wood + elapsedHours * snapshot.base.woodPerHour),                                                                                                                                                                                                                                                                                react-hooks/refs
+   952:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+   960:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+   967:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+   977:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+   981:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+  1603:19  warning  'remHealSec' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  1799:30  error    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\WorldPageClient3D.tsx:1799:30
+  1797 |                       }
+  1798 |                       onClick={() =>
+> 1799 |                         void act("heal", {
+       |                              ^^^ Passing a ref to a function may read its value during render
+  1800 |                           type: "heal",
+  1801 |                           troopType: healSelectedTroop,
+  1802 |                           count: effectiveHealCount,                                                                                                                                                                                                                                                                                                               react-hooks/refs
+
+D:\a2clttoj\src\components\marketplace\GiftUnboxModal.tsx
+  42:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\marketplace\GiftUnboxModal.tsx:42:5
+  40 |
+  41 |   useEffect(() => {
+> 42 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  43 |   }, []);
+  44 |
+  45 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+D:\a2clttoj\src\components\marketplace\ListCardModal.tsx
+  31:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\marketplace\ListCardModal.tsx:31:5
+  29 |
+  30 |   useEffect(() => {
+> 31 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  32 |   }, []);
+  33 |
+  34 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+D:\a2clttoj\src\components\marketplace\TradeOfferModal.tsx
+  39:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\marketplace\TradeOfferModal.tsx:39:5
+  37 |
+  38 |   useEffect(() => {
+> 39 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  40 |   }, []);
+  41 |
+  42 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+D:\a2clttoj\src\components\world2d\AnimationController.tsx
+    3:21  warning  'useRef' is defined but never used             @typescript-eslint/no-unused-vars
+    7:10  warning  'getSprite' is defined but never used          @typescript-eslint/no-unused-vars
+    7:21  warning  'registerSprite' is defined but never used     @typescript-eslint/no-unused-vars
+  216:15  warning  'objectId' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  301:3   warning  'frameSize' is defined but never used          @typescript-eslint/no-unused-vars
+  329:36  warning  'index' is defined but never used              @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world2d\LayerManager.tsx
+  44:50  warning  'set' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world2d\RemoteCastles2D.tsx
+  28:17  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\a2clttoj\src\components\world2d\RemoteCastles2D.tsx:28:17
+  26 | }: RemoteCastles2DProps) {
+  27 |   const visibleBases = useMemo(() => {
+> 28 |     const now = Date.now();
+     |                 ^^^^^^^^^^ Cannot call impure function
+  29 |     return nearbyBases
+  30 |       .map((base) => {
+  31 |         const { x: relX, z: relZ } = worldToRender(  react-hooks/purity
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx
+   73:8   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:73:8
+  71 |   const { camera } = useThree();
+  72 |   const spriteRef = useRef<THREE.Sprite | null>(null);
+> 73 |   if (!spriteRef.current) {
+     |        ^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  74 |     spriteRef.current = new THREE.Sprite();
+  75 |   }
+  76 |   const materialRef = useRef<THREE.SpriteMaterial | null>(null);
+
+To initialize a ref only once, check that the ref is null with the pattern `if (ref.current == null) { ref.current = ... }`                                                                                                                         react-hooks/refs
+   79:3   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:79:3
+  77 |   const textureRef = useRef<THREE.Texture | null>(null);
+  78 |   const opacityRef = useRef(opacity);
+> 79 |   opacityRef.current = opacity;
+     |   ^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  80 |   const rotationRef = useRef(rotation);
+  81 |   rotationRef.current = rotation;
+  82 |   const onTextureLoadedRef = useRef(onTextureLoaded);                                                                                                                                                                                                                                      react-hooks/refs
+   81:3   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:81:3
+  79 |   opacityRef.current = opacity;
+  80 |   const rotationRef = useRef(rotation);
+> 81 |   rotationRef.current = rotation;
+     |   ^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  82 |   const onTextureLoadedRef = useRef(onTextureLoaded);
+  83 |   onTextureLoadedRef.current = onTextureLoaded;
+  84 |                                                                                                                                                                                                                                                                                    react-hooks/refs
+   83:3   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:83:3
+  81 |   rotationRef.current = rotation;
+  82 |   const onTextureLoadedRef = useRef(onTextureLoaded);
+> 83 |   onTextureLoadedRef.current = onTextureLoaded;
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  84 |
+  85 |   const [loaded, setLoaded] = useState(false);
+  86 |   const [error, setError] = useState<string | null>(null);                                                                                                                                                                                                                                           react-hooks/refs
+   95:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:95:5
+  93 |   useEffect(() => {
+  94 |     let cancelled = false;
+> 95 |     setLoaded(false);
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  96 |     setError(null);
+  97 |
+  98 |     loadSpriteTexture(spriteId)  react-hooks/set-state-in-effect
+  278:7   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:7
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |                                                                                                                                                                                                                                                                                                                                                                             react-hooks/refs
+  278:7   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:7
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |                                                                                                                                                                                                                                                                                                                                                                             react-hooks/refs
+  278:7   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:7
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |                                                                                                                                                                                                                                                                                                                                                                             react-hooks/refs
+  278:18  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:18
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |                  ^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |                                                                                                                                                                                                                                                                                                                                                                            react-hooks/refs
+  278:19  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:19
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |                   ^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |
+
+To initialize a ref only once, check that the ref is null with the pattern `if (ref.current == null) { ref.current = ... }`                                                                                                                                                                                                                                               react-hooks/refs
+  278:42  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:42
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |                                          ^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  278:43  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:278:43
+  276 |   }
+  277 |
+> 278 |   if (!loaded || !materialRef.current || !textureRef.current) {
+      |                                           ^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  279 |     return null;
+  280 |   }
+  281 |
+
+To initialize a ref only once, check that the ref is null with the pattern `if (ref.current == null) { ref.current = ... }`                                                                                                                                                                                                                        react-hooks/refs
+  284:15  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\a2clttoj\src\components\world2d\SpriteRenderer.tsx:284:15
+  282 |   return (
+  283 |     <primitive
+> 284 |       object={spriteRef.current}
+      |               ^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  285 |       dispose={null}
+  286 |       renderOrder={layerID}
+  287 |       onClick={onClick}                                                                                                                                                                                                                                                                                                                                       react-hooks/refs
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx
+   80:5   error  Error: This value cannot be modified
+
+Modifying a value returned from a hook is not allowed. Consider moving the modification into the hook where the value is constructed.
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:80:5
+  78 |     const halfWidth = halfHeight * aspect;
+  79 |
+> 80 |     cam.left = -halfWidth;
+     |     ^^^ `camera` cannot be modified
+  81 |     cam.right = halfWidth;
+  82 |     cam.top = halfHeight;
+  83 |     cam.bottom = -halfHeight;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/immutability
+  133:13  error  Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `camera` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:133:13
+  131 |
+  132 |   // Sync useCameraStore viewMode changes (city <-> world)
+> 133 |   useEffect(() => {
+      |             ^^^^^^^
+> 134 |     if (prevViewModeRef.current === viewMode) return;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 135 |     prevViewModeRef.current = viewMode;
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 149 |     cam.updateProjectionMatrix();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 150 |   }, [viewMode, camera, controlsRef, minZoom, maxZoom]);
+      | ^^^^ This function may (indirectly) reassign or modify `camera` after render
+  151 |
+  152 |   // Sync useCameraStore target focusOn([rx, ry, rz]) -> 2D [rx, -rz, 0]
+  153 |   useEffect(() => {
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:141:7
+  139 |     if (viewMode === "city") {
+  140 |       cam.position.set(0, 0, 100);
+> 141 |       cam.zoom = Math.min(Math.max(1.35, minZoom), maxZoom);
+      |       ^^^ This modifies `camera`
+  142 |       if (controlsRef.current) {
+  143 |         controlsRef.current.target.set(0, 0, 0);
+  144 |         controlsRef.current.update();                                                                                                                                                          react-hooks/immutability
+  141:7   error  Error: This value cannot be modified
+
+Modifying a value returned from a hook is not allowed. Consider moving the modification into the hook where the value is constructed.
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:141:7
+  139 |     if (viewMode === "city") {
+  140 |       cam.position.set(0, 0, 100);
+> 141 |       cam.zoom = Math.min(Math.max(1.35, minZoom), maxZoom);
+      |       ^^^ `camera` cannot be modified
+  142 |       if (controlsRef.current) {
+  143 |         controlsRef.current.target.set(0, 0, 0);
+  144 |         controlsRef.current.update();                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/immutability
+  171:13  error  Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `camera` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:171:13
+  169 |   }, [target, camera, controlsRef]);
+  170 |
+> 171 |   useEffect(() => {
+      |             ^^^^^^^
+> 172 |     syncOrthographicFrustum(size.width, size.height);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 173 |     if (!onReadyCalledRef.current) {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 174 |       onReadyCalledRef.current = true;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 175 |       onReady?.();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 176 |     }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 177 |     // eslint-disable-next-line react-hooks/exhaustive-deps
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 178 |   }, [camera, size.width, size.height, cameraHeight, minZoom, maxZoom]);
+      | ^^^^ This function may (indirectly) reassign or modify `camera` after render
+  179 |
+  180 |   useFrame((state) => {
+  181 |     const { width, height } = state.size;
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:80:5
+  78 |     const halfWidth = halfHeight * aspect;
+  79 |
+> 80 |     cam.left = -halfWidth;
+     |     ^^^ This modifies `camera`
+  81 |     cam.right = halfWidth;
+  82 |     cam.top = halfHeight;
+  83 |     cam.bottom = -halfHeight;  react-hooks/immutability
+  180:12  error  Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `camera` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:180:12
+  178 |   }, [camera, size.width, size.height, cameraHeight, minZoom, maxZoom]);
+  179 |
+> 180 |   useFrame((state) => {
+      |            ^^^^^^^^^^^^
+> 181 |     const { width, height } = state.size;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 182 |     const last = lastSizeRef.current;
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 189 |     }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 190 |   });
+      | ^^^^ This function may (indirectly) reassign or modify `camera` after render
+  191 |
+  192 |   return null;
+  193 | }
+
+D:\a2clttoj\src\components\world2d\WorldScene2D.tsx:80:5
+  78 |     const halfWidth = halfHeight * aspect;
+  79 |
+> 80 |     cam.left = -halfWidth;
+     |     ^^^ This modifies `camera`
+  81 |     cam.right = halfWidth;
+  82 |     cam.top = halfHeight;
+  83 |     cam.bottom = -halfHeight;                                                                                                                                                                                                                                                                                                                                                                                                                                                         react-hooks/immutability
+
+D:\a2clttoj\src\components\world2d\assetManifest.ts
+  17:46  warning  'getSprite' is defined but never used     @typescript-eslint/no-unused-vars
+  17:57  warning  'getSpriteIds' is defined but never used  @typescript-eslint/no-unused-vars
+  18:10  warning  'loadTexture' is defined but never used   @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world3d\army\ArmySystem.tsx
+  106:3  warning  'marchActive' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world3d\city\BuildingModels.ts
+  17:10  warning  'applyMatrixToGeo' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world3d\city\CastleSystem.tsx
+  18:3  warning  'WORLD_FORTIFICATION_PLOT_INDEXES' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world3d\city\CityBuildingPanel.tsx
+  25:11  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\a2clttoj\src\components\world3d\city\CityBuildingPanel.tsx:25:11
+  23 |   stone,
+  24 |   busy,
+> 25 |   nowMs = Date.now(),
+     |           ^^^^^^^^^^ Cannot call impure function
+  26 |   placedCount = 0,
+  27 |   onChoose,
+  28 |   onAction,  react-hooks/purity
+  69:17  warning  'totalSec' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\components\world3d\city\WorldResearchPanel.tsx
+  38:11  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\a2clttoj\src\components\world3d\city\WorldResearchPanel.tsx:38:11
+  36 |   resources,
+  37 |   busy,
+> 38 |   nowMs = Date.now(),
+     |           ^^^^^^^^^^ Cannot call impure function
+  39 |   onStart,
+  40 | }: {
+  41 |   research: ResearchView[];  react-hooks/purity
+
+D:\a2clttoj\src\components\world3d\engine\__tests__\camera-math.test.mts
+  283:11  warning  'dy' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  306:11  warning  'dx' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\a2clttoj\src\lib\user-stats.ts
+  148:9  error  'checkDate' is never reassigned. Use 'const' instead  prefer-const
+
+D:\a2clttoj\src\lib\world.ts
+  2875:9   warning  'healed' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  4585:13  warning  'completesAt' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 204 problems (47 errors, 157 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

@@ -37,16 +37,19 @@ export function VerifyEmailForm({ token }: { token: string }) {
         type="button"
         onClick={verifyEmail}
         disabled={pending || !token}
-        className="rounded-md bg-[var(--surface-strong)] px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+        className="ds-btn ds-btn-primary"
       >
         {pending ? "Đang xác minh..." : "Xác minh email"}
       </button>
       {message && (
-        <p role="status" className="text-sm text-emerald-700">
-          {message} <Link href="/settings/email" className="underline">Về cài đặt email</Link>
+        <p role="status" className="text-sm text-[var(--ds-success)]">
+          {message}{" "}
+          <Link href="/settings/email" className="underline underline-offset-4">
+            Về cài đặt email
+          </Link>
         </p>
       )}
-      {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--ds-danger)]">{error}</p>}
     </div>
   );
 }

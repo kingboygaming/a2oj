@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, FileText, Folder, Pencil, Target } from "lucide-react";
 import {
   BulkProblemScoringModeQuickEdit,
   ProblemScoringModeQuickEdit,
@@ -8,6 +10,11 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Quản lý bài tập | A2OJ",
+  description: "Xem, duyệt và chỉnh sửa các đề bài trong A2OJ.",
+};
 
 export default async function AdminProblemsPage() {
   const user = await getCurrentUser();
@@ -34,104 +41,117 @@ export default async function AdminProblemsPage() {
   });
 
   return (
-    <div>
-      <Link href="/admin" className="text-sm font-medium text-[var(--teal)] hover:underline">
-        ← Quay lại quản trị
-      </Link>
-      <header className="mt-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">
-          Quản trị nội dung
-        </p>
-        <h1 className="mt-1 text-3xl font-semibold text-[var(--navy)]">
-          Quản lý bài tập
-        </h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Xem và chỉnh sửa các đề đã đóng góp, kể cả đề đang chờ duyệt.
-        </p>
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Quản trị nội dung</p>
+          <h1>Quản lý bài tập</h1>
+          <p className="ds-page-subtitle">
+            Xem và chỉnh sửa các đề đã đóng góp, kể cả đề đang chờ duyệt.
+          </p>
+        </div>
+        <Link href="/admin" className="ds-btn ds-btn-ghost">
+          <ArrowLeft aria-hidden="true" />
+          Quay lại quản trị
+        </Link>
       </header>
 
       <BulkProblemScoringModeQuickEdit />
 
       {problems.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-6 text-center text-sm text-[var(--muted)]">
-          Chưa có bài tập nào.
-        </p>
-      ) : (
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-[var(--surface-strong)] text-[var(--cream)]">
-              <tr>
-                <th className="px-4 py-3 font-medium">Bài tập</th>
-                <th className="px-4 py-3 font-medium">Tác giả</th>
-                <th className="px-4 py-3 font-medium">Kiểu chấm</th>
-                <th className="px-4 py-3 font-medium">Trạng thái</th>
-                <th className="px-4 py-3 font-medium">Test / nộp</th>
-                <th className="px-4 py-3 text-right font-medium">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {problems.map((problem) => (
-                <tr key={problem.id} className="border-t border-[var(--line)]">
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/problems/${problem.slug}`}
-                      className="font-medium text-[var(--teal)] hover:underline"
-                    >
-                      {problem.title}
-                    </Link>
-                    <p className="mt-1 font-mono text-xs text-[var(--muted)] flex items-center gap-2">
-                      <span>{problem.slug}</span>
-                      {problem.ioMode === "FILE" && (
-                        <span className="rounded bg-amber-500/10 px-1 py-0.5 text-[10px] text-amber-700 dark:text-amber-300">
-                          📁 {problem.inputFile || `${problem.slug.toUpperCase()}.INP`} / {problem.outputFile || `${problem.slug.toUpperCase()}.OUT`}
-                        </span>
-                      )}
-                      {problem.judgeType === "HEURISTIC" && (
-                        <span className="rounded bg-purple-500/10 px-1 py-0.5 text-[10px] font-medium text-purple-700 dark:text-purple-300">
-                          🎯 Heuristic
-                        </span>
-                      )}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span>{problem.author.displayName}</span>
-                    <span className="ml-1 text-xs text-[var(--muted)]">
-                      @{problem.author.username}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <ProblemScoringModeQuickEdit
-                      problemId={problem.id}
-                      scoringMode={problem.scoringMode}
-                    />
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                        problem.published
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-amber-100 text-amber-900"
-                      }`}
-                    >
-                      {problem.published ? "Đã xuất bản" : "Chờ duyệt"}
-                    </span>
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[var(--muted)]">
-                    {problem._count.testCases} test · {problem._count.submissions} bài nộp
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <Link
-                      href={`/admin/problems/${problem.id}/edit`}
-                      className="inline-flex rounded-md border border-[var(--line)] px-3 py-1.5 text-sm font-medium text-[var(--navy)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
-                    >
-                      Chỉnh sửa
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="ds-panel">
+          <div className="ds-empty">
+            <div className="ds-empty-mark" aria-hidden="true">
+              <FileText />
+            </div>
+            <h3>Chưa có bài tập</h3>
+            <p>Chưa có đề bài nào được đóng góp.</p>
+          </div>
         </div>
+      ) : (
+        <section aria-label="Danh sách bài tập" className="ds-panel">
+          <div className="ds-panel-header">
+            <h2>Danh sách bài tập</h2>
+            <span className="ds-badge">{problems.length} đề</span>
+          </div>
+          <div className="ds-table-wrap" tabIndex={0} role="region" aria-label="Bảng có thể cuộn ngang">
+            <table className="ds-table">
+              <caption className="sr-only">Các đề bài A2OJ và trạng thái xuất bản</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Bài tập</th>
+                  <th scope="col">Tác giả</th>
+                  <th scope="col">Kiểu chấm</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Test / nộp</th>
+                  <th scope="col" style={{ textAlign: "right" }}>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {problems.map((problem) => (
+                  <tr key={problem.id}>
+                    <td>
+                      <Link
+                        href={`/problems/${problem.slug}`}
+                        className="font-medium text-[var(--ds-accent)] hover:underline"
+                      >
+                        {problem.title}
+                      </Link>
+                      <p className="ds-mono mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--ds-muted)]">
+                        <span>{problem.slug}</span>
+                        {problem.ioMode === "FILE" && (
+                          <span className="ds-badge ds-badge-sm ds-badge-warning">
+                            <Folder aria-hidden="true" className="h-3 w-3" />
+                            {problem.inputFile || `${problem.slug.toUpperCase()}.INP`} /{" "}
+                            {problem.outputFile || `${problem.slug.toUpperCase()}.OUT`}
+                          </span>
+                        )}
+                        {problem.judgeType === "HEURISTIC" && (
+                          <span className="ds-badge ds-badge-sm ds-badge-info">
+                            <Target aria-hidden="true" className="h-3 w-3" />
+                            Heuristic
+                          </span>
+                        )}
+                      </p>
+                    </td>
+                    <td>
+                      <span>{problem.author.displayName}</span>
+                      <span className="ml-1 text-xs text-[var(--ds-muted)]">
+                        @{problem.author.username}
+                      </span>
+                    </td>
+                    <td>
+                      <ProblemScoringModeQuickEdit
+                        problemId={problem.id}
+                        scoringMode={problem.scoringMode}
+                      />
+                    </td>
+                    <td>
+                      <span
+                        className={`ds-badge ${problem.published ? "ds-badge-success" : "ds-badge-warning"}`}
+                      >
+                        <span className="ds-badge-dot" aria-hidden="true" />
+                        {problem.published ? "Đã xuất bản" : "Chờ duyệt"}
+                      </span>
+                    </td>
+                    <td className="whitespace-nowrap text-[var(--ds-muted)]">
+                      {problem._count.testCases} test · {problem._count.submissions} bài nộp
+                    </td>
+                    <td>
+                      <Link
+                        href={`/admin/problems/${problem.id}/edit`}
+                        className="ds-btn ds-btn-sm"
+                      >
+                        <Pencil aria-hidden="true" />
+                        Chỉnh sửa
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
     </div>
   );

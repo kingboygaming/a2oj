@@ -1,0 +1,59 @@
+digraph CivilizationProposed {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=10];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8];
+
+  legend [shape=note, fillcolor="#ffffff", label="PROPOSED=blue | PENDING APPROVAL=orange | IMPLEMENTED=green (only existing anchors) | NOT IMPLEMENTED anywhere in this diagram"];
+
+  subgraph cluster_existing {
+    label="Existing anchors (IMPLEMENTED)";
+    style=filled;
+    color=lightgrey;
+    User [fillcolor="#bbf7d0", label="User\nexisting Prisma model"];
+    WorldBase [fillcolor="#bbf7d0", label="WorldBase\nexisting activeResearchKey/Level/completesAt"];
+    WorldResearch [fillcolor="#bbf7d0", label="WorldResearch\nexisting completed level"];
+    Scheduler [fillcolor="#bbf7d0", label="processScheduledWorldJobs\nexisting cron path"];
+  }
+
+  subgraph cluster_proposed_models {
+    label="Proposed database models (NOT IN SCHEMA)";
+    style=filled;
+    color=lightgrey;
+    PlayerCiv [fillcolor="#bfdbfe", label="PlayerCivilization\nPROPOSED\nuserId, civilizationId, level\nswitchCount, version"];
+    CivResearch [fillcolor="#bfdbfe", label="CivilizationResearch\nPROPOSED\nuserId, techKey, level, completedAt"];
+    CivMilestone [fillcolor="#bfdbfe", label="CivilizationMilestoneProgress\nPROPOSED\nuserId, stageId, rewardGranted"];
+    ResearchType [fillcolor="#fed7aa", label="activeResearchType\nPENDING APPROVAL\nproposed WorldBase field"];
+    StartedAt [fillcolor="#fed7aa", label="activeResearchStartedAt\nPENDING APPROVAL\nproposed WorldBase field"];
+  }
+
+  subgraph cluster_proposed_config {
+    label="Proposed config and services (NOT IN SOURCE)";
+    style=filled;
+    color=lightgrey;
+    CivConfig [fillcolor="#bfdbfe", label="src/lib/civilizations.ts\nPROPOSED master config"];
+    TechConfig [fillcolor="#bfdbfe", label="src/lib/civilization-technologies.ts\nPROPOSED tech tree"];
+    BonusEngine [fillcolor="#fed7aa", label="civilization-bonuses.ts\nPENDING APPROVAL\nREADY bonuses only"];
+    CivApi [fillcolor="#fed7aa", label="/api/world/civilization/*\nPENDING APPROVAL\n9 proposed endpoints"];
+    CivUi [fillcolor="#fed7aa", label="Civilization tab and screens\nPENDING APPROVAL"];
+  }
+
+  User -> PlayerCiv [style=dashed, label="proposed 1-1"];
+  User -> CivResearch [style=dashed, label="proposed"];
+  User -> CivMilestone [style=dashed, label="proposed"];
+  User -> WorldBase [label="existing 1-1"];
+  WorldBase -> ResearchType [style=dotted, label="proposed field"];
+  WorldBase -> StartedAt [style=dotted, label="proposed field"];
+  WorldBase -> WorldResearch [label="existing"];
+  Scheduler -> CivResearch [style=dotted, label="proposed shared queue"];
+  CivConfig -> BonusEngine [style=dashed];
+  TechConfig -> CivResearch [style=dashed];
+  CivResearch -> BonusEngine [style=dashed, label="active tech only"];
+  BonusEngine -> CivUi [style=dashed];
+  CivApi -> PlayerCiv [style=dashed];
+  CivApi -> CivResearch [style=dashed];
+  CivApi -> CivMilestone [style=dashed];
+  CivUi -> CivApi [style=dashed];
+
+  Ownership [shape=note, fillcolor="#fed7aa", label="D-01..D-10 all PENDING APPROVAL\nA2_KINGDOM_CIVILIZATION_OWNER_APPROVAL.md\nNO code, NO migration, NO database change"];
+}

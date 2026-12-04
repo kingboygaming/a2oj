@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import {
   BG_PRESETS,
@@ -182,7 +182,9 @@ export function BackgroundPicker() {
         onClick={toggleMenu}
         aria-label="Tùy chỉnh giao diện nền"
         title="Đổi hình nền & hiệu ứng"
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-white/15 text-[var(--cream)] transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
+        aria-expanded={open}
+        aria-haspopup="true"
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-white/15 text-[var(--cream)] transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
       >
         {/* Palette icon */}
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
@@ -202,7 +204,7 @@ export function BackgroundPicker() {
 
       {open && (
         <div
-          className={`absolute ${menuAlignment === "left" ? "left-0" : "right-0"} top-full z-50 mt-2 max-h-[calc(100dvh-7rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 shadow-2xl`}
+          className={`absolute ${menuAlignment === "left" ? "left-0" : "right-0"} top-full z-[140] mt-2 max-h-[calc(100dvh-7rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 shadow-2xl a2-bg-menu`}
         >
           <div className="mb-3 flex items-center justify-between border-b border-[var(--line)] pb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
@@ -210,7 +212,7 @@ export function BackgroundPicker() {
             </span>
             <button
               onClick={() => handleSelectPreset("default")}
-              className="text-[11px] text-[var(--muted)] hover:text-white hover:underline"
+              className="text-[11px] text-[var(--muted)] hover:text-[var(--ds-text-strong)] hover:underline"
             >
               Đặt lại mặc định
             </button>
@@ -229,7 +231,7 @@ export function BackgroundPicker() {
                   onClick={() => handleThemeModeChange(mode)}
                   className={`rounded-md px-2 py-1.5 text-xs font-medium transition ${
                     themeMode === mode
-                      ? "bg-[var(--teal)] text-white shadow-[0_0_12px_color-mix(in_srgb,var(--teal)_45%,transparent)]"
+                      ? "bg-[var(--teal)] text-[var(--ds-bg)] shadow-[0_0_12px_color-mix(in_srgb,var(--teal)_45%,transparent)]"
                       : "text-[var(--muted)] hover:text-[var(--navy)]"
                   }`}
                 >
@@ -252,7 +254,7 @@ export function BackgroundPicker() {
                   onClick={() => handleSelectPreset(preset.name)}
                   className={`flex items-center gap-2 rounded-lg border p-2 text-left text-xs transition ${
                     isActive
-                      ? "border-[var(--teal)] bg-[var(--teal)]/15 text-white font-medium ring-1 ring-[var(--teal)]"
+                      ? "border-[var(--teal)] bg-[var(--teal)]/15 text-[var(--ds-text-strong)] font-medium ring-1 ring-[var(--teal)]"
                       : "border-[var(--line)] bg-[var(--background)] text-[var(--navy)] hover:border-white/30"
                   }`}
                 >
@@ -345,7 +347,7 @@ export function BackgroundPicker() {
               />
               <button
                 type="submit"
-                className="rounded-md bg-[var(--surface-strong)] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 shrink-0"
+                className="rounded-md bg-[var(--surface-strong)] px-2.5 py-1.5 text-xs font-medium text-[var(--ds-text)] hover:bg-white/20 shrink-0"
               >
                 Áp dụng
               </button>
@@ -359,6 +361,7 @@ export function BackgroundPicker() {
                 min="5"
                 max="60"
                 value={customOpacity}
+                aria-label="Độ mờ ảnh nền tùy chỉnh"
                 onChange={(e) => {
                   const val = Number(e.target.value);
                   setCustomOpacityDraft(val);
@@ -383,3 +386,4 @@ export function BackgroundPicker() {
     </div>
   );
 }
+

@@ -166,7 +166,7 @@ export function RoadmapLesson({
             })}
           </aside>
 
-          <main className="roadmap-study-main">
+          <section className="roadmap-study-main" aria-label="Nội dung bài học">
             <div className="roadmap-lesson-progress">
               <div className="roadmap-progress-top">
                 <span className="roadmap-progress-label">Tiến độ {trackNames[track]}</span>
@@ -184,7 +184,7 @@ export function RoadmapLesson({
               </div>
             </div>
 
-            <section className="roadmap-lesson-card" aria-label="Nội dung bài học">
+            <section className="roadmap-lesson-card" aria-label="Thông tin bài học">
               <div className="roadmap-lesson-topics">
                 <span>Trong bài này</span>
                 <div className="roadmap-tags">
@@ -232,7 +232,7 @@ export function RoadmapLesson({
                 </Link>
               )}
             </div>
-          </main>
+          </section>
         </div>
       </div>
     </div>

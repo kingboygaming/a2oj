@@ -1766,7 +1766,7 @@ export function ChessArena({
         <div
           aria-labelledby="chess-settings-title"
           aria-modal="true"
-          className="fixed inset-0 z-40 grid place-items-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[200] grid place-items-center bg-slate-950/75 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSettingsOpen(false);
           }}

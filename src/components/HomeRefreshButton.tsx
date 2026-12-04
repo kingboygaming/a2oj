@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { RefreshCw } from "lucide-react";
 
 export function HomeRefreshButton() {
   const router = useRouter();
@@ -12,8 +13,9 @@ export function HomeRefreshButton() {
       type="button"
       onClick={() => startTransition(() => router.refresh())}
       disabled={pending}
-      className="rounded-md bg-sky-500 px-3 py-1.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+      className="ds-btn ds-btn-secondary"
     >
+      <RefreshCw className={pending ? "size-4 animate-spin" : "size-4"} aria-hidden="true" />
       {pending ? "Đang tải..." : "Tải lại"}
     </button>
   );

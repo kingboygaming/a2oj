@@ -1,0 +1,300 @@
+{
+  "cycle": 1,
+  "mode": "extended",
+  "routeCount": 1,
+  "base": "http://localhost:3000",
+  "generatedAt": "2026-12-03T04:31:15.857Z",
+  "results": [
+    {
+      "slug": "market-1440x900",
+      "route": "/market",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/market",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "bodyScrollWidth": 1440
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none",
+            "w": 575,
+            "h": 20,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chợ thẻ bài & tiền tệ A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 49,
+          "incomplete": 2,
+          "passes": 40,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task7-market/market-1440x900.png"
+    },
+    {
+      "slug": "market-390x844",
+      "route": "/market",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/market",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "doc": {
+          "scrollWidth": 390,
+          "scrollHeight": 1186,
+          "bodyScrollWidth": 390
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 420,
+            "label": "Gacha Shop"
+          },
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 532,
+            "label": "Đổi điểm"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 452,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 445,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 447,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 442,
+            "label": "path"
+          },
+          {
+            "tag": "circle",
+            "cls": "",
+            "right": 451,
+            "label": "circle"
+          },
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 632,
+            "label": "Lịch sử"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 564,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 560,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 562,
+            "label": "path"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none",
+            "w": 271,
+            "h": 20,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chợ thẻ bài & tiền tệ A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": {
+        "counts": {
+          "inapplicable": 48,
+          "incomplete": 1,
+          "passes": 41,
+          "violations": 0
+        },
+        "violations": []
+      },
+      "screenshot": "ui-qa/task7-market/market-390x844.png"
+    },
+    {
+      "slug": "market-360x800",
+      "route": "/market",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "metrics": {
+        "title": "A2OJ — Online Judge khối chuyên Tin",
+        "url": "http://localhost:3000/market",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "doc": {
+          "scrollWidth": 360,
+          "scrollHeight": 1286,
+          "bodyScrollWidth": 360
+        },
+        "horizontalOverflow": false,
+        "overflowRight": [
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 420,
+            "label": "Gacha Shop"
+          },
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 532,
+            "label": "Đổi điểm"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 452,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 445,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 447,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 442,
+            "label": "path"
+          },
+          {
+            "tag": "circle",
+            "cls": "",
+            "right": 451,
+            "label": "circle"
+          },
+          {
+            "tag": "button",
+            "cls": "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-sm)] px-3 tex",
+            "right": 632,
+            "label": "Lịch sử"
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "right": 564,
+            "label": "svg"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 560,
+            "label": "path"
+          },
+          {
+            "tag": "path",
+            "cls": "",
+            "right": 562,
+            "label": "path"
+          }
+        ],
+        "clippedText": [],
+        "smallTargets": [
+          {
+            "tag": "input",
+            "cls": "w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none",
+            "w": 241,
+            "h": 20,
+            "label": "input"
+          }
+        ],
+        "unlabeledInputs": [],
+        "imgMissingAlt": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "level": "H1",
+            "text": "Chợ thẻ bài & tiền tệ A2OJ"
+          }
+        ],
+        "errorOverlay": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "a11y": null,
+      "screenshot": "ui-qa/task7-market/market-360x800.png"
+    }
+  ]
+}

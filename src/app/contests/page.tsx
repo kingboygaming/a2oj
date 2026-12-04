@@ -1,14 +1,17 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowRight, Check, Clock3, Plus, RotateCcw, Trophy } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
-import { canManageContests } from "@/lib/auth";
+import { getCurrentUser, canManageContests } from "@/lib/auth";
 import { ContestCountdownBadge } from "@/components/ContestCountdownBadge";
 import { EmptyState } from "@/components/EmptyState";
-import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
-import { Button } from "@/components/Button";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Kỳ thi — A2OJ",
+  description: "Danh sách kỳ thi nội bộ A2OJ, trạng thái và lịch thi.",
+};
 
 function formatDateTime(d: Date): string {
   const year = d.getFullYear();
@@ -18,6 +21,15 @@ function formatDateTime(d: Date): string {
   const minutes = String(d.getMinutes()).padStart(2, "0");
   const seconds = String(d.getSeconds()).padStart(2, "0");
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+
+function getContestStatus(startAt: Date, endAt: Date) {
+  const now = Date.now();
+  return {
+    isUpcoming: now < startAt.getTime(),
+    isOngoing: now >= startAt.getTime() && now <= endAt.getTime(),
+    isEnded: now > endAt.getTime(),
+  };
 }
 
 export default async function ContestsPage() {
@@ -31,165 +43,227 @@ export default async function ContestsPage() {
   });
 
   const canCreate = user && canManageContests(user.role);
+  // Server component with force-dynamic: the clock is read once per request, not per re-render.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+  const ongoing = contests.find(
+    (contest) => now >= contest.startAt.getTime() && now <= contest.endAt.getTime(),
+  );
+  const upcoming = contests
+    .filter((contest) => now < contest.startAt.getTime())
+    .sort((a, b) => a.startAt.getTime() - b.startAt.getTime());
+  const featured = ongoing ?? upcoming[0] ?? contests[0];
+  const featuredStatus = featured ? getContestStatus(featured.startAt, featured.endAt) : null;
 
   return (
-    <div className="space-y-6">
-      {/* Enhanced Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-[var(--paper)] via-[var(--background)] to-[var(--paper)] p-8">
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--teal)]/5 via-transparent to-[var(--amber)]/5" />
-        <div className="relative flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-3xl" aria-hidden="true">🏆</span>
-              <h1 className="text-3xl font-bold text-[var(--navy)]">Contest</h1>
-            </div>
-            <p className="text-sm text-[var(--muted)]">
-              Kỳ thi nội bộ và bảng xếp hạng · <span className="font-semibold text-[var(--teal)]">{contests.length}</span> kỳ thi
-            </p>
-          </div>
+    <div className="ds-page">
+      <header className="ds-chapter">
+        <div>
+          <p className="ds-chapter-mark">
+            <strong>Chương 03</strong>
+            <span aria-hidden="true">/</span>
+            <span>Đấu trường</span>
+          </p>
+          <h1>Kỳ thi</h1>
+          <p className="ds-chapter-sub">
+            Lịch thi nội bộ, kỳ thi luyện tập và bảng xếp hạng của từng đợt. Mỗi kỳ thi
+            là một chương được ghi vào sổ đăng bộ.
+          </p>
+        </div>
+        <div className="ds-chapter-aside">
+          <span className="ds-stamp ds-stamp-accent">
+            {contests.length.toLocaleString("vi-VN")} kỳ thi
+          </span>
           {canCreate && (
-            <Button href="/contests/new" variant="primary" icon="+" iconPosition="left">
+            <Link href="/contests/new" className="ds-btn ds-btn-primary ds-btn-sm">
+              <Plus aria-hidden="true" />
               Tạo kỳ thi mới
-            </Button>
+            </Link>
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Practice Contest Banner */}
-      <Link
-        href="/contests/practice"
-        className="group block overflow-hidden rounded-xl border-2 border-[var(--teal)]/30 bg-gradient-to-r from-[var(--teal)]/10 via-[var(--teal)]/5 to-transparent p-6 transition-all hover:border-[var(--teal)]/50 hover:shadow-lg hover:shadow-[var(--teal)]/20"
-      >
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[var(--teal)]/20 text-2xl font-bold text-[var(--teal)] transition-transform group-hover:scale-110">
-            ⌁
+      {featured && featuredStatus && (
+        <section className="ds-fixture" aria-labelledby="featured-contest-heading">
+          <div className="ds-fixture-head">
+            <span className="ds-fixture-label">
+              {featuredStatus.isOngoing
+                ? "Đang diễn ra"
+                : featuredStatus.isUpcoming
+                  ? "Kỳ thi kế tiếp"
+                  : "Kỳ thi gần nhất"}
+            </span>
+            <span className="ds-section-index">
+              {featured.scoringMode === "VNOI" ? "VNOI" : "ICPC"} ·{" "}
+              {featured._count.problems} bài · {featured._count.registrations} đăng ký
+            </span>
           </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-bold text-[var(--navy)] group-hover:text-[var(--teal)] transition-colors">
-              Practice Contest
-            </h3>
-            <p className="text-sm text-[var(--muted)]">
-              Luyện lại các contest đã kết thúc để nâng cao kỹ năng
-            </p>
+
+          <div className="ds-fixture-body">
+            <div className="ds-fixture-main">
+              <h2 id="featured-contest-heading">
+                <Link href={`/contests/${featured.slug}`}>{featured.title}</Link>
+              </h2>
+              {featured.description && (
+                <p className="ds-fixture-desc">{featured.description}</p>
+              )}
+              <div className="ds-fixture-meta">
+                <span>
+                  Bắt đầu <strong>{formatDateTime(featured.startAt)}</strong>
+                </span>
+                <span>
+                  Kết thúc <strong>{formatDateTime(featured.endAt)}</strong>
+                </span>
+                <span>
+                  Giảng viên <strong>{featured.author.displayName}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="ds-fixture-side">
+              <ContestCountdownBadge startAt={featured.startAt} endAt={featured.endAt} />
+              <Link href={`/contests/${featured.slug}`} className="ds-btn ds-btn-primary">
+                Vào kỳ thi
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <span className="text-2xl text-[var(--teal)] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-        </div>
+        </section>
+      )}
+
+      <Link href="/contests/practice" className="ds-fixture-row">
+        <RotateCcw aria-hidden="true" className="ds-fixture-row-icon" />
+        <span className="ds-fixture-row-text">
+          <strong>Practice Contest</strong>
+          <span>Luyện lại các kỳ thi đã kết thúc để nâng cao kỹ năng</span>
+        </span>
+        <span className="ds-stamp">Luyện tự do</span>
+        <ArrowRight aria-hidden="true" className="ds-fixture-row-icon" />
       </Link>
 
-      {/* Contest List */}
-      <div className="grid gap-5">
-        {contests.map((c) => {
-          const now = Date.now();
-          const isUpcoming = now < c.startAt.getTime();
-          const isOngoing = now >= c.startAt.getTime() && now <= c.endAt.getTime();
-          const isEnded = now > c.endAt.getTime();
+      <section className="ds-index-section" aria-labelledby="contest-list-heading">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow">Niên giám</p>
+            <h2 id="contest-list-heading">Danh sách kỳ thi</h2>
+          </div>
+          <span className="ds-section-index">{contests.length} mục</span>
+        </div>
 
-          return (
-            <Card key={c.id} hover className="group">
-              <Link href={`/contests/${c.slug}`} className="block p-6">
-                {/* Header */}
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      {isOngoing && (
-                        <Badge variant="success" icon="●" pulse>
-                          ĐANG DIỄN RA
-                        </Badge>
-                      )}
-                      {isUpcoming && (
-                        <Badge variant="info" icon="📅">
-                          SẮP DIỄN RA
-                        </Badge>
-                      )}
-                      {isEnded && (
-                        <Badge variant="default" icon="✓">
-                          ĐÃ KẾT THÚC
-                        </Badge>
-                      )}
-                      <Badge variant={c.scoringMode === "VNOI" ? "teal" : "purple"} size="sm">
-                        {c.scoringMode === "VNOI" ? "VNOI" : "ICPC"}
-                      </Badge>
-                    </div>
-                    <h2 className="text-xl font-bold text-[var(--navy)] group-hover:text-[var(--teal)] transition-colors mb-2">
-                      {c.title}
-                    </h2>
-                    {c.description && (
-                      <p className="text-sm text-[var(--muted)] line-clamp-2">{c.description}</p>
-                    )}
-                  </div>
-                  <ContestCountdownBadge startAt={c.startAt} endAt={c.endAt} />
-                </div>
+        {contests.length === 0 ? (
+          <EmptyState
+            type="no-contests"
+            title="Chưa có kỳ thi nào"
+            description="Hiện tại chưa có kỳ thi hoặc lớp học nào diễn ra."
+            action={
+              canCreate
+                ? { label: "Tạo kỳ thi mới", href: "/contests/new" }
+                : { label: "Khám phá bài tập", href: "/problems" }
+            }
+          />
+        ) : (
+          <div
+            className="ds-ledger-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Bảng kỳ thi có thể cuộn ngang"
+          >
+            <table className="ds-ledger ds-ledger-contests">
+              <caption className="ds-ledger-caption">
+                Các kỳ thi nội bộ A2OJ theo thời gian bắt đầu
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="ord">STT</th>
+                  <th scope="col">Kỳ thi</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" className="num">Bài</th>
+                  <th scope="col" className="num">Đăng ký</th>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col" className="num">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contests.map((c, index) => {
+                  const { isUpcoming, isOngoing, isEnded } = getContestStatus(
+                    c.startAt,
+                    c.endAt,
+                  );
 
-                {/* Info Grid */}
-                <div className="grid gap-4 rounded-lg border border-[var(--line)]/50 bg-[var(--background)]/50 p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-                      <span aria-hidden="true">🎯</span>
-                      Số bài
-                    </div>
-                    <div className="text-lg font-bold text-[var(--navy)]">{c._count.problems}</div>
-                  </div>
-                  
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-                      <span aria-hidden="true">👥</span>
-                      Người đăng ký
-                    </div>
-                    <div className="text-lg font-bold text-[var(--navy)]">{c._count.registrations}</div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-                      <span aria-hidden="true">📅</span>
-                      Bắt đầu
-                    </div>
-                    <div className="font-mono text-xs text-[var(--navy)]">{formatDateTime(c.startAt)}</div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-                      <span aria-hidden="true">🏁</span>
-                      Kết thúc
-                    </div>
-                    <div className="font-mono text-xs text-[var(--navy)]">{formatDateTime(c.endAt)}</div>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--line)]/30 pt-4">
-                  <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
-                    <span>GV:</span>
-                    <span className="font-semibold text-[var(--navy)]">{c.author.displayName}</span>
-                    <span className="text-[var(--muted)]">@{c.author.username}</span>
-                  </div>
-                  <span className="text-[var(--teal)] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-                </div>
-              </Link>
-            </Card>
-          );
-        })}
-
-        {contests.length === 0 && (
-          <Card>
-            <EmptyState
-              type="no-contests"
-              title="Chưa có kỳ thi nào"
-              description="Hiện tại chưa có kỳ thi hoặc lớp học nào diễn ra."
-              action={
-                canCreate
-                  ? {
-                      label: "Tạo kỳ thi mới",
-                      href: "/contests/new",
-                    }
-                  : {
-                      label: "Khám phá bài tập",
-                      href: "/problems",
-                    }
-              }
-            />
-          </Card>
+                  return (
+                    <tr key={c.id}>
+                      <td className="ord">{String(index + 1).padStart(2, "0")}</td>
+                      <td>
+                        <div className="ds-ledger-cell">
+                          <div className="ds-ledger-heading">
+                            <Link href={`/contests/${c.slug}`} className="ds-ledger-title">
+                              {c.title}
+                            </Link>
+                            <span className="ds-stamp">
+                              {c.scoringMode === "VNOI" ? "VNOI" : "ICPC"}
+                            </span>
+                          </div>
+                          <div className="ds-ledger-sub">
+                            <span className="ds-ledger-slug">@{c.author.username}</span>
+                            {c.description && (
+                              <span className="ds-ledger-excerpt">{c.description}</span>
+                            )}
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div className="ds-status-cell">
+                          {isOngoing && (
+                            <span className="ds-stamp ds-stamp-success">
+                              <span className="ds-live-dot" aria-hidden="true" />
+                              Đang diễn ra
+                            </span>
+                          )}
+                          {isUpcoming && (
+                            <span className="ds-stamp ds-stamp-accent">
+                              <Clock3 aria-hidden="true" className="size-3" />
+                              Sắp diễn ra
+                            </span>
+                          )}
+                          {isEnded && (
+                            <span className="ds-stamp">
+                              <Check aria-hidden="true" className="size-3" />
+                              Đã kết thúc
+                            </span>
+                          )}
+                          <ContestCountdownBadge startAt={c.startAt} endAt={c.endAt} />
+                        </div>
+                      </td>
+                      <td className="num">{c._count.problems}</td>
+                      <td className="num">{c._count.registrations}</td>
+                      <td className="ds-ledger-date">
+                        <span>{formatDateTime(c.startAt)}</span>
+                        <span className="ds-ledger-slug">{formatDateTime(c.endAt)}</span>
+                      </td>
+                      <td className="num">
+                        <Link
+                          href={`/contests/${c.slug}`}
+                          className="ds-ledger-edit"
+                          aria-label={`Xem chi tiết kỳ thi ${c.title}`}
+                        >
+                          Xem
+                          <ArrowRight aria-hidden="true" className="size-3" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
-      </div>
+      </section>
+
+      <p className="ds-note">
+        <Trophy aria-hidden="true" className="mr-1 inline size-3 align-[-1px]" />
+        Kỳ thi đang diễn ra được đánh dấu trên thanh trạng thái đầu trang. Kết quả và
+        bảng xếp hạng của từng kỳ thi nằm trong trang chi tiết.
+      </p>
     </div>
   );
 }

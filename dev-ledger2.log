@@ -1,0 +1,1193 @@
+
+> a2clttoj@0.1.0 dev
+> node scripts/prepare-stockfish-assets.mjs && next dev
+
+Prepared Stockfish 19 single-threaded assets in D:\a2clttoj\public\chess-engine.
+Γû▓ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://26.140.97.49:3000
+- Environments: .env
+Γ£ô Ready in 5.4s
+Γ£ô Running next.config.ts took 624ms
+ΓÜá Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+
+Γùï Compiling / ...
+ GET / 200 in 1343ms (next.js: 450ms, application-code: 892ms)
+ GET / 200 in 613ms (next.js: 11ms, application-code: 602ms)
+Γ£ô Finished filesystem cache database compaction in 12.6s
+ GET / 200 in 1417ms (next.js: 20ms, application-code: 1396ms)
+Γùï Compiling /problems ...
+ GET /problems 200 in 1009ms (next.js: 92ms, application-code: 917ms)
+Γùï Compiling /problems/[slug] ...
+ GET /problems/a-cong-b 200 in 8.1s (next.js: 6.8s, application-code: 1285ms)
+Γùï Compiling /problems/[slug]/submissions ...
+ GET /problems/a-cong-b/submissions 200 in 5.2s (next.js: 4.3s, application-code: 864ms)
+ GET / 200 in 427ms (next.js: 9ms, application-code: 418ms)
+ GET /problems/a-cong-b/submissions 200 in 233ms (next.js: 18ms, application-code: 215ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 1806ms (next.js: 1499ms, application-code: 307ms)
+ GET / 200 in 329ms (next.js: 5ms, application-code: 324ms)
+ GET /problems 200 in 338ms (next.js: 4ms, application-code: 334ms)
+ GET /problems/a-cong-b 200 in 639ms (next.js: 27ms, application-code: 612ms)
+ GET /problems/a-cong-b/submissions 200 in 350ms (next.js: 20ms, application-code: 329ms)
+ GET /contests 200 in 393ms (next.js: 49ms, application-code: 345ms)
+ GET /contests/luyen-tap-tuan-1 200 in 2.8s (next.js: 2.4s, application-code: 401ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 3.1s (next.js: 2.6s, application-code: 454ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 2.4s (next.js: 2.1s, application-code: 258ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 561ms (next.js: 43ms, application-code: 518ms)
+ GET /status 200 in 683ms (next.js: 46ms, application-code: 637ms)
+ GET /leaderboard 200 in 635ms (next.js: 49ms, application-code: 586ms)
+ GET /users 200 in 259ms (next.js: 44ms, application-code: 215ms)
+ GET /login 200 in 189ms (next.js: 25ms, application-code: 164ms)
+ GET /register 200 in 260ms (next.js: 65ms, application-code: 195ms)
+ GET /profile 307 in 371ms (next.js: 41ms, application-code: 330ms)
+ GET /login 200 in 166ms (next.js: 9ms, application-code: 157ms)
+ GET /settings 307 in 408ms (next.js: 61ms, application-code: 347ms)
+ GET /login 200 in 272ms (next.js: 10ms, application-code: 262ms)
+ GET /settings/graphics 307 in 262ms (next.js: 30ms, application-code: 232ms)
+ GET /login 200 in 176ms (next.js: 5ms, application-code: 171ms)
+ GET /users/gv 200 in 2.3s (next.js: 1666ms, application-code: 676ms)
+ GET /submissions 307 in 171ms (next.js: 29ms, application-code: 143ms)
+ GET /status?myself=1 200 in 196ms (next.js: 4ms, application-code: 192ms)
+ GET / 200 in 976ms (next.js: 5ms, application-code: 970ms)
+ GET /problems 200 in 699ms (next.js: 14ms, application-code: 685ms)
+ GET /problems/a-cong-b 200 in 751ms (next.js: 31ms, application-code: 720ms)
+ GET /problems/a-cong-b/submissions 200 in 418ms (next.js: 22ms, application-code: 396ms)
+ GET /contests 200 in 250ms (next.js: 5ms, application-code: 244ms)
+ GET /contests/luyen-tap-tuan-1 200 in 626ms (next.js: 27ms, application-code: 599ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 323ms (next.js: 30ms, application-code: 293ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 457ms (next.js: 29ms, application-code: 428ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 820ms (next.js: 38ms, application-code: 782ms)
+ GET /status 200 in 204ms (next.js: 4ms, application-code: 200ms)
+ GET /leaderboard 200 in 557ms (next.js: 9ms, application-code: 549ms)
+ GET /users 200 in 530ms (next.js: 131ms, application-code: 399ms)
+ GET /login 200 in 160ms (next.js: 8ms, application-code: 152ms)
+ GET /register 200 in 404ms (next.js: 21ms, application-code: 382ms)
+ GET /profile 307 in 645ms (next.js: 9ms, application-code: 636ms)
+ GET /login 200 in 361ms (next.js: 17ms, application-code: 344ms)
+ GET /settings 307 in 502ms (next.js: 9ms, application-code: 493ms)
+ GET /login 200 in 305ms (next.js: 7ms, application-code: 298ms)
+ GET /settings/graphics 307 in 477ms (next.js: 11ms, application-code: 466ms)
+ GET /login 200 in 215ms (next.js: 9ms, application-code: 206ms)
+ GET /users/gv 200 in 818ms (next.js: 24ms, application-code: 794ms)
+ GET /submissions 307 in 329ms (next.js: 10ms, application-code: 318ms)
+ GET /status?myself=1 200 in 193ms (next.js: 6ms, application-code: 186ms)
+ GET / 200 in 374ms (next.js: 6ms, application-code: 368ms)
+ GET /problems 200 in 799ms (next.js: 4ms, application-code: 795ms)
+ GET /problems/a-cong-b 200 in 866ms (next.js: 35ms, application-code: 831ms)
+ GET /problems/a-cong-b/submissions 200 in 567ms (next.js: 21ms, application-code: 545ms)
+ GET /contests 200 in 516ms (next.js: 54ms, application-code: 462ms)
+ GET /contests/luyen-tap-tuan-1 200 in 670ms (next.js: 33ms, application-code: 637ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 439ms (next.js: 18ms, application-code: 421ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 488ms (next.js: 25ms, application-code: 463ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 779ms (next.js: 29ms, application-code: 750ms)
+ GET /status 200 in 230ms (next.js: 6ms, application-code: 224ms)
+ GET /leaderboard 200 in 495ms (next.js: 4ms, application-code: 491ms)
+ GET /users 200 in 286ms (next.js: 9ms, application-code: 277ms)
+ GET /login 200 in 310ms (next.js: 5ms, application-code: 304ms)
+ GET /register 200 in 197ms (next.js: 7ms, application-code: 190ms)
+ GET /profile 307 in 521ms (next.js: 4ms, application-code: 516ms)
+ GET /login 200 in 254ms (next.js: 7ms, application-code: 247ms)
+ GET /settings 307 in 231ms (next.js: 4ms, application-code: 227ms)
+ GET /login 200 in 165ms (next.js: 6ms, application-code: 159ms)
+ GET /settings/graphics 307 in 277ms (next.js: 9ms, application-code: 268ms)
+ GET /login 200 in 171ms (next.js: 12ms, application-code: 159ms)
+ GET /users/gv 200 in 891ms (next.js: 21ms, application-code: 870ms)
+ GET /submissions 307 in 268ms (next.js: 8ms, application-code: 260ms)
+ GET /status?myself=1 200 in 192ms (next.js: 6ms, application-code: 186ms)
+ GET / 200 in 568ms (next.js: 4ms, application-code: 564ms)
+ GET /problems 200 in 482ms (next.js: 4ms, application-code: 478ms)
+ GET /problems/a-cong-b 200 in 873ms (next.js: 22ms, application-code: 851ms)
+ GET /problems/a-cong-b/submissions 200 in 697ms (next.js: 65ms, application-code: 632ms)
+ GET /contests 200 in 1174ms (next.js: 42ms, application-code: 1132ms)
+ GET /contests/luyen-tap-tuan-1 200 in 702ms (next.js: 43ms, application-code: 659ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 588ms (next.js: 29ms, application-code: 559ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 478ms (next.js: 22ms, application-code: 457ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 554ms (next.js: 31ms, application-code: 523ms)
+ GET /status 200 in 277ms (next.js: 4ms, application-code: 273ms)
+ GET /leaderboard 200 in 597ms (next.js: 10ms, application-code: 588ms)
+ GET /users 200 in 187ms (next.js: 5ms, application-code: 183ms)
+ GET /login 200 in 249ms (next.js: 15ms, application-code: 233ms)
+ GET /register 200 in 149ms (next.js: 3ms, application-code: 146ms)
+ GET /profile 307 in 165ms (next.js: 5ms, application-code: 160ms)
+ GET /login 200 in 380ms (next.js: 4ms, application-code: 376ms)
+ GET /settings 307 in 173ms (next.js: 4ms, application-code: 170ms)
+ GET /login 200 in 189ms (next.js: 4ms, application-code: 185ms)
+ GET /settings/graphics 307 in 591ms (next.js: 8ms, application-code: 583ms)
+ GET /login 200 in 237ms (next.js: 11ms, application-code: 227ms)
+ GET /users/gv 200 in 1145ms (next.js: 132ms, application-code: 1013ms)
+ GET /submissions 307 in 165ms (next.js: 8ms, application-code: 157ms)
+ GET /status?myself=1 200 in 199ms (next.js: 9ms, application-code: 191ms)
+ GET / 200 in 723ms (next.js: 4ms, application-code: 719ms)
+ GET /problems 200 in 385ms (next.js: 4ms, application-code: 381ms)
+ GET /problems/a-cong-b 200 in 795ms (next.js: 32ms, application-code: 764ms)
+ GET /problems/a-cong-b/submissions 200 in 414ms (next.js: 17ms, application-code: 396ms)
+ GET /contests 200 in 558ms (next.js: 16ms, application-code: 542ms)
+ GET /contests/luyen-tap-tuan-1 200 in 745ms (next.js: 24ms, application-code: 721ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 584ms (next.js: 42ms, application-code: 542ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 717ms (next.js: 27ms, application-code: 690ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 620ms (next.js: 30ms, application-code: 590ms)
+ GET /status 200 in 321ms (next.js: 6ms, application-code: 315ms)
+ GET /leaderboard 200 in 323ms (next.js: 10ms, application-code: 313ms)
+ GET /users 200 in 198ms (next.js: 9ms, application-code: 189ms)
+ GET /login 200 in 164ms (next.js: 6ms, application-code: 158ms)
+ GET /register 200 in 218ms (next.js: 8ms, application-code: 210ms)
+ GET /profile 307 in 397ms (next.js: 18ms, application-code: 379ms)
+ GET /login 200 in 309ms (next.js: 6ms, application-code: 302ms)
+ GET /settings 307 in 194ms (next.js: 5ms, application-code: 189ms)
+ GET /login 200 in 148ms (next.js: 6ms, application-code: 142ms)
+ GET /settings/graphics 307 in 266ms (next.js: 10ms, application-code: 256ms)
+ GET /login 200 in 258ms (next.js: 6ms, application-code: 252ms)
+ GET /users/gv 200 in 629ms (next.js: 17ms, application-code: 612ms)
+ GET /submissions 307 in 133ms (next.js: 4ms, application-code: 129ms)
+ GET /status?myself=1 200 in 369ms (next.js: 5ms, application-code: 364ms)
+ GET / 200 in 514ms (next.js: 7ms, application-code: 507ms)
+ GET /problems 200 in 517ms (next.js: 5ms, application-code: 512ms)
+ GET /problems/a-cong-b 200 in 562ms (next.js: 22ms, application-code: 540ms)
+ GET /problems/a-cong-b/submissions 200 in 425ms (next.js: 21ms, application-code: 404ms)
+ GET /contests 200 in 452ms (next.js: 7ms, application-code: 446ms)
+ GET /contests/luyen-tap-tuan-1 200 in 347ms (next.js: 25ms, application-code: 323ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 380ms (next.js: 26ms, application-code: 354ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 764ms (next.js: 20ms, application-code: 744ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 442ms (next.js: 21ms, application-code: 421ms)
+ GET /status 200 in 165ms (next.js: 4ms, application-code: 162ms)
+ GET /leaderboard 200 in 252ms (next.js: 4ms, application-code: 248ms)
+ GET /users 200 in 180ms (next.js: 6ms, application-code: 174ms)
+ GET /login 200 in 169ms (next.js: 6ms, application-code: 164ms)
+ GET /register 200 in 167ms (next.js: 7ms, application-code: 160ms)
+ GET /profile 307 in 169ms (next.js: 4ms, application-code: 165ms)
+ GET /login 200 in 141ms (next.js: 7ms, application-code: 134ms)
+ GET /settings 307 in 446ms (next.js: 3ms, application-code: 442ms)
+ GET /login 200 in 212ms (next.js: 28ms, application-code: 184ms)
+ GET /settings/graphics 307 in 160ms (next.js: 6ms, application-code: 154ms)
+ GET /login 200 in 106ms (next.js: 3ms, application-code: 102ms)
+ GET /users/gv 200 in 829ms (next.js: 21ms, application-code: 807ms)
+ GET /submissions 307 in 160ms (next.js: 8ms, application-code: 152ms)
+ GET /status?myself=1 200 in 259ms (next.js: 7ms, application-code: 251ms)
+ GET / 200 in 976ms (next.js: 7ms, application-code: 969ms)
+ GET /problems 200 in 826ms (next.js: 7ms, application-code: 819ms)
+ GET /problems/a-cong-b 200 in 2.2s (next.js: 249ms, application-code: 1953ms)
+ GET /problems/a-cong-b/submissions 200 in 830ms (next.js: 41ms, application-code: 789ms)
+ GET /contests 200 in 473ms (next.js: 6ms, application-code: 466ms)
+ GET /contests/luyen-tap-tuan-1 200 in 507ms (next.js: 29ms, application-code: 478ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 699ms (next.js: 29ms, application-code: 670ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 400ms (next.js: 19ms, application-code: 381ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 733ms (next.js: 22ms, application-code: 711ms)
+ GET /status 200 in 849ms (next.js: 15ms, application-code: 834ms)
+ GET /leaderboard 200 in 686ms (next.js: 8ms, application-code: 678ms)
+ GET /users 200 in 489ms (next.js: 6ms, application-code: 483ms)
+ GET /login 200 in 179ms (next.js: 7ms, application-code: 172ms)
+ GET /register 200 in 133ms (next.js: 4ms, application-code: 130ms)
+ GET /profile 307 in 254ms (next.js: 4ms, application-code: 250ms)
+ GET /login 200 in 160ms (next.js: 6ms, application-code: 154ms)
+ GET /settings 307 in 289ms (next.js: 11ms, application-code: 279ms)
+ GET /login 200 in 138ms (next.js: 4ms, application-code: 134ms)
+ GET /settings/graphics 307 in 208ms (next.js: 7ms, application-code: 201ms)
+ GET /login 200 in 144ms (next.js: 7ms, application-code: 137ms)
+ GET /users/gv 200 in 1077ms (next.js: 20ms, application-code: 1056ms)
+ GET /submissions 307 in 176ms (next.js: 7ms, application-code: 169ms)
+ GET /status?myself=1 200 in 228ms (next.js: 6ms, application-code: 222ms)
+ GET / 200 in 505ms (next.js: 5ms, application-code: 501ms)
+ GET /problems 200 in 427ms (next.js: 7ms, application-code: 419ms)
+ GET /problems/a-cong-b 200 in 735ms (next.js: 22ms, application-code: 712ms)
+ GET /problems/a-cong-b/submissions 200 in 277ms (next.js: 24ms, application-code: 253ms)
+ GET /contests 200 in 313ms (next.js: 15ms, application-code: 298ms)
+ GET /contests/luyen-tap-tuan-1 200 in 575ms (next.js: 24ms, application-code: 551ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 383ms (next.js: 23ms, application-code: 360ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 441ms (next.js: 21ms, application-code: 420ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 513ms (next.js: 21ms, application-code: 492ms)
+ GET /status 200 in 181ms (next.js: 8ms, application-code: 173ms)
+ GET /leaderboard 200 in 341ms (next.js: 4ms, application-code: 338ms)
+ GET /users 200 in 151ms (next.js: 7ms, application-code: 144ms)
+ GET /login 200 in 283ms (next.js: 7ms, application-code: 277ms)
+ GET /register 200 in 145ms (next.js: 7ms, application-code: 138ms)
+ GET /profile 307 in 240ms (next.js: 5ms, application-code: 235ms)
+ GET /login 200 in 167ms (next.js: 7ms, application-code: 160ms)
+ GET /settings 307 in 157ms (next.js: 6ms, application-code: 151ms)
+ GET /login 200 in 312ms (next.js: 8ms, application-code: 305ms)
+ GET /settings/graphics 307 in 192ms (next.js: 8ms, application-code: 184ms)
+ GET /login 200 in 121ms (next.js: 4ms, application-code: 116ms)
+ GET /users/gv 200 in 701ms (next.js: 19ms, application-code: 682ms)
+ GET /submissions 307 in 189ms (next.js: 7ms, application-code: 182ms)
+ GET /status?myself=1 200 in 127ms (next.js: 5ms, application-code: 122ms)
+Γ£ô Compiled in 3.1s
+ GET /problems/a-cong-b/submissions 200 in 320ms (next.js: 23ms, application-code: 297ms)
+ GET /users 200 in 186ms (next.js: 6ms, application-code: 180ms)
+ GET /problems/a-cong-b/submissions 200 in 841ms (next.js: 24ms, application-code: 817ms)
+ GET /users 200 in 177ms (next.js: 6ms, application-code: 172ms)
+ GET / 200 in 643ms (next.js: 10ms, application-code: 633ms)
+ GET /problems 200 in 876ms (next.js: 31ms, application-code: 845ms)
+ GET /problems/a-cong-b 200 in 749ms (next.js: 23ms, application-code: 726ms)
+ GET /problems/a-cong-b/submissions 200 in 703ms (next.js: 35ms, application-code: 669ms)
+ GET /contests 200 in 490ms (next.js: 7ms, application-code: 483ms)
+ GET /contests/luyen-tap-tuan-1 200 in 548ms (next.js: 17ms, application-code: 531ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 523ms (next.js: 28ms, application-code: 495ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 711ms (next.js: 81ms, application-code: 630ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 745ms (next.js: 23ms, application-code: 721ms)
+ GET /status 200 in 310ms (next.js: 7ms, application-code: 303ms)
+ GET /leaderboard 200 in 439ms (next.js: 10ms, application-code: 429ms)
+ GET /users 200 in 400ms (next.js: 26ms, application-code: 373ms)
+ GET /login 200 in 185ms (next.js: 7ms, application-code: 178ms)
+ GET /register 200 in 116ms (next.js: 4ms, application-code: 112ms)
+ GET /profile 307 in 225ms (next.js: 21ms, application-code: 204ms)
+ GET /login 200 in 166ms (next.js: 5ms, application-code: 161ms)
+ GET /settings 307 in 150ms (next.js: 6ms, application-code: 145ms)
+ GET /login 200 in 126ms (next.js: 5ms, application-code: 121ms)
+ GET /settings/graphics 307 in 452ms (next.js: 5ms, application-code: 447ms)
+ GET /login 200 in 175ms (next.js: 6ms, application-code: 168ms)
+ GET /users/gv 200 in 777ms (next.js: 16ms, application-code: 761ms)
+ GET /submissions 307 in 243ms (next.js: 8ms, application-code: 235ms)
+ GET /status?myself=1 200 in 188ms (next.js: 11ms, application-code: 177ms)
+ GET / 200 in 276ms (next.js: 6ms, application-code: 270ms)
+ GET /problems 200 in 355ms (next.js: 6ms, application-code: 348ms)
+ GET /problems/a-cong-b 200 in 703ms (next.js: 30ms, application-code: 673ms)
+ GET /problems/a-cong-b/submissions 200 in 445ms (next.js: 18ms, application-code: 427ms)
+ GET /contests 200 in 439ms (next.js: 14ms, application-code: 425ms)
+ GET /contests/luyen-tap-tuan-1 200 in 390ms (next.js: 18ms, application-code: 372ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 761ms (next.js: 45ms, application-code: 716ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 664ms (next.js: 27ms, application-code: 637ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 581ms (next.js: 24ms, application-code: 557ms)
+ GET /status 200 in 251ms (next.js: 5ms, application-code: 246ms)
+ GET /leaderboard 200 in 292ms (next.js: 9ms, application-code: 283ms)
+ GET /users 200 in 222ms (next.js: 8ms, application-code: 214ms)
+ GET /login 200 in 133ms (next.js: 6ms, application-code: 127ms)
+ GET /register 200 in 127ms (next.js: 6ms, application-code: 121ms)
+ GET /profile 307 in 152ms (next.js: 4ms, application-code: 148ms)
+ GET /login 200 in 328ms (next.js: 5ms, application-code: 323ms)
+ GET /settings 307 in 207ms (next.js: 6ms, application-code: 202ms)
+ GET /login 200 in 164ms (next.js: 6ms, application-code: 159ms)
+ GET /settings/graphics 307 in 257ms (next.js: 7ms, application-code: 250ms)
+ GET /login 200 in 180ms (next.js: 8ms, application-code: 172ms)
+ GET /users/gv 200 in 684ms (next.js: 18ms, application-code: 667ms)
+ GET /submissions 307 in 201ms (next.js: 5ms, application-code: 195ms)
+ GET /status?myself=1 200 in 157ms (next.js: 5ms, application-code: 152ms)
+ GET / 200 in 417ms (next.js: 8ms, application-code: 409ms)
+ GET /problems 200 in 879ms (next.js: 13ms, application-code: 866ms)
+ GET /problems/a-cong-b 200 in 740ms (next.js: 39ms, application-code: 701ms)
+ GET /problems/a-cong-b/submissions 200 in 623ms (next.js: 77ms, application-code: 546ms)
+ GET /contests 200 in 599ms (next.js: 14ms, application-code: 585ms)
+ GET /contests/luyen-tap-tuan-1 200 in 1517ms (next.js: 55ms, application-code: 1462ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 519ms (next.js: 21ms, application-code: 498ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 742ms (next.js: 54ms, application-code: 688ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 699ms (next.js: 44ms, application-code: 656ms)
+ GET /status 200 in 271ms (next.js: 9ms, application-code: 262ms)
+ GET /leaderboard 200 in 517ms (next.js: 7ms, application-code: 510ms)
+ GET /users 200 in 1031ms (next.js: 20ms, application-code: 1011ms)
+ GET /login 200 in 1470ms (next.js: 494ms, application-code: 975ms)
+ GET /register 200 in 259ms (next.js: 12ms, application-code: 248ms)
+ GET /profile 307 in 1101ms (next.js: 27ms, application-code: 1075ms)
+ GET /login 200 in 509ms (next.js: 21ms, application-code: 488ms)
+ GET /settings 307 in 1686ms (next.js: 470ms, application-code: 1216ms)
+ GET /login 200 in 2.1s (next.js: 43ms, application-code: 2.1s)
+ GET /settings/graphics 307 in 778ms (next.js: 21ms, application-code: 757ms)
+ GET /login 200 in 7.5s (next.js: 200ms, application-code: 7.3s)
+Γ£ô Finished filesystem cache database compaction in 14.3s
+ GET /settings/graphics 307 in 2.2s (next.js: 84ms, application-code: 2.1s)
+ GET /login 200 in 439ms (next.js: 23ms, application-code: 416ms)
+ GET /users/gv 200 in 4.8s (next.js: 982ms, application-code: 3.8s)
+Γ£ô Finished filesystem cache database compaction in 11.0s
+ GET /submissions 307 in 663ms (next.js: 12ms, application-code: 651ms)
+ GET /status?myself=1 200 in 1120ms (next.js: 89ms, application-code: 1031ms)
+ GET / 200 in 4.3s (next.js: 31ms, application-code: 4.2s)
+ GET / 200 in 1312ms (next.js: 11ms, application-code: 1301ms)
+ GET /problems 200 in 1203ms (next.js: 24ms, application-code: 1179ms)
+ GET /problems/a-cong-b 200 in 688ms (next.js: 27ms, application-code: 662ms)
+ GET /problems/a-cong-b/submissions 200 in 463ms (next.js: 20ms, application-code: 442ms)
+ GET /contests 200 in 163ms (next.js: 7ms, application-code: 156ms)
+ GET /contests/luyen-tap-tuan-1 200 in 296ms (next.js: 17ms, application-code: 279ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 218ms (next.js: 15ms, application-code: 203ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 426ms (next.js: 17ms, application-code: 409ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 519ms (next.js: 17ms, application-code: 501ms)
+ GET /status 200 in 182ms (next.js: 4ms, application-code: 178ms)
+ GET /leaderboard 200 in 336ms (next.js: 4ms, application-code: 332ms)
+ GET /users 200 in 264ms (next.js: 11ms, application-code: 254ms)
+ GET /login 200 in 133ms (next.js: 3ms, application-code: 130ms)
+ GET /register 200 in 120ms (next.js: 5ms, application-code: 116ms)
+ GET /profile 307 in 243ms (next.js: 8ms, application-code: 234ms)
+ GET /login 200 in 158ms (next.js: 5ms, application-code: 153ms)
+ GET /settings 307 in 253ms (next.js: 30ms, application-code: 223ms)
+ GET /login 200 in 155ms (next.js: 3ms, application-code: 152ms)
+ GET /settings/graphics 307 in 204ms (next.js: 4ms, application-code: 200ms)
+ GET /login 200 in 155ms (next.js: 7ms, application-code: 148ms)
+ GET /users/gv 200 in 798ms (next.js: 23ms, application-code: 775ms)
+ GET /submissions 307 in 176ms (next.js: 6ms, application-code: 170ms)
+ GET /status?myself=1 200 in 186ms (next.js: 4ms, application-code: 181ms)
+ GET / 200 in 348ms (next.js: 6ms, application-code: 343ms)
+ GET /problems 200 in 476ms (next.js: 5ms, application-code: 471ms)
+ GET /problems/a-cong-b 200 in 785ms (next.js: 71ms, application-code: 714ms)
+ GET /problems/a-cong-b/submissions 200 in 367ms (next.js: 42ms, application-code: 325ms)
+ GET /contests 200 in 391ms (next.js: 5ms, application-code: 386ms)
+ GET /contests/luyen-tap-tuan-1 200 in 533ms (next.js: 35ms, application-code: 498ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 563ms (next.js: 30ms, application-code: 533ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 442ms (next.js: 20ms, application-code: 422ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 695ms (next.js: 17ms, application-code: 678ms)
+ GET /status 200 in 252ms (next.js: 7ms, application-code: 245ms)
+ GET /leaderboard 200 in 307ms (next.js: 4ms, application-code: 302ms)
+ GET /users 200 in 254ms (next.js: 24ms, application-code: 230ms)
+ GET /login 200 in 199ms (next.js: 9ms, application-code: 190ms)
+ GET /register 200 in 560ms (next.js: 64ms, application-code: 496ms)
+ GET /profile 307 in 1783ms (next.js: 32ms, application-code: 1751ms)
+ GET /login 200 in 3.3s (next.js: 17ms, application-code: 3.3s)
+ GET /settings 307 in 382ms (next.js: 14ms, application-code: 367ms)
+ GET /login 200 in 251ms (next.js: 4ms, application-code: 247ms)
+ GET /settings/graphics 307 in 430ms (next.js: 16ms, application-code: 415ms)
+ GET /login 200 in 704ms (next.js: 20ms, application-code: 684ms)
+ GET /users/gv 200 in 9.4s (next.js: 82ms, application-code: 9.4s)
+ GET /submissions 307 in 1280ms (next.js: 56ms, application-code: 1224ms)
+ GET /submissions 307 in 2.1s (next.js: 140ms, application-code: 1949ms)
+ GET /status?myself=1 200 in 3.9s (next.js: 403ms, application-code: 3.5s)
+Γ£ô Finished filesystem cache database compaction in 21.9s
+ GET / 200 in 4.4s (next.js: 267ms, application-code: 4.1s)
+ GET /problems 200 in 1177ms (next.js: 21ms, application-code: 1156ms)
+ GET /problems/a-cong-b 200 in 2.8s (next.js: 81ms, application-code: 2.8s)
+ GET /problems/a-cong-b/submissions 200 in 802ms (next.js: 66ms, application-code: 737ms)
+ GET /contests 200 in 983ms (next.js: 11ms, application-code: 972ms)
+ GET /contests/luyen-tap-tuan-1 200 in 887ms (next.js: 50ms, application-code: 837ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 1154ms (next.js: 240ms, application-code: 914ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 542ms (next.js: 35ms, application-code: 507ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 789ms (next.js: 71ms, application-code: 718ms)
+ GET /status 200 in 408ms (next.js: 6ms, application-code: 402ms)
+ GET /leaderboard 200 in 883ms (next.js: 9ms, application-code: 874ms)
+ GET /users 200 in 211ms (next.js: 6ms, application-code: 204ms)
+ GET /login 200 in 174ms (next.js: 6ms, application-code: 168ms)
+ GET /register 200 in 474ms (next.js: 8ms, application-code: 466ms)
+ GET /profile 307 in 448ms (next.js: 15ms, application-code: 433ms)
+ GET /login 200 in 474ms (next.js: 22ms, application-code: 453ms)
+ GET /settings 307 in 331ms (next.js: 10ms, application-code: 322ms)
+ GET /login 200 in 259ms (next.js: 15ms, application-code: 244ms)
+ GET /settings/graphics 307 in 607ms (next.js: 142ms, application-code: 465ms)
+ GET /login 200 in 798ms (next.js: 116ms, application-code: 682ms)
+ GET /users/gv 200 in 1930ms (next.js: 43ms, application-code: 1887ms)
+ GET /submissions 307 in 196ms (next.js: 10ms, application-code: 186ms)
+ GET /status?myself=1 200 in 338ms (next.js: 6ms, application-code: 332ms)
+ GET / 200 in 1299ms (next.js: 176ms, application-code: 1122ms)
+ GET /problems 200 in 566ms (next.js: 6ms, application-code: 560ms)
+ GET /problems/a-cong-b 200 in 742ms (next.js: 27ms, application-code: 714ms)
+ GET /problems/a-cong-b/submissions 200 in 504ms (next.js: 27ms, application-code: 477ms)
+ GET /contests 200 in 359ms (next.js: 9ms, application-code: 350ms)
+ GET /contests/luyen-tap-tuan-1 200 in 934ms (next.js: 34ms, application-code: 899ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 1078ms (next.js: 53ms, application-code: 1025ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 899ms (next.js: 40ms, application-code: 859ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 2.8s (next.js: 31ms, application-code: 2.8s)
+ GET /status 200 in 441ms (next.js: 17ms, application-code: 424ms)
+ GET /leaderboard 200 in 762ms (next.js: 10ms, application-code: 752ms)
+ GET /users 200 in 381ms (next.js: 28ms, application-code: 353ms)
+ GET /login 200 in 280ms (next.js: 13ms, application-code: 267ms)
+ GET /register 200 in 226ms (next.js: 6ms, application-code: 220ms)
+ GET /profile 307 in 186ms (next.js: 7ms, application-code: 179ms)
+ GET /login 200 in 229ms (next.js: 6ms, application-code: 223ms)
+ GET /settings 307 in 435ms (next.js: 11ms, application-code: 424ms)
+ GET /login 200 in 207ms (next.js: 8ms, application-code: 199ms)
+ GET /settings/graphics 307 in 218ms (next.js: 9ms, application-code: 209ms)
+ GET /login 200 in 151ms (next.js: 10ms, application-code: 142ms)
+ GET /users/gv 200 in 942ms (next.js: 15ms, application-code: 927ms)
+ GET /submissions 307 in 223ms (next.js: 8ms, application-code: 215ms)
+ GET /status?myself=1 200 in 171ms (next.js: 3ms, application-code: 167ms)
+ GET / 200 in 741ms (next.js: 9ms, application-code: 732ms)
+ GET /problems 200 in 682ms (next.js: 10ms, application-code: 672ms)
+ GET /problems/a-cong-b 200 in 961ms (next.js: 26ms, application-code: 935ms)
+ GET /problems/a-cong-b/submissions 200 in 781ms (next.js: 20ms, application-code: 760ms)
+ GET /contests 200 in 383ms (next.js: 12ms, application-code: 371ms)
+ GET /contests/luyen-tap-tuan-1 200 in 746ms (next.js: 32ms, application-code: 713ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 781ms (next.js: 52ms, application-code: 729ms)
+ GET /contests/luyen-tap-tuan-1/submissions 200 in 498ms (next.js: 30ms, application-code: 468ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 561ms (next.js: 26ms, application-code: 535ms)
+ GET /status 200 in 205ms (next.js: 4ms, application-code: 201ms)
+ GET /leaderboard 200 in 489ms (next.js: 10ms, application-code: 479ms)
+ GET /users 200 in 310ms (next.js: 5ms, application-code: 305ms)
+ GET /login 200 in 347ms (next.js: 11ms, application-code: 336ms)
+ GET /register 200 in 418ms (next.js: 7ms, application-code: 411ms)
+ GET /profile 307 in 269ms (next.js: 4ms, application-code: 265ms)
+ GET /login 200 in 309ms (next.js: 7ms, application-code: 302ms)
+ GET /settings 307 in 334ms (next.js: 12ms, application-code: 322ms)
+ GET /login 200 in 254ms (next.js: 4ms, application-code: 249ms)
+ GET /settings/graphics 307 in 260ms (next.js: 6ms, application-code: 254ms)
+ GET /login 200 in 367ms (next.js: 16ms, application-code: 350ms)
+ GET /users/gv 200 in 1194ms (next.js: 34ms, application-code: 1160ms)
+ GET /submissions 307 in 331ms (next.js: 12ms, application-code: 319ms)
+ GET /status?myself=1 200 in 436ms (next.js: 40ms, application-code: 396ms)
+Γ£ô Compiled in 5.9s
+ GET /contests/luyen-tap-tuan-1/problems 200 in 1012ms (next.js: 89ms, application-code: 923ms)
+ GET /settings/graphics 307 in 633ms (next.js: 4ms, application-code: 629ms)
+ GET /login 200 in 501ms (next.js: 13ms, application-code: 487ms)
+ GET /submissions 307 in 150ms (next.js: 4ms, application-code: 146ms)
+ GET /status?myself=1 200 in 352ms (next.js: 11ms, application-code: 340ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 661ms (next.js: 23ms, application-code: 638ms)
+ GET /settings/graphics 307 in 744ms (next.js: 43ms, application-code: 702ms)
+ GET /login 200 in 289ms (next.js: 17ms, application-code: 273ms)
+ GET /submissions 307 in 541ms (next.js: 13ms, application-code: 529ms)
+ GET /status?myself=1 200 in 282ms (next.js: 7ms, application-code: 275ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 623ms (next.js: 30ms, application-code: 593ms)
+ GET /settings/graphics 307 in 388ms (next.js: 8ms, application-code: 380ms)
+ GET /login 200 in 307ms (next.js: 14ms, application-code: 292ms)
+ GET /submissions 307 in 203ms (next.js: 5ms, application-code: 198ms)
+ GET /status?myself=1 200 in 184ms (next.js: 9ms, application-code: 175ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 285ms (next.js: 17ms, application-code: 268ms)
+ GET /settings/graphics 307 in 396ms (next.js: 5ms, application-code: 392ms)
+ GET /login 200 in 137ms (next.js: 10ms, application-code: 128ms)
+ GET /submissions 307 in 388ms (next.js: 15ms, application-code: 373ms)
+ GET /status?myself=1 200 in 267ms (next.js: 14ms, application-code: 253ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 767ms (next.js: 18ms, application-code: 749ms)
+ GET /settings/graphics 307 in 343ms (next.js: 3ms, application-code: 340ms)
+ GET /login 200 in 387ms (next.js: 16ms, application-code: 371ms)
+ GET /submissions 307 in 126ms (next.js: 5ms, application-code: 121ms)
+ GET /status?myself=1 200 in 118ms (next.js: 5ms, application-code: 114ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 558ms (next.js: 30ms, application-code: 527ms)
+ GET /settings/graphics 307 in 407ms (next.js: 7ms, application-code: 401ms)
+ GET /login 200 in 225ms (next.js: 7ms, application-code: 217ms)
+ GET /submissions 307 in 204ms (next.js: 15ms, application-code: 189ms)
+ GET /status?myself=1 200 in 170ms (next.js: 4ms, application-code: 167ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 304ms (next.js: 16ms, application-code: 288ms)
+ GET /settings/graphics 307 in 411ms (next.js: 4ms, application-code: 407ms)
+ GET /login 200 in 384ms (next.js: 17ms, application-code: 368ms)
+ GET /submissions 307 in 214ms (next.js: 10ms, application-code: 204ms)
+ GET /status?myself=1 200 in 183ms (next.js: 11ms, application-code: 172ms)
+ GET /contests/luyen-tap-tuan-1/problems 200 in 638ms (next.js: 16ms, application-code: 622ms)
+ GET /settings/graphics 307 in 305ms (next.js: 7ms, application-code: 298ms)
+ GET /login 200 in 162ms (next.js: 9ms, application-code: 153ms)
+ GET /submissions 307 in 231ms (next.js: 14ms, application-code: 218ms)
+ GET /status?myself=1 200 in 300ms (next.js: 4ms, application-code: 296ms)
+ GET / 200 in 1229ms (next.js: 64ms, application-code: 1165ms)
+ GET / 200 in 1387ms (next.js: 18ms, application-code: 1369ms)
+ GET / 200 in 797ms (next.js: 5ms, application-code: 793ms)
+ GET / 200 in 1393ms (next.js: 80ms, application-code: 1313ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 719ms (next.js: 10ms, application-code: 709ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 1006ms (next.js: 27ms, application-code: 979ms)
+ GET / 200 in 1097ms (next.js: 17ms, application-code: 1081ms)
+ GET /problems 200 in 1056ms (next.js: 22ms, application-code: 1034ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/problems" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 364ms (next.js: 4ms, application-code: 360ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET /problems 200 in 609ms (next.js: 40ms, application-code: 569ms)
+ GET / 200 in 510ms (next.js: 6ms, application-code: 504ms)
+ GET / 200 in 484ms (next.js: 3ms, application-code: 481ms)
+ GET / 200 in 420ms (next.js: 11ms, application-code: 409ms)
+ GET / 200 in 500ms (next.js: 15ms, application-code: 485ms)
+ GET / 200 in 1447ms (next.js: 11ms, application-code: 1437ms)
+ GET / 200 in 414ms (next.js: 9ms, application-code: 405ms)
+ GET / 200 in 415ms (next.js: 9ms, application-code: 406ms)
+ GET / 200 in 618ms (next.js: 6ms, application-code: 612ms)
+ GET / 200 in 386ms (next.js: 4ms, application-code: 382ms)
+ GET / 200 in 818ms (next.js: 6ms, application-code: 812ms)
+ GET / 200 in 497ms (next.js: 3ms, application-code: 493ms)
+ GET /problems 200 in 652ms (next.js: 10ms, application-code: 642ms)
+ GET /problems/a-cong-b 200 in 902ms (next.js: 34ms, application-code: 869ms)
+ GET /wiki/roadmap 200 in 231ms (next.js: 44ms, application-code: 188ms)
+Γùï Compiling /contests/practice ...
+ GET /contests/practice 200 in 350ms (next.js: 69ms, application-code: 281ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 548ms (next.js: 33ms, application-code: 515ms)
+ GET /users/gv 200 in 1187ms (next.js: 25ms, application-code: 1162ms)
+ GET /wiki 200 in 419ms (next.js: 28ms, application-code: 391ms)
+ GET /settings 307 in 252ms (next.js: 7ms, application-code: 245ms)
+ GET /login 200 in 118ms (next.js: 4ms, application-code: 114ms)
+ GET / 200 in 705ms (next.js: 12ms, application-code: 693ms)
+ GET /problems 200 in 548ms (next.js: 8ms, application-code: 540ms)
+ GET /problems/a-cong-b 200 in 766ms (next.js: 25ms, application-code: 742ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 635ms (next.js: 35ms, application-code: 600ms)
+ GET /wiki/roadmap 200 in 336ms (next.js: 12ms, application-code: 324ms)
+ GET /market 200 in 679ms (next.js: 128ms, application-code: 552ms)
+ GET /profile 307 in 425ms (next.js: 4ms, application-code: 421ms)
+ GET /login 200 in 351ms (next.js: 12ms, application-code: 339ms)
+ GET /problems/a-cong-b 200 in 867ms (next.js: 31ms, application-code: 836ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 652ms (next.js: 21ms, application-code: 630ms)
+ GET / 200 in 517ms (next.js: 6ms, application-code: 511ms)
+ GET / 200 in 897ms (next.js: 153ms, application-code: 744ms)
+ GET / 200 in 1211ms (next.js: 12ms, application-code: 1198ms)
+ GET / 200 in 1447ms (next.js: 8ms, application-code: 1439ms)
+ GET / 200 in 1252ms (next.js: 13ms, application-code: 1239ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 890ms (next.js: 7ms, application-code: 884ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 865ms (next.js: 8ms, application-code: 857ms)
+ GET / 200 in 717ms (next.js: 15ms, application-code: 702ms)
+ GET /problems 200 in 1104ms (next.js: 121ms, application-code: 982ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/problems" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET / 200 in 604ms (next.js: 11ms, application-code: 593ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <Head>
+            <__next_root_layout_boundary__>
+              <SegmentViewNode type="layout" pagePath="layout.tsx">
+                <SegmentTrieNode>
+                <link>
+                <script>
+                <script>
+                <RootLayout>
+                  <html lang="vi" className="inter_dbdd...">
+                    <body spellCheck={false} className="min-h-full...">
+                      <BackgroundRenderer>
+                      <Header>
+                        <header className="site-heade...">
+                          <a>
+                          <div className="mx-auto">
+                            <div className="masthead-wire">
+                              <span>
+                              <span>
+                              <span>
+                              <span>
+                              <div className="masthead-w...">
+                                <BackgroundPicker>
+                                <SoundToggle>
+                                <LedToggle>
+                                <ThemeToggle>
+                                  <button
+                                    type="button"
+                                    onClick={function cycleTheme}
++                                   aria-label="Giao diß╗çn Light. Chuyß╗ân sang Dark"
+-                                   aria-label="Giao diß╗çn Dark. Chuyß╗ân sang LGBT"
++                                   title="Giao diß╗çn Light ┬╖ chuyß╗ân sang Dark"
+-                                   title="Giao diß╗çn Dark ┬╖ chuyß╗ân sang LGBT"
+                                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bor..."
+                                  >
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
++                                     <path
++                                       d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
++                                       stroke="currentColor"
++                                       strokeLinecap="round"
++                                       strokeLinejoin="round"
++                                       strokeWidth="1.7"
++                                     >
+-                                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7">
+                            ...
+                        ...
+                      ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at path (<anonymous>)
+    at ThemeToggle (src/components/ThemeToggle.tsx:71:11)
+    at Header (src\components\Header.tsx:55:7)
+    at RootLayout (src\app\layout.tsx:34:9)
+  69 |       ) : (
+  70 |         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+> 71 |           <path
+     |           ^
+  72 |             d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+  73 |             stroke="currentColor"
+  74 |             strokeLinecap="round"
+ GET /problems 200 in 809ms (next.js: 6ms, application-code: 803ms)
+ GET / 200 in 640ms (next.js: 9ms, application-code: 631ms)
+ GET / 200 in 968ms (next.js: 13ms, application-code: 955ms)
+ GET / 200 in 378ms (next.js: 5ms, application-code: 373ms)
+ GET / 200 in 1337ms (next.js: 22ms, application-code: 1315ms)
+ GET / 200 in 758ms (next.js: 7ms, application-code: 750ms)
+ GET / 200 in 1070ms (next.js: 11ms, application-code: 1058ms)
+ GET / 200 in 767ms (next.js: 21ms, application-code: 747ms)
+ GET / 200 in 1227ms (next.js: 17ms, application-code: 1210ms)
+ GET / 200 in 381ms (next.js: 4ms, application-code: 376ms)
+ GET / 200 in 552ms (next.js: 6ms, application-code: 546ms)
+ GET / 200 in 306ms (next.js: 3ms, application-code: 303ms)
+ GET / 200 in 495ms (next.js: 13ms, application-code: 482ms)
+ GET / 200 in 1137ms (next.js: 81ms, application-code: 1056ms)
+ GET / 200 in 1397ms (next.js: 39ms, application-code: 1359ms)
+ GET / 200 in 1369ms (next.js: 8ms, application-code: 1361ms)
+ GET / 200 in 1266ms (next.js: 27ms, application-code: 1239ms)
+ GET / 200 in 1288ms (next.js: 15ms, application-code: 1273ms)
+ GET / 200 in 1160ms (next.js: 17ms, application-code: 1143ms)
+ GET / 200 in 498ms (next.js: 4ms, application-code: 494ms)
+ GET / 200 in 788ms (next.js: 51ms, application-code: 738ms)
+ GET / 200 in 891ms (next.js: 9ms, application-code: 882ms)
+ GET / 200 in 911ms (next.js: 5ms, application-code: 906ms)
+ GET / 200 in 790ms (next.js: 7ms, application-code: 783ms)
+ GET /problems 200 in 570ms (next.js: 6ms, application-code: 565ms)
+ GET / 200 in 1090ms (next.js: 21ms, application-code: 1069ms)
+ GET /problems/a-cong-b 200 in 1371ms (next.js: 42ms, application-code: 1328ms)
+ GET / 200 in 1155ms (next.js: 163ms, application-code: 992ms)
+ GET /wiki/roadmap 200 in 487ms (next.js: 7ms, application-code: 480ms)
+ GET / 200 in 1716ms (next.js: 92ms, application-code: 1624ms)
+ GET /contests/practice 200 in 595ms (next.js: 52ms, application-code: 543ms)
+ GET / 200 in 994ms (next.js: 10ms, application-code: 984ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 1253ms (next.js: 70ms, application-code: 1183ms)
+ GET / 200 in 783ms (next.js: 11ms, application-code: 771ms)
+ GET /users/gv 200 in 3.4s (next.js: 255ms, application-code: 3.1s)
+ GET / 200 in 664ms (next.js: 14ms, application-code: 650ms)
+ GET /wiki 200 in 857ms (next.js: 24ms, application-code: 833ms)
+ GET / 200 in 461ms (next.js: 8ms, application-code: 454ms)
+ GET /settings 307 in 482ms (next.js: 70ms, application-code: 412ms)
+ GET /login 200 in 226ms (next.js: 12ms, application-code: 214ms)
+ GET / 200 in 398ms (next.js: 5ms, application-code: 392ms)
+ GET / 200 in 906ms (next.js: 13ms, application-code: 893ms)
+ GET / 200 in 420ms (next.js: 7ms, application-code: 413ms)
+ GET /problems 200 in 684ms (next.js: 16ms, application-code: 668ms)
+ GET / 200 in 617ms (next.js: 15ms, application-code: 603ms)
+ GET /problems/a-cong-b 200 in 1061ms (next.js: 59ms, application-code: 1002ms)
+ GET / 200 in 1216ms (next.js: 26ms, application-code: 1190ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 1081ms (next.js: 42ms, application-code: 1039ms)
+ GET / 200 in 759ms (next.js: 11ms, application-code: 748ms)
+ GET /wiki/roadmap 200 in 738ms (next.js: 45ms, application-code: 693ms)
+ GET / 200 in 1012ms (next.js: 14ms, application-code: 998ms)
+ GET /market 200 in 308ms (next.js: 8ms, application-code: 300ms)
+ GET / 200 in 499ms (next.js: 8ms, application-code: 490ms)
+ GET /profile 307 in 879ms (next.js: 51ms, application-code: 828ms)
+ GET /login 200 in 258ms (next.js: 17ms, application-code: 241ms)
+ GET / 200 in 588ms (next.js: 18ms, application-code: 571ms)
+ GET /problems/a-cong-b 200 in 1301ms (next.js: 80ms, application-code: 1221ms)
+ GET / 200 in 588ms (next.js: 7ms, application-code: 581ms)
+ GET /contests/luyen-tap-tuan-1/leaderboard 200 in 862ms (next.js: 22ms, application-code: 839ms)
+ GET / 200 in 687ms (next.js: 6ms, application-code: 680ms)
+ GET / 200 in 1540ms (next.js: 25ms, application-code: 1515ms)
+ GET / 200 in 561ms (next.js: 7ms, application-code: 554ms)
+ GET / 200 in 445ms (next.js: 9ms, application-code: 436ms)
+ GET / 200 in 713ms (next.js: 5ms, application-code: 708ms)
+ GET / 200 in 522ms (next.js: 23ms, application-code: 499ms)
+ GET / 200 in 991ms (next.js: 136ms, application-code: 855ms)
+ GET /problems 200 in 146ms (next.js: 26ms, application-code: 120ms)
+ GET /status 200 in 110ms (next.js: 6ms, application-code: 103ms)
+ GET /wiki 200 in 207ms (next.js: 19ms, application-code: 188ms)
+ GET /contests 200 in 87ms (next.js: 4ms, application-code: 82ms)
+ GET /contests/practice 200 in 90ms (next.js: 6ms, application-code: 84ms)
+ GET /users 200 in 63ms (next.js: 4ms, application-code: 59ms)
+ GET /profile 200 in 175ms (next.js: 3ms, application-code: 172ms)
+ GET /gacha 200 in 128ms (next.js: 26ms, application-code: 102ms)
+ GET / 200 in 126ms (next.js: 8ms, application-code: 118ms)
+ GET /leaderboard 200 in 108ms (next.js: 5ms, application-code: 102ms)
+ GET / 200 in 108ms (next.js: 5ms, application-code: 104ms)

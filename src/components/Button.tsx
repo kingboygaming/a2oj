@@ -26,23 +26,21 @@ export function Button({
   iconPosition = "left",
   type = "button"
 }: ButtonProps) {
-  const baseStyles = "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
-
   const variants = {
-    primary: "bg-[var(--teal)] text-white hover:opacity-90 hover:shadow-lg hover:shadow-[var(--teal)]/30 active:scale-95",
-    secondary: "bg-[var(--surface-strong)] text-[var(--cream)] border border-[var(--line)] hover:bg-[var(--surface-strong-hover)] hover:border-[var(--teal)]/50",
-    ghost: "text-[var(--navy)] hover:bg-[var(--paper)] hover:text-[var(--teal)]",
-    danger: "bg-rose-500 text-white hover:bg-rose-600 hover:shadow-lg hover:shadow-rose-500/30 active:scale-95",
-    success: "bg-emerald-500 text-white hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95"
+    primary: "ds-btn-primary",
+    secondary: "ds-btn-secondary",
+    ghost: "ds-btn-ghost",
+    danger: "ds-btn-danger",
+    success: "ds-btn-success"
   };
 
   const sizes = {
-    sm: "px-3 py-1.5 text-xs",
-    md: "px-4 py-2 text-sm",
-    lg: "px-6 py-3 text-base"
+    sm: "ds-btn-sm",
+    md: "",
+    lg: "ds-btn-lg"
   };
 
-  const classes = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
+  const classes = `ds-btn ${variants[variant]} ${sizes[size]} ${className}`.trim();
 
   const content = (
     <>

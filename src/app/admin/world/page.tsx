@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, Globe } from "lucide-react";
 import { WorldEventAdmin } from "@/components/WorldEventAdmin";
 import { WorldRedeemCodeAdmin } from "@/components/WorldRedeemCodeAdmin";
 import { getCurrentUser } from "@/lib/auth";
@@ -7,6 +9,11 @@ import { prisma } from "@/lib/prisma";
 import { listWorldRedeemCodes } from "@/lib/world-redeem";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Sự kiện thế giới | A2OJ",
+  description: "Quản lý lịch sự kiện và mã đổi thưởng của A2OJ World.",
+};
 
 export default async function AdminWorldPage() {
   const user = await getCurrentUser();
@@ -26,16 +33,26 @@ export default async function AdminWorldPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <Link href="/admin" className="text-sm font-medium text-[var(--teal)] hover:underline">
-        ← Quay lại quản trị
-      </Link>
-      <header className="mt-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">Quản trị thế giới</p>
-        <h1 className="mt-1 text-3xl font-semibold text-[var(--navy)]">Lịch sự kiện</h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Tạo sự kiện thu thập tài nguyên có điều kiện tham gia, giới hạn người chơi và thưởng theo thứ hạng.
-        </p>
+    <div className="ds-page max-w-5xl">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Quản trị thế giới</p>
+          <h1>Lịch sự kiện</h1>
+          <p className="ds-page-subtitle max-w-2xl">
+            Tạo sự kiện thu thập tài nguyên có điều kiện tham gia, giới hạn người chơi và thưởng
+            theo thứ hạng.
+          </p>
+        </div>
+        <div className="ds-page-actions">
+          <span className="ds-badge ds-badge-accent">
+            <Globe aria-hidden="true" className="h-3.5 w-3.5" />
+            {events.length} sự kiện
+          </span>
+          <Link href="/admin" className="ds-btn ds-btn-ghost">
+            <ArrowLeft aria-hidden="true" />
+            Quay lại quản trị
+          </Link>
+        </div>
       </header>
       <WorldEventAdmin
         initialEvents={events.map((event) => ({

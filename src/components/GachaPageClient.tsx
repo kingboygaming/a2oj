@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { ArrowRight, BookOpen, Ticket, X } from "lucide-react";
+import { Button } from "@/components/Button";
 
 const ANNOUNCE_CARD_NAMES_KEY = "gacha-announce-card-names";
 const ANNOUNCE_CARD_NAMES_EVENT = "gacha-announce-card-names-change";
@@ -50,18 +52,6 @@ type BannerView = {
   cards: { card: CardView; dropRate: number }[];
 };
 
-const rarityStyles: Record<string, string> = {
-  COMMON: "border-slate-300 bg-slate-100 text-slate-700",
-  UNCOMMON: "border-emerald-300 bg-emerald-50 text-emerald-800",
-  R: "border-sky-300 bg-sky-50 text-sky-800",
-  SR: "border-violet-300 bg-violet-50 text-violet-800",
-  SSR: "border-amber-400 bg-amber-50 text-amber-900",
-  RARE: "border-sky-300 bg-sky-50 text-sky-800",
-  EPIC: "border-violet-300 bg-violet-50 text-violet-800",
-  LEGENDARY: "border-amber-400 bg-amber-50 text-amber-900",
-  SPECIAL: "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-900",
-};
-
 const rarityNames: Record<string, string> = {
   COMMON: "Thường",
   UNCOMMON: "Không phổ biến",
@@ -105,6 +95,12 @@ export function GachaPageClient({
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
   const selectedBanner = banners.find((banner) => banner.id === bannerId);
+  const featuredCard = collection.find((card) => card.id === featuredCardId) ?? null;
+  const totalCards = collection.reduce((total, card) => total + (card.count ?? 1), 0);
+  const battleCards = collection.filter((card) => card.category === "BATTLE").length;
+  const legendaryCards = collection
+    .filter((card) => ["LEGENDARY", "SSR", "SPECIAL"].includes(card.rarity))
+    .reduce((total, card) => total + (card.count ?? 1), 0);
 
   useEffect(() => {
     if (revealed.length === 0) return;
@@ -194,83 +190,253 @@ export function GachaPageClient({
     }
   }
 
+  const pity = selectedBanner ? (pityProgress[selectedBanner.id] ?? 0) : 0;
+  const pityTarget = selectedBanner?.legendaryPity ?? 0;
+  const pityRemaining = Math.max(0, pityTarget - pity);
+
   return (
-    <div className="space-y-8">
-      <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
-          <div>
-            <p className="text-sm text-[var(--muted)]">Lượt quay của bạn</p>
-            <p className="text-3xl font-bold tabular-nums text-[var(--navy)]">{tickets} <span className="text-base font-medium">🎟</span></p>
-          </div>
-          {!signedIn && <a href="/login" className="rounded-lg bg-[var(--teal)] px-4 py-2 text-sm font-semibold text-white">Đăng nhập để quay</a>}
+    <div className="ds-gacha">
+      <section className="ds-gacha-desk" aria-labelledby="gacha-ticket-heading">
+        <div className="ds-gacha-counter">
+          <h2 className="ds-eyebrow" id="gacha-ticket-heading">
+            Lượt quay còn lại
+          </h2>
+          <p className="ds-gacha-ticket">
+            <span className="ds-gacha-ticket-value">{tickets.toLocaleString("vi-VN")}</span>
+            <span className="ds-gacha-ticket-unit">
+              <Ticket aria-hidden="true" />
+              vé
+            </span>
+          </p>
+          <p className="ds-gacha-ticket-note">
+            Mỗi lượt quay tiêu một vé. Giải bài tập hoặc mua gói ở Gacha Shop để bổ
+            sung vé vào sổ.
+          </p>
+          {!signedIn ? (
+            <Link href="/login" className="ds-btn ds-btn-primary ds-gacha-signin">
+              Đăng nhập để quay
+            </Link>
+          ) : (
+            <p className="ds-gacha-ticket-state">
+              <span aria-hidden="true">●</span> Sẵn sàng quay
+            </p>
+          )}
         </div>
 
-        {banners.length === 0 ? (
-          <p className="p-8 text-center text-sm text-[var(--muted)]">Chưa có banner nào đang mở.</p>
-        ) : (
-          <div className="grid gap-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)]">
-            <div className="p-5 sm:p-7">
-              <div className="flex flex-wrap gap-2">
-                {banners.map((banner) => (
-                  <button key={banner.id} type="button" onClick={() => { setBannerId(banner.id); setRevealed([]); }} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${banner.id === bannerId ? "border-[var(--teal)] bg-[var(--teal)] text-white" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--teal)]"}`}>
-                    {banner.title} {banner.type === "LIMITED" ? "⏳" : ""}
-                  </button>
-                ))}
-              </div>
-              {selectedBanner && <>
-                <div className={`mt-5 rounded-2xl border p-5 sm:p-7 ${selectedBanner.type === "LIMITED" ? "border-amber-300 bg-gradient-to-br from-amber-100 via-rose-50 to-violet-100" : "border-sky-200 bg-gradient-to-br from-sky-100 via-white to-violet-100"}`}>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--teal)]">{selectedBanner.type === "LIMITED" ? "Banner giới hạn" : "Banner thường"}</p>
-                  <h2 className="mt-2 text-3xl font-bold text-[var(--navy)]">{selectedBanner.title}</h2>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--ink)]">{selectedBanner.description || "Thu thập những thẻ yêu thích của bạn."}</p>
-                  {selectedBanner.endsAt && <p className="mt-3 text-xs font-medium text-rose-800">Kết thúc: {new Date(selectedBanner.endsAt).toLocaleString("vi-VN")}</p>}
-                  {selectedBanner.legendaryPity > 0 && <p className="mt-3 text-sm font-semibold text-amber-900">Pity Huyền thoại: {pityProgress[selectedBanner.id] ?? 0}/{selectedBanner.legendaryPity} lượt chưa ra Huyền thoại · còn {Math.max(0, selectedBanner.legendaryPity - (pityProgress[selectedBanner.id] ?? 0))} lượt đến lần bảo đảm.</p>}
-                </div>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <button type="button" disabled={!signedIn || pulling || tickets < 1} onClick={() => pull(1)} className="rounded-xl bg-[var(--teal)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{pulling ? "Đang quay..." : "Quay 1 lần · 1 🎟"}</button>
-                  <button type="button" disabled={!signedIn || pulling || tickets < 10} onClick={() => pull(10)} className="rounded-xl bg-[var(--navy)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50">{pulling ? "Đang quay..." : "Quay 10 lần · 10 🎟"}</button>
-                </div>
-                <label className="mt-4 flex w-fit cursor-pointer items-center gap-2 text-sm text-[var(--muted)]">
-                  <input
-                    type="checkbox"
-                    checked={announceCardNames}
-                    onChange={toggleCardNameAnnouncement}
-                    className="size-4 accent-[var(--teal)]"
-                  />
-                  Thông báo tên thẻ sau khi quay
-                </label>
-              </>}
-            </div>
-            <aside className="border-t border-[var(--line)] bg-[var(--navy)]/[0.025] p-5 lg:border-l lg:border-t-0">
-              <h3 className="font-semibold text-[var(--navy)]">Tỉ lệ trong banner</h3>
-              <div className="mt-3 space-y-2">
-                {selectedBanner?.cards.map(({ card, dropRate }) => (
-                  <div key={card.id} className="flex items-center justify-between gap-3 rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2">
-                    <span className="min-w-0 truncate text-sm">{card.name} <span className="text-xs text-[var(--muted)]">{card.category === "BATTLE" ? `· ${card.battleType === "SPELL" ? "Phép" : card.battleType === "TRAP" ? "Bẫy" : "Quái vật"} · ` : "· "}{rarityNames[card.rarity] ?? card.rarity}</span></span>
-                    <span className="shrink-0 text-sm font-semibold tabular-nums">{dropRate}%</span>
-                  </div>
-                ))}
-              </div>
-            </aside>
+        <nav className="ds-gacha-banner-index" aria-labelledby="gacha-banners-heading">
+          <div className="ds-gacha-banner-index-head">
+            <h2 className="ds-eyebrow" id="gacha-banners-heading">
+              Banner đang mở
+            </h2>
+            <span className="ds-gacha-banner-count">
+              {banners.length.toLocaleString("vi-VN")} kỳ
+            </span>
           </div>
-        )}
+
+          {banners.length === 0 ? (
+            <p className="ds-gacha-banner-empty">
+              Chưa có banner nào đang mở. Quay lại sau khi ban tổ chức phát hành kỳ
+              mới.
+            </p>
+          ) : (
+            <div className="ds-gacha-banner-list" role="group" aria-label="Chọn banner">
+              {banners.map((banner, index) => {
+                const isActive = banner.id === bannerId;
+                const endsAt = banner.endsAt
+                  ? new Date(banner.endsAt).toLocaleDateString("vi-VN")
+                  : null;
+                return (
+                  <button
+                    key={banner.id}
+                    type="button"
+                    onClick={() => {
+                      setBannerId(banner.id);
+                      setRevealed([]);
+                    }}
+                    aria-pressed={isActive}
+                    data-active={isActive}
+                    className="ds-gacha-banner-tab"
+                  >
+                    <span className="ds-gacha-banner-ord" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="ds-gacha-banner-copy">
+                      <span className="ds-gacha-banner-title">{banner.title}</span>
+                      <span className="ds-gacha-banner-meta">
+                        {banner.type === "LIMITED" ? "Giới hạn" : "Thường"}
+                        {endsAt ? ` · đến ${endsAt}` : ""}
+                      </span>
+                    </span>
+                    <span className="ds-gacha-banner-mark" aria-hidden="true">
+                      {isActive ? "◆" : "◇"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </nav>
       </section>
 
-      {pulling && (
-        <section aria-live="polite" className="gacha-pull-stage relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-8 text-center sm:p-12">
-          <div className="gacha-pull-aura" aria-hidden="true" />
-          <div className="relative mx-auto flex size-24 items-center justify-center rounded-full border-2 border-[var(--teal)]/70 bg-[var(--teal)]/10 shadow-[0_0_40px_color-mix(in_srgb,var(--teal)_35%,transparent)]">
-            <span className="gacha-pull-sigil text-5xl" aria-hidden="true">✦</span>
+      {selectedBanner && (
+        <section className="ds-gacha-stage" aria-labelledby="gacha-stage-title">
+          <div className="ds-gacha-stage-head">
+            <div className="min-w-0">
+              <p className="ds-eyebrow">
+                {selectedBanner.type === "LIMITED" ? "Banner giới hạn" : "Banner thường"}
+              </p>
+              <h2 id="gacha-stage-title">{selectedBanner.title}</h2>
+              <p className="ds-gacha-stage-desc">
+                {selectedBanner.description || "Thu thập những thẻ yêu thích của bạn."}
+              </p>
+            </div>
+
+            <div className="ds-gacha-stage-aside">
+              <span
+                className={`ds-stamp ${
+                  selectedBanner.type === "LIMITED" ? "ds-stamp-warning" : "ds-stamp-accent"
+                }`}
+              >
+                {selectedBanner.type === "LIMITED" ? "Giới hạn" : "Thường"}
+              </span>
+              {selectedBanner.endsAt && (
+                <p className="ds-gacha-stage-date">
+                  Kết thúc{" "}
+                  <strong>
+                    {new Date(selectedBanner.endsAt).toLocaleString("vi-VN", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </strong>
+                </p>
+              )}
+            </div>
           </div>
-          <p className="relative mt-5 text-lg font-bold text-[var(--navy)]">Đang mở thẻ...</p>
-          <p className="relative mt-1 text-sm text-[var(--muted)]">Vận may đang đến!</p>
+
+          <div className="ds-gacha-stage-body">
+            <div className="ds-gacha-draw">
+              {pityTarget > 0 && (
+                <div className="ds-gacha-pity">
+                  <div className="ds-progress-meta">
+                    <span>Pity huyền thoại</span>
+                    <span>
+                      {pity}/{pityTarget}
+                    </span>
+                  </div>
+                  <div
+                    className="ds-progress"
+                    role="progressbar"
+                    aria-label="Tiến độ pity huyền thoại"
+                    aria-valuemin={0}
+                    aria-valuemax={pityTarget}
+                    aria-valuenow={Math.min(pity, pityTarget)}
+                  >
+                    <span
+                      style={{ width: `${Math.min(100, (pity / pityTarget) * 100)}%` }}
+                    />
+                  </div>
+                  <p className="ds-progress-note">
+                    Còn {pityRemaining} lượt đến lần bảo đảm huyền thoại.
+                  </p>
+                </div>
+              )}
+
+              <div className="ds-gacha-actions">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  disabled={!signedIn || pulling || tickets < 1}
+                  onClick={() => pull(1)}
+                >
+                  {pulling ? "Đang quay…" : "Quay 1 lần"}
+                  <span className="ds-gacha-cost">1 vé</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  disabled={!signedIn || pulling || tickets < 10}
+                  onClick={() => pull(10)}
+                >
+                  {pulling ? "Đang quay…" : "Quay 10 lần"}
+                  <span className="ds-gacha-cost">10 vé</span>
+                </Button>
+              </div>
+
+              {!signedIn && (
+                <p className="ds-gacha-draw-note">
+                  Bạn cần <Link href="/login">đăng nhập</Link> để dùng vé và lưu thẻ
+                  vào sổ sưu tầm.
+                </p>
+              )}
+
+              <label className="ds-gacha-setting">
+                <input
+                  type="checkbox"
+                  checked={announceCardNames}
+                  onChange={toggleCardNameAnnouncement}
+                />
+                <span>Thông báo tên thẻ sau khi quay</span>
+              </label>
+            </div>
+
+            <aside className="ds-gacha-rates" aria-labelledby="gacha-rates-title">
+              <div className="ds-gacha-rates-head">
+                <h3 id="gacha-rates-title">Tỉ lệ trong banner</h3>
+                <span>{selectedBanner.cards.length.toLocaleString("vi-VN")} thẻ</span>
+              </div>
+              <ul className="ds-gacha-rate-list">
+                {selectedBanner.cards.map(({ card, dropRate }) => (
+                  <li key={card.id}>
+                    <span className="ds-gacha-rate-name">{card.name}</span>
+                    <span className="ds-gacha-rate-rarity">
+                      {card.category === "BATTLE"
+                        ? card.battleType === "SPELL"
+                          ? "Phép"
+                          : card.battleType === "TRAP"
+                            ? "Bẫy"
+                            : "Quái vật"
+                        : "Sưu tầm"}
+                      {" · "}
+                      {rarityNames[card.rarity] ?? card.rarity}
+                    </span>
+                    <span className="ds-gacha-rate-value">{dropRate}%</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </section>
       )}
 
-      {message && <p role={error ? "alert" : "status"} className={`rounded-lg px-4 py-3 text-sm ${error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{message}</p>}
+      {pulling && (
+        <section aria-live="polite" className="gacha-pull-stage ds-gacha-pulling">
+          <div className="gacha-pull-aura" aria-hidden="true" />
+          <div className="ds-gacha-sigil">
+            <span className="gacha-pull-sigil" aria-hidden="true">
+              ✦
+            </span>
+          </div>
+          <p className="ds-gacha-pulling-title">Đang mở thẻ…</p>
+          <p className="ds-gacha-pulling-note">Vận may đang đến.</p>
+        </section>
+      )}
+
+      {message && (
+        <p
+          role={error ? "alert" : "status"}
+          className="ds-gacha-message"
+          data-kind={error ? "error" : "success"}
+        >
+          {message}
+        </p>
+      )}
 
       {revealed.length > 0 && (
         <div
-          className="gacha-reveal-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-3 sm:p-6"
+          className="gacha-reveal-backdrop ds-gacha-reveal-overlay"
           onClick={(event) => {
             if (event.target === event.currentTarget) setRevealed([]);
           }}
@@ -279,27 +445,41 @@ export function GachaPageClient({
             role="dialog"
             aria-modal="true"
             aria-labelledby="gacha-reveal-title"
-            className="gacha-reveal-dialog my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overscroll-contain overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:p-6"
+            className="gacha-reveal-dialog ds-gacha-reveal"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="gacha-reveal-title" className="text-xl font-bold text-[var(--navy)]">Thẻ vừa nhận!</h2>
-              <div className="flex items-center gap-2">
+            <div className="ds-gacha-reveal-head">
+              <div className="min-w-0">
+                <p className="ds-eyebrow">Kết quả vòng quay</p>
+                <h2 id="gacha-reveal-title">Thẻ vừa nhận</h2>
+                <p className="ds-gacha-reveal-sub">
+                  {revealed.length} thẻ đã được ghi vào sổ sưu tầm của bạn.
+                </p>
+              </div>
+              <div className="ds-gacha-reveal-actions">
                 {!revealSkipped && (
-                  <button type="button" onClick={() => setRevealSkipped(true)} className="rounded-lg border border-[var(--line)] px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--teal)]">
+                  <Button variant="ghost" size="sm" onClick={() => setRevealSkipped(true)}>
                     Bỏ qua hiệu ứng
-                  </button>
+                  </Button>
                 )}
-                <button type="button" autoFocus onClick={() => setRevealed([])} aria-label="Đóng kết quả quay" className="rounded-lg border border-[var(--line)] px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--teal)]">
-                  Đóng
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setRevealed([])}
+                  className="ds-modal-close"
+                  aria-label="Đóng kết quả quay"
+                >
+                  <X aria-hidden="true" />
                 </button>
               </div>
             </div>
+
             {announceCardNames && (
-              <p role="status" aria-live="polite" className="mt-4 rounded-lg bg-[var(--teal)]/10 px-4 py-3 text-sm font-medium text-[var(--ink)]">
+              <p role="status" aria-live="polite" className="ds-gacha-reveal-announce">
                 Bạn nhận được: {revealed.map((card) => card.name).join(", ")}
               </p>
             )}
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+
+            <div className="ds-gacha-reveal-grid">
               {revealed.map((card, index) => (
                 <CardTile
                   key={`${card.id}-${index}`}
@@ -312,32 +492,90 @@ export function GachaPageClient({
         </div>
       )}
 
-      <section className="rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="ds-index-section" aria-labelledby="gacha-collection-heading">
+        <div className="ds-section-head">
           <div>
-            <h2 className="text-xl font-bold text-[var(--navy)]">Bộ sưu tập</h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">Quái vật, Phép và Bẫy có thể đưa vào bộ bài để đấu PvP.</p>
+            <p className="ds-eyebrow">Sổ sưu tầm</p>
+            <h2 id="gacha-collection-heading">Bộ sưu tập</h2>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {collection.some((card) => card.category === "BATTLE") && <Link href="/battle/deck" className="text-sm font-bold text-[var(--teal)] hover:underline">Xây bộ bài PvP →</Link>}
-            {featuredCardId && <button type="button" onClick={() => featureCard(null)} className="text-sm font-medium text-[var(--teal)] hover:underline">Bỏ thẻ nổi bật</button>}
+          <div className="ds-gacha-collection-actions">
+            {featuredCard && (
+              <span className="ds-stamp ds-stamp-accent">
+                Trưng bày: {featuredCard.name}
+              </span>
+            )}
+            {battleCards > 0 && (
+              <Link href="/battle/deck" className="ds-gacha-deck-link">
+                Xây bộ bài PvP
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
+            {featuredCardId && (
+              <button
+                type="button"
+                onClick={() => featureCard(null)}
+                className="ds-gacha-text-action"
+              >
+                Bỏ thẻ nổi bật
+              </button>
+            )}
           </div>
         </div>
+
+        <div className="ds-figures ds-gacha-figures">
+          <div className="ds-figure">
+            <span className="ds-figure-label">Tổng thẻ</span>
+            <span className="ds-figure-value">{totalCards.toLocaleString("vi-VN")}</span>
+            <span className="ds-figure-meta">bản sao trong sổ</span>
+          </div>
+          <div className="ds-figure">
+            <span className="ds-figure-label">Loại thẻ</span>
+            <span className="ds-figure-value">{collection.length.toLocaleString("vi-VN")}</span>
+            <span className="ds-figure-meta">mục sưu tầm riêng</span>
+          </div>
+          <div className="ds-figure">
+            <span className="ds-figure-label">Thẻ chiến đấu</span>
+            <span className="ds-figure-value">{battleCards.toLocaleString("vi-VN")}</span>
+            <span className="ds-figure-meta">dùng được trong PvP</span>
+          </div>
+          <div className="ds-figure">
+            <span className="ds-figure-label">Huyền thoại</span>
+            <span className="ds-figure-value">{legendaryCards.toLocaleString("vi-VN")}</span>
+            <span className="ds-figure-meta">thẻ cấp cao nhất</span>
+          </div>
+        </div>
+
         {collection.length === 0 ? (
-          <p className="mt-5 rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-sm text-[var(--muted)]">Bạn chưa có thẻ nào. Hoàn thành bài tập hoặc quay banner để bắt đầu sưu tập.</p>
+          <div className="ds-empty ds-gacha-empty">
+            <div className="ds-empty-mark" aria-hidden="true">
+              <BookOpen />
+            </div>
+            <h3>Chưa có thẻ trong sổ</h3>
+            <p>
+              Hoàn thành bài tập hoặc quay banner để bắt đầu sưu tập. Thẻ chiến đấu
+              mở khóa bộ bài PvP.
+            </p>
+          </div>
         ) : (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          <ul className="ds-gacha-collection">
             {collection.map((card) => (
-              <div key={card.id} className="space-y-2">
+              <li key={card.id} className="ds-gacha-set">
                 <CardTile card={card} />
                 {card.category !== "BATTLE" && (
-                  <button type="button" onClick={() => featureCard(card.id)} className={`w-full rounded-lg px-2 py-2 text-xs font-semibold ${featuredCardId === card.id ? "bg-[var(--teal)] text-white" : "border border-[var(--line)] text-[var(--ink)] hover:border-[var(--teal)]"}`}>
-                    {featuredCardId === card.id ? "Đang trưng bày" : "Trưng bày trên hồ sơ"}
-                  </button>
+                  <Button
+                    variant={featuredCardId === card.id ? "primary" : "ghost"}
+                    size="sm"
+                    className="ds-gacha-feature"
+                    onClick={() => featureCard(card.id)}
+                  >
+                    {featuredCardId === card.id
+                      ? "Đang trưng bày"
+                      : "Trưng bày trên hồ sơ"}
+                  </Button>
                 )}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
     </div>
@@ -345,26 +583,56 @@ export function GachaPageClient({
 }
 
 function CardTile({ card, revealIndex }: { card: CardView; revealIndex?: number }) {
+  const isRare = ["EPIC", "LEGENDARY", "SPECIAL", "SSR"].includes(card.rarity);
   const tile = (
-    <article className={`overflow-hidden rounded-xl border-2 ${rarityStyles[card.rarity] ?? rarityStyles.COMMON} ${revealIndex !== undefined && ["EPIC", "LEGENDARY", "SPECIAL"].includes(card.rarity) ? "gacha-card-rare" : ""}`}>
-      <div className="relative aspect-[3/4] bg-[var(--navy)]/5">
+    <article
+      className={`ds-gacha-card ${revealIndex !== undefined && isRare ? "gacha-card-rare" : ""}`}
+    >
+      <div className="ds-gacha-plate">
         {card.imageUrl ? (
-          <Image src={card.imageUrl} alt={card.name} fill unoptimized sizes="(max-width: 640px) 45vw, 180px" className="object-cover" />
+          <Image
+            src={card.imageUrl}
+            alt={card.name}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 45vw, 180px"
+            className="ds-gacha-art"
+          />
         ) : (
-          <div className="grid size-full place-items-center text-5xl" aria-label={card.name}>{card.icon || "🃏"}</div>
+          <div className="ds-gacha-fallback" aria-label={card.name}>
+            <span aria-hidden="true">{card.icon || "🃏"}</span>
+          </div>
         )}
-        {card.count && card.count > 1 && <span className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-1 text-xs font-bold text-white">×{card.count}</span>}
-        {card.pityGuaranteed && <span className="absolute bottom-2 left-2 rounded-full bg-amber-500 px-2 py-1 text-[10px] font-bold text-white shadow">Pity bảo đảm</span>}
+        <span className={`ds-stamp ds-gacha-rarity ${rarityTone(card.rarity)}`}>
+          {rarityNames[card.rarity] ?? card.rarity}
+        </span>
+        {card.count && card.count > 1 && (
+          <span className="ds-gacha-count" aria-label={`Số lượng ${card.count}`}>
+            ×{card.count}
+          </span>
+        )}
+        {card.pityGuaranteed && (
+          <span className="ds-stamp ds-stamp-warning ds-gacha-pity-stamp">
+            Pity bảo đảm
+          </span>
+        )}
       </div>
-      <div className="p-2.5">
-        <p className="truncate text-sm font-bold">{card.name}</p>
-        <p className="text-[10px] font-semibold uppercase tracking-wide">{rarityNames[card.rarity] ?? card.rarity}</p>
-        {card.category === "BATTLE" && (
-          <p className="mt-1 text-[10px] font-bold">
-            {card.battleType === "SPELL" ? "Phép" : card.battleType === "TRAP" ? "Bẫy" : `Quái vật · ATK ${card.attack ?? 0} / DEF ${card.defense ?? 0}`} · 💎 {card.manaCost ?? 0}
-          </p>
+
+      <div className="ds-gacha-card-body">
+        <h3 className="ds-gacha-card-title">{card.name}</h3>
+        <p className="ds-gacha-card-line">
+          {card.category === "BATTLE"
+            ? card.battleType === "SPELL"
+              ? "Thẻ phép"
+              : card.battleType === "TRAP"
+                ? "Thẻ bẫy"
+                : `Quái vật · ATK ${card.attack ?? 0} / DEF ${card.defense ?? 0}`
+            : "Thẻ sưu tầm"}
+          {card.category === "BATTLE" && ` · ${card.manaCost ?? 0} mana`}
+        </p>
+        {card.description && (
+          <p className="ds-gacha-card-desc">{card.description}</p>
         )}
-        {card.description && <p className="mt-1 line-clamp-2 text-xs opacity-80">{card.description}</p>}
       </div>
     </article>
   );
@@ -374,15 +642,34 @@ function CardTile({ card, revealIndex }: { card: CardView; revealIndex?: number 
   return (
     <div
       className="gacha-card-perspective"
-      style={{ "--gacha-reveal-delay": `${Math.min(revealIndex, 9) * 100}ms` } as React.CSSProperties}
+      style={{ "--gacha-reveal-delay": `${Math.min(revealIndex, 9) * 100}ms` } as CSSProperties}
     >
       <div className="gacha-card-flip">
         <div className="gacha-card-back" aria-hidden="true">
-          <span className="text-5xl text-amber-200">✦</span>
-          <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.25em] text-white/75">A2OJ</span>
+          <span className="ds-gacha-card-back-sigil">✦</span>
+          <span className="ds-gacha-card-back-mark">A2OJ</span>
         </div>
         {tile}
       </div>
     </div>
   );
+}
+
+function rarityTone(rarity: string) {
+  switch (rarity) {
+    case "UNCOMMON":
+    case "R":
+      return "ds-stamp-success";
+    case "RARE":
+    case "SR":
+      return "ds-stamp-accent";
+    case "EPIC":
+    case "LEGENDARY":
+    case "SSR":
+      return "ds-stamp-warning";
+    case "SPECIAL":
+      return "ds-stamp-danger";
+    default:
+      return "";
+  }
 }

@@ -1,8 +1,10 @@
 "use client";
 
-import { Card } from "@/components/Card";
+import { Search } from "lucide-react";
 import { MarketListingView } from "./types";
 import { ListingCard } from "./ListingCard";
+
+const RARITY_FILTERS = ["ALL", "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"] as const;
 
 export function MarketTab({
   listings,
@@ -35,50 +37,65 @@ export function MarketTab({
   });
 
   return (
-    <div className="space-y-5">
-      <Card variant="glass" className="p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-1 min-w-[240px] items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm">
-            <span>🔍</span>
+    <section className="ds-index-section" aria-labelledby="market-listings-heading">
+      <div className="ds-section-head">
+        <div>
+          <p className="ds-eyebrow">Niêm yết đang mở</p>
+          <h2 id="market-listings-heading">Sổ rao bán</h2>
+        </div>
+        <span className="ds-section-index">
+          {filteredListings.length.toLocaleString("vi-VN")} /{" "}
+          {listings.length.toLocaleString("vi-VN")} niêm yết
+        </span>
+      </div>
+
+      <div className="ds-market-toolbar">
+        <div className="ds-field">
+          <label className="ds-label" htmlFor="market-search">
+            Tìm theo tên thẻ hoặc người bán
+          </label>
+          <div className="ds-search-wrap">
+            <Search aria-hidden="true" />
             <input
+              id="market-search"
               type="text"
-              placeholder="Tìm theo tên thẻ hoặc người bán..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-transparent text-[var(--navy)] placeholder-[var(--muted)] focus:outline-none"
+              placeholder="Ví dụ: Dragon, hoặc tên người bán…"
+              className="ds-input"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            {["ALL", "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"].map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => onRarityChange(r)}
-                className={`rounded-lg px-2.5 py-1.5 font-semibold transition-colors ${
-                  selectedRarity === r
-                    ? "bg-[var(--teal)] text-white"
-                    : "border border-[var(--line)] text-[var(--muted)] hover:bg-[var(--paper)]"
-                }`}
-              >
-                {r === "ALL" ? "Tất cả" : r}
-              </button>
-            ))}
-          </div>
         </div>
-      </Card>
+
+        <div className="ds-market-filters" role="group" aria-label="Lọc theo độ hiếm">
+          {RARITY_FILTERS.map((rarity) => (
+            <button
+              key={rarity}
+              type="button"
+              onClick={() => onRarityChange(rarity)}
+              aria-pressed={selectedRarity === rarity}
+              data-active={selectedRarity === rarity}
+              className="ds-market-filter"
+            >
+              {rarity === "ALL" ? "Tất cả" : rarity}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {filteredListings.length === 0 ? (
-        <Card variant="glass" className="p-12 text-center">
-          <span className="text-4xl opacity-30">📭</span>
-          <p className="mt-3 text-base font-semibold text-[var(--navy)]">
-            Chưa có thẻ nào được rao bán phù hợp
+        <div className="ds-empty">
+          <div className="ds-empty-mark" aria-hidden="true">
+            <Search />
+          </div>
+          <h3>Chưa có thẻ nào phù hợp</h3>
+          <p>
+            Hãy nới điều kiện lọc, hoặc mở kho thẻ của bạn và đăng bán mục đầu tiên
+            lên chợ.
           </p>
-          <p className="mt-1 text-xs text-[var(--muted)]">
-            Hãy mở kho thẻ của bạn và nhấn &quot;Đăng bán&quot; để niêm yết lên chợ!
-          </p>
-        </Card>
+        </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="ds-market-catalogue">
           {filteredListings.map((listing) => (
             <ListingCard
               key={listing.id}
@@ -91,6 +108,11 @@ export function MarketTab({
           ))}
         </div>
       )}
-    </div>
+
+      <p className="ds-ledger-note">
+        Người bán niêm yết thẻ bằng A2 Coin; người mua có thể trả thẳng hoặc gửi đề
+        nghị đổi bằng thẻ khác. Mọi giao dịch hoàn tất sẽ được ghi vào lịch sử.
+      </p>
+    </section>
   );
 }

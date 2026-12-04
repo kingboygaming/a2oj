@@ -1,0 +1,180 @@
+digraph DecisionImpactMap {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=10, labelloc=t, label="A2 Kingdom - Civilization Owner Decision Impact Map\nAll D-01..D-10 are PENDING APPROVAL. No decision is IMPLEMENTED."];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=8];
+  edge [fontname="Helvetica", fontsize=7];
+
+  legend [shape=note, fillcolor="#ffffff", label="IMPLEMENTED=green (existing source) | PROPOSED=blue | PENDING APPROVAL=orange | PARTIAL/OPEN=yellow | NEEDS REVISION/CONFLICTING=red | APPROVED=green-dark | DEPRECATED=grey | UNKNOWN=white"];
+
+  subgraph cluster_owner_decisions {
+    label="Owner Decisions - A2_KINGDOM_CIVILIZATION_OWNER_APPROVAL.md (all PENDING)";
+    style=filled;
+    color=lightgrey;
+    D01 [fillcolor="#fed7aa", label="D-01\nOwnership User / WorldBase\nPENDING APPROVAL"];
+    D02 [fillcolor="#fed7aa", label="D-02\nPvP defeat reset civ\nPENDING APPROVAL"];
+    D03 [fillcolor="#fed7aa", label="D-03\nResearch refund on PvP\nPENDING APPROVAL"];
+    D04 [fillcolor="#fed7aa", label="D-04\nGreece research speed scope\nPENDING APPROVAL"];
+    D05 [fillcolor="#fed7aa", label="D-05\nRome infantry PvP bonus\nPENDING APPROVAL"];
+    D06 [fillcolor="#fed7aa", label="D-06\nSwitch cooldown / limit / cost\nPENDING APPROVAL"];
+    D07 [fillcolor="#fed7aa", label="D-07\nResearch history\nPENDING APPROVAL"];
+    D08 [fillcolor="#fed7aa", label="D-08\nVisual Variant / Unique Building\nPENDING APPROVAL"];
+    D09 [fillcolor="#fed7aa", label="D-09\nactiveResearchStartedAt in 3A?\nPENDING APPROVAL"];
+    D10 [fillcolor="#fed7aa", label="D-10\nUI consolidation\nPENDING APPROVAL"];
+  }
+
+  subgraph cluster_arch_decisions {
+    label="Architecture Decisions (PROPOSED, gated by Owner)";
+    style=filled;
+    color=lightgrey;
+    AD_OWNERSHIP [fillcolor="#bfdbfe", label="AD-01\nOwnership model\nPROPOSED"];
+    AD_PVP_LIFECYCLE [fillcolor="#bfdbfe", label="AD-02\nPvP lifecycle policy\nPROPOSED"];
+    AD_REFUND [fillcolor="#bfdbfe", label="AD-03\nRefund ledger policy\nPROPOSED"];
+    AD_RESEARCH_QUEUE [fillcolor="#bfdbfe", label="AD-04\nShared research queue\nPROPOSED"];
+    AD_BONUS_GATE [fillcolor="#bfdbfe", label="AD-05\nBonus engine gate\nPROPOSED"];
+    AD_SWITCH [fillcolor="#bfdbfe", label="AD-06\nSwitching rules\nPROPOSED"];
+    AD_SCHEMA [fillcolor="#bfdbfe", label="AD-07\nSchema finalization\nPROPOSED"];
+    AD_BUILDING [fillcolor="#bfdbfe", label="AD-08\nBuilding variant policy\nPROPOSED"];
+    AD_UI [fillcolor="#bfdbfe", label="AD-09\nUI scope\nPROPOSED"];
+  }
+
+  subgraph cluster_db_impact {
+    label="Database Impact (NOT IN SCHEMA)";
+    style=filled;
+    color=lightgrey;
+    DB_PLAYER_CIV [fillcolor="#bfdbfe", label="PlayerCivilization\nuserId or baseId\nPROPOSED"];
+    DB_CIV_RESEARCH [fillcolor="#bfdbfe", label="CivilizationResearch\nlevel + completedAt\nPROPOSED"];
+    DB_MILESTONE [fillcolor="#bfdbfe", label="MilestoneProgress\nrewardGranted\nPROPOSED"];
+    DB_REFUND [fillcolor="#bfdbfe", label="ResearchRefund ledger\nunique(attackId,userId,researchKey)\nPROPOSED only if D-03 B/C"];
+    DB_HISTORY [fillcolor="#bfdbfe", label="Research history table\nPROPOSED only if D-07 B"];
+    DB_BUILDING_TYPE [fillcolor="#bfdbfe", label="New buildingType\nPROPOSED only if D-08 B"];
+    DB_STARTEDAT [fillcolor="#bfdbfe", label="WorldBase.activeResearchStartedAt\nPROPOSED only if D-09 A"];
+    DB_NOCHANGE [fillcolor="#ffffff", label="D-04 / D-05 / D-10\nno DB change\nUNKNOWN until Owner chooses"];
+  }
+
+  subgraph cluster_backend_impact {
+    label="Backend Impact";
+    style=filled;
+    color=lightgrey;
+    BE_START_RESEARCH [fillcolor="#bbf7d0", label="startWorldResearch\nexisting duration calc\nIMPLEMENTED"];
+    BE_PROCESS_RESEARCH [fillcolor="#bbf7d0", label="processWorldResearch\nexisting claim + upsert\nIMPLEMENTED"];
+    BE_PVP_TX [fillcolor="#bbf7d0", label="processWorldBaseAttacks\nexisting reset tx\nIMPLEMENTED"];
+    BE_CALC_POWER [fillcolor="#bbf7d0", label="calculateCounterPower\nexisting PvP power\nIMPLEMENTED"];
+    BE_BUILDING_FACTORY [fillcolor="#bbf7d0", label="BuildingFactory.tsx\nexisting procedural models\nIMPLEMENTED"];
+    BE_REWARD_LEDGER [fillcolor="#bbf7d0", label="WorldBuildingReward\nexisting unique ledger\nIMPLEMENTED"];
+    BE_SCHEDULER [fillcolor="#bbf7d0", label="processScheduledWorldJobs\nexisting scheduler\nIMPLEMENTED"];
+    BE_SNAPSHOT_TAB [fillcolor="#bbf7d0", label="WorldPageClient3D activeTab\nexisting tabs\nIMPLEMENTED"];
+    BE_BONUS_ENGINE [fillcolor="#bfdbfe", label="civilization-bonuses.ts\nPROPOSED"];
+    BE_CIV_API [fillcolor="#bfdbfe", label="/api/world/civilization/*\nPROPOSED"];
+    BE_SWITCH_TX [fillcolor="#bfdbfe", label="switch transaction\nPROPOSED"];
+  }
+
+  subgraph cluster_gameplay_impact {
+    label="Gameplay Impact";
+    style=filled;
+    color=lightgrey;
+    GP_PVP_RESET [fillcolor="#fef08a", label="PvP reset policy\nOPEN until D-02"];
+    GP_RESEARCH_SPEED [fillcolor="#fef08a", label="Research speed scope\nOPEN until D-04"];
+    GP_PVP_POWER [fillcolor="#fef08a", label="PvP power change\nOPEN until D-05"];
+    GP_SWITCH [fillcolor="#fef08a", label="Switch frequency/cost\nOPEN until D-06"];
+    GP_UNIQUE_BUILDING [fillcolor="#fef08a", label="Unique Building gameplay\nOPEN until D-08"];
+    GP_UI [fillcolor="#fef08a", label="UI navigation\nOPEN until D-10"];
+  }
+
+  subgraph cluster_phase3 {
+    label="Phase 3 Dependencies";
+    style=filled;
+    color=lightgrey;
+    P3A [fillcolor="#fecaca", label="Phase 3A\nDatabase foundation\nBLOCKED"];
+    P3B [fillcolor="#fecaca", label="Phase 3B\nBackend foundation\nBLOCKED"];
+    P3C [fillcolor="#fecaca", label="Phase 3C\nResearch\nBLOCKED"];
+    P3D [fillcolor="#fecaca", label="Phase 3D\nProgression / switching\nBLOCKED"];
+    P3E [fillcolor="#fecaca", label="Phase 3E\nFrontend\nBLOCKED"];
+  }
+
+  subgraph cluster_blockers {
+    label="Technical Blockers - Phase 2.5 audit";
+    style=filled;
+    color=lightgrey;
+    B01 [fillcolor="#fef08a", label="B-01\nlevel guard missing\nOPEN"];
+    B02 [fillcolor="#fef08a", label="B-02\nP2002 ledger handling\nOPEN"];
+    B03 [fillcolor="#bbf7d0", label="B-03\nmarch constants exist\nRESOLVED (architecture level)"];
+    B04 [fillcolor="#fed7aa", label="B-04\nownership\nBLOCKED BY OWNER D-01"];
+    B05 [fillcolor="#fed7aa", label="B-05\nPvP reset\nBLOCKED BY OWNER D-02"];
+    B06 [fillcolor="#fed7aa", label="B-06\nrefund\nBLOCKED BY OWNER D-03"];
+    B07 [fillcolor="#fed7aa", label="B-07\nresearch speed\nBLOCKED BY OWNER D-04"];
+    B08 [fillcolor="#fed7aa", label="B-08\nPvP bonus\nBLOCKED BY OWNER D-05"];
+    B09 [fillcolor="#fed7aa", label="B-09\nswitch params\nBLOCKED BY OWNER D-06"];
+    B10 [fillcolor="#fed7aa", label="B-10\nhistory\nBLOCKED BY OWNER D-07"];
+    B11 [fillcolor="#fed7aa", label="B-11\nbuilding variant\nBLOCKED BY OWNER D-08"];
+    B12 [fillcolor="#fed7aa", label="B-12\nstartedAt field\nBLOCKED BY OWNER D-09"];
+    B13 [fillcolor="#fed7aa", label="B-13\nUI merge\nBLOCKED BY OWNER D-10"];
+    B14 [fillcolor="#fef08a", label="B-14\nsnapshot scheduler load\nOPEN"];
+    A02 [fillcolor="#ffffff", label="A-02\ndowngrade path\nNEEDS INVESTIGATION"];
+  }
+
+  D01 -> AD_OWNERSHIP [label="Phase2.5 5 D-01"];
+  D02 -> AD_PVP_LIFECYCLE [label="D-02 + A-05"];
+  D03 -> AD_REFUND [label="D-03 + A-05"];
+  D04 -> AD_RESEARCH_QUEUE [label="D-04"];
+  D05 -> AD_BONUS_GATE [label="D-05"];
+  D06 -> AD_SWITCH [label="D-06"];
+  D07 -> AD_SCHEMA [label="D-07"];
+  D08 -> AD_BUILDING [label="D-08"];
+  D09 -> AD_SCHEMA [label="D-09"];
+  D10 -> AD_UI [label="D-10"];
+
+  AD_OWNERSHIP -> DB_PLAYER_CIV [label="Phase2.5 3.2"];
+  AD_OWNERSHIP -> DB_CIV_RESEARCH;
+  AD_OWNERSHIP -> DB_MILESTONE;
+  AD_PVP_LIFECYCLE -> BE_PVP_TX [label="processWorldBaseAttacks"];
+  AD_REFUND -> DB_REFUND [label="only if refund approved"];
+  AD_RESEARCH_QUEUE -> BE_START_RESEARCH [label="RESEARCH_SPEED"];
+  AD_BONUS_GATE -> BE_BONUS_ENGINE;
+  AD_SWITCH -> BE_SWITCH_TX;
+  AD_SCHEMA -> DB_HISTORY [label="only if D-07 B"];
+  AD_SCHEMA -> DB_STARTEDAT [label="only if D-09 A"];
+  AD_BUILDING -> DB_BUILDING_TYPE [label="only if D-08 B"];
+  AD_UI -> BE_SNAPSHOT_TAB;
+  D04 -> DB_NOCHANGE [style=dotted];
+  D05 -> DB_NOCHANGE [style=dotted];
+  D10 -> DB_NOCHANGE [style=dotted];
+
+  BE_PVP_TX -> GP_PVP_RESET;
+  BE_START_RESEARCH -> GP_RESEARCH_SPEED;
+  BE_CALC_POWER -> GP_PVP_POWER;
+  BE_SWITCH_TX -> GP_SWITCH;
+  BE_BUILDING_FACTORY -> GP_UNIQUE_BUILDING;
+  BE_SNAPSHOT_TAB -> GP_UI;
+  AD_BONUS_GATE -> BE_CALC_POWER [label="only if D-05 B"];
+  AD_BUILDING -> BE_BUILDING_FACTORY [label="only if D-08 B"];
+
+  DB_PLAYER_CIV -> P3A;
+  DB_CIV_RESEARCH -> P3A;
+  DB_MILESTONE -> P3A;
+  DB_HISTORY -> P3A;
+  DB_STARTEDAT -> P3A;
+  DB_BUILDING_TYPE -> P3A;
+  DB_REFUND -> P3D;
+  BE_SWITCH_TX -> P3D;
+  BE_BONUS_ENGINE -> P3B;
+  BE_CIV_API -> P3B;
+  BE_PROCESS_RESEARCH -> P3C;
+  BE_START_RESEARCH -> P3C;
+  BE_SNAPSHOT_TAB -> P3E;
+
+  B01 -> BE_PROCESS_RESEARCH [label="OPEN guard fix in 3C"];
+  B02 -> BE_REWARD_LEDGER [label="OPEN graceful P2002"];
+  B03 -> AD_BONUS_GATE [label="RESOLVED at architecture level"];
+  B04 -> D01;
+  B05 -> D02;
+  B06 -> D03;
+  B07 -> D04;
+  B08 -> D05;
+  B09 -> D06;
+  B10 -> D07;
+  B11 -> D08;
+  B12 -> D09;
+  B13 -> D10;
+  B14 -> BE_SCHEDULER [label="OPEN measure + rate limit"];
+  A02 -> BE_PROCESS_RESEARCH [label="NEEDS INVESTIGATION"];
+}

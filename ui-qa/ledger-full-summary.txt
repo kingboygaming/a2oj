@@ -1,0 +1,37 @@
+FILE ui-qa/ledger-full/results.json
+generated 2026-12-04T07:36:40.775Z routes 19 runs 152 ok 152 failed 0
+
+| Viewport | Runs | OK | Overflow | h1 != 1 | Console err | Page err | Axe pages w/ violations | Pages w/ clipped text | Pages w/ sub-24px non-inline targets |
+|---|---|---|---|---|---|---|---|---|---|
+| 1920x1080 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1440x900 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1366x768 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1024x768 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 768x1024 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 430x932 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 390x844 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 360x800 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+FAILURES
+- none
+
+OVERFLOW RUNS
+- none
+
+CLIPPED TEXT (unique class)
+- 8x ds-ledger-excerpt
+
+SUB-24px NON-INLINE TARGETS
+- none
+
+SUB-24px INLINE-LINK EXCEPTIONS (WCAG 2.2 SC 2.5.8 inline exception)
+- 32x font-semibold text-[var(--ds-accent)] hover:underline
+
+AXE
+scanned 38 pages, pages with violations: 0
+
+UNLABELED INPUTS
+- none
+
+MISSING ALT
+- none

@@ -263,20 +263,18 @@ export function MarketplaceClient({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Toast Notification */}
+    <div className="ds-market-shell">
       {notification && (
         <div
-          className={`fixed bottom-6 right-6 z-50 rounded-2xl border px-4 py-3 shadow-2xl backdrop-blur-xl animate-in slide-in-from-bottom-3 duration-200 ${
-            notification.type === "success"
-              ? "border-emerald-500/40 bg-emerald-950/80 text-emerald-200"
-              : "border-rose-500/40 bg-rose-950/80 text-rose-200"
-          }`}
+          className="ds-toast"
+          data-type={notification.type}
+          role="status"
+          aria-live="polite"
         >
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <span>{notification.type === "success" ? "✓" : "⚠"}</span>
-            <span>{notification.message}</span>
-          </div>
+          <span aria-hidden="true">
+            {notification.type === "success" ? "✓" : "!"}
+          </span>
+          <span>{notification.message}</span>
         </div>
       )}
 

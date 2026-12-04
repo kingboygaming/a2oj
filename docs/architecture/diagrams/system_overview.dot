@@ -1,0 +1,74 @@
+digraph A2KingdomSystemOverview {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=10, splines=ortho];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8];
+
+  status_legend [shape=note, fillcolor="#ffffff", label="IMPLEMENTED=green | PARTIAL=yellow | PROPOSED=blue | PENDING APPROVAL=orange | DEPRECATED=grey | UNKNOWN=white"];
+
+  subgraph cluster_client {
+    label="Client (Next.js App Router)";
+    style=filled;
+    color=lightgrey;
+    browser [fillcolor="#bbf7d0", label="Pages and layout\nsrc/app/**"];
+    world_ui [fillcolor="#bbf7d0", label="WorldPageClient3D\ntabs, panels, placement"];
+    scene3d [fillcolor="#bbf7d0", label="React Three Fiber\nWorldScene, city, terrain, army"];
+    realtime_client [fillcolor="#bbf7d0", label="useWorldRealtime\nSupabase channel + polling"];
+  }
+
+  subgraph cluster_api {
+    label="API (Next.js route handlers)";
+    style=filled;
+    color=lightgrey;
+    auth_api [fillcolor="#bbf7d0", label="/api/auth/*\nHMAC session"];
+    world_api [fillcolor="#bbf7d0", label="/api/world/*\nsnapshot, actions, buildings, research, entities, redeem, map, alliance"];
+    cron_api [fillcolor="#bbf7d0", label="/api/cron/world\nCRON_SECRET, maxDuration=60"];
+    oj_api [fillcolor="#bbf7d0", label="OJ APIs\nproblems, judge, contests, gacha, market, chess, profile"];
+    admin_api [fillcolor="#bbf7d0", label="/api/admin/**\nADMIN role check"];
+  }
+
+  subgraph cluster_services {
+    label="Domain services (src/lib)";
+    style=filled;
+    color=lightgrey;
+    world_svc [fillcolor="#bbf7d0", label="world.ts\nadvanceWorld, loadWorldSnapshot, actions, scheduled jobs"];
+    research_svc [fillcolor="#bbf7d0", label="world-research.ts\n4 research keys"];
+    building_svc [fillcolor="#bbf7d0", label="world-buildings.ts\nworld-progression.ts"];
+    explore_svc [fillcolor="#bbf7d0", label="world-exploration.ts\nworld-generation.ts"];
+    alliance_svc [fillcolor="#bbf7d0", label="world-alliance.ts"];
+    redeem_svc [fillcolor="#bbf7d0", label="world-redeem.ts\nA2Coin ledger"];
+    realtime_svc [fillcolor="#bbf7d0", label="world-realtime*.ts\nworld-merge.ts"];
+  }
+
+  subgraph cluster_data {
+    label="Data and infrastructure";
+    style=filled;
+    color=lightgrey;
+    prisma [fillcolor="#bbf7d0", label="Prisma Client\n53 models, 4 enums"];
+    database [fillcolor="#bbf7d0", label="PostgreSQL (prod)\nSQLite (dev)"];
+    supabase [fillcolor="#bbf7d0", label="Supabase Broadcast\nhints only"];
+    vercel [fillcolor="#bbf7d0", label="Vercel serverless\nno setInterval, no WS server"];
+  }
+
+  browser -> world_ui;
+  browser -> scene3d;
+  world_ui -> world_api;
+  world_ui -> realtime_client;
+  auth_api -> world_api [label="session"];
+  admin_api -> world_api [style=dashed, label="admin guards"];
+  world_api -> world_svc;
+  world_api -> oj_api [style=dashed, label="separate OJ flows"];
+  cron_api -> world_svc;
+  world_svc -> research_svc;
+  world_svc -> building_svc;
+  world_svc -> explore_svc;
+  world_svc -> alliance_svc;
+  world_svc -> redeem_svc;
+  world_svc -> prisma;
+  world_svc -> realtime_svc;
+  realtime_svc -> supabase;
+  supabase -> realtime_client [label="hint then refetch"];
+  prisma -> database;
+  vercel -> world_api [style=dashed];
+  vercel -> cron_api [style=dashed];
+}

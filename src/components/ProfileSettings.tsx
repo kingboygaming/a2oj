@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { AvatarCropEditor } from "./AvatarCropEditor";
 
 type Props = {
   username: string;
@@ -25,7 +26,7 @@ export function ProfileSettings({
   const [displayName, setDisplayName] = useState(initialDisplayName);
   const [bio, setBio] = useState(initialBio);
   const [school, setSchool] = useState(initialSchool);
-  const [avatar, setAvatar] = useState<File | null>(null);
+  const [cropFile, setCropFile] = useState<File | null>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const [profileStatus, setProfileStatus] = useState("");
   const [avatarStatus, setAvatarStatus] = useState("");
@@ -57,29 +58,23 @@ export function ProfileSettings({
     }
   }
 
-  async function uploadAvatar(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-    if (!avatar) {
-      setError("Hãy chọn ảnh đại diện trước.");
-      return;
-    }
+  async function uploadCroppedAvatar(blob: Blob) {
     setPendingAction("avatar");
     setError("");
     setAvatarStatus("");
     try {
       const response = await fetch("/api/profile/avatar", {
         method: "POST",
-        headers: { "Content-Type": avatar.type },
-        body: avatar,
+        headers: { "Content-Type": "image/png" },
+        body: blob,
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError(data.error ?? "Không cập nhật được ảnh đại diện.");
         return;
       }
       if (avatarInputRef.current) avatarInputRef.current.value = "";
-      setAvatar(null);
+      setCropFile(null);
       setAvatarStatus("Đã cập nhật ảnh đại diện.");
       router.refresh();
     } catch {
@@ -118,7 +113,7 @@ export function ProfileSettings({
         </p>
       </div>
 
-      <form onSubmit={uploadAvatar} className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         {hasAvatar ? (
           <Image
             src={avatarUrl}
@@ -142,9 +137,10 @@ export function ProfileSettings({
             className="sr-only"
             aria-label="Chọn ảnh đại diện"
             onChange={(event) => {
-              setAvatar(event.target.files?.[0] ?? null);
+              const file = event.target.files?.[0] ?? null;
               setError("");
               setAvatarStatus("");
+              if (file) setCropFile(file);
             }}
           />
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -154,24 +150,12 @@ export function ProfileSettings({
               disabled={pendingAction !== ""}
               className="rounded-md border border-[var(--line)] bg-white px-3 py-2 text-sm font-medium text-[var(--navy)] hover:bg-[var(--navy)]/5 disabled:opacity-60"
             >
-              {avatar ? "Chọn ảnh khác" : hasAvatar ? "Đổi ảnh đại diện" : "Chọn ảnh"}
+              {hasAvatar ? "Đổi ảnh đại diện" : "Chọn ảnh"}
             </button>
-            {avatar && (
-              <span className="max-w-56 truncate text-sm text-[var(--muted)]" title={avatar.name}>
-                {avatar.name}
-              </span>
-            )}
           </div>
           <p className="mt-1 text-xs text-[var(--muted)]">JPEG, PNG hoặc WebP; tối đa 2 MB.</p>
         </div>
         <div className="flex gap-2">
-          <button
-            type="submit"
-            disabled={pendingAction !== "" || !avatar}
-            className="rounded-md bg-[var(--surface-strong)] px-3 py-2 text-sm text-white disabled:opacity-60"
-          >
-            {pendingAction === "avatar" ? "Đang tải lên..." : "Cập nhật ảnh"}
-          </button>
           <button
             type="button"
             disabled={pendingAction !== ""}
@@ -186,7 +170,16 @@ export function ProfileSettings({
             {avatarStatus}
           </p>
         )}
-      </form>
+      </div>
+
+      {cropFile ? (
+        <AvatarCropEditor
+          file={cropFile}
+          onSave={(blob) => uploadCroppedAvatar(blob)}
+          onCancel={() => { setCropFile(null); if (avatarInputRef.current) avatarInputRef.current.value = ""; }}
+          onChooseAnother={() => { const inp = avatarInputRef.current; if (inp) { inp.value = ""; inp.click(); } }}
+        />
+      ) : null}
 
       <form onSubmit={saveProfile} className="space-y-3 border-t border-[var(--line)] pt-4">
         <label className="block text-sm">

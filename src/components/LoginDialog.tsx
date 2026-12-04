@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { LoginForm } from "./LoginForm";
 
 export function LoginDialog() {
+  const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -18,13 +19,13 @@ export function LoginDialog() {
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="rounded-md px-2 py-1.5 text-[var(--cream)]/90 hover:bg-white/10"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-1.5 text-[var(--cream)]/90 hover:bg-white/10"
       >
         Đăng nhập
       </button>
       <dialog
         ref={dialogRef}
-        aria-labelledby="login-dialog-title"
+        aria-labelledby={titleId}
         data-closing={isClosing}
         onCancel={(event) => {
           event.preventDefault();
@@ -57,11 +58,11 @@ export function LoginDialog() {
               type="button"
               onClick={closeDialog}
               aria-label="Đóng đăng nhập"
-              className="absolute right-4 top-4 rounded-md px-2 py-1 text-xl leading-none text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--ink)]"
+              className="absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-1 text-xl leading-none text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--ink)]"
             >
               &times;
             </button>
-            <h2 id="login-dialog-title" className="pr-10 text-2xl font-semibold text-[var(--navy)]">
+            <h2 id={titleId} className="pr-16 text-2xl font-semibold text-[var(--navy)]">
               Đăng nhập
             </h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
@@ -73,7 +74,7 @@ export function LoginDialog() {
               <Link
                 href="/register"
                 onClick={closeDialog}
-                className="font-medium text-[var(--teal)] hover:underline"
+                className="inline-flex min-h-11 items-center font-medium text-[var(--teal)] hover:underline"
               >
                 Đăng ký học sinh
               </Link>

@@ -1,11 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ChevronLeft, ChevronRight, ClipboardList } from "lucide-react";
 import { AdminDeleteButton } from "@/components/AdminDeleteButton";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Lịch sử bài nộp | A2OJ",
+  description: "Xem và quản lý toàn bộ lượt nộp bài trong A2OJ.",
+};
+
 const PAGE_SIZE = 50;
 
 export default async function AdminSubmissionsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
@@ -34,38 +42,129 @@ export default async function AdminSubmissionsPage({ searchParams }: { searchPar
     },
   });
 
-  return <div>
-    <Link href="/admin" className="text-sm font-medium text-[var(--teal)] hover:underline">← Quay lại quản trị</Link>
-    <header className="mb-6 mt-4">
-      <p className="text-sm font-medium uppercase tracking-wide text-[var(--teal)]">Quản trị bài nộp</p>
-      <h1 className="mt-1 text-3xl font-semibold text-[var(--navy)]">Lịch sử bài nộp</h1>
-      <p className="mt-2 text-sm text-[var(--muted)]">{total} lượt nộp, bao gồm cả bài trong contest. Xóa bài nộp sẽ cập nhật lại các thống kê liên quan.</p>
-    </header>
+  return (
+    <div className="ds-page">
+      <header className="ds-page-header">
+        <div>
+          <p className="ds-eyebrow">Quản trị bài nộp</p>
+          <h1>Lịch sử bài nộp</h1>
+          <p className="ds-page-subtitle max-w-3xl">
+            <span className="ds-mono">{total}</span> lượt nộp, bao gồm cả bài trong contest. Xóa bài
+            nộp sẽ cập nhật lại các thống kê liên quan.
+          </p>
+        </div>
+        <Link href="/admin" className="ds-btn ds-btn-ghost">
+          <ArrowLeft aria-hidden="true" />
+          Quay lại quản trị
+        </Link>
+      </header>
 
-    {submissions.length === 0 ? <p className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5 text-sm text-[var(--muted)]">Chưa có bài nộp nào.</p> : <>
-      <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-        <table className="w-full min-w-[850px] text-left text-sm">
-          <thead className="bg-[var(--surface-strong)] text-[var(--cream)]"><tr>
-            <th className="px-3 py-2 font-medium">Thời gian</th><th className="px-3 py-2 font-medium">Người nộp</th><th className="px-3 py-2 font-medium">Bài tập / contest</th><th className="px-3 py-2 font-medium">Ngôn ngữ</th><th className="px-3 py-2 font-medium">Kết quả</th><th className="px-3 py-2 text-right font-medium">Điểm</th><th className="px-3 py-2 text-right font-medium">Thao tác</th>
-          </tr></thead>
-          <tbody>{submissions.map((submission) => <tr key={submission.id} className="border-t border-[var(--line)]">
-            <td className="whitespace-nowrap px-3 py-2 text-xs text-[var(--muted)]">{submission.createdAt.toLocaleString("vi-VN")}</td>
-            <td className="px-3 py-2"><Link href={`/users/${encodeURIComponent(submission.user.username)}`} className="font-medium text-[var(--teal)] hover:underline">{submission.user.displayName}</Link><p className="text-xs text-[var(--muted)]">@{submission.user.username}</p></td>
-            <td className="px-3 py-2"><Link href={`/submissions/${submission.id}`} className="font-medium text-[var(--teal)] hover:underline">{submission.problem.slug} · {submission.problem.title}</Link>{submission.contest && <p className="text-xs text-[var(--muted)]">Contest: {submission.contest.title}</p>}</td>
-            <td className="whitespace-nowrap px-3 py-2">{submission.language === "CPP" ? "C++17" : "Python 3"}</td>
-            <td className="px-3 py-2"><VerdictBadge verdict={submission.verdict} /></td>
-            <td className="px-3 py-2 text-right tabular-nums">{(submission.contest?.scoringMode ?? submission.problem.scoringMode) === "VNOI" || submission.problem.judgeType === "HEURISTIC" ? submission.score : "—"}</td>
-            <td className="px-3 py-2"><AdminDeleteButton endpoint={`/api/admin/submissions/${submission.id}`} confirmation={`Xóa bài nộp ${submission.problem.slug} của @${submission.user.username}? Thao tác này không thể hoàn tác.`} /></td>
-          </tr>)}</tbody>
-        </table>
-      </div>
-      <nav aria-label="Phân trang bài nộp" className="mt-4 flex items-center justify-between">
-        {page > 1 ? <Link href={pageHref(page - 1)} className="rounded-md border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm hover:border-[var(--navy)]/40">← Trang trước</Link> : <span />}
-        <span className="text-sm text-[var(--muted)]">{page} / {totalPages}</span>
-        {page < totalPages ? <Link href={pageHref(page + 1)} className="rounded-md border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm hover:border-[var(--navy)]/40">Trang sau →</Link> : <span />}
-      </nav>
-    </>}
-  </div>;
+      {submissions.length === 0 ? (
+        <div className="ds-panel">
+          <div className="ds-empty">
+            <div className="ds-empty-mark" aria-hidden="true">
+              <ClipboardList />
+            </div>
+            <h3>Chưa có bài nộp</h3>
+            <p>Chưa có lượt nộp nào được ghi nhận.</p>
+          </div>
+        </div>
+      ) : (
+        <section aria-label="Danh sách bài nộp" className="ds-panel">
+          <div className="ds-panel-header">
+            <h2>Danh sách bài nộp</h2>
+            <span className="ds-badge">
+              Trang {page} / {totalPages}
+            </span>
+          </div>
+          <div className="ds-table-wrap" tabIndex={0} role="region" aria-label="Bảng có thể cuộn ngang">
+            <table className="ds-table">
+              <caption className="sr-only">Lượt nộp bài gần đây trong toàn hệ thống</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Người nộp</th>
+                  <th scope="col">Bài tập / contest</th>
+                  <th scope="col">Ngôn ngữ</th>
+                  <th scope="col">Kết quả</th>
+                  <th scope="col" className="num">Điểm</th>
+                  <th scope="col" style={{ textAlign: "right" }}>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {submissions.map((submission) => (
+                  <tr key={submission.id}>
+                    <td className="ds-mono whitespace-nowrap text-xs text-[var(--ds-muted)]">
+                      {submission.createdAt.toLocaleString("vi-VN")}
+                    </td>
+                    <td>
+                      <Link
+                        href={`/users/${encodeURIComponent(submission.user.username)}`}
+                        className="font-medium text-[var(--ds-accent)] hover:underline"
+                      >
+                        {submission.user.displayName}
+                      </Link>
+                      <p className="text-xs text-[var(--ds-muted)]">@{submission.user.username}</p>
+                    </td>
+                    <td>
+                      <Link
+                        href={`/submissions/${submission.id}`}
+                        className="font-medium text-[var(--ds-accent)] hover:underline"
+                      >
+                        {submission.problem.slug} · {submission.problem.title}
+                      </Link>
+                      {submission.contest && (
+                        <p className="text-xs text-[var(--ds-muted)]">
+                          Contest: {submission.contest.title}
+                        </p>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap">
+                      {submission.language === "CPP" ? "C++17" : "Python 3"}
+                    </td>
+                    <td><VerdictBadge verdict={submission.verdict} /></td>
+                    <td className="num">
+                      {(submission.contest?.scoringMode ?? submission.problem.scoringMode) === "VNOI" || submission.problem.judgeType === "HEURISTIC" ? submission.score : "—"}
+                    </td>
+                    <td>
+                      <AdminDeleteButton
+                        endpoint={`/api/admin/submissions/${submission.id}`}
+                        confirmation={`Xóa bài nộp ${submission.problem.slug} của @${submission.user.username}? Thao tác này không thể hoàn tác.`}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <nav
+            aria-label="Phân trang bài nộp"
+            className="ds-panel-footer flex items-center justify-between gap-3"
+          >
+            {page > 1 ? (
+              <Link href={pageHref(page - 1)} className="ds-btn ds-btn-sm">
+                <ChevronLeft aria-hidden="true" />
+                Trang trước
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="ds-mono text-[var(--ds-muted)]">
+              {page} / {totalPages}
+            </span>
+            {page < totalPages ? (
+              <Link href={pageHref(page + 1)} className="ds-btn ds-btn-sm">
+                Trang sau
+                <ChevronRight aria-hidden="true" />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        </section>
+      )}
+    </div>
+  );
 }
 
 function pageHref(page: number) {

@@ -1,0 +1,31 @@
+
+> a2clttoj@0.1.0 dev
+> node scripts/prepare-stockfish-assets.mjs && next dev
+
+Prepared Stockfish 19 single-threaded assets in D:\a2clttoj\public\chess-engine.
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://26.140.97.49:3000
+- Environments: .env
+✓ Ready in 993ms
+✓ Running next.config.ts took 75ms
+
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+○ Compiling / ...
+ GET / 200 in 810ms (next.js: 209ms, application-code: 601ms)
+ GET / 200 in 276ms (next.js: 3ms, application-code: 272ms)
+ GET / 200 in 174ms (next.js: 6ms, application-code: 168ms)
+ GET / 200 in 161ms (next.js: 5ms, application-code: 156ms)
+ GET / 200 in 175ms (next.js: 3ms, application-code: 172ms)
+ GET / 200 in 273ms (next.js: 4ms, application-code: 268ms)
+ GET / 200 in 203ms (next.js: 3ms, application-code: 200ms)
+ GET / 200 in 187ms (next.js: 3ms, application-code: 184ms)
+ GET /gacha 200 in 144ms (next.js: 17ms, application-code: 127ms)
+ GET /login 200 in 125ms (next.js: 19ms, application-code: 106ms)
+ GET / 200 in 190ms (next.js: 3ms, application-code: 187ms)
+ GET / 200 in 182ms (next.js: 3ms, application-code: 179ms)
+ GET / 200 in 225ms (next.js: 4ms, application-code: 220ms)
+ GET / 200 in 258ms (next.js: 4ms, application-code: 253ms)
+
+D:\a2clttoj>

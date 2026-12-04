@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  ChevronDown,
+  Compass,
+  Inbox,
+  Map as MapIcon,
+  Send,
+  Sparkles,
+  Swords,
+  Trophy,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { VerdictBadge } from "@/components/VerdictBadge";
@@ -7,11 +23,17 @@ import { HomeRefreshButton } from "@/components/HomeRefreshButton";
 import { getGlobalAcmLeaderboard } from "@/lib/global-leaderboard";
 import { Markdown } from "@/components/Markdown";
 import { getRankColorClasses } from "@/lib/ranks";
-import { StatCard } from "@/components/StatCard";
+import { Reveal } from "@/components/Reveal";
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: "Tổng quan A2OJ",
+  description: "Thông báo, thống kê và hoạt động mới nhất của cộng đồng A2OJ.",
+};
+
 export default async function HomePage() {
+  const now = new Date();
   const [
     user,
     news,
@@ -23,6 +45,7 @@ export default async function HomePage() {
     activeCoders,
     newProblems,
     recentContests,
+    activeContest,
   ] = await Promise.all([
     getCurrentUser(),
     prisma.news.findMany({
@@ -55,11 +78,40 @@ export default async function HomePage() {
       take: 8,
       select: { slug: true, title: true, startAt: true, endAt: true },
     }),
+    prisma.contest.findFirst({
+      where: { startAt: { lte: now }, endAt: { gte: now } },
+      orderBy: { startAt: "desc" },
+      select: { slug: true, title: true, endAt: true },
+    }),
   ]);
-  const now = new Date();
+
+  const [personalSolvedGroups, personalSubmissionCount] = user
+    ? await Promise.all([
+        prisma.submission.groupBy({
+          by: ["problemId"],
+          where: { userId: user.id, verdict: "AC" },
+        }),
+        prisma.submission.count({ where: { userId: user.id } }),
+      ])
+    : [[], 0];
+  const personalSolved = personalSolvedGroups.length;
+  const progressPercent =
+    problemCount > 0
+      ? Math.min(100, Math.round((personalSolved / problemCount) * 100))
+      : 0;
+  const personalAcRate =
+    personalSubmissionCount > 0
+      ? Math.round((personalSolved / personalSubmissionCount) * 100)
+      : 0;
+
   const rankColors = await getRankColorClasses(standings.map((standing) => standing.userId));
-  const recentSubmissionRankColors = await getRankColorClasses(recentSubmissions.map((submission) => submission.user.id));
-  const standingsWithRankColors = standings.map((standing) => ({ ...standing, rankColorClass: rankColors[standing.userId] }));
+  const recentSubmissionRankColors = await getRankColorClasses(
+    recentSubmissions.map((submission) => submission.user.id),
+  );
+  const standingsWithRankColors = standings.map((standing) => ({
+    ...standing,
+    rankColorClass: rankColors[standing.userId],
+  }));
   const weekday = new Intl.DateTimeFormat("vi-VN", {
     weekday: "long",
     timeZone: "Asia/Ho_Chi_Minh",
@@ -70,301 +122,576 @@ export default async function HomePage() {
     year: "numeric",
     timeZone: "Asia/Ho_Chi_Minh",
   }).format(now);
+  const season = now.getFullYear();
 
   return (
-    <div className="space-y-5">
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <section
-          aria-labelledby="announcements-heading"
-          className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
-          style={{ backgroundColor: "var(--paper, #111827)" }}
-        >
-          <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3 sm:px-5">
-            <h1
-              id="announcements-heading"
-              className="text-lg font-semibold text-[var(--navy)]"
-            >
-              Thông báo
+    <div className="a2-home">
+      <Reveal>
+        <section className="a2-hero" aria-labelledby="home-heading">
+          <div className="a2-hero-copy">
+            <p className="ds-eyebrow">
+              <Sparkles aria-hidden="true" width={13} height={13} />
+              A2OJ · Chuyên Tin
+            </p>
+            <h1 id="home-heading">
+              {user ? (
+                <>
+                  Chào, <span className="a2-hero-accent">{user.displayName}</span>
+                </>
+              ) : (
+                <>
+                  Sân chơi thuật toán <span className="a2-hero-accent">A2OJ</span>
+                </>
+              )}
             </h1>
-            <HomeRefreshButton />
+            <p className="a2-hero-lead">
+              {user
+                ? "Tiếp tục hành trình giải đề, theo dõi tiến độ và giữ nhịp thi đấu cùng cộng đồng Chuyên Tin."
+                : "Luyện đề, thi đấu và học hỏi cùng cộng đồng Chuyên Tin. Mọi bài nộp, kỳ thi và thành tích đều được ghi lại tại đây."}
+            </p>
+
+            <div className="a2-hero-actions">
+              <Link href="/problems" className="ds-btn ds-btn-primary">
+                Giải bài tập
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <Link href="/problems/new" className="ds-btn ds-btn-secondary">
+                Đóng góp đề
+              </Link>
+              <HomeRefreshButton />
+            </div>
+
+            {user ? (
+              <div className="a2-hero-progress">
+                <div className="ds-progress-meta">
+                  <span>
+                    Đã giải {personalSolved.toLocaleString("vi-VN")} /{" "}
+                    {problemCount.toLocaleString("vi-VN")} bài
+                  </span>
+                  <span>{progressPercent}%</span>
+                </div>
+                <div
+                  className="ds-progress"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={problemCount}
+                  aria-valuenow={personalSolved}
+                  aria-label={`Đã giải ${personalSolved} trên ${problemCount} bài tập`}
+                >
+                  <span
+                    className="ds-progress-bar"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+                <p>
+                  Tỉ lệ AC {personalAcRate}% ·{" "}
+                  {personalSubmissionCount.toLocaleString("vi-VN")} lượt nộp
+                </p>
+              </div>
+            ) : null}
           </div>
-          {news.length > 0 ? (
-            <div className="px-4 sm:px-7">
-              {news.map((item) => (
-                <article key={item.id} className="border-b border-[var(--line)] last:border-b-0">
-                  <details className="group">
-                    <summary className="grid cursor-pointer list-none gap-1 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)] sm:grid-cols-[minmax(0,1fr)_165px_110px_20px] sm:items-center sm:gap-3">
-                      <h2 className="min-w-0 text-sm font-medium leading-5 text-[var(--navy)]">
-                        {item.pinned && (
-                          <span className="mr-2 inline-flex rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-500">
-                            GHIM
-                          </span>
-                        )}
-                        {item.title}
-                      </h2>
-                      <time
-                        dateTime={item.createdAt.toISOString()}
-                        className="text-xs tabular-nums text-[var(--muted)]"
-                      >
-                        {item.createdAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
-                      </time>
-                      <span className="truncate text-xs text-[var(--muted)]">
-                        Bởi {item.author.displayName}
+
+          <aside className="a2-today" aria-label="Hôm nay và truy cập nhanh">
+            <div className="a2-today-head">
+              <span className="a2-today-label">
+                <CalendarDays aria-hidden="true" width={14} height={14} />
+                Hôm nay
+              </span>
+              <span className="ds-badge">Niên giám {season}</span>
+            </div>
+            <p className="a2-today-date">{weekday}</p>
+            <p className="a2-today-sub">{date}</p>
+
+            {activeContest ? (
+              <Link
+                href={`/contests/${activeContest.slug}`}
+                className="a2-today-contest"
+              >
+                <strong>
+                  <span className="a2-live-dot" aria-hidden="true" />
+                  Đang diễn ra
+                </strong>
+                <span>{activeContest.title}</span>
+                <small>
+                  Kết thúc{" "}
+                  {activeContest.endAt.toLocaleString("vi-VN", {
+                    timeZone: "Asia/Ho_Chi_Minh",
+                  })}
+                </small>
+              </Link>
+            ) : (
+              <Link href="/contests" className="a2-today-contest">
+                <strong>Lịch thi</strong>
+                <span>Không có kỳ thi đang mở</span>
+                <small>Xem lịch kỳ thi tiếp theo</small>
+              </Link>
+            )}
+
+            <div className="a2-quick">
+              <Link href="/status">
+                <Send aria-hidden="true" />
+                Bài nộp
+              </Link>
+              <Link href="/leaderboard">
+                <Trophy aria-hidden="true" />
+                Xếp hạng
+              </Link>
+              <Link href="/wiki">
+                <BookOpen aria-hidden="true" />
+                Wiki
+              </Link>
+              <Link href="/contests/practice">
+                <Swords aria-hidden="true" />
+                Luyện tập
+              </Link>
+            </div>
+          </aside>
+        </section>
+      </Reveal>
+
+      <Reveal delay={0.05}>
+        <section className="a2-stats" aria-label="Thống kê A2OJ">
+          <Link href="/problems" className="a2-stat a2-stat--cyan">
+            <span className="a2-stat-icon">
+              <BookOpen aria-hidden="true" />
+            </span>
+            <span className="a2-stat-copy">
+              <span className="a2-stat-label">Bài tập có sẵn</span>
+              <span className="a2-stat-value">
+                {problemCount.toLocaleString("vi-VN")}
+              </span>
+              <span className="a2-stat-meta">Đề đã xuất bản</span>
+            </span>
+          </Link>
+
+          <Link href="/contests" className="a2-stat a2-stat--violet">
+            <span className="a2-stat-icon">
+              <Trophy aria-hidden="true" />
+            </span>
+            <span className="a2-stat-copy">
+              <span className="a2-stat-label">Kỳ thi / Contest</span>
+              <span className="a2-stat-value">
+                {contestCount.toLocaleString("vi-VN")}
+              </span>
+              <span className="a2-stat-meta">Đã tổ chức</span>
+            </span>
+          </Link>
+
+          <Link href="/status" className="a2-stat a2-stat--amber">
+            <span className="a2-stat-icon">
+              <Send aria-hidden="true" />
+            </span>
+            <span className="a2-stat-copy">
+              <span className="a2-stat-label">Lượt bài nộp</span>
+              <span className="a2-stat-value">
+                {submissionCount.toLocaleString("vi-VN")}
+              </span>
+              <span className="a2-stat-meta">Không tính contest</span>
+            </span>
+          </Link>
+
+          <Link href="/leaderboard" className="a2-stat a2-stat--green">
+            <span className="a2-stat-icon">
+              <Users aria-hidden="true" />
+            </span>
+            <span className="a2-stat-copy">
+              <span className="a2-stat-label">Thí sinh tham gia</span>
+              <span className="a2-stat-value">
+                {standings.length.toLocaleString("vi-VN")}
+              </span>
+              <span className="a2-stat-meta">Trên bảng ACM</span>
+            </span>
+          </Link>
+        </section>
+      </Reveal>
+
+      <Reveal delay={0.08}>
+        <div className="a2-main-grid">
+          <section
+            className="a2-panel a2-announcements"
+            id="announcements"
+            aria-labelledby="announcements-heading"
+          >
+            <div className="a2-panel-head">
+              <div>
+                <p className="ds-eyebrow">Ban tổ chức</p>
+                <h2 id="announcements-heading">Thông báo</h2>
+              </div>
+              <span className="ds-section-index">{news.length} mới nhất</span>
+            </div>
+
+            {news.length > 0 ? (
+              <div>
+                {news.map((item) => (
+                  <details key={item.id} className="a2-announcement">
+                    <summary>
+                      <span className="a2-announcement-title">
+                        {item.pinned ? (
+                          <span className="ds-stamp ds-stamp-warning">Ghim</span>
+                        ) : null}
+                        <span>{item.title}</span>
                       </span>
-                      <span
+                      <span className="a2-announcement-meta">
+                        {item.author.displayName} ·{" "}
+                        {item.createdAt.toLocaleDateString("vi-VN", {
+                          timeZone: "Asia/Ho_Chi_Minh",
+                        })}
+                      </span>
+                      <ChevronDown
                         aria-hidden="true"
-                        className="hidden text-center text-[var(--muted)] transition-transform group-open:rotate-180 sm:block"
-                      >
-                        ▾
-                      </span>
+                        className="a2-announcement-chevron"
+                      />
                     </summary>
-                    <div className="border-t border-[var(--line)] py-3 text-sm text-[var(--muted)]">
+                    <div className="a2-announcement-body">
                       <Markdown source={item.body} />
                     </div>
                   </details>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="px-5 py-10 text-center text-sm text-[var(--muted)]">
-              Chưa có thông báo mới.
-            </p>
-          )}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--background)] px-4 py-3 text-xs text-[var(--muted)] sm:px-5">
-            <span>{user ? `Xin chào ${user.displayName}` : "Cộng đồng A2OJ"}</span>
-            <span>{news.length} thông báo mới nhất</span>
-          </div>
-        </section>
+                ))}
+              </div>
+            ) : (
+              <div className="ds-empty">
+                <Inbox aria-hidden="true" />
+                <h3>Chưa có thông báo</h3>
+                <p>Các thông báo mới từ ban tổ chức sẽ xuất hiện tại đây.</p>
+              </div>
+            )}
 
-        <aside className="space-y-4">
-          <section
-            className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
-            style={{ backgroundColor: "var(--paper, #111827)" }}
-          >
-            <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-3">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-blue-500/15 text-blue-400">
-                ▦
-              </span>
-              <h2 className="font-semibold text-[var(--navy)]">Lịch A2OJ</h2>
+            <div className="a2-announcements-foot">
+              <span>{user ? `Xin chào ${user.displayName}` : "Cộng đồng A2OJ"}</span>
+              <span>{news.length} thông báo mới nhất</span>
             </div>
-            <div className="px-4 py-4 text-center">
-              <p className="text-sm capitalize text-[var(--muted)]">Hôm nay là</p>
-              <p className="mt-2 text-lg font-semibold capitalize text-[var(--navy)]">
-                {weekday}
-              </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--navy)]">
-                {date}
-              </p>
-              <p className="mt-3 text-sm leading-5 text-[var(--muted)]">
-                Mỗi bài tập là một bước tiến trên hành trình chinh phục thuật toán.
-              </p>
-              <Link
-                href="/problems"
-                className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-500 transition hover:bg-emerald-500/15"
-              >
-                Khám phá bài tập
+          </section>
+
+          <aside className="a2-side-stack">
+            <section className="a2-panel" aria-labelledby="active-coders-heading">
+              <div className="a2-panel-head">
+                <div>
+                  <p className="ds-eyebrow">Bảng ghi</p>
+                  <h2 id="active-coders-heading">Coder tích cực</h2>
+                </div>
+                <Link href="/status" className="a2-panel-link">
+                  Bài nộp
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+
+              {activeCoders.length > 0 ? (
+                <ol className="a2-list">
+                  {activeCoders.slice(0, 8).map((coder, index) => (
+                    <li key={coder.userId}>
+                      <Link href={`/users/${encodeURIComponent(coder.username)}`}>
+                        <span className="a2-list-rank">{index + 1}.</span>
+                        <span className="a2-list-main">
+                          <span className="a2-list-title">{coder.displayName}</span>
+                          <span className="a2-list-sub">@{coder.username}</span>
+                        </span>
+                        <span className="a2-list-meta">
+                          {coder.submissions.toLocaleString("vi-VN")} bài đã giải
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <div className="ds-empty">
+                  <Inbox aria-hidden="true" />
+                  <p>Chưa có hoạt động bài nộp.</p>
+                </div>
+              )}
+            </section>
+
+            <section className="a2-panel" aria-labelledby="study-heading">
+              <div className="a2-panel-head">
+                <div>
+                  <p className="ds-eyebrow">Đi tiếp</p>
+                  <h2 id="study-heading">Góc học tập</h2>
+                </div>
+              </div>
+              <ul className="a2-list">
+                <li>
+                  <Link href="/wiki">
+                    <Compass aria-hidden="true" className="a2-list-icon" />
+                    <span className="a2-list-main">
+                      <span className="a2-list-title">Sổ tay Wiki</span>
+                      <span className="a2-list-sub">Kiến thức và thuật toán</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/wiki/roadmap">
+                    <MapIcon aria-hidden="true" className="a2-list-icon" />
+                    <span className="a2-list-main">
+                      <span className="a2-list-title">Lộ trình học</span>
+                      <span className="a2-list-sub">Từ cơ bản đến nâng cao</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/problems/new">
+                    <BookOpen aria-hidden="true" className="a2-list-icon" />
+                    <span className="a2-list-main">
+                      <span className="a2-list-title">Đóng góp đề</span>
+                      <span className="a2-list-sub">Chia sẻ bài tập mới</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href={user ? "/profile" : "/login"}>
+                    <UserRound aria-hidden="true" className="a2-list-icon" />
+                    <span className="a2-list-main">
+                      <span className="a2-list-title">
+                        {user ? "Hồ sơ của bạn" : "Đăng nhập"}
+                      </span>
+                      <span className="a2-list-sub">
+                        {user ? "Thành tích và tiến độ" : "Lưu tiến độ học tập"}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.1}>
+        <div className="a2-panel a2-leaderboard">
+          <div className="a2-panel-body">
+            <GlobalAcmLeaderboard standings={standingsWithRankColors} />
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.12}>
+        <div className="a2-card-grid">
+          <section className="a2-panel" aria-labelledby="new-problems-heading">
+            <div className="a2-panel-head">
+              <div>
+                <p className="ds-eyebrow">Danh mục</p>
+                <h2 id="new-problems-heading">Bài tập mới</h2>
+              </div>
+              <Link href="/problems" className="a2-panel-link">
+                Tất cả
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
+
+            {newProblems.length > 0 ? (
+              <ul className="a2-list">
+                {newProblems.slice(0, 7).map((problem) => (
+                  <li key={problem.slug}>
+                    <Link href={`/problems/${problem.slug}`}>
+                      <span className="a2-list-main">
+                        <span className="a2-list-title">{problem.title}</span>
+                        <span className="a2-list-sub">{problem.slug}</span>
+                      </span>
+                      <span className="a2-list-meta">
+                        {problem.createdAt.toLocaleDateString("vi-VN", {
+                          timeZone: "Asia/Ho_Chi_Minh",
+                        })}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="ds-empty">
+                <Inbox aria-hidden="true" />
+                <p>Chưa có bài tập nào.</p>
+              </div>
+            )}
+
+            <div className="a2-card-foot">
+              <span>{problemCount.toLocaleString("vi-VN")} đề đã xuất bản</span>
+              <Link href="/problems" className="a2-panel-link">
+                Khám phá
+                <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>
           </section>
 
-          <section
-            className="rounded-lg border border-[var(--line)] p-4 shadow-sm"
-            style={{ backgroundColor: "var(--paper, #111827)" }}
-          >
-            <h2 className="font-semibold text-[var(--navy)]">Truy cập nhanh</h2>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              <QuickLink href="/problems" label="Bài tập" />
-              <QuickLink href="/contests" label="Kỳ thi" />
-              <QuickLink href="/status" label="Bài nộp" />
-              <QuickLink href="/problems/new" label="Đóng góp đề" />
+          <section className="a2-panel" aria-labelledby="recent-contests-heading">
+            <div className="a2-panel-head">
+              <div>
+                <p className="ds-eyebrow">Niên giám</p>
+                <h2 id="recent-contests-heading">Kỳ thi gần đây</h2>
+              </div>
+              <Link href="/contests" className="a2-panel-link">
+                Tất cả
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
+
+            {recentContests.length > 0 ? (
+              <ul className="a2-list">
+                {recentContests.slice(0, 7).map((contest) => (
+                  <li key={contest.slug}>
+                    <Link href={`/contests/${contest.slug}`}>
+                      <span className="a2-list-main">
+                        <span className="a2-list-title">{contest.title}</span>
+                        <span className="a2-list-sub">
+                          {contest.startAt.toLocaleDateString("vi-VN", {
+                            timeZone: "Asia/Ho_Chi_Minh",
+                          })}
+                        </span>
+                      </span>
+                      <span className="a2-list-meta">
+                        {getContestStatus(contest.startAt, contest.endAt)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="ds-empty">
+                <Inbox aria-hidden="true" />
+                <p>Chưa có kỳ thi nào.</p>
+              </div>
+            )}
+
+            <div className="a2-card-foot">
+              <span>{contestCount.toLocaleString("vi-VN")} kỳ thi</span>
+              <Link href="/contests/practice" className="a2-panel-link">
+                Luyện tập
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
             </div>
           </section>
-        </aside>
-      </div>
 
-      <section aria-label="Thống kê A2OJ" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Bài tập có sẵn" value={problemCount} href="/problems" icon="{}" accent="text-sky-400" />
-        <StatCard label="Kỳ thi / Contest" value={contestCount} href="/contests" icon="⌁" accent="text-violet-400" />
-        <StatCard label="Lượt bài nộp" value={submissionCount} href="/status" icon="↗" accent="text-emerald-400" />
-        <StatCard label="Thí sinh tham gia" value={standings.length} href="/leaderboard" icon="♙" accent="text-amber-400" />
-      </section>
-
-      <section aria-labelledby="highlights-heading">
-        <div className="mb-3 flex items-center gap-2">
-          <span aria-hidden="true" className="text-amber-400">✦</span>
-          <h2 id="highlights-heading" className="text-lg font-semibold text-[var(--navy)]">
-            Bảng thành tích &amp; hoạt động nổi bật
-          </h2>
+          <section className="a2-panel" aria-labelledby="explore-heading">
+            <div className="a2-panel-head">
+              <div>
+                <p className="ds-eyebrow">Cộng đồng</p>
+                <h2 id="explore-heading">Khám phá A2OJ</h2>
+              </div>
+            </div>
+            <ul className="a2-list">
+              <li>
+                <Link href="/leaderboard">
+                  <Trophy aria-hidden="true" className="a2-list-icon" />
+                  <span className="a2-list-main">
+                    <span className="a2-list-title">Bảng xếp hạng</span>
+                    <span className="a2-list-sub">Thành tích toàn hệ thống</span>
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/users">
+                  <Users aria-hidden="true" className="a2-list-icon" />
+                  <span className="a2-list-main">
+                    <span className="a2-list-title">Thành viên</span>
+                    <span className="a2-list-sub">Hồ sơ cộng đồng</span>
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/gacha">
+                  <Sparkles aria-hidden="true" className="a2-list-icon" />
+                  <span className="a2-list-main">
+                    <span className="a2-list-title">Gacha & bộ sưu tập</span>
+                    <span className="a2-list-sub">Quay thưởng thẻ bài</span>
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/world">
+                  <Compass aria-hidden="true" className="a2-list-icon" />
+                  <span className="a2-list-main">
+                    <span className="a2-list-title">Thế giới A2</span>
+                    <span className="a2-list-sub">Sự kiện và căn cứ</span>
+                  </span>
+                </Link>
+              </li>
+            </ul>
+            <div className="a2-card-foot">
+              <span>Điều hướng đầy đủ ở chân trang</span>
+            </div>
+          </section>
         </div>
-        <div className="grid items-start gap-4 xl:grid-cols-3">
-          <div className="xl:col-span-3">
-            <GlobalAcmLeaderboard standings={standingsWithRankColors} />
-          </div>
+      </Reveal>
 
-          <DataCard
-            title="Coder tích cực"
-            subtitle="Xếp theo số bài đã giải"
-            icon="↗"
-            href="/status"
-            linkLabel="Xem bài nộp"
-          >
-            {activeCoders.length > 0 ? (
-              <ol className="divide-y divide-[var(--line)]">
-                {activeCoders.map((coder, index) => (
-                  <li key={coder.userId} className="flex items-center justify-between gap-3 py-2">
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="w-5 shrink-0 text-xs text-[var(--muted)]">{index + 1}.</span>
-                      <Link
-                        href={`/users/${encodeURIComponent(coder.username)}`}
-                        className="truncate text-sm font-medium text-[var(--teal)] hover:underline"
-                      >
-                        {coder.displayName}
-                      </Link>
-                    </span>
-                    <span className="shrink-0 text-xs text-[var(--muted)]">
-                      {coder.submissions.toLocaleString("vi-VN")} bài đã giải
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <EmptyList message="Chưa có hoạt động bài nộp." />
-            )}
-          </DataCard>
-
-          <DataCard
-            title="Bài tập mới"
-            subtitle={`${problemCount.toLocaleString("vi-VN")} đề đã xuất bản`}
-            icon="▣"
-            href="/problems"
-            linkLabel="Tất cả bài tập"
-          >
-            {newProblems.length > 0 ? (
-              <ul className="divide-y divide-[var(--line)]">
-                {newProblems.slice(0, 7).map((problem) => (
-                  <li key={problem.slug} className="py-2">
-                    <Link
-                      href={`/problems/${problem.slug}`}
-                      className="block truncate text-sm font-medium text-[var(--navy)] hover:text-[var(--teal)]"
-                    >
-                      <span className="mr-2 font-mono text-xs text-[var(--teal)]">
-                        {problem.slug}
-                      </span>
-                      {problem.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyList message="Chưa có bài tập." />
-            )}
-          </DataCard>
-
-          <DataCard
-            title="Lớp học / Kỳ thi mới"
-            subtitle="Các contest gần đây"
-            icon="♟"
-            href="/contests"
-            linkLabel="Tất cả kỳ thi"
-          >
-            {recentContests.length > 0 ? (
-              <ul className="divide-y divide-[var(--line)]">
-                {recentContests.slice(0, 7).map((contest) => (
-                  <li key={contest.slug} className="py-2">
-                    <Link
-                      href={`/contests/${contest.slug}`}
-                      className="block truncate text-sm font-medium text-[var(--navy)] hover:text-[var(--teal)]"
-                    >
-                      {contest.title}
-                    </Link>
-                    <p className="mt-1 text-[11px] text-[var(--muted)]">
-                      {getContestStatus(contest.startAt, contest.endAt)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyList message="Chưa có kỳ thi nào." />
-            )}
-          </DataCard>
-        </div>
-      </section>
-
-      <section
-        className="overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
-        style={{ backgroundColor: "var(--paper, #111827)" }}
-      >
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--line)] px-4 py-3 sm:px-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
-              Hoạt động trực tiếp
-            </p>
-            <h2 className="mt-1 text-lg font-semibold text-[var(--navy)]">Bài nộp gần đây</h2>
-          </div>
-          <Link href="/status" className="text-sm font-medium text-[var(--teal)] hover:underline">
-            Xem tất cả →
-          </Link>
-        </div>
-        {recentSubmissions.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="bg-[var(--background)] text-xs text-[var(--muted)]">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Thí sinh</th>
-                  <th className="px-3 py-3 font-medium">Bài tập</th>
-                  <th className="px-3 py-3 font-medium">Ngôn ngữ</th>
-                  <th className="px-3 py-3 font-medium">Kết quả</th>
-                  <th className="px-5 py-3 text-right font-medium">Điểm</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentSubmissions.map((submission) => (
-                  <tr key={submission.id} className="border-t border-[var(--line)] transition hover:bg-[var(--background)]">
-                    <td className="whitespace-nowrap px-5 py-3">
-                      <Link
-                        href={`/users/${encodeURIComponent(submission.user.username)}`}
-                        className={`font-medium ${recentSubmissionRankColors[submission.user.id] ?? "text-slate-600 dark:text-slate-300"} hover:underline`}
-                      >
-                        {submission.user.displayName}
-                      </Link>
-                      <p className="mt-0.5 text-[11px] text-[var(--muted)]">
-                        {submission.createdAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
-                      </p>
-                    </td>
-                    <td className="px-3 py-3">
-                      <Link
-                        href={`/problems/${submission.problem.slug}`}
-                        className="font-mono text-xs font-medium text-[var(--teal)] hover:underline"
-                      >
-                        {submission.problem.slug}
-                      </Link>
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-xs text-[var(--muted)]">
-                      {submission.language === "CPP" ? "C++17" : "Python 3"}
-                    </td>
-                    <td className="px-3 py-3">
-                      <VerdictBadge verdict={submission.verdict} />
-                    </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs tabular-nums text-[var(--navy)]">
-                      {submission.problem.scoringMode === "VNOI" ||
-                      submission.problem.judgeType === "HEURISTIC"
-                        ? submission.score
-                        : "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <div className="px-5 py-10 text-center">
-            <p className="font-medium text-[var(--navy)]">Chưa có bài nộp nào</p>
-            <Link href="/problems" className="mt-2 inline-block text-sm text-[var(--teal)] hover:underline">
-              Tìm bài tập →
+      <Reveal delay={0.14}>
+        <section className="a2-panel" aria-labelledby="recent-submissions-heading">
+          <div className="a2-panel-head">
+            <div>
+              <p className="ds-eyebrow">Hoạt động trực tiếp</p>
+              <h2 id="recent-submissions-heading">Bài nộp gần đây</h2>
+            </div>
+            <Link href="/status" className="a2-panel-link">
+              Xem tất cả
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
-        )}
-      </section>
+
+          {recentSubmissions.length > 0 ? (
+            <div className="a2-table-wrap">
+              <table className="a2-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Thí sinh</th>
+                    <th scope="col">Bài tập</th>
+                    <th scope="col">Ngôn ngữ</th>
+                    <th scope="col">Kết quả</th>
+                    <th scope="col" className="a2-num">Điểm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentSubmissions.map((submission) => (
+                    <tr key={submission.id}>
+                      <td>
+                        <span className="a2-coder">
+                          <Link
+                            href={`/users/${encodeURIComponent(submission.user.username)}`}
+                            className={recentSubmissionRankColors[submission.user.id] ?? ""}
+                          >
+                            {submission.user.displayName}
+                          </Link>
+                          <time
+                            dateTime={submission.createdAt.toISOString()}
+                          >
+                            {submission.createdAt.toLocaleString("vi-VN", {
+                              timeZone: "Asia/Ho_Chi_Minh",
+                            })}
+                          </time>
+                        </span>
+                      </td>
+                      <td>
+                        <Link
+                          href={`/problems/${submission.problem.slug}`}
+                          className="a2-problem-link"
+                        >
+                          {submission.problem.slug}
+                        </Link>
+                      </td>
+                      <td className="a2-lang">
+                        {submission.language === "CPP" ? "C++17" : "Python 3"}
+                      </td>
+                      <td>
+                        <VerdictBadge verdict={submission.verdict} />
+                      </td>
+                      <td className="a2-num">
+                        {submission.problem.scoringMode === "VNOI" ||
+                        submission.problem.judgeType === "HEURISTIC"
+                          ? submission.score
+                          : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="ds-empty">
+              <Inbox aria-hidden="true" />
+              <h3>Chưa có bài nộp nào</h3>
+              <p>Hãy bắt đầu với một bài tập để thấy hoạt động tại đây.</p>
+              <Link href="/problems" className="ds-btn ds-btn-secondary ds-btn-sm">
+                Tìm bài tập
+              </Link>
+            </div>
+          )}
+        </section>
+      </Reveal>
     </div>
   );
 }
@@ -403,90 +730,4 @@ function getContestStatus(startAt: Date, endAt: Date) {
   if (now < startAt.getTime()) return `Sắp diễn ra · ${startAt.toLocaleDateString("vi-VN")}`;
   if (now > endAt.getTime()) return "Đã kết thúc";
   return "Đang diễn ra";
-}
-
-function QuickLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="rounded-md border border-[var(--line)] px-2.5 py-2 text-center text-xs font-medium text-[var(--navy)] transition hover:border-[var(--teal)] hover:text-[var(--teal)]"
-      style={{ backgroundColor: "var(--background, #0f172a)" }}
-    >
-      {label}
-    </Link>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  href,
-  icon,
-  accent,
-}: {
-  label: string;
-  value: number;
-  href: string;
-  icon: string;
-  accent: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group flex items-center justify-between gap-3 rounded-lg border border-[var(--line)] px-4 py-3 transition hover:border-[var(--teal)]/50"
-      style={{ backgroundColor: "var(--paper, #111827)" }}
-    >
-      <div className="min-w-0">
-        <p className="truncate text-xs font-medium text-[var(--muted)]">{label}</p>
-        <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--navy)]">
-          {value.toLocaleString("vi-VN")}
-        </p>
-      </div>
-      <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--background)] font-mono text-sm font-bold ${accent}`}>
-        {icon}
-      </span>
-    </Link>
-  );
-}
-
-function DataCard({
-  title,
-  subtitle,
-  icon,
-  href,
-  linkLabel,
-  children,
-}: {
-  title: string;
-  subtitle: string;
-  icon: string;
-  href: string;
-  linkLabel: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-[var(--line)] shadow-sm"
-      style={{ backgroundColor: "var(--paper, #111827)" }}
-    >
-      <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-3">
-        <span aria-hidden="true" className="text-sm text-[var(--teal)]">{icon}</span>
-        <div className="min-w-0">
-          <h3 className="truncate text-sm font-semibold text-[var(--navy)]">{title}</h3>
-          <p className="mt-0.5 text-[11px] text-[var(--muted)]">{subtitle}</p>
-        </div>
-      </div>
-      <div className="flex-1 px-4 py-1">{children}</div>
-      <Link
-        href={href}
-        className="border-t border-[var(--line)] px-4 py-2.5 text-xs font-medium text-[var(--teal)] hover:bg-[var(--background)]"
-      >
-        {linkLabel} →
-      </Link>
-    </section>
-  );
-}
-
-function EmptyList({ message }: { message: string }) {
-  return <p className="py-6 text-center text-sm text-[var(--muted)]">{message}</p>;
 }

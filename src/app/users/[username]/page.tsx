@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getUserRankSummary } from "@/lib/ranks";
 import { getUserPersonalStatistics } from "@/lib/user-stats";
@@ -8,10 +10,13 @@ import { RankSummary } from "@/components/RankSummary";
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { ProfileOverviewStats } from "@/components/ProfileOverviewStats";
 import { SkillDistribution } from "@/components/SkillDistribution";
-import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Hồ sơ thành viên | A2OJ",
+  description: "Thông tin, thống kê giải bài và tiến trình xếp hạng của một thành viên A2OJ.",
+};
 
 const ROLE_LABELS = {
   STUDENT: "Học sinh",
@@ -48,113 +53,187 @@ export default async function PublicProfilePage({
     getUserPersonalStatistics(user.id),
   ]);
   const nameColor = rankSummary.nameColor;
+  const joined = user.createdAt.toLocaleDateString("vi-VN");
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex items-center justify-between">
-        <Link href="/problems" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--teal)] hover:underline">
-          <span aria-hidden="true">←</span> Danh sách bài tập
-        </Link>
-        <Badge variant="teal" size="sm">
-          Hồ sơ thành viên
-        </Badge>
-      </div>
+    <div className="ds-page ds-dossier-page">
+      <header className="ds-chapter ds-dossier-head">
+        <div className="ds-dossier-intro">
+          <p className="ds-chapter-mark">
+            <strong>Chương 06</strong>
+            <span aria-hidden="true">/</span>
+            <span>Hồ sơ thí sinh</span>
+          </p>
 
-      <Card variant="glass" className="p-6 sm:p-7">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
+          <div className="ds-dossier-identity">
             {user.avatarMimeType ? (
               <Image
                 src={`/api/users/${encodeURIComponent(user.username)}/avatar`}
                 alt={`Ảnh đại diện của ${user.displayName}`}
-                width={84}
-                height={84}
+                width={120}
+                height={120}
                 unoptimized
-                className="size-20 sm:size-24 rounded-2xl border-2 border-[var(--teal)]/30 object-cover shadow-lg shadow-[var(--teal)]/10"
+                className="ds-dossier-portrait"
               />
             ) : (
-              <span className="flex size-20 sm:size-24 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--teal)] to-[var(--amber)] text-3xl font-extrabold text-white shadow-lg">
+              <span className="ds-dossier-portrait ds-dossier-monogram" aria-hidden="true">
                 {user.displayName.trim().charAt(0).toUpperCase() || "?"}
               </span>
             )}
+
             <div className="min-w-0">
-              <h1 className={`truncate text-2xl sm:text-3xl font-extrabold tracking-tight ${nameColor}`}>
+              <h1 className={`ds-dossier-name ${nameColor ?? ""}`}>
                 {user.displayName}
               </h1>
-              <p className="mt-0.5 text-sm font-mono text-[var(--muted)]">@{user.username}</p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <Badge variant="teal" size="sm">
-                  {ROLE_LABELS[user.role]}
-                </Badge>
-                <Badge variant="default" size="sm">
-                  Gia nhập {user.createdAt.toLocaleDateString("vi-VN")}
-                </Badge>
-              </div>
+              <p className="ds-dossier-handle">@{user.username}</p>
+              <p className="ds-dossier-deck">
+                {user.school
+                  ? `Học tại ${user.school}`
+                  : "Một hồ sơ công khai trong sổ đăng bộ A2OJ."}
+              </p>
             </div>
           </div>
-
-          {user.featuredGachaCard && (
-            <div className="flex items-center gap-3.5 rounded-xl border border-[var(--line)] bg-[var(--background)]/60 p-3 sm:max-w-xs">
-              <Image
-                src={`/api/gacha/cards/${user.featuredGachaCard.id}/image`}
-                alt={user.featuredGachaCard.name}
-                width={70}
-                height={90}
-                unoptimized
-                className="h-20 w-16 shrink-0 rounded-lg border border-[var(--line)] object-cover shadow-md"
-              />
-              <div className="min-w-0 text-xs">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  Thẻ đại diện
-                </span>
-                <p className="truncate font-bold text-sm text-[var(--navy)]">
-                  {user.featuredGachaCard.name}
-                </p>
-                <span className="mt-1 inline-block font-semibold uppercase text-[10px] text-[var(--teal)]">
-                  {user.featuredGachaCard.rarity} · ATK {user.featuredGachaCard.attack}
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
-        {(user.school || user.bio) && (
-          <div className="mt-6 border-t border-[var(--line)]/50 pt-4 text-sm">
-            {user.school && (
-              <p className="text-[var(--muted)]">
-                🏫 <strong className="text-[var(--navy)]">{user.school}</strong>
-              </p>
-            )}
-            {user.bio && (
-              <p className="mt-2 whitespace-pre-wrap leading-relaxed text-[var(--ink)]">
-                {user.bio}
-              </p>
-            )}
+        <div className="ds-chapter-aside">
+          <span className="ds-stamp ds-stamp-accent">{ROLE_LABELS[user.role]}</span>
+          <span className="ds-chapter-position">Gia nhập {joined}</span>
+          <Link href="/problems" className="ds-btn ds-btn-sm">
+            <ArrowLeft aria-hidden="true" />
+            Danh sách bài tập
+          </Link>
+        </div>
+      </header>
+
+      <section className="ds-dossier-register" aria-labelledby="dossier-register-heading">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow">Biên mục</p>
+            <h2 id="dossier-register-heading">Thông tin hồ sơ</h2>
           </div>
-        )}
-      </Card>
+          <span className="ds-section-index">Hồ sơ công khai</span>
+        </div>
 
-      <ProfileOverviewStats
-        totalSolved={stats.totalSolved}
-        totalSubmissions={stats.totalSubmissions}
-        currentStreak={stats.currentStreak}
-        activityPoints={stats.activityPoints}
-        a2Coins={stats.a2Coins}
-      />
+        <div className="ds-register-body">
+          <div className="ds-register-main">
+            <dl className="ds-register-facts">
+              <div>
+                <dt>Vai trò</dt>
+                <dd>{ROLE_LABELS[user.role]}</dd>
+              </div>
+              <div>
+                <dt>Gia nhập</dt>
+                <dd>{joined}</dd>
+              </div>
+              <div>
+                <dt>Trường học</dt>
+                <dd>{user.school || "Chưa cập nhật"}</dd>
+              </div>
+              <div>
+                <dt>Thẻ đại diện</dt>
+                <dd>{user.featuredGachaCard?.name || "Chưa chọn"}</dd>
+              </div>
+            </dl>
 
-      <ActivityHeatmap
-        data={stats.dailyActivity}
-        totalSubmissionsInYear={stats.totalSubmissionsInYear}
-        currentStreak={stats.currentStreak}
-        longestStreak={stats.longestStreak}
-      />
+            <div className="ds-register-bio">
+              <h3>Giới thiệu</h3>
+              {user.bio ? (
+                <p className="ds-register-bio-text">{user.bio}</p>
+              ) : (
+                <p className="ds-register-bio-text ds-register-bio-empty">
+                  Thí sinh chưa thêm lời giới thiệu.
+                </p>
+              )}
+            </div>
+          </div>
 
-      <SkillDistribution
-        categories={stats.skillCategories}
-        totalSolved={stats.totalSolved}
-      />
+          <aside className="ds-register-card" aria-label="Thẻ đại diện của thí sinh">
+            {user.featuredGachaCard ? (
+              <figure className="ds-featured">
+                <Image
+                  src={`/api/gacha/cards/${user.featuredGachaCard.id}/image`}
+                  alt={user.featuredGachaCard.name}
+                  width={150}
+                  height={200}
+                  unoptimized
+                  className="ds-featured-art"
+                />
+                <figcaption className="ds-featured-caption">
+                  <p className="ds-eyebrow">Thẻ đại diện</p>
+                  <p className="ds-featured-name">{user.featuredGachaCard.name}</p>
+                  <p className="ds-featured-rarity">
+                    <span className="ds-stamp ds-stamp-accent">
+                      {user.featuredGachaCard.rarity}
+                    </span>
+                  </p>
+                  <dl className="ds-featured-stats">
+                    <div>
+                      <dt>ATK</dt>
+                      <dd>{user.featuredGachaCard.attack}</dd>
+                    </div>
+                    <div>
+                      <dt>DEF</dt>
+                      <dd>{user.featuredGachaCard.defense}</dd>
+                    </div>
+                    <div>
+                      <dt>Hệ</dt>
+                      <dd>{user.featuredGachaCard.element}</dd>
+                    </div>
+                  </dl>
+                  {user.featuredGachaCard.description && (
+                    <p className="ds-featured-description">
+                      {user.featuredGachaCard.description}
+                    </p>
+                  )}
+                </figcaption>
+              </figure>
+            ) : (
+              <div className="ds-register-card-empty">
+                <Sparkles aria-hidden="true" />
+                <p>Chưa chọn thẻ đại diện.</p>
+                <span>Thẻ trưng bày sẽ xuất hiện tại đây.</span>
+              </div>
+            )}
+          </aside>
+        </div>
+      </section>
 
-      <RankSummary summary={rankSummary} />
+      <section aria-labelledby="dossier-figures-heading">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow">Số liệu</p>
+            <h2 id="dossier-figures-heading">Tổng quan hoạt động</h2>
+          </div>
+          <span className="ds-section-index">Tính đến hôm nay</span>
+        </div>
+        <ProfileOverviewStats
+          totalSolved={stats.totalSolved}
+          totalSubmissions={stats.totalSubmissions}
+          currentStreak={stats.currentStreak}
+          activityPoints={stats.activityPoints}
+          a2Coins={stats.a2Coins}
+        />
+      </section>
+
+      <div className="ds-record">
+        <div className="ds-record-main">
+          <ActivityHeatmap
+            data={stats.dailyActivity}
+            totalSubmissionsInYear={stats.totalSubmissionsInYear}
+            currentStreak={stats.currentStreak}
+            longestStreak={stats.longestStreak}
+          />
+
+          <SkillDistribution
+            categories={stats.skillCategories}
+            totalSolved={stats.totalSolved}
+          />
+        </div>
+
+        <aside className="ds-record-rail" aria-label="Xếp hạng và thành tựu">
+          <RankSummary summary={rankSummary} />
+        </aside>
+      </div>
     </div>
   );
 }

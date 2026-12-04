@@ -1,20 +1,40 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Award,
+  Crosshair,
+  ExternalLink,
+  EyeOff,
+  FileText,
+  FlaskConical,
+  LockKeyhole,
+  Pencil,
+  Trophy,
+} from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, hasContestAccess } from "@/lib/auth";
 import { Markdown } from "@/components/Markdown";
 import { SubmitPanel } from "@/components/SubmitPanel";
 import { PreviousPageButton } from "@/components/PreviousPageButton";
-import Link from "next/link";
 import { getProblemSubmissionPage } from "@/lib/problem-submissions";
 import { ProblemSubmissionsList } from "@/components/ProblemSubmissionsList";
 import { ContestPasswordForm } from "@/components/ContestPasswordForm";
 import { getRankColorClasses } from "@/lib/ranks";
+import { DifficultyBadge } from "@/components/Badge";
 import {
   getProblemPdfStorage,
   PDF_STATEMENT_PLACEHOLDER,
 } from "@/lib/problem-statement-pdf";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Chi tiết bài tập · A2OJ",
+  description: "Đề bài, sample và lịch sử nộp cho một bài tập trên A2OJ.",
+};
 
 export default async function ProblemDetailPage({
   params,
@@ -116,22 +136,46 @@ export default async function ProblemDetailPage({
   }
   if (blockedContest) {
     return (
-      <div className="max-w-3xl">
+      <div className="ds-page ds-page-narrow">
         <Link
           href={`/contests/${blockedContest.slug}/problems${practice ? "?practice=1" : ""}`}
-          className="mb-4 inline-block text-sm font-medium text-[var(--teal)] hover:underline"
+          className="ds-btn ds-btn-ghost ds-btn-sm w-fit"
         >
-          ← {blockedContest.title}
+          <ArrowLeft aria-hidden="true" />
+          {blockedContest.title}
         </Link>
-        <h1 className="text-2xl font-semibold text-[var(--navy)]">Đề bài đang được khóa</h1>
-        {blockedContest.passwordHash && (
-          <ContestPasswordForm contestId={blockedContest.id} />
-        )}
-        {new Date() < blockedContest.startAt && (
-          <p className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5 text-sm text-[var(--muted)]">
-            Nội dung đề sẽ mở lúc {blockedContest.startAt.toLocaleString("vi-VN")}.
-          </p>
-        )}
+
+        <header className="ds-chapter">
+          <div>
+            <p className="ds-chapter-mark">
+              <strong>Chương 02</strong>
+              <span aria-hidden="true">/</span>
+              <span>Đề bài</span>
+            </p>
+            <h1>Đề bài đang được khóa</h1>
+            <p className="ds-chapter-sub">
+              Đề này nằm trong một kỳ thi chưa mở hoặc cần mật khẩu truy cập. Nhập mật
+              khẩu để tiếp tục, hoặc quay lại danh sách đề của kỳ thi.
+            </p>
+          </div>
+          <div className="ds-chapter-aside">
+            <span className="ds-stamp ds-stamp-warning">
+              <LockKeyhole aria-hidden="true" className="size-3" />
+              Đang khóa
+            </span>
+          </div>
+        </header>
+
+        <div className="ds-locked">
+          {blockedContest.passwordHash && (
+            <ContestPasswordForm contestId={blockedContest.id} />
+          )}
+          {new Date() < blockedContest.startAt && (
+            <p className="ds-ledger-note">
+              Nội dung đề sẽ mở lúc {blockedContest.startAt.toLocaleString("vi-VN")}.
+            </p>
+          )}
+        </div>
       </div>
     );
   }
@@ -170,183 +214,218 @@ export default async function ProblemDetailPage({
       : null;
 
   return (
-    <div>
-      {contestContext && (
-        <Link
-          href={`/contests/${contestContext.slug}/problems${practice ? "?practice=1" : ""}`}
-          className="mb-4 inline-block text-sm font-medium text-[var(--teal)] hover:underline"
-        >
-          ← {contestContext.title}
-        </Link>
-      )}
-      {practice && (
-        <p className="mb-4 rounded-lg border border-[var(--teal)]/30 bg-[var(--teal)]/10 p-3 text-sm text-[var(--teal)]">
-          Practice Contest · bài nộp của bạn sẽ không ảnh hưởng bảng xếp hạng.
-        </p>
-      )}
-      {user?.role === "ADMIN" && (
-        <PreviousPageButton fallbackHref="/admin" />
-      )}
+    <div className="ds-page">
+      <div className="ds-problem-top">
+        {contestContext ? (
+          <Link
+            href={`/contests/${contestContext.slug}/problems${practice ? "?practice=1" : ""}`}
+            className="ds-btn ds-btn-ghost ds-btn-sm"
+          >
+            <ArrowLeft aria-hidden="true" />
+            {contestContext.title}
+          </Link>
+        ) : (
+          <Link href="/problems" className="ds-btn ds-btn-ghost ds-btn-sm">
+            <ArrowLeft aria-hidden="true" />
+            Danh sách bài tập
+          </Link>
+        )}
+
+        <div className="ds-problem-top-actions">
+          {practice && (
+            <span className="ds-stamp ds-stamp-warning">
+              <FlaskConical aria-hidden="true" className="size-3" />
+              Luyện tập · không tính bảng xếp hạng
+            </span>
+          )}
+          {user?.role === "ADMIN" && (
+            <PreviousPageButton fallbackHref="/admin" />
+          )}
+          {problem.published && user?.role === "ADMIN" && (
+            <Link
+              href={`/admin/problems/${problem.id}/edit${contestContext ? `?contest=${encodeURIComponent(contestContext.id)}` : ""}`}
+              className="ds-btn ds-btn-secondary ds-btn-sm"
+            >
+              <Pencil aria-hidden="true" />
+              Chỉnh sửa bài tập
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <header className="ds-chapter ds-problem-chapter">
+        <div>
+          <p className="ds-chapter-mark">
+            <strong>Chương 02</strong>
+            <span aria-hidden="true">/</span>
+            <span>Đề bài</span>
+          </p>
+          {currentContestProblem && (
+            <p className="ds-problem-kicker">
+              <Trophy aria-hidden="true" className="size-3" />
+              Bài {currentContestProblem.letter}
+              {contestContext ? ` · ${contestContext.title}` : ""}
+            </p>
+          )}
+          <h1>{problemDisplayName}</h1>
+
+          <div className="ds-problem-meta">
+            <span className="ds-ledger-slug">{problem.slug}</span>
+            <DifficultyBadge difficulty={problem.difficulty as "EASY" | "MEDIUM" | "HARD"} />
+            {problem.tags.map((tag) => (
+              <Link
+                key={tag.id}
+                href={`/problems?tag=${encodeURIComponent(tag.name)}`}
+                className="ds-ledger-tag"
+              >
+                #{tag.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="ds-chapter-aside">
+          <span
+            className={`ds-stamp ${problem.published ? "ds-stamp-success" : "ds-stamp-warning"}`}
+          >
+            {problem.published ? "Đã xuất bản" : "Chờ duyệt"}
+          </span>
+          {effectiveJudgeType === "HEURISTIC" && (
+            <span className="ds-stamp ds-stamp-accent">
+              <Crosshair aria-hidden="true" className="size-3" />
+              Chấm xấp xỉ
+            </span>
+          )}
+          <span className="ds-chapter-position">{problem.author.displayName}</span>
+        </div>
+      </header>
+
+      <dl className="ds-spec" aria-label="Thông số bài tập">
+        <div className="ds-spec-item">
+          <dt>Thời gian</dt>
+          <dd>{problem.timeLimitMs} ms</dd>
+        </div>
+        <div className="ds-spec-item">
+          <dt>Bộ nhớ</dt>
+          <dd>{problem.memoryLimitMb} MB</dd>
+        </div>
+        <div className="ds-spec-item">
+          <dt>Vào / ra</dt>
+          <dd>
+            {effectiveIoMode === "FILE"
+              ? `${effectiveInputFile} / ${effectiveOutputFile}`
+              : "stdin / stdout"}
+          </dd>
+        </div>
+        <div className="ds-spec-item">
+          <dt>Cách chấm</dt>
+          <dd>{effectiveScoringMode === "VNOI" ? "VNOI · từng test" : "ICPC · toàn bộ test"}</dd>
+        </div>
+        <div className="ds-spec-item ds-spec-wide">
+          <dt>Người ra đề</dt>
+          <dd>{problem.author.displayName}</dd>
+        </div>
+        <div className="ds-spec-item ds-spec-wide">
+          <dt>Phần thưởng</dt>
+          <dd>
+            AC {gachaRewardConfig.gachaAcRewardMin}–{gachaRewardConfig.gachaAcRewardMax} · PAC{" "}
+            {gachaRewardConfig.gachaPacRewardMin}–{gachaRewardConfig.gachaPacRewardMax} lượt
+            {gachaRewardConfig.specialGachaCard &&
+              ` · ${gachaRewardConfig.specialGachaCard.name} ${gachaRewardConfig.specialGachaDropRate}%`}
+          </dd>
+        </div>
+      </dl>
+
       {!problem.published && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
+        <div className="ds-notice-strip">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold uppercase text-amber-900">
-                Chờ duyệt
-              </span>
-              <span className="text-sm font-semibold">Bài tập này chưa được phê duyệt</span>
-            </div>
-            <p className="mt-1 text-xs text-amber-800">
-              Bài tập chưa được xuất bản công khai. Tác giả có quyền chỉnh sửa nội dung và bộ test trước khi quản trị viên phê duyệt.
+            <span className="ds-stamp ds-stamp-warning">
+              <EyeOff aria-hidden="true" className="size-3" />
+              Chờ duyệt
+            </span>
+            <p>
+              Bài tập chưa được xuất bản công khai. Tác giả có quyền chỉnh sửa nội dung và
+              bộ test trước khi quản trị viên phê duyệt.
             </p>
           </div>
           {(user?.role === "ADMIN" || user?.id === problem.authorId) && (
             <Link
               href={`/problems/${problem.slug}/edit`}
-              className="rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-amber-700"
+              className="ds-btn ds-btn-secondary ds-btn-sm"
             >
+              <Pencil aria-hidden="true" />
               Chỉnh sửa bài tập
             </Link>
           )}
         </div>
       )}
-      {problem.published && user?.role === "ADMIN" && (
-        <div className="mb-4 flex justify-end">
-          <Link
-            href={`/admin/problems/${problem.id}/edit${contestContext ? `?contest=${encodeURIComponent(contestContext.id)}` : ""}`}
-            className="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-1.5 text-xs font-medium text-[var(--navy)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
-          >
-            Chỉnh sửa bài tập
-          </Link>
-        </div>
+
+      {problem.achievementBadgeTitle && (
+        <p className="ds-spec-note">
+          <Award aria-hidden="true" />
+          Huy hiệu riêng: {problem.achievementBadgeTitle} · đạt từ{" "}
+          {problem.achievementScoreThreshold ?? 90} điểm
+        </p>
       )}
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <article className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] shadow-sm">
-          <div className="border-b border-[var(--line)] bg-[var(--surface-strong)] px-5 py-5 text-white sm:px-7">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {currentContestProblem && (
-                <span className="rounded-md bg-[var(--teal)] px-2.5 py-1 font-bold text-white">
-                  Bài {currentContestProblem.letter}
-                </span>
-              )}
-              <span className="rounded-md border border-white/15 bg-white/5 px-2 py-1 font-mono text-sky-200">
-                {problem.slug}
-              </span>
-              <span className="rounded-md bg-white/10 px-2 py-1 text-white/75">
-                {problem.difficulty === "EASY"
-                  ? "Dễ"
-                  : problem.difficulty === "MEDIUM"
-                    ? "Trung bình"
-                    : "Khó"}
-              </span>
-            </div>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              {problemDisplayName}
-            </h1>
-            {problem.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{problem.tags.map((tag) => <Link key={tag.id} href={`/problems?tag=${encodeURIComponent(tag.name)}`} className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-sky-100 hover:bg-white/20">{tag.name}</Link>)}</div>}
-            {problem.achievementBadgeTitle && <p className="mt-3 inline-flex rounded-md border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-xs text-amber-100">🏅 Huy hiệu riêng: {problem.achievementBadgeTitle} · đạt từ {problem.achievementScoreThreshold ?? 90} điểm</p>}
-            <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-300">
-              <span className="rounded-md border border-white/10 px-2.5 py-1.5">
-                ⏱ {problem.timeLimitMs} ms
-              </span>
-              <span className="rounded-md border border-white/10 px-2.5 py-1.5">
-                ◈ {problem.memoryLimitMb} MB
-              </span>
-              <span className="rounded-md border border-white/10 px-2.5 py-1.5">
-                {effectiveIoMode === "FILE" ? (
-                  <>
-                    📁 Tệp vào/ra: <span className="font-mono font-semibold text-amber-300">{effectiveInputFile}</span> / <span className="font-mono font-semibold text-amber-300">{effectiveOutputFile}</span>
-                  </>
-                ) : (
-                  <>
-                    📥 Vào/ra: <span className="font-mono text-sky-200">stdin / stdout</span>
-                  </>
-                )}
-              </span>
-              <span className="rounded-md border border-white/10 px-2.5 py-1.5">
-                Tác giả: {problem.author.displayName}
-              </span>
-              {effectiveJudgeType === "HEURISTIC" && (
-                <span className="rounded-md border border-purple-400/30 bg-purple-500/20 px-2.5 py-1.5 font-medium text-purple-200">
-                  🎯 Chấm xấp xỉ (Heuristic)
-                </span>
-              )}
-              <span className="rounded-md border border-white/10 px-2.5 py-1.5">
-                Chấm {effectiveScoringMode === "VNOI" ? "VNOI · điểm từng test" : "ICPC · AC toàn bộ test"}
-              </span>
-              <span className="rounded-md border border-amber-300/30 bg-amber-400/10 px-2.5 py-1.5 text-amber-100">
-                🎟 AC {gachaRewardConfig.gachaAcRewardMin}–{gachaRewardConfig.gachaAcRewardMax} · PAC {gachaRewardConfig.gachaPacRewardMin}–{gachaRewardConfig.gachaPacRewardMax} lượt
-                {gachaRewardConfig.specialGachaCard && ` · ${gachaRewardConfig.specialGachaCard.name} ${gachaRewardConfig.specialGachaDropRate}%`}
-              </span>
-            </div>
-          </div>
-          <div className="p-5 sm:p-7">
+
+      <div className="ds-problem-layout">
+        <article className="ds-problem-main">
+          <div className="problem-statement">
             {problem.statement !== PDF_STATEMENT_PLACEHOLDER && (
               <Markdown source={problem.statement} />
             )}
             {statementPdfUrl && (
-              <section className="mt-6 overflow-hidden rounded-xl border border-[var(--line)]">
-                <div className="flex items-center justify-between gap-3 bg-[var(--background)] px-4 py-3">
-                  <h2 className="font-semibold text-[var(--navy)]">Đề bài PDF</h2>
+              <section className="ds-doc" aria-labelledby="problem-pdf-heading">
+                <div className="ds-doc-head">
+                  <h2 id="problem-pdf-heading">
+                    <FileText aria-hidden="true" className="size-4 text-[var(--ds-accent)]" />
+                    Đề bài PDF
+                  </h2>
                   <a
                     href={statementPdfUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm font-medium text-[var(--teal)] hover:underline"
+                    className="ds-btn ds-btn-sm ds-btn-secondary"
                   >
                     Mở hoặc tải PDF
+                    <ExternalLink aria-hidden="true" />
                   </a>
                 </div>
                 <iframe
                   src={statementPdfUrl}
                   title={`Đề bài ${problem.title} dạng PDF`}
-                  className="h-[75vh] min-h-[480px] w-full bg-white"
+                  className="h-[75vh] min-h-[480px] w-full border border-[var(--ds-border)] bg-white"
                 />
               </section>
             )}
             {samples.length > 0 && (
-              <div className="mt-8 border-t border-[var(--line)] pt-6">
-                <div className="mb-3 flex items-center justify-between gap-3">
+              <section className="ds-samples" aria-labelledby="samples-heading">
+                <div className="ds-section-head">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-[var(--teal)]">
-                      Ví dụ
-                    </p>
-                    <h2 className="mt-1 text-lg font-semibold text-[var(--navy)]">
-                      Sample test
-                    </h2>
+                    <p className="ds-eyebrow">Ví dụ</p>
+                    <h2 id="samples-heading">Ví dụ mẫu</h2>
                   </div>
-                  <span className="rounded-full bg-[var(--background)] px-2.5 py-1 text-xs text-[var(--muted)]">
-                    {samples.length} mẫu
-                  </span>
+                  <span className="ds-section-index">{samples.length} mẫu</span>
                 </div>
-                <div className="space-y-3">
+                <div className="ds-sample-list">
                   {samples.map((s, index) => (
-                    <div
-                      key={s.id}
-                      className="overflow-hidden rounded-lg border border-[var(--line)]"
-                    >
-                      <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--background)] px-3 py-2">
-                        <span className="font-mono text-xs font-medium text-[var(--muted)]">
-                          Sample {index + 1}
+                    <div key={s.id} className="ds-sample">
+                      <div className="ds-sample-head">
+                        <span className="ds-sample-index">
+                          Ví dụ {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-[10px] uppercase tracking-wide text-[var(--muted)]">
-                          Input / Output
-                        </span>
+                        <span className="ds-ledger-slug">Dữ liệu vào / Kết quả</span>
                       </div>
-                      <div className="grid sm:grid-cols-2">
-                        <div className="min-w-0 p-3 sm:border-r sm:border-[var(--line)]">
-                          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--teal)]">
-                            Input
-                          </p>
-                          <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs leading-5 text-[var(--navy)]">
+                      <div className="ds-sample-grid">
+                        <div>
+                          <span className="ds-label">Input</span>
+                          <pre>
                             {s.input || "(Rỗng)"}
                           </pre>
                         </div>
-                        <div className="min-w-0 border-t border-[var(--line)] p-3 sm:border-t-0">
-                          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--teal)]">
-                            Output
-                          </p>
-                          <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs leading-5 text-[var(--navy)]">
+                        <div>
+                          <span className="ds-label">Output</span>
+                          <pre>
                             {s.output || "(Rỗng)"}
                           </pre>
                         </div>
@@ -354,49 +433,53 @@ export default async function ProblemDetailPage({
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
           </div>
         </article>
-        <SubmitPanel
-          problemId={problem.id}
-          userId={user?.id ?? ""}
-          loggedIn={Boolean(user)}
-          contestId={practice ? undefined : contestContext?.id}
-          practiceContestId={practice ? contestContext?.id : undefined}
-          judgeType={effectiveJudgeType}
-          ioMode={effectiveIoMode}
-          inputFile={effectiveInputFile}
-          outputFile={effectiveOutputFile}
-          samples={samples.map((sample, index) => ({
-            id: sample.id,
-            label: `Sample ${index + 1}`,
-            input: sample.input,
-            output: sample.output,
-          }))}
-        />
+
+        <div className="ds-problem-desk">
+          <p className="ds-desk-label">Bàn nộp bài</p>
+          <SubmitPanel
+            problemId={problem.id}
+            userId={user?.id ?? ""}
+            loggedIn={Boolean(user)}
+            contestId={practice ? undefined : contestContext?.id}
+            practiceContestId={practice ? contestContext?.id : undefined}
+            judgeType={effectiveJudgeType}
+            ioMode={effectiveIoMode}
+            inputFile={effectiveInputFile}
+            outputFile={effectiveOutputFile}
+            samples={samples.map((sample, index) => ({
+              id: sample.id,
+              label: `Ví dụ ${index + 1}`,
+              input: sample.input,
+              output: sample.output,
+            }))}
+          />
+        </div>
       </div>
-      <section className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+
+      <section className="ds-index-section" aria-labelledby="problem-submissions-heading">
+        <div className="ds-section-head">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-[var(--teal)]">
-              Lịch sử
-            </p>
-            <h2 className="text-xl font-semibold text-[var(--navy)]">
-              Bài nộp gần đây
-            </h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              {total} bài nộp cho đề này
-            </p>
+            <p className="ds-eyebrow">Lịch sử</p>
+            <h2 id="problem-submissions-heading">Bài nộp gần đây</h2>
+            <p className="ds-page-subtitle">{total} bài nộp cho đề này</p>
           </div>
-          {total > 10 && (
-            <Link
-              href={`/problems/${problem.slug}/submissions${practice ? "" : contestContext ? `?contest=${contestContext.slug}` : ""}`}
-              className="text-sm font-medium text-[var(--teal)] hover:underline"
-            >
-              Xem tất cả →
-            </Link>
-          )}
+          <span className="ds-section-index">
+            {total > 10 ? (
+              <Link
+                href={`/problems/${problem.slug}/submissions${practice ? "" : contestContext ? `?contest=${contestContext.slug}` : ""}`}
+                className="ds-btn ds-btn-sm ds-btn-ghost"
+              >
+                Xem tất cả
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            ) : (
+              "Trang 1"
+            )}
+          </span>
         </div>
         <ProblemSubmissionsList
           submissions={recentSubmissions}

@@ -26,7 +26,7 @@ function getServerSoundSnapshot() {
 }
 
 export function SoundToggle() {
-  const subscribe = useCallback(subscribeToSoundChanges, []);
+  const subscribe = useCallback((onStoreChange: () => void) => subscribeToSoundChanges(onStoreChange), []);
   const muted = useSyncExternalStore(subscribe, getSoundSnapshot, getServerSoundSnapshot);
 
   const [open, setOpen] = useState(false);
@@ -41,9 +41,12 @@ export function SoundToggle() {
   const waInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setVolume(Math.round(getSoundVolume() * 100));
-    setHasCustomAc(Boolean(getCustomSound("ac")));
-    setHasCustomWa(Boolean(getCustomSound("wa")));
+    if (!open) return;
+    queueMicrotask(() => {
+      setVolume(Math.round(getSoundVolume() * 100));
+      setHasCustomAc(Boolean(getCustomSound("ac")));
+      setHasCustomWa(Boolean(getCustomSound("wa")));
+    });
   }, [open]);
 
   useEffect(() => {
@@ -121,7 +124,7 @@ export function SoundToggle() {
           onClick={toggleMute}
           aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
           title={muted ? "Âm thanh: Đang tắt (bấm để bật)" : "Âm thanh: Đang bật (bấm để tắt)"}
-          className="inline-flex size-9 shrink-0 items-center justify-center text-[var(--cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
+          className="inline-flex size-11 shrink-0 items-center justify-center text-[var(--cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
         >
           {muted ? (
             // 🔇 Muted icon
@@ -168,7 +171,7 @@ export function SoundToggle() {
           onClick={() => setOpen((prev) => !prev)}
           title="Tùy chỉnh âm thanh & tải file âm thanh riêng"
           aria-label="Cài đặt âm thanh"
-          className="px-1.5 py-2.5 text-[var(--cream)]/70 hover:text-white border-l border-white/10"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border-l border-white/10 text-[var(--cream)]/70 hover:text-white"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="size-3">
             <path
@@ -181,7 +184,7 @@ export function SoundToggle() {
       </div>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-80 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 shadow-2xl">
+        <div className="absolute right-0 top-full z-[140] mt-2 w-80 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 shadow-2xl">
           <div className="mb-3 flex items-center justify-between border-b border-[var(--line)] pb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
               Hiệu ứng âm thanh

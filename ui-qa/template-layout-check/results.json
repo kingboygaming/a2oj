@@ -1,0 +1,699 @@
+{
+  "generatedAt": "2026-12-02T16:29:37.459Z",
+  "base": "http://localhost:3000",
+  "session": "template-layout-check-2f0a9c",
+  "totals": {
+    "pass": 8,
+    "fail": 0
+  },
+  "results": [
+    {
+      "viewport": "1920x1080",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "docScrollWidth": 1920,
+        "header": {
+          "x": 360,
+          "y": 0,
+          "w": 1200,
+          "h": 64,
+          "right": 1560,
+          "bottom": 64
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 392,
+            "y": 14,
+            "w": 111,
+            "h": 36,
+            "right": 503,
+            "bottom": 50
+          },
+          {
+            "cls": "u417-nav ds-primary-nav text-sm",
+            "x": 527,
+            "y": 0,
+            "w": 552,
+            "h": 64,
+            "right": 1078,
+            "bottom": 64
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 1086,
+            "y": 9,
+            "w": 442,
+            "h": 46,
+            "right": 1528,
+            "bottom": 55
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 360,
+          "y": 64,
+          "w": 1200,
+          "h": 969,
+          "right": 1560,
+          "bottom": 1033
+        },
+        "page": {
+          "x": 392,
+          "y": 92,
+          "w": 1136,
+          "h": 684,
+          "right": 1528,
+          "bottom": 776
+        },
+        "contentEdges": {
+          "mainLeft": 360,
+          "mainRightInset": 360,
+          "pageLeft": 392,
+          "pageRightInset": 392
+        },
+        "bottomNav": null,
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "64px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "docScrollWidth": 1440,
+        "header": {
+          "x": 120,
+          "y": 0,
+          "w": 1200,
+          "h": 64,
+          "right": 1320,
+          "bottom": 64
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 152,
+            "y": 14,
+            "w": 111,
+            "h": 36,
+            "right": 263,
+            "bottom": 50
+          },
+          {
+            "cls": "u417-nav ds-primary-nav text-sm",
+            "x": 287,
+            "y": 0,
+            "w": 552,
+            "h": 64,
+            "right": 838,
+            "bottom": 64
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 846,
+            "y": 9,
+            "w": 442,
+            "h": 46,
+            "right": 1288,
+            "bottom": 55
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 120,
+          "y": 64,
+          "w": 1200,
+          "h": 789,
+          "right": 1320,
+          "bottom": 853
+        },
+        "page": {
+          "x": 152,
+          "y": 92,
+          "w": 1136,
+          "h": 684,
+          "right": 1288,
+          "bottom": 776
+        },
+        "contentEdges": {
+          "mainLeft": 120,
+          "mainRightInset": 120,
+          "pageLeft": 152,
+          "pageRightInset": 152
+        },
+        "bottomNav": null,
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "64px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "docScrollWidth": 1366,
+        "header": {
+          "x": 83,
+          "y": 0,
+          "w": 1200,
+          "h": 64,
+          "right": 1283,
+          "bottom": 64
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 115,
+            "y": 14,
+            "w": 111,
+            "h": 36,
+            "right": 226,
+            "bottom": 50
+          },
+          {
+            "cls": "u417-nav ds-primary-nav text-sm",
+            "x": 250,
+            "y": 0,
+            "w": 552,
+            "h": 64,
+            "right": 801,
+            "bottom": 64
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 809,
+            "y": 9,
+            "w": 442,
+            "h": 46,
+            "right": 1251,
+            "bottom": 55
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 83,
+          "y": -55,
+          "w": 1200,
+          "h": 776,
+          "right": 1283,
+          "bottom": 721
+        },
+        "page": {
+          "x": 115,
+          "y": -27,
+          "w": 1136,
+          "h": 684,
+          "right": 1251,
+          "bottom": 657
+        },
+        "contentEdges": {
+          "mainLeft": 83,
+          "mainRightInset": 83,
+          "pageLeft": 115,
+          "pageRightInset": 115
+        },
+        "bottomNav": null,
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "64px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "docScrollWidth": 1024,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 64,
+          "right": 1024,
+          "bottom": 64
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 32,
+            "y": 14,
+            "w": 111,
+            "h": 36,
+            "right": 143,
+            "bottom": 50
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 948,
+            "y": 10,
+            "w": 44,
+            "h": 44,
+            "right": 992,
+            "bottom": 54
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 0,
+          "y": -55,
+          "w": 1024,
+          "h": 776,
+          "right": 1024,
+          "bottom": 721
+        },
+        "page": {
+          "x": 32,
+          "y": -27,
+          "w": 960,
+          "h": 684,
+          "right": 992,
+          "bottom": 657
+        },
+        "contentEdges": {
+          "mainLeft": 0,
+          "mainRightInset": 0,
+          "pageLeft": 32,
+          "pageRightInset": 32
+        },
+        "bottomNav": null,
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "64px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "docScrollWidth": 768,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 64,
+          "right": 768,
+          "bottom": 64
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 32,
+            "y": 14,
+            "w": 111,
+            "h": 36,
+            "right": 143,
+            "bottom": 50
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 692,
+            "y": 10,
+            "w": 44,
+            "h": 44,
+            "right": 736,
+            "bottom": 54
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 0,
+          "y": 64,
+          "w": 768,
+          "h": 913,
+          "right": 768,
+          "bottom": 977
+        },
+        "page": {
+          "x": 32,
+          "y": 92,
+          "w": 704,
+          "h": 740,
+          "right": 736,
+          "bottom": 832
+        },
+        "contentEdges": {
+          "mainLeft": 0,
+          "mainRightInset": 0,
+          "pageLeft": 32,
+          "pageRightInset": 32
+        },
+        "bottomNav": null,
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "64px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "430x932",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "docScrollWidth": 430,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 60,
+          "right": 430,
+          "bottom": 60
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 16,
+            "y": 13,
+            "w": 109,
+            "h": 34,
+            "right": 125,
+            "bottom": 47
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 370,
+            "y": 8,
+            "w": 44,
+            "h": 44,
+            "right": 414,
+            "bottom": 52
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 0,
+          "y": -97,
+          "w": 430,
+          "h": 916,
+          "right": 430,
+          "bottom": 819
+        },
+        "page": {
+          "x": 16,
+          "y": -77,
+          "w": 398,
+          "h": 816,
+          "right": 414,
+          "bottom": 739
+        },
+        "contentEdges": {
+          "mainLeft": 0,
+          "mainRightInset": 0,
+          "pageLeft": 16,
+          "pageRightInset": 16
+        },
+        "bottomNav": {
+          "x": 0,
+          "y": 871,
+          "w": 430,
+          "h": 61,
+          "right": 430,
+          "bottom": 932
+        },
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "60px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "390x844",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "docScrollWidth": 390,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 60,
+          "right": 390,
+          "bottom": 60
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 16,
+            "y": 13,
+            "w": 109,
+            "h": 34,
+            "right": 125,
+            "bottom": 47
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 330,
+            "y": 8,
+            "w": 44,
+            "h": 44,
+            "right": 374,
+            "bottom": 52
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 0,
+          "y": -203,
+          "w": 390,
+          "h": 916,
+          "right": 390,
+          "bottom": 713
+        },
+        "page": {
+          "x": 16,
+          "y": -183,
+          "w": 358,
+          "h": 816,
+          "right": 374,
+          "bottom": 633
+        },
+        "contentEdges": {
+          "mainLeft": 0,
+          "mainRightInset": 0,
+          "pageLeft": 16,
+          "pageRightInset": 16
+        },
+        "bottomNav": {
+          "x": 0,
+          "y": 783,
+          "w": 390,
+          "h": 61,
+          "right": 390,
+          "bottom": 844
+        },
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "60px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    },
+    {
+      "viewport": "360x800",
+      "pass": true,
+      "checks": {
+        "noOverflow": true,
+        "noHeaderOverlap": true,
+        "centeredContent": true,
+        "bottomNavFixed": true,
+        "controlsAtLeast44": true,
+        "templateTokens": true
+      },
+      "metrics": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "docScrollWidth": 360,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 60,
+          "right": 360,
+          "bottom": 60
+        },
+        "headerVisibleChildren": [
+          {
+            "cls": "ds-brand",
+            "x": 16,
+            "y": 13,
+            "w": 109,
+            "h": 34,
+            "right": 125,
+            "bottom": 47
+          },
+          {
+            "cls": "ds-header-actions",
+            "x": 300,
+            "y": 8,
+            "w": 44,
+            "h": 44,
+            "right": 344,
+            "bottom": 52
+          }
+        ],
+        "headerOverlaps": [],
+        "main": {
+          "x": 0,
+          "y": -247,
+          "w": 360,
+          "h": 916,
+          "right": 360,
+          "bottom": 669
+        },
+        "page": {
+          "x": 16,
+          "y": -227,
+          "w": 328,
+          "h": 816,
+          "right": 344,
+          "bottom": 589
+        },
+        "contentEdges": {
+          "mainLeft": 0,
+          "mainRightInset": 0,
+          "pageLeft": 16,
+          "pageRightInset": 16
+        },
+        "bottomNav": {
+          "x": 0,
+          "y": 739,
+          "w": 360,
+          "h": 61,
+          "right": 360,
+          "bottom": 800
+        },
+        "controlsUnder44": [],
+        "tokens": {
+          "accent": "#3cc8f2",
+          "bg": "#0b1220",
+          "surface": "#111a2e",
+          "headerH": "60px",
+          "radius": "16px",
+          "bodyFont": "Inter, \"Inter Fallback\", Inter, system-ui, sans-serif"
+        }
+      }
+    }
+  ]
+}

@@ -80,6 +80,24 @@ export function RoadmapView({
   const percentage = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
   const track = tracks.find((item) => item.id === currentTrack) ?? tracks[0];
 
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const lastIndex = tracks.length - 1;
+    const nextIndex =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? lastIndex
+          : event.key === "ArrowLeft"
+            ? (index - 1 + tracks.length) % tracks.length
+            : (index + 1) % tracks.length;
+    const nextTrack = tracks[nextIndex].id;
+    setCurrentTrack(nextTrack);
+    setOpenStageId(null);
+    document.getElementById(`roadmap-tab-${nextTrack}`)?.focus();
+  }
+
   function toggleCompleted(stageId: string) {
     const nextProgress = {
       ...progress,
@@ -115,7 +133,7 @@ export function RoadmapView({
 
         <div className="roadmap-topbar">
           <div className="roadmap-tabs" role="tablist" aria-label="Chọn cấp độ lộ trình">
-            {tracks.map((item) => (
+            {tracks.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
@@ -123,6 +141,8 @@ export function RoadmapView({
                 id={`roadmap-tab-${item.id}`}
                 aria-selected={currentTrack === item.id}
                 aria-controls="roadmap-track-panel"
+                tabIndex={currentTrack === item.id ? 0 : -1}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={`roadmap-tab${currentTrack === item.id ? " active" : ""}`}
                 onClick={() => {
                   setCurrentTrack(item.id);
@@ -161,11 +181,12 @@ export function RoadmapView({
           Mở thẻ để xem tài liệu · Chọn vòng tròn ✓ để đánh dấu hoàn thành
         </p>
 
-        <main
+        <div
           id="roadmap-track-panel"
           className="roadmap-timeline"
           role="tabpanel"
           aria-labelledby={`roadmap-tab-${currentTrack}`}
+          tabIndex={visibleStages.length === 0 ? 0 : undefined}
         >
           {visibleStages.length === 0 ? (
             <p className="roadmap-empty">Chưa có chặng học ở cấp độ này.</p>
@@ -251,7 +272,7 @@ export function RoadmapView({
               </article>
             );
           })}
-        </main>
+        </div>
       </div>
     </div>
   );

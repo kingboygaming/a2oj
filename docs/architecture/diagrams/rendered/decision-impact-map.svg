@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">A2 Kingdom Decision Impact Map - PLACEHOLDER</title>
+  <desc id="desc">Khong phai Graphviz render. Graphviz dot khong kha dung. Xem file decision-impact-map.dot.</desc>
+  <rect x="0" y="0" width="900" height="520" fill="#fff7ed"/>
+  <rect x="20" y="20" width="860" height="480" fill="#ffffff" stroke="#fed7aa" stroke-width="3"/>
+  <text x="40" y="60" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#9a3412">
+    A2 KINGDOM - DECISION IMPACT MAP (PLACEHOLDER)
+  </text>
+  <text x="40" y="95" font-family="Arial, sans-serif" font-size="15" fill="#7c2d12">
+    Khong phai Graphviz render. Graphviz `dot` khong kha dung trong moi truong dong bo.
+  </text>
+  <text x="40" y="120" font-family="Arial, sans-serif" font-size="15" fill="#7c2d12">
+    Nguon du lieu: docs/architecture/diagrams/decision-impact-map.dot
+  </text>
+  <text x="40" y="145" font-family="Arial, sans-serif" font-size="15" fill="#7c2d12">
+    Trang thai: D-01 den D-10 deu PENDING APPROVAL. Khong co quyet dinh nao APPROVED hay IMPLEMENTED.
+  </text>
+  <text x="40" y="180" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2937">Owner Decisions (PENDING APPROVAL)</text>
+  <text x="60" y="210" font-family="Arial, sans-serif" font-size="14" fill="#374151">D-01 Ownership | D-02 PvP reset | D-03 Refund | D-04 Research speed scope | D-05 PvP bonus</text>
+  <text x="60" y="235" font-family="Arial, sans-serif" font-size="14" fill="#374151">D-06 Switch params | D-07 Research history | D-08 Building variant | D-09 startedAt | D-10 UI merge</text>
+  <text x="40" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2937">Impacts and dependencies (from Phase 2.5 audit)</text>
+  <text x="60" y="305" font-family="Arial, sans-serif" font-size="14" fill="#374151">Architecture: ownership, research queue, PvP lifecycle, bonus gate, schema, switching, building variant, UI scope</text>
+  <text x="60" y="330" font-family="Arial, sans-serif" font-size="14" fill="#374151">Database: PlayerCivilization, CivilizationResearch, milestones, refund ledger, history, buildingType, startedAt</text>
+  <text x="60" y="355" font-family="Arial, sans-serif" font-size="14" fill="#374151">Backend: startWorldResearch, processWorldResearch, PvP tx, calculateCounterPower, BuildingFactory, bonus engine, API</text>
+  <text x="60" y="380" font-family="Arial, sans-serif" font-size="14" fill="#374151">Gameplay: PvP reset, research speed, PvP power, switch frequency, unique building, UI navigation</text>
+  <text x="60" y="405" font-family="Arial, sans-serif" font-size="14" fill="#374151">Phase 3: 3A/3B/3C/3D/3E all BLOCKED while required decisions are PENDING</text>
+  <text x="40" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2937">Blockers</text>
+  <text x="60" y="475" font-family="Arial, sans-serif" font-size="14" fill="#374151">B-01 OPEN | B-02 OPEN | B-03 RESOLVED (architecture level) | B-04..B-13 BLOCKED BY OWNER | B-14 OPEN | A-02 NEEDS INVESTIGATION</text>
+</svg>

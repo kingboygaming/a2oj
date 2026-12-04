@@ -1,0 +1,52 @@
+digraph WorldApi {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=10];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8];
+
+  legend [shape=note, fillcolor="#ffffff", label="IMPLEMENTED=green | PROPOSED/PENDING APPROVAL=orange (not in source) | UNKNOWN=white"];
+
+  Client [fillcolor="#bbf7d0", label="WorldPageClient3D"];
+  Auth [fillcolor="#bbf7d0", label="/api/auth/login\nregister, logout"];
+  Snapshot [fillcolor="#bbf7d0", label="GET /api/world\nloadWorldSnapshot"];
+  Actions [fillcolor="#bbf7d0", label="POST /api/world/actions\njoin, contribute, claim, upgrade\ntrain, heal, dispatch, attackBase\nscoutBase, scoutRegion"];
+  Buildings [fillcolor="#bbf7d0", label="POST /api/world/buildings\nUPGRADE_CASTLE, UPGRADE_WALL\nBUILD, UPGRADE, DEMOLISH"];
+  Research [fillcolor="#bbf7d0", label="POST /api/world/research\nstartWorldResearch"];
+  Redeem [fillcolor="#bbf7d0", label="POST /api/world/redeem\nWorldRedeemCode"];
+  MapActions [fillcolor="#bbf7d0", label="POST /api/world/map/actions\nGATHER, DISPATCH"];
+  Entities [fillcolor="#bbf7d0", label="GET /api/world/entities\nversion guard, rate limit"];
+  Alliance [fillcolor="#bbf7d0", label="/api/world/alliance\nroute exists"];
+  Cron [fillcolor="#bbf7d0", label="GET /api/cron/world\nCRON_SECRET"];
+  AdminEvents [fillcolor="#bbf7d0", label="/api/admin/world/events"];
+  AdminCodes [fillcolor="#bbf7d0", label="/api/admin/world/redeem-codes"];
+  WorldSvc [fillcolor="#bbf7d0", label="src/lib/world.ts"];
+  AllianceSvc [fillcolor="#bbf7d0", label="src/lib/world-alliance.ts"];
+  RedeemSvc [fillcolor="#bbf7d0", label="src/lib/world-redeem.ts"];
+
+  CivilizationApi [fillcolor="#fed7aa", label="/api/world/civilization/*\nPROPOSED / PENDING APPROVAL\nNOT EXISTING in source"];
+
+  Client -> Auth;
+  Client -> Snapshot;
+  Client -> Actions;
+  Client -> Buildings;
+  Client -> Research;
+  Client -> Redeem;
+  Client -> MapActions;
+  Client -> Entities;
+  Client -> Alliance;
+
+  Actions -> WorldSvc;
+  Buildings -> WorldSvc;
+  Research -> WorldSvc;
+  MapActions -> WorldSvc;
+  Snapshot -> WorldSvc;
+  Entities -> WorldSvc;
+  Alliance -> AllianceSvc;
+  Redeem -> RedeemSvc;
+  Cron -> WorldSvc;
+  Cron -> AllianceSvc;
+  AdminEvents -> WorldSvc;
+  AdminCodes -> RedeemSvc;
+
+  Client -> CivilizationApi [style=dotted, label="future only"];
+}
