@@ -3,9 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { UserMenu } from "./UserMenu";
 import { ThemeToggle } from "./ThemeToggle";
-import { LedToggle } from "./LedToggle";
-import { SoundToggle } from "./SoundToggle";
-import { BackgroundPicker } from "./BackgroundPicker";
+
 import { getUserRankSummary, recordNewAchievementUnlocks } from "@/lib/ranks";
 import { AchievementUnlockToast } from "./AchievementUnlockToast";
 import { LoginDialog } from "./LoginDialog";
@@ -31,9 +29,6 @@ export async function Header() {
 
   const tools = (
     <>
-      <BackgroundPicker />
-      <SoundToggle />
-      <LedToggle />
       <ThemeToggle />
     </>
   );
