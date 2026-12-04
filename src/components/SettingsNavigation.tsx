@@ -8,7 +8,6 @@ const LINKS: { href: string; label: string; icon?: LucideIcon }[] = [
   { href: "/settings/profile", label: "Thông tin cá nhân" },
   { href: "/settings/security", label: "Mật khẩu" },
   { href: "/settings/email", label: "Email liên kết" },
-  { href: "/settings/ui", label: "Giao diện", icon: Gamepad2 },
   { href: "/settings/graphics", label: "Đồ họa 3D", icon: Gamepad2 },
 ];
 

@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { BarChart3, BookMarked, Trophy, BookOpen } from "lucide-react";
 import { EntertainmentMenu } from "./EntertainmentMenu";
-import { SettingsDropdown } from "./SettingsDropdown";
 
 const mainLinks = [
   { href: "/problems", label: "Bài tập", icon: BookOpen },
@@ -55,7 +54,6 @@ export function PrimaryNav() {
           <span>{label}</span>
         </Link>
       ))}
-      <SettingsDropdown />
       <div
         className="u417-indicator"
         style={{

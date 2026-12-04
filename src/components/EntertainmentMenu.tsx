@@ -10,32 +10,20 @@ const entertainmentLinks = [
   {
     href: "/world",
     label: "Thế giới",
-    description: "Xây căn cứ và tham gia sự kiện",
+    description: "Xây căn cứ",
     icon: Globe2,
   },
   {
     href: "/chess",
-    label: "Chess Arena",
-    description: "Đấu cờ vua trực tiếp",
-    icon: Swords,
-  },
-  {
-    href: "/battle",
-    label: "Đấu bài PvP",
-    description: "Tạo phòng hoặc tham gia",
+    label: "Cờ vua",
+    description: "Đấu trí",
     icon: Swords,
   },
   {
     href: "/market",
-    label: "Chợ thẻ & Shop",
-    description: "Trao đổi thẻ và điểm AC",
+    label: "Chợ thẻ",
+    description: "Trao đổi",
     icon: ShoppingBag,
-  },
-  {
-    href: "/gacha",
-    label: "Gacha",
-    description: "Quay thưởng và bộ sưu tập thẻ",
-    icon: Gift,
   },
 ];
 
@@ -130,9 +118,8 @@ export function EntertainmentMenu() {
           id="entertainment-dropdown"
           role="menu"
           className="u413-panel ds-mobile-panel"
-          style={{ left: 0, right: "auto", width: 280 }}
+          style={{ left: 0, right: "auto", width: 240 }}
         >
-          <div className="ds-mobile-group-label">Khu vực giải trí</div>
           {entertainmentLinks.map(({ href, label, description, icon: Icon }, index) => (
             <Link
               key={href}
@@ -147,11 +134,11 @@ export function EntertainmentMenu() {
                 "--u413-item-delay": `${index * 60}ms`,
               } as React.CSSProperties}
             >
-              <Icon aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block font-semibold">{label}</span>
+              <Icon aria-hidden="true" className="size-4" />
+              <div className="min-w-0">
+                <span className="block text-sm font-medium">{label}</span>
                 <span className="block text-xs text-[var(--ds-muted)]">{description}</span>
-              </span>
+              </div>
             </Link>
           ))}
         </div>
