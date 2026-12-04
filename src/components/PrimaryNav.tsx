@@ -10,7 +10,6 @@ const mainLinks = [
   { href: "/problems", label: "Bài tập", icon: BookOpen },
   { href: "/status", label: "Bài nộp", icon: BarChart3 },
   { href: "/contests", label: "Kỳ thi", icon: Trophy },
-  { href: "/wiki", label: "Wiki", icon: BookMarked },
   { href: "/leaderboard", label: "Xếp hạng", icon: BarChart3 },
 ];
 

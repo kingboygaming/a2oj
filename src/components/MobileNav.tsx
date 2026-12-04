@@ -35,8 +35,6 @@ const groups = [
     links: [
       { href: "/problems", label: "Kho bài tập", icon: BookOpen },
       { href: "/status", label: "Bài nộp", icon: ChartNoAxesColumn },
-      { href: "/wiki", label: "Sổ tay Wiki", icon: FolderCode },
-      { href: "/wiki/roadmap", label: "Lộ trình", icon: Map },
     ],
   },
   {
