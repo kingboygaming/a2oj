@@ -135,6 +135,14 @@ export function UserMenu({ user, rank, nameColorClass }: UserMenuProps) {
             </Link>
             <Link
               role="menuitem"
+              href="/wiki"
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--navy)]/5 focus-visible:outline-2 focus-visible:outline-[var(--teal)]"
+            >
+              Wiki
+            </Link>
+            <Link
+              role="menuitem"
               href="/problems/new"
               onClick={() => setOpen(false)}
               className="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--navy)]/5 focus-visible:outline-2 focus-visible:outline-[var(--teal)]"
