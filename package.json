@@ -8,6 +8,7 @@
     "start": "next start",
     "start:lan": "next start --hostname 0.0.0.0",
     "lint": "eslint",
+    "test": "vitest run",
     "db:generate": "prisma generate --schema prisma/schema.prisma",
     "db:sync:sqlite": "prisma db push --schema prisma/schema.prisma && tsx scripts/seed-spell-trap-starter.ts && tsx scripts/seed-roadmap.ts",
     "db:generate:postgres": "node scripts/prepare-postgres-schema.mjs && prisma generate --schema prisma/schema.postgresql.prisma",
@@ -56,6 +57,7 @@
     "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.9"
   }
 }
