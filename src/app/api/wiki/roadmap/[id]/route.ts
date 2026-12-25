@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 import { getRoadmapTrack } from "@/lib/roadmap-progress";
 import { roadmapDescendantIds } from "@/lib/roadmap-tree";
@@ -21,6 +22,7 @@ const schema = z.object({
 });
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Chỉ quản trị viên mới được quản lý lộ trình." }, { status: 403 });
@@ -91,6 +93,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 }
 
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOrigin(_request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Chỉ quản trị viên mới được quản lý lộ trình." }, { status: 403 });

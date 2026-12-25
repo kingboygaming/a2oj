@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { canManageContests, getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { runReferenceCodeWithFallback } from "@/lib/judge";
 
 export const runtime = "nodejs";
@@ -21,6 +22,7 @@ function isLocalJudgeMode(): boolean {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const origin = request.headers.get("origin");
   const host = request.headers.get("host") ?? "";
   let originHost = "";

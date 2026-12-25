@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 
 // GET /api/market - List active market listings with filters
@@ -97,6 +98,7 @@ const createListingSchema = z.object({
 
 // POST /api/market - List a card on the marketplace
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Vui lòng đăng nhập." }, { status: 401 });

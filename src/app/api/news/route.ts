@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 
 const createNewsSchema = z.object({
@@ -19,6 +20,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });

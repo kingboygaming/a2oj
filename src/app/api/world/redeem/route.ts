@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { isWorldRedeemError, redeemWorldCode } from "@/lib/world-redeem";
 
 export const runtime = "nodejs";
@@ -11,6 +12,7 @@ const requestSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập để nhập mã quà tặng." }, { status: 401 });

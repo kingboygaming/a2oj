@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser, setSessionCookie, verifyPassword } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 
 const passwordSchema = z.object({
@@ -10,6 +11,7 @@ const passwordSchema = z.object({
 });
 
 export async function PATCH(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });

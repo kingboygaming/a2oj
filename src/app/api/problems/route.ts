@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { canPublish, getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { SCORING_MODES } from "@/lib/scoring";
 import { verifyProblemPdf } from "@/lib/problem-statement-pdf";
 
@@ -93,6 +94,7 @@ const createSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });

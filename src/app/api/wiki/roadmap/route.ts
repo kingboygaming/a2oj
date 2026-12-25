@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 import { getRoadmapTrack } from "@/lib/roadmap-progress";
 
@@ -20,6 +21,7 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Chỉ quản trị viên mới được quản lý lộ trình." }, { status: 403 });

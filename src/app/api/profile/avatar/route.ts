@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 
 const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
@@ -33,6 +34,7 @@ function isAvatarType(bytes: Uint8Array, mimeType: string): mimeType is AvatarMi
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });
@@ -89,7 +91,8 @@ export async function POST(request: Request) {
   return NextResponse.json({ success: true });
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });

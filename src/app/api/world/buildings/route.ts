@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { after } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import {
   isWorldActionError,
   isWorldUniqueConstraintError,
@@ -28,6 +29,7 @@ const requestSchema = z.discriminatedUnion("type", [
 ]);
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Cần đăng nhập để xây dựng." }, { status: 401 });
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 import { runReferenceCodeWithFallback } from "@/lib/judge";
 
@@ -22,6 +23,7 @@ function isLocalJudgeMode(): boolean {
 }
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const origin = request.headers.get("origin");
   const host = request.headers.get("host") ?? "";
   let originHost = "";

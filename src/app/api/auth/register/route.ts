@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 
 const bodySchema = z.object({
   username: z

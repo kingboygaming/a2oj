@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { getUserRankSummary } from "@/lib/ranks";
 import { prisma } from "@/lib/prisma";
 
 const schema = z.object({ mode: z.enum(["RANK", "ACHIEVEMENT"]), achievementId: z.string().optional().nullable() });
 
 export async function PATCH(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });
   const parsed = schema.safeParse(await request.json().catch(() => null));

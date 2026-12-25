@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 
 const schema = z.object({
   problemIds: z.array(z.string().min(1)).min(1).max(100),
@@ -11,6 +12,7 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Chỉ quản trị viên mới có thể đưa bài ra kho đề." }, { status: 403 });

@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { normalizeGachaCardData, parseGachaCardForm } from "@/lib/gacha-card-schema";
 import { prisma } from "@/lib/prisma";
 
 const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Bạn không có quyền quản trị." }, { status: 403 });

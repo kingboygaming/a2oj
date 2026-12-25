@@ -82,7 +82,17 @@ const schema = z.object({
   if (data.specialGachaDropRate > 0 && !data.specialGachaCardId) context.addIssue({ code: "custom", path: ["specialGachaCardId"], message: "Chọn thẻ đặc biệt khi đặt xác suất rơi." });
 });
 
+function isSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host) return false;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Yêu cầu không hợp lệ (same-origin)." }, { status: 403 });
+  }
   const user = await getCurrentUser();
   if (!user || !canManageContests(user.role)) {
     return NextResponse.json({ error: "Chỉ giáo viên được tạo contest." }, { status: 403 });

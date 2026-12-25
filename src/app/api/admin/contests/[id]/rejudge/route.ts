@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { judgeSubmission } from "@/lib/judge";
 import { serializeJudgeResults } from "@/lib/submission-results";
 
@@ -11,11 +12,15 @@ export async function POST(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(_request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const { id } = await params;
 
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });
+  }
+  if (user.role !== "ADMIN") {
+    return NextResponse.json({ error: "Bạn không có quyền quản trị." }, { status: 403 });
   }
 
   // Lấy thông tin contest kèm problems và testcases

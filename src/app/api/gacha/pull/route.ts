@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { chooseBannerCard, isBannerAvailable } from "@/lib/gacha";
 import { prisma } from "@/lib/prisma";
 
@@ -10,6 +11,7 @@ const requestSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Cần đăng nhập để quay gacha." }, { status: 401 });
   const parsed = requestSchema.safeParse(await request.json().catch(() => null));

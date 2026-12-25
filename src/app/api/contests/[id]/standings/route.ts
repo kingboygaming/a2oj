@@ -46,7 +46,7 @@ export async function GET(
     },
     subs,
   );
-  const { problems, ...contestSummary } = contest;
+  const { problems, passwordHash: _passwordHash, ...contestSummary } = contest;
 
   return NextResponse.json({
     contest: {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { runCodeInDocker, runCodeOnSamples, runInteractiveCode } from "@/lib/ide-runner";
 import { prisma } from "@/lib/prisma";
 
@@ -20,6 +21,7 @@ const MAX_SAMPLE_RUNS = 20;
 const runTimestamps = new Map<string, number[]>();
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   if (process.env.ENABLE_IDE_DOCKER_RUN !== "true") {
     return NextResponse.json(
       {

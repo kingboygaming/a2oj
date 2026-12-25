@@ -6,7 +6,17 @@ import { verifyContestPassword } from "@/lib/contest-password";
 
 const schema = z.object({ password: z.string().trim().min(1).max(128) });
 
+function isSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host) return false;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Yêu cầu không hợp lệ (same-origin)." }, { status: 403 });
+  }
   const { id } = await context.params;
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {

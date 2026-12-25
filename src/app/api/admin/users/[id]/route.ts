@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
 import { prepareWorldAllianceForUserDeletion } from "@/lib/world-alliance";
 
@@ -8,6 +9,7 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const currentUser = await getCurrentUser();
   if (currentUser?.role !== "ADMIN") {
     return NextResponse.json({ error: "Bạn không có quyền quản trị." }, { status: 403 });
@@ -36,6 +38,7 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(_request)) return NextResponse.json(sameOriginError(), { status: 403 });
   const currentUser = await getCurrentUser();
   if (currentUser?.role !== "ADMIN") {
     return NextResponse.json({ error: "Bạn không có quyền quản trị." }, { status: 403 });
