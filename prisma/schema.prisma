@@ -104,6 +104,10 @@ model User {
   playerCivilization       PlayerCivilization?
   civilizationResearches   CivilizationResearch[]
   civilizationMilestones   CivilizationMilestoneProgress[]
+  lessonDrafts LessonDraft[] @relation("LessonDrafts")
+  studyTracksCreated       StudyTrack[]        @relation("StudyTrackCreatedBy")
+  weeklyAssignmentsCreated WeeklyAssignment[]  @relation("WeeklyAssignmentCreatedBy")
+  studyProgress            StudentProgress[]   @relation("StudentProgressUser")
 
 }
 
@@ -244,6 +248,8 @@ model Problem {
   specialGachaCardId String?
   specialGachaDropRate Float @default(0)
   specialGachaCard GachaCard? @relation("ProblemSpecialGachaCard", fields: [specialGachaCardId], references: [id], onDelete: SetNull)
+  lessonDraft LessonDraft?
+  assignmentProblems AssignmentProblem[]
 }
 
 model Tag {
@@ -280,6 +286,7 @@ model Contest {
   problems      ContestProblem[]
   registrations ContestRegistration[]
   submissions   Submission[]
+  weeklyAssignments WeeklyAssignment[]
   gachaAcRewardMin Int @default(5)
   gachaAcRewardMax Int @default(10)
   gachaPacRewardMin Int @default(0)
@@ -1115,3 +1122,129 @@ model CivilizationMilestoneProgress {
   @@unique([userId, stageId])
 }
 
+model SeasonalEvent {
+  id          String   @id @default(cuid())
+  eventId     String   @unique
+  name        String
+  timezone    String   @default("Asia/Ho_Chi_Minh")
+  ruleType    String   @default("DATE_RANGE")
+  startMonth  Int?
+  startDay    Int?
+  endMonth    Int?
+  endDay      Int?
+  startAt     DateTime?
+  endAt       DateTime?
+  themeId     String
+  priority    Int      @default(0)
+  enabled     Boolean  @default(true)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LessonDraft {
+  id                String    @id @default(cuid())
+  authorId          String
+  author            User      @relation("LessonDrafts", fields: [authorId], references: [id], onDelete: Cascade)
+  topic             String
+  title             String    @default("")
+  language          Language  @default(CPP)
+  difficulty        Difficulty?
+  mode              String    @default("QUICK")
+  generationMethod  String    @default("TEMPLATE")
+  provider          String?
+  status            String    @default("DRAFT")
+  validationStatus  String    @default("UNVERIFIED")
+  content           String
+  validationReport  String?
+  problemId         String?   @unique
+  problem           Problem?  @relation(fields: [problemId], references: [id], onDelete: SetNull)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  hiddenTests       LessonHiddenTest[]
+
+  @@index([authorId, createdAt])
+}
+
+model LessonHiddenTest {
+  id         String      @id @default(cuid())
+  draftId    String
+  draft      LessonDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  input      String
+  output     String
+  kind       String      @default("random")
+  points     Int         @default(100)
+  order      Int         @default(0)
+
+  @@index([draftId, order])
+}
+
+
+
+model StudyTrack {
+  id          String             @id @default(cuid())
+  slug        String             @unique
+  title       String
+  description String             @default("")
+  audience    String             @default("")
+  published   Boolean            @default(false)
+  createdById String
+  createdBy   User               @relation("StudyTrackCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  assignments WeeklyAssignment[]
+
+  @@index([published, createdAt])
+}
+
+model WeeklyAssignment {
+  id          String              @id @default(cuid())
+  trackId     String
+  track       StudyTrack          @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  title       String
+  weekNumber  Int?
+  startsAt    DateTime?
+  endsAt      DateTime?
+  published   Boolean             @default(false)
+  createdById String
+  createdBy   User                @relation("WeeklyAssignmentCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+  contestId   String?
+  contest     Contest?            @relation(fields: [contestId], references: [id], onDelete: SetNull)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  problems    AssignmentProblem[]
+
+  @@index([trackId, startsAt])
+  @@index([contestId])
+}
+
+model AssignmentProblem {
+  id           String           @id @default(cuid())
+  assignmentId String
+  assignment   WeeklyAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  problemId    String
+  problem      Problem          @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  order        Int              @default(0)
+  required     Boolean          @default(true)
+  note         String           @default("")
+  createdAt    DateTime         @default(now())
+  progress     StudentProgress[]
+
+  @@unique([assignmentId, problemId])
+  @@index([problemId])
+}
+
+model StudentProgress {
+  id                  String            @id @default(cuid())
+  userId              String
+  user                User              @relation("StudentProgressUser", fields: [userId], references: [id], onDelete: Cascade)
+  assignmentProblemId String
+  assignmentProblem   AssignmentProblem @relation(fields: [assignmentProblemId], references: [id], onDelete: Cascade)
+  status              String            @default("DONE")
+  source              String            @default("MANUAL")
+  completedAt         DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@unique([userId, assignmentProblemId])
+  @@index([userId, completedAt])
+}
