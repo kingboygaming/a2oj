@@ -3,11 +3,13 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BackgroundRenderer } from "@/components/BackgroundRenderer";
+import { SeasonalExperience } from "@/components/SeasonalExperience";
 import "./globals.css";
 import "./ui-system.css";
 import "./record.css";
 import "./restoration.css";
 import "./integration.css";
+import "./seasonal.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body spellCheck={false} className="min-h-full flex flex-col">
         <BackgroundRenderer />
+        <SeasonalExperience />
         <Header />
         <main id="main-content" className="flex-1" tabIndex={-1}>
           {children}
