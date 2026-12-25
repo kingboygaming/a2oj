@@ -1,0 +1,63 @@
+/* Verdict micro-effects (AC/PAC/WA) - subtle, motion-safe */
+.verdict-fx { position: relative; isolation: isolate; }
+.verdict-fx-ac {
+  animation: a2VerdictPop 520ms cubic-bezier(.2,.9,.2,1) both;
+}
+.verdict-fx-ac::after {
+  content: "";
+  position: absolute;
+  inset: -6px -10px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 20% 50%, color-mix(in srgb, var(--ds-success) 22%, transparent), transparent 55%),
+              radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--ds-accent) 18%, transparent), transparent 50%);
+  opacity: 0;
+  pointer-events: none;
+  animation: a2VerdictGlow 900ms ease-out both;
+}
+.verdict-fx-pac {
+  animation: a2VerdictPop 420ms cubic-bezier(.2,.9,.2,1) both;
+}
+.verdict-fx-pac::after {
+  content: "";
+  position: absolute;
+  inset: -6px -10px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--ds-warning) 20%, transparent), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  animation: a2VerdictGlow 800ms ease-out both;
+}
+.verdict-fx-wa {
+  animation: a2VerdictShake 420ms cubic-bezier(.36,.07,.19,.97) both;
+}
+.verdict-fx-wa::after {
+  content: "";
+  position: absolute;
+  inset: -6px -10px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--ds-danger) 16%, transparent), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  animation: a2VerdictGlow 700ms ease-out both;
+}
+@keyframes a2VerdictPop {
+  0% { transform: scale(.96); filter: brightness(.96); }
+  55% { transform: scale(1.03); filter: brightness(1.08); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes a2VerdictGlow {
+  0% { opacity: 0; transform: scale(.96); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+@keyframes a2VerdictShake {
+  0%,100% { transform: translateX(0); }
+  18% { transform: translateX(-5px); }
+  36% { transform: translateX(5px); }
+  54% { transform: translateX(-3px); }
+  72% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict-fx-ac, .verdict-fx-pac, .verdict-fx-wa { animation: none !important; }
+  .verdict-fx-ac::after, .verdict-fx-pac::after, .verdict-fx-wa::after { animation: none !important; opacity: 0 !important; }
+}

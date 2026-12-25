@@ -413,7 +413,7 @@ export function SubmitPanel({
                   runResult.verdict === "OK" ? "text-[var(--ds-success)]" : "text-[var(--ds-danger)]"
                 }`}
               >
-                {runResult.verdict} · {runResult.timeMs} ms
+                <span className={runResult.verdict === "OK" ? "verdict-fx verdict-fx-ac inline-block" : runResult.verdict === "WA" ? "verdict-fx verdict-fx-wa inline-block" : "inline-block"}>{runResult.verdict}</span> · {runResult.timeMs} ms
               </p>
             )}
             {runResult?.error && runResult.verdict !== "CE" && (
@@ -495,7 +495,7 @@ export function SubmitPanel({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <h4 className="font-medium text-[var(--ds-text)]">{sample?.label || `Sample ${index + 1}`}</h4>
                   <span className={matched ? "text-[var(--ds-success)]" : "text-[var(--ds-danger)]"}>
-                    {sampleResult.verdict} · {sampleResult.timeMs} ms
+                    <span className={sampleResult.verdict === "OK" ? "verdict-fx verdict-fx-ac inline-block" : sampleResult.verdict === "WA" ? "verdict-fx verdict-fx-wa inline-block" : "inline-block"}>{sampleResult.verdict}</span> · {sampleResult.timeMs} ms
                     {sampleResult.verdict === "OK"
                       ? matched
                         ? judgeType === "INTERACTIVE" ? " · Interactor chấp nhận" : " · Khớp output"

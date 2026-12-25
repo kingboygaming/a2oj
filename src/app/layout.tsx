@@ -9,6 +9,7 @@ import "./ui-system.css";
 import "./record.css";
 import "./restoration.css";
 import "./integration.css";
+import "./verdict-fx.css";
 import "./seasonal.css";
 
 const inter = Inter({

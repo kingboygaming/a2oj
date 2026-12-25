@@ -1,5 +1,7 @@
 const STYLES: Record<string, { className: string; label: string }> = {
   AC: { className: "ds-badge-success", label: "AC" },
+  PAC: { className: "ds-badge-warning", label: "PAC" },
+  PARTIAL: { className: "ds-badge-warning", label: "PAC" },
   WA: { className: "ds-badge-danger", label: "WA" },
   TLE: { className: "ds-badge-warning", label: "TLE" },
   RTE: { className: "ds-badge-danger", label: "RE" },
@@ -11,8 +13,16 @@ const STYLES: Record<string, { className: string; label: string }> = {
 
 export function VerdictBadge({ verdict }: { verdict: string }) {
   const style = STYLES[verdict] ?? { className: "", label: verdict };
+  const fx =
+    verdict === "AC"
+      ? "verdict-fx verdict-fx-ac"
+      : verdict === "WA" || verdict === "RTE"
+        ? "verdict-fx verdict-fx-wa"
+        : verdict === "PAC" || verdict === "PARTIAL"
+          ? "verdict-fx verdict-fx-pac"
+          : "";
   return (
-    <span className={`ds-badge ${style.className}`.trim()}>
+    <span className={`ds-badge ${style.className} ${fx}`.trim()}>
       <span className="ds-badge-dot" aria-hidden="true" />
       {style.label}
     </span>
