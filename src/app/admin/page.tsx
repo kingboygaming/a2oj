@@ -11,6 +11,7 @@ import {
   FileText,
   Globe,
   Images,
+  Sparkles,
   Swords,
   Trophy,
   UsersRound,
@@ -72,6 +73,7 @@ export default async function AdminPage() {
     { title: "Card Studio", detail: "Tạo thẻ sưu tầm và thẻ chiến đấu PvP", href: "/admin/cards/new", icon: <Swords aria-hidden="true" /> },
     { title: "Quản lý thẻ", detail: "Chỉnh sửa thẻ và chỉ số đã tạo", href: "/admin/cards", icon: <Images aria-hidden="true" /> },
     { title: "Sự kiện thế giới", detail: "Lịch, điều kiện tham gia và phần thưởng", href: "/admin/world", icon: <Globe aria-hidden="true" /> },
+    { title: "Mùa lễ", detail: "Lịch sự kiện và chủ đề tự động theo ngày", href: "/admin/seasonal", icon: <Sparkles aria-hidden="true" /> },
   ];
 
   const today = new Date().toLocaleDateString("vi-VN", {

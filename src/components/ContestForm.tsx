@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { parseTestCaseZip } from "@/lib/testcase-zip";
+import { parseProblemPackageZip } from "@/lib/problem-package";
 import {
   MAX_PROBLEM_STATEMENT_PDF_SIZE,
   PDF_STATEMENT_PLACEHOLDER,
@@ -166,6 +167,7 @@ export function ContestForm({
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [zipMessages, setZipMessages] = useState<Record<number, string>>({});
+  const [packageMessages, setPackageMessages] = useState<Record<number, string>>({});
 
   function toggle(id: string) {
     setProblemIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -267,6 +269,53 @@ export function ContestForm({
       setZipMessages((prev) => ({
         ...prev,
         [problemIndex]: err instanceof Error ? err.message : "Lỗi đọc file zip testcase.",
+      }));
+    }
+  }
+
+  async function handleImportProblemPackage(problemIndex: number, file?: File) {
+    if (!file) return;
+    try {
+      const pkg = parseProblemPackageZip(new Uint8Array(await file.arrayBuffer()));
+      const prob = newProblems[problemIndex];
+      const hasData = prob && (prob.title.trim() || prob.statement.trim() || prob.testCases.some((c) => c.input.trim() || c.output.trim()));
+      if (hasData) {
+        const ok = window.confirm("Bài này đang có dữ liệu. Import package sẽ thay thế các trường tương ứng. Tiếp tục?");
+        if (!ok) return;
+      }
+      setNewProblems((current) =>
+        current.map((p, i) => {
+          if (i !== problemIndex) return p;
+          const nextCases = [
+            ...pkg.samples.map((s) => ({ input: s.input, output: s.output, isSample: true, points: 0 })),
+            ...pkg.tests.map((t) => ({ input: t.input, output: t.output, isSample: false, points: 100 })),
+          ];
+          return {
+            ...p,
+            title: pkg.title ?? p.title,
+            slug: pkg.slug ?? p.slug,
+            statement: pkg.statement ?? p.statement,
+            difficulty: pkg.difficulty ?? p.difficulty,
+            timeLimitMs: pkg.timeLimitMs ?? p.timeLimitMs,
+            memoryLimitMb: pkg.memoryLimitMb ?? p.memoryLimitMb,
+            ioMode: pkg.ioMode ?? p.ioMode,
+            inputFile: pkg.inputFile ?? p.inputFile,
+            outputFile: pkg.outputFile ?? p.outputFile,
+            judgeType: pkg.judgeType ?? p.judgeType,
+            scoringMode: pkg.scoringMode ?? p.scoringMode,
+            testCases: nextCases.length > 0 ? nextCases : p.testCases,
+          };
+        }),
+      );
+            const warnText = pkg.warnings.length ? ` Cảnh báo: ${pkg.warnings.join(" ")}` : "";
+      setPackageMessages((prev) => ({
+        ...prev,
+        [problemIndex]: `Đã nhập package (${pkg.sourceFormat}). Samples: ${pkg.samples.length}, hidden tests: ${pkg.tests.length}.${warnText}`,
+      }));
+    } catch (err) {
+      setPackageMessages((prev) => ({
+        ...prev,
+        [problemIndex]: err instanceof Error ? err.message : "Lỗi đọc package.",
       }));
     }
   }
@@ -1094,7 +1143,20 @@ export function ContestForm({
                   </button>
                 </div>
 
-                <label className="inline-flex items-center gap-1.5 cursor-pointer rounded border border-[var(--teal)] px-2.5 py-1 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/10">
+                                <label className="inline-flex items-center gap-1.5 cursor-pointer rounded border border-[var(--teal)] px-2.5 py-1 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/10">
+                  📦 Import package đề (ZIP)
+                  <input
+                    type="file"
+                    accept=".zip"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void handleImportProblemPackage(problemIndex, file);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+<label className="inline-flex items-center gap-1.5 cursor-pointer rounded border border-[var(--teal)] px-2.5 py-1 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/10">
                   📁 Nhập test từ file ZIP (.in / .out)
                   <input
                     type="file"
@@ -1109,6 +1171,11 @@ export function ContestForm({
                 </label>
               </div>
 
+              {packageMessages[problemIndex] && (
+                <p className="text-xs text-[var(--teal)] font-medium whitespace-pre-wrap">
+                  {packageMessages[problemIndex]}
+                </p>
+              )}
               {zipMessages[problemIndex] && (
                 <p className="text-xs text-[var(--teal)] font-medium">
                   {zipMessages[problemIndex]}

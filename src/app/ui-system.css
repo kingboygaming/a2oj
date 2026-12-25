@@ -2,39 +2,39 @@
    Loaded after globals.css so it can retire the legacy novelty effects. */
 
 :root {
-  /* Tokens follow the supplied A2OJ template. */
-  --ds-bg: #0b1220;
-  --ds-bg-raised: #111a2e;
-  --ds-surface: #111a2e;
-  --ds-surface-2: #17233d;
-  --ds-surface-hover: #1c2944;
-  --ds-border: rgb(255 255 255 / 8%);
-  --ds-border-strong: rgb(255 255 255 / 16%);
-  --ds-text: #e8eef9;
-  --ds-text-strong: #e8eef9;
-  --ds-muted: #8a97b3;
-  --ds-accent: #3cc8f2;
-  --ds-accent-strong: #2aa9d1;
-  --ds-accent-soft: rgb(60 200 242 / 14%);
-  --ds-success: #34d399;
-  --ds-warning: #fbbf24;
-  --ds-danger: #f87171;
-  --ds-info: #a78bfa;
-  --ds-radius: 16px;
-  --ds-radius-sm: 10px;
-  --ds-radius-lg: 16px;
-  --ds-radius-badge: 7px;
-  --ds-radius-pill: 99px;
-  --ds-shadow: none;
-  --ds-shadow-lift: 0 18px 44px -24px rgb(0 0 0 / 80%);
+  /* A2OJ Studio Slate — technical editorial identity for competitive programming. */
+  --ds-bg: #0d141b;
+  --ds-bg-raised: #121b24;
+  --ds-surface: #131c25;
+  --ds-surface-2: #18232e;
+  --ds-surface-hover: #1d2a36;
+  --ds-border: rgb(173 196 214 / 10%);
+  --ds-border-strong: rgb(173 196 214 / 22%);
+  --ds-text: #edf3f7;
+  --ds-text-strong: #f7fafc;
+  --ds-muted: #9aabb8;
+  --ds-accent: #4ecdc4;
+  --ds-accent-strong: #7ae0d8;
+  --ds-accent-soft: rgb(78 205 196 / 12%);
+  --ds-success: #57d38c;
+  --ds-warning: #e6b35a;
+  --ds-danger: #f07f7f;
+  --ds-info: #8fb7ff;
+  --ds-radius: 14px;
+  --ds-radius-sm: 8px;
+  --ds-radius-lg: 18px;
+  --ds-radius-badge: 6px;
+  --ds-radius-pill: 999px;
+  --ds-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  --ds-shadow-lift: 0 18px 44px -28px rgb(0 0 0 / 65%);
   --ds-header-h: 64px;
-  --ds-h1: clamp(30px, 4.5vw, 40px);
-  --ds-h2: 20px;
+  --ds-h1: clamp(32px, 4.6vw, 44px);
+  --ds-h2: 21px;
   --ds-h3: 16px;
   --ds-body: 15px;
   --ds-small: 13px;
   --ds-ease: cubic-bezier(.2, .8, .2, 1);
-  --ds-duration: 150ms;
+  --ds-duration: 160ms;
   --font-geist-sans: var(--font-inter), Inter, system-ui, sans-serif;
   --font-geist-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
   --ds-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -57,25 +57,25 @@
 }
 
 :root[data-theme="light"] {
-  --ds-bg: #f4f6fb;
-  --ds-bg-raised: #ffffff;
+  --ds-bg: #f3f6f8;
+  --ds-bg-raised: #fbfcfd;
   --ds-surface: #ffffff;
-  --ds-surface-2: #eef2f9;
-  --ds-surface-hover: #e6ecf6;
-  --ds-border: rgb(15 23 42 / 9%);
-  --ds-border-strong: rgb(15 23 42 / 18%);
-  --ds-text: #0f172a;
-  --ds-text-strong: #0f172a;
-  --ds-muted: #556079;
-  --ds-accent: #056b8a;
-  --ds-accent-strong: #04566f;
-  --ds-accent-soft: color-mix(in srgb, var(--ds-accent) 10%, transparent);
-  --ds-success: #0a6b4b;
-  --ds-warning: #92610a;
-  --ds-danger: #c81e1e;
-  --ds-info: #6d28d9;
-  --ds-shadow: none;
-  --ds-shadow-lift: 0 18px 40px -24px rgb(15 23 42 / 35%);
+  --ds-surface-2: #eef3f6;
+  --ds-surface-hover: #e7eef2;
+  --ds-border: rgb(22 33 43 / 10%);
+  --ds-border-strong: rgb(22 33 43 / 20%);
+  --ds-text: #16212b;
+  --ds-text-strong: #101a22;
+  --ds-muted: #5d6d7a;
+  --ds-accent: #0f7f7a;
+  --ds-accent-strong: #0b6662;
+  --ds-accent-soft: rgb(15 127 122 / 10%);
+  --ds-success: #1f7a55;
+  --ds-warning: #a86412;
+  --ds-danger: #c83b3b;
+  --ds-info: #3f6fd6;
+  --ds-shadow: 0 1px 2px rgb(16 26 34 / 5%);
+  --ds-shadow-lift: 0 18px 40px -28px rgb(16 26 34 / 28%);
 
   --background: var(--ds-bg);
   --paper: var(--ds-surface);
@@ -94,24 +94,24 @@
 }
 
 :root[data-theme="lgbt"] {
-  --ds-bg: #0b1220;
-  --ds-bg-raised: #111a2e;
-  --ds-surface: #111a2e;
-  --ds-surface-2: #17233d;
-  --ds-surface-hover: #1c2944;
-  --ds-border: rgb(255 255 255 / 8%);
-  --ds-border-strong: rgb(255 255 255 / 16%);
-  --ds-text: #e8eef9;
-  --ds-text-strong: #e8eef9;
-  --ds-muted: #8a97b3;
-  --ds-accent: #3cc8f2;
-  --ds-accent-strong: #2aa9d1;
-  --ds-accent-soft: rgb(60 200 242 / 14%);
-  --ds-success: #34d399;
-  --ds-warning: #fbbf24;
-  --ds-danger: #f4879a;
-  --ds-info: #a78bfa;
-  --led-color: #f4879a;
+  --ds-bg: #100e18;
+  --ds-bg-raised: #161321;
+  --ds-surface: #151320;
+  --ds-surface-2: #1d1930;
+  --ds-surface-hover: #25203a;
+  --ds-border: rgb(220 210 240 / 10%);
+  --ds-border-strong: rgb(220 210 240 / 22%);
+  --ds-text: #f3eff8;
+  --ds-text-strong: #fbf8ff;
+  --ds-muted: #aea6bf;
+  --ds-accent: #8fd3ff;
+  --ds-accent-strong: #b6e4ff;
+  --ds-accent-soft: rgb(143 211 255 / 12%);
+  --ds-success: #7ad7a3;
+  --ds-warning: #f0c36a;
+  --ds-danger: #f09ab0;
+  --ds-info: #c3a7ff;
+  --led-color: #d59bf6;
 
   --background: var(--ds-bg);
   --paper: var(--ds-surface);
@@ -170,16 +170,15 @@ body {
   transform: translateY(0);
 }
 
-/* Retire the animated rainbow borders from the legacy stylesheet. */
-.site-header,
-.site-header::before {
+/* Retire animated rainbow borders; keep a subtle static identity line from globals.css. */
+.site-header {
   animation: none !important;
   box-shadow: none !important;
 }
 
 .site-header::before {
-  display: none !important;
-  content: none !important;
+  animation: none !important;
+  box-shadow: none !important;
 }
 
 .site-header {
@@ -189,9 +188,8 @@ body {
   height: var(--ds-header-h);
   min-height: var(--ds-header-h);
   border-bottom: 1px solid var(--ds-border);
-  background: var(--ds-bg-raised);
-  /* A filter/backdrop-filter would make the fixed mobile tab bar position
-     against the header instead of the viewport. The template uses a solid bar. */
+  background: color-mix(in srgb, var(--ds-bg-raised) 92%, transparent);
+  /* Keep header solid enough for readability and avoid mobile tab-bar stacking issues. */
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   transition: background-color var(--ds-duration) var(--ds-ease);

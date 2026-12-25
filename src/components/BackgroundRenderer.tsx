@@ -92,9 +92,21 @@ export function BackgroundRenderer() {
     return startMatrixAnimation(canvas, context);
   }, [config.type]);
 
+  const showAmbient = config.type === "default";
+
   return (
     <>
-      {/* Matrix canvas — always rendered but only used when type === "matrix" */}
+      {/* Studio Slate ambient background (default only) */}
+      {showAmbient && (
+        <div aria-hidden="true" className="a2-ambient-bg">
+          <div className="a2-ambient-glow a2-ambient-glow-a" />
+          <div className="a2-ambient-glow a2-ambient-glow-b" />
+          <div className="a2-ambient-grid" />
+          <div className="a2-ambient-noise" />
+        </div>
+      )}
+
+      {/* Matrix canvas - always rendered but only used when type === "matrix" */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"

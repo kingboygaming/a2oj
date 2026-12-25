@@ -14,7 +14,7 @@ const mainLinks = [
   { href: "/leaderboard", label: "Xếp hạng", icon: BarChart3 },
 ];
 
-export function PrimaryNav() {
+export function PrimaryNav({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const [pending, setPending] = useState<{ href: string; pathname: string } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
@@ -55,7 +55,7 @@ export function PrimaryNav() {
           <span>{label}</span>
         </Link>
       ))}
-      <SettingsDropdown />
+      <SettingsDropdown isAdmin={isAdmin} />
       <div
         className="u417-indicator"
         style={{

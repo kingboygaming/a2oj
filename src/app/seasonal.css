@@ -1,23 +1,31 @@
 /* A2OJ Seasonal Experience — tokens + decoration/shield scoped to :root[data-seasonal]. Core --ds-* tokens untouched. */
 /* Noel · Sổ mùa đông */
-:root[data-seasonal="noel"]{--season-accent:#9fd8ea;--season-accent-soft:rgb(159 216 234 / 12%);--season-glow:rgb(232 168 96 / 16%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 14%,rgb(147 204 230 / 10%),transparent 62%),radial-gradient(46rem 34rem at 94% 88%,rgb(232 168 96 / 8%),transparent 60%);--season-display-accent:#d7eff8;--season-decor-opacity:.12}
-:root[data-seasonal="noel"][data-theme="light"]{--season-accent:#2f6f86;--season-accent-soft:rgb(47 111 134 / 9%);--season-glow:rgb(184 118 44 / 8%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 14%,rgb(47 111 134 / 6%),transparent 62%),radial-gradient(46rem 34rem at 94% 88%,rgb(184 118 44 / 5%),transparent 60%);--season-display-accent:#1f5568;--season-decor-opacity:.06}
-:root[data-seasonal="noel"][data-theme="lgbt"]{--season-accent:#a8d8f0;--season-accent-soft:rgb(168 216 240 / 12%);--season-glow:rgb(255 132 190 / 10%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 14%,rgb(168 216 240 / 10%),transparent 62%),radial-gradient(46rem 34rem at 94% 88%,rgb(255 132 190 / 8%),transparent 60%);--season-display-accent:#e4d9ff;--season-decor-opacity:.11}
-:root[data-seasonal="noel"] .a2-seasonal-layer::before{content:"";position:absolute;left:0;right:0;top:27%;height:1px;background-image:repeating-linear-gradient(90deg,var(--season-accent) 0 8px,transparent 8px 20px);opacity:calc(var(--season-decor-opacity)*.7)}
-:root[data-seasonal="noel"] .a2-seasonal-layer::after{content:"";position:absolute;top:0;right:0;width:180px;height:180px;background:linear-gradient(45deg,transparent 47%,var(--season-accent-soft) 47% 48%,transparent 48%);opacity:calc(var(--season-decor-opacity)*1.2)}
+:root[data-seasonal="noel"]{--season-accent:#d7b36a;--season-accent-soft:rgb(215 179 106 / 14%);--season-glow:rgb(196 62 62 / 16%);--season-atmosphere:radial-gradient(60rem 42rem at 10% 14%,rgb(42 120 84 / 16%),transparent 62%),radial-gradient(46rem 34rem at 90% 86%,rgb(196 62 62 / 10%),transparent 60%),radial-gradient(34rem 24rem at 72% 18%,rgb(255 226 170 / 8%),transparent 60%);--season-display-accent:#f3e2b8;--season-decor-opacity:.12}
+:root[data-seasonal="noel"][data-theme="light"]{--season-accent:#8a5a12;--season-accent-soft:rgb(138 90 18 / 10%);--season-glow:rgb(176 52 52 / 8%);--season-atmosphere:radial-gradient(60rem 42rem at 10% 14%,rgb(48 112 78 / 8%),transparent 62%),radial-gradient(46rem 34rem at 90% 86%,rgb(176 52 52 / 6%),transparent 60%),radial-gradient(34rem 24rem at 72% 18%,rgb(255 244 220 / 18%),transparent 60%);--season-display-accent:#6a4308;--season-decor-opacity:.07}
+:root[data-seasonal="noel"][data-theme="lgbt"]{--season-accent:#f0c77a;--season-accent-soft:rgb(240 199 122 / 14%);--season-glow:rgb(255 132 190 / 10%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 14%,rgb(95 190 160 / 10%),transparent 62%),radial-gradient(46rem 34rem at 94% 88%,rgb(255 132 190 / 8%),transparent 60%);--season-display-accent:#ffe8b8;--season-decor-opacity:.11}
+:root[data-seasonal="noel"] .a2-seasonal-layer::before{content:"";position:absolute;left:0;right:0;top:72px;height:1px;background-image:repeating-linear-gradient(90deg,var(--season-accent) 0 10px,transparent 10px 22px);opacity:calc(var(--season-decor-opacity)*.7)}
+:root[data-seasonal="noel"] .a2-seasonal-layer::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 244 220 / 45%) 1px,transparent 1.5px),radial-gradient(rgb(196 62 62 / 20%) 1px,transparent 1.5px);background-size:140px 140px,220px 220px;background-position:0 0,60px 40px;opacity:calc(var(--season-decor-opacity)*.35)}
 :root[data-seasonal="noel"] .a2-seasonal-layer>*{color:var(--season-accent)}
-:root[data-seasonal="noel"] .a2-s-bough{position:absolute;bottom:-8px;width:180px;height:180px;opacity:var(--season-decor-opacity)}
-:root[data-seasonal="noel"] .a2-s-bough-l{left:-10px}
-:root[data-seasonal="noel"] .a2-s-bough-r{right:-10px;transform:scaleX(-1)}
-:root[data-seasonal="noel"] .a2-s-snow{position:absolute;width:140px;height:200px;opacity:calc(var(--season-decor-opacity)*2);will-change:transform,opacity}
-:root[data-seasonal="noel"] .a2-s-snow-a{top:6%;left:22%;animation:a2-sn-fall 15s linear infinite}
-:root[data-seasonal="noel"] .a2-s-snow-b{top:22%;right:16%;animation:a2-sn-fall 18s linear -6s infinite}
-:root[data-seasonal="noel"] .a2-s-star{position:absolute;top:15%;right:9%;width:56px;height:56px;animation:a2-sn-enter 460ms var(--ease-out,ease-out) both}
+:root[data-seasonal="noel"] .a2-s-tree{position:absolute;right:clamp(10px,3vw,42px);bottom:-8px;width:min(22vw,220px);height:auto;opacity:calc(var(--season-decor-opacity)*1.05);filter:drop-shadow(0 0 18px rgb(215 179 106 / 10%));animation:a2-sn-enter 520ms var(--ease-out,ease-out) both}
+:root[data-seasonal="noel"] .a2-s-wreath{position:absolute;top:14%;left:7%;width:92px;height:92px;opacity:calc(var(--season-decor-opacity)*1.3);animation:a2-sn-float 10s ease-in-out infinite}
+:root[data-seasonal="noel"] .a2-s-gifts{position:absolute;left:clamp(10px,3vw,40px);bottom:clamp(8px,2vw,24px);width:min(24vw,220px);height:auto;opacity:calc(var(--season-decor-opacity)*1.1)}
+:root[data-seasonal="noel"] .a2-s-lights{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(92vw,980px);height:auto;opacity:calc(var(--season-decor-opacity)*1.25)}
+:root[data-seasonal="noel"] .a2-s-bulb{fill:currentColor;fill-opacity:.08}
+:root[data-seasonal="noel"] .a2-s-bulb-a{animation:a2-sn-twinkle 3.6s ease-in-out infinite}
+:root[data-seasonal="noel"] .a2-s-bulb-b{animation:a2-sn-twinkle 4.2s ease-in-out -1s infinite}
+:root[data-seasonal="noel"] .a2-s-bulb-c{animation:a2-sn-twinkle 3.8s ease-in-out -2s infinite}
+:root[data-seasonal="noel"] .a2-s-bulb-d{animation:a2-sn-twinkle 4.6s ease-in-out -1.6s infinite}
+:root[data-seasonal="noel"] .a2-s-snow{position:absolute;width:140px;height:200px;opacity:calc(var(--season-decor-opacity)*1.7);will-change:transform,opacity}
+:root[data-seasonal="noel"] .a2-s-snow-a{top:10%;left:28%;animation:a2-sn-fall 16s linear infinite}
+:root[data-seasonal="noel"] .a2-s-snow-b{top:24%;left:58%;animation:a2-sn-fall 19s linear -7s infinite}
+:root[data-seasonal="noel"] .a2-s-noel-label{position:absolute;right:clamp(10px,2vw,24px);top:clamp(86px,10vw,120px);font-family:var(--ds-mono,monospace);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--season-accent);opacity:calc(var(--season-decor-opacity)*1.4)}
 :root[data-seasonal="noel"] main h1{text-decoration:underline;text-decoration-color:var(--season-accent);text-decoration-thickness:1px;text-underline-offset:6px}
 :root[data-seasonal="noel"] .ds-chapter-mark strong{border:1px solid var(--season-accent);clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%);padding:2px 6px}
 :root[data-seasonal="noel"] .a2-seasonal-badge{border-style:double;border-width:3px;border-color:var(--season-accent)}
 @keyframes a2-sn-enter{from{opacity:0;transform:translate3d(0,-6px,0)}to{opacity:var(--season-decor-opacity);transform:none}}
-@keyframes a2-sn-fall{from{opacity:calc(var(--season-decor-opacity)*2);transform:translate3d(0,-12px,0)}to{opacity:calc(var(--season-decor-opacity)*.4);transform:translate3d(0,20px,0)}}
+@keyframes a2-sn-fall{from{opacity:calc(var(--season-decor-opacity)*1.8);transform:translate3d(0,-12px,0)}to{opacity:calc(var(--season-decor-opacity)*.35);transform:translate3d(0,22px,0)}}
+@keyframes a2-sn-float{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-3px,0) rotate(-2deg)}}
+@keyframes a2-sn-twinkle{0%,100%{fill-opacity:.04;stroke-opacity:.8}50%{fill-opacity:.22;stroke-opacity:1}}
 /* Valentine · Sổ tâm thư */
 :root[data-seasonal="valentine"]{--season-accent:#ef88a6;--season-accent-soft:rgb(239 136 166 / 12%);--season-glow:rgb(239 136 166 / 14%);--season-atmosphere:linear-gradient(145deg,transparent 38%,rgb(239 136 166 / 8%) 100%),radial-gradient(44rem 34rem at 96% 6%,rgb(239 136 166 / 7%),transparent 60%);--season-display-accent:#f6b3c6;--season-decor-opacity:.12}
 :root[data-seasonal="valentine"][data-theme="light"]{--season-accent:#a63b5f;--season-accent-soft:rgb(166 59 95 / 9%);--season-glow:rgb(166 59 95 / 8%);--season-atmosphere:linear-gradient(145deg,transparent 38%,rgb(166 59 95 / 6%) 100%),radial-gradient(44rem 34rem at 96% 6%,rgb(166 59 95 / 4%),transparent 60%);--season-display-accent:#7e2948;--season-decor-opacity:.06}
@@ -36,29 +44,47 @@
 @keyframes a2-vl-fold{from{opacity:0;transform:translate3d(0,-8px,0) rotate(3deg)}to{opacity:calc(var(--season-decor-opacity)*1.4);transform:translate3d(0,0,0) rotate(-3deg)}}
 @keyframes a2-vl-breathe{0%,100%{opacity:calc(var(--season-decor-opacity)*1.4);transform:scale(1)}50%{opacity:calc(var(--season-decor-opacity)*2.2);transform:scale(1.04)}}
 /* Tết Nguyên Đán · Niên giám mới */
-:root[data-seasonal="tet-nguyen-dan"]{--season-accent:#d8a64a;--season-accent-soft:rgb(216 166 74 / 12%);--season-glow:rgb(180 44 38 / 16%);--season-atmosphere:radial-gradient(54rem 40rem at 6% 18%,rgb(180 44 38 / 11%),transparent 62%),radial-gradient(42rem 34rem at 92% 86%,rgb(216 166 74 / 9%),transparent 62%);--season-display-accent:#ebc879;--season-decor-opacity:.12}
-:root[data-seasonal="tet-nguyen-dan"][data-theme="light"]{--season-accent:#8c5a12;--season-accent-soft:rgb(140 90 18 / 9%);--season-glow:rgb(176 44 38 / 8%);--season-atmosphere:radial-gradient(54rem 40rem at 6% 18%,rgb(176 44 38 / 6%),transparent 62%),radial-gradient(42rem 34rem at 92% 86%,rgb(140 90 18 / 5%),transparent 62%);--season-display-accent:#6d4408;--season-decor-opacity:.06}
-:root[data-seasonal="tet-nguyen-dan"][data-theme="lgbt"]{--season-accent:#f0b45f;--season-accent-soft:rgb(240 180 95 / 14%);--season-glow:rgb(214 66 128 / 12%);--season-atmosphere:radial-gradient(54rem 40rem at 6% 18%,rgb(214 66 128 / 10%),transparent 62%),radial-gradient(42rem 34rem at 92% 86%,rgb(240 180 95 / 9%),transparent 62%);--season-display-accent:#ffd9a0;--season-decor-opacity:.11}
-:root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-layer::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4v40M4 24h40M10 10l28 28M38 10L10 38' stroke='%23d8a64a' stroke-opacity='.05' fill='none'/%3E%3Crect x='14' y='14' width='20' height='20' stroke='%23d8a64a' stroke-opacity='.05' fill='none'/%3E%3C/svg%3E");opacity:var(--season-decor-opacity)}
-:root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-layer::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--season-accent) 1px,transparent 1.5px);background-size:96px 96px;opacity:calc(var(--season-decor-opacity)*.5)}
+:root[data-seasonal="tet-nguyen-dan"]{--season-accent:#d89a3a;--season-accent-soft:rgb(216 154 58 / 14%);--season-glow:rgb(186 46 38 / 16%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 16%,rgb(186 46 38 / 12%),transparent 62%),radial-gradient(46rem 36rem at 92% 84%,rgb(216 154 58 / 10%),transparent 62%),radial-gradient(34rem 24rem at 72% 18%,rgb(255 236 196 / 6%),transparent 60%);--season-display-accent:#f0cc7a;--season-decor-opacity:.12}
+:root[data-seasonal="tet-nguyen-dan"][data-theme="light"]{--season-accent:#8a5710;--season-accent-soft:rgb(138 87 16 / 10%);--season-glow:rgb(178 44 38 / 8%);--season-atmosphere:radial-gradient(58rem 42rem at 8% 16%,rgb(178 44 38 / 7%),transparent 62%),radial-gradient(46rem 36rem at 92% 84%,rgb(138 87 16 / 6%),transparent 62%),radial-gradient(34rem 24rem at 72% 18%,rgb(255 244 220 / 18%),transparent 60%);--season-display-accent:#6b4308;--season-decor-opacity:.07}
+:root[data-seasonal="tet-nguyen-dan"][data-theme="lgbt"]{--season-accent:#f0b45f;--season-accent-soft:rgb(240 180 95 / 14%);--season-glow:rgb(214 66 128 / 12%);--season-atmosphere:radial-gradient(54rem 40rem at 6% 18%,rgb(214 66 128 / 10%),transparent 62%),radial-gradient(42rem 34rem at 92% 86%,rgb(240 180 95 / 10%),transparent 62%),radial-gradient(30rem 22rem at 70% 20%,rgb(255 220 180 / 7%),transparent 60%);--season-display-accent:#ffd9a0;--season-decor-opacity:.11}
+:root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-layer::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4v48M4 28h48M10 10l36 36M46 10 10 46' stroke='%23d89a3a' stroke-opacity='.055' fill='none'/%3E%3Crect x='16' y='16' width='24' height='24' rx='1' stroke='%23d89a3a' stroke-opacity='.045' fill='none'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%23d89a3a' fill-opacity='.04'/%3E%3C/svg%3E");opacity:var(--season-decor-opacity)}
+:root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-layer::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--season-accent) 1px,transparent 1.5px),radial-gradient(rgb(186 46 38 / 35%) 1px,transparent 1.5px);background-size:120px 120px,180px 180px;background-position:0 0,40px 30px;opacity:calc(var(--season-decor-opacity)*.45)}
 :root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-layer>*{color:var(--season-accent)}
-:root[data-seasonal="tet-nguyen-dan"] .a2-s-branch{position:absolute;top:-6px;right:-8px;width:min(32vw,280px);height:190px;animation:a2-tt-drop 460ms var(--ease-out,ease-out) both}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-branch{position:absolute;top:-6px;right:-8px;width:min(34vw,300px);height:200px;animation:a2-tt-drop 520ms var(--ease-out,ease-out) both}
 :root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern{position:absolute;width:58px;height:116px;will-change:transform,opacity}
-:root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern-a{top:12%;left:8%;animation:a2-tt-sway 9s ease-in-out both}
-:root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern-b{top:18%;left:20%;animation:a2-tt-sway 12s ease-in-out -4s both}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern-a{top:11%;left:7%;animation:a2-tt-sway 9s ease-in-out both}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern-b{top:17%;left:19%;animation:a2-tt-sway 12s ease-in-out -4s both}
 :root[data-seasonal="tet-nguyen-dan"] .a2-s-lantern-c{bottom:12%;right:10%;animation:a2-tt-sway 14s ease-in-out -7s both}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-goat{position:absolute;left:clamp(10px,2.5vw,28px);bottom:clamp(8px,2vw,24px);width:min(22vw,220px);height:auto;opacity:calc(var(--season-decor-opacity)*1.05);filter:drop-shadow(0 0 18px rgb(216 154 58 / 10%));animation:a2-tt-goat 700ms var(--ease-out,ease-out) both}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-blossom{position:absolute;width:min(18vw,170px);height:auto;opacity:calc(var(--season-decor-opacity)*1.35)}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-blossom-a{top:10%;right:20%;animation:a2-tt-float 11s ease-in-out infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-blossom-b{bottom:18%;right:28%;width:min(14vw,130px);animation:a2-tt-float 13s ease-in-out -5s infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-petal{position:absolute;width:18px;height:18px;opacity:calc(var(--season-decor-opacity)*1.8);will-change:transform,opacity}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-petal-a{top:8%;right:32%;animation:a2-tt-petal 14s linear infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-petal-b{top:22%;right:46%;animation:a2-tt-petal 17s linear -5s infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-petal-c{top:14%;left:34%;animation:a2-tt-petal 16s linear -9s infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-firework{position:absolute;width:84px;height:84px;opacity:calc(var(--season-decor-opacity)*1.2);animation:a2-tt-glow 6s ease-in-out infinite}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-firework-a{top:18%;right:6%;animation-delay:-1s}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-firework-b{top:42%;left:4%;width:64px;height:64px;animation-delay:-3s}
+:root[data-seasonal="tet-nguyen-dan"] .a2-s-tet-label{position:absolute;right:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);font-family:var(--ds-mono,monospace);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--season-accent);opacity:calc(var(--season-decor-opacity)*1.5);writing-mode:horizontal-tb}
 :root[data-seasonal="tet-nguyen-dan"] main h1{border-bottom:2px solid var(--season-accent);padding-bottom:4px;box-shadow:inset 0 -4px 0 -3px var(--season-glow)}
 :root[data-seasonal="tet-nguyen-dan"] .ds-chapter-mark strong{background:var(--season-glow);border:1px solid var(--season-accent);padding:2px 7px;border-radius:0}
 :root[data-seasonal="tet-nguyen-dan"] .a2-seasonal-badge{border-color:var(--season-accent);box-shadow:inset 0 0 0 1px var(--season-accent-soft)}
 @keyframes a2-tt-sway{0%,100%{opacity:calc(var(--season-decor-opacity)*1.6);transform:translate3d(0,0,0)}50%{opacity:calc(var(--season-decor-opacity)*2.1);transform:translate3d(0,3px,0)}}
 @keyframes a2-tt-drop{from{opacity:0;transform:translate3d(0,-4px,0)}to{opacity:var(--season-decor-opacity);transform:none}}
+@keyframes a2-tt-goat{from{opacity:0;transform:translate3d(-10px,8px,0)}to{opacity:calc(var(--season-decor-opacity)*1.05);transform:none}}
+@keyframes a2-tt-petal{0%{opacity:0;transform:translate3d(0,-8px,0) rotate(0deg)}10%{opacity:calc(var(--season-decor-opacity)*1.9)}100%{opacity:0;transform:translate3d(-18px,120px,0) rotate(90deg)}}
+@keyframes a2-tt-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
+@keyframes a2-tt-glow{0%,100%{opacity:calc(var(--season-decor-opacity)*.7);transform:scale(.96)}50%{opacity:calc(var(--season-decor-opacity)*1.6);transform:scale(1.04)}}
 /* Shared wrapper, shields, suppression, motion gates */
-:root[data-seasonal] .a2-seasonal-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;overflow:hidden;background:var(--season-atmosphere)}
+:root[data-seasonal] .a2-seasonal-layer{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict;overflow:hidden;background:var(--season-atmosphere)}
 :root[data-seasonal] .a2-seasonal-layer>*{pointer-events:none}
+/* Keep page content above the seasonal atmosphere layer (layer sits above body bg, below content). */
+:root[data-seasonal] body > header,:root[data-seasonal] body > main,:root[data-seasonal] body > footer,:root[data-seasonal] body > nav{position:relative;z-index:1}
 :root[data-seasonal][data-seasonal-suppress] .a2-seasonal-layer,:root[data-seasonal] [data-seasonal-suppress] .a2-seasonal-layer,:root[data-seasonal][data-world-fullscreen] .a2-seasonal-layer,:root[data-seasonal] [data-world-fullscreen] .a2-seasonal-layer,:root[data-seasonal] .world-fullscreen .a2-seasonal-layer,:root[data-seasonal]:fullscreen .a2-seasonal-layer,:root[data-seasonal] :fullscreen .a2-seasonal-layer{display:none!important}
 :root[data-seasonal] .problem-md,:root[data-seasonal] .code-workspace,:root[data-seasonal] pre,:root[data-seasonal] .ds-mono,:root[data-seasonal] .monaco-editor{background:var(--ds-surface);background-image:none;text-shadow:none}
 :root[data-seasonal] code,:root[data-seasonal] pre,:root[data-seasonal] .ds-mono,:root[data-seasonal] .monaco-editor,:root[data-seasonal] .problem-md,:root[data-seasonal] .code-workspace{font-style:normal}
-:root[data-seasonal][data-led="on"] .a2-s-snow-b,:root[data-seasonal][data-led="on"] .a2-s-heart-b,:root[data-seasonal][data-led="on"] .a2-s-lantern-c{animation:none;opacity:calc(var(--season-decor-opacity)*1.4)}
+:root[data-seasonal][data-led="on"] .a2-s-snow-b,:root[data-seasonal][data-led="on"] .a2-s-heart-b,:root[data-seasonal][data-led="on"] .a2-s-lantern-c,:root[data-seasonal][data-led="on"] .a2-s-petal,:root[data-seasonal][data-led="on"] .a2-s-firework,:root[data-seasonal][data-led="on"] .a2-s-blossom{animation:none;opacity:calc(var(--season-decor-opacity)*1.2)}
 :root[data-seasonal][data-led="off"] .a2-seasonal-layer *,:root[data-seasonal][data-led="off"] .a2-seasonal-layer::before,:root[data-seasonal][data-led="off"] .a2-seasonal-layer::after{animation:none!important;transform:none!important;opacity:.05!important}
 @media(prefers-reduced-motion:reduce){:root[data-seasonal] .a2-seasonal-layer *,:root[data-seasonal] .a2-seasonal-layer::before,:root[data-seasonal] .a2-seasonal-layer::after{animation:none!important;transform:none!important;opacity:.05!important;will-change:auto!important}}
 

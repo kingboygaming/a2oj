@@ -35,6 +35,7 @@ const groups = [
     links: [
       { href: "/problems", label: "Kho bài tập", icon: BookOpen },
       { href: "/status", label: "Bài nộp", icon: ChartNoAxesColumn },
+      { href: "/lessons", label: "Tạo bài học", icon: BookOpen },
     ],
   },
   {
@@ -104,7 +105,10 @@ export function MobileNav({ tools, auth, isAdmin = false }: MobileNavProps) {
         ...groups,
         {
           label: "Quản trị",
-          links: [{ href: "/admin", label: "Bảng quản trị", icon: Shield }],
+          links: [
+            { href: "/admin", label: "Bảng quản trị", icon: Shield },
+            { href: "/admin/seasonal", label: "Mùa lễ", icon: Shield },
+          ],
         },
       ]
     : groups;

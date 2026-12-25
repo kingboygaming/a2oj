@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getUpcomingStart } from "@/lib/seasonal/calendar";
 import { getBuiltinEvents, mergeAdminEvents } from "@/lib/seasonal/registry";
@@ -10,15 +11,30 @@ export const dynamic = "force-dynamic";
 
 const MAX_UPCOMING = 10;
 
+function isMissingSeasonalEventTable(error: unknown): boolean {
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === "P2021" &&
+    typeof error.message === "string" &&
+    error.message.includes("SeasonalEvent")
+  );
+}
+
 export async function GET() {
   const now = new Date();
   let events = getBuiltinEvents();
   try {
     const rows = await prisma.seasonalEvent.findMany({ where: { enabled: true } });
     events = mergeAdminEvents(rows);
-  } catch {
-    // DB chưa có bảng SeasonalEvent hoặc tạm lỗi: vẫn phục vụ lễ tích hợp sẵn.
-    events = getBuiltinEvents();
+  } catch (error) {
+    if (isMissingSeasonalEventTable(error)) {
+      // Local DB may be behind migrations; built-in seasonal calendar remains authoritative fallback.
+      console.info("[seasonal] SeasonalEvent table missing; using builtin seasonal events.");
+      events = getBuiltinEvents();
+    } else {
+      console.error("[seasonal] Failed to load SeasonalEvent rows; using builtin fallback.", error);
+      events = getBuiltinEvents();
+    }
   }
 
   const active = selectActiveEvent(events, now);

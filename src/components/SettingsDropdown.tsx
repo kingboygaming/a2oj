@@ -5,9 +5,10 @@ import { useClickOutside } from "@/hooks/useClickOutside";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { LedToggle } from "./LedToggle";
 import { SoundToggle } from "./SoundToggle";
+import { SeasonalControl } from "./SeasonalControl";
 import { Settings as SettingsIcon } from "lucide-react";
 
-export function SettingsDropdown() {
+export function SettingsDropdown({ isAdmin = false }: { isAdmin?: boolean }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useClickOutside<HTMLDivElement>({
@@ -22,6 +23,18 @@ export function SettingsDropdown() {
     const first = panel?.querySelector<HTMLButtonElement>('button[role="menuitem"]');
     first?.focus();
   }, [open, menuRef]);
+
+  // SeasonalBadge requests opening the seasonal controls group.
+  useEffect(() => {
+    const onOpenSeasonal = () => {
+      setOpen(true);
+      window.requestAnimationFrame(() => {
+        menuRef.current?.querySelector<HTMLElement>("[data-seasonal-controls]")?.scrollIntoView({ block: "nearest" });
+      });
+    };
+    window.addEventListener("a2oj:open-seasonal-panel", onOpenSeasonal);
+    return () => window.removeEventListener("a2oj:open-seasonal-panel", onOpenSeasonal);
+  }, [menuRef]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -91,13 +104,15 @@ export function SettingsDropdown() {
         >
           <div className="ds-mobile-group-label">Tùy chỉnh trải nghiệm</div>
           
-          {/* Background Settings */}
-          <div className="mb-4 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-semibold text-[var(--navy)]">🎨 Hình nền</span>
-              <BackgroundPicker />
+          {/* Background Settings (admin only) */}
+          {isAdmin && (
+            <div className="mb-4 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-semibold text-[var(--navy)]">🎨 Hình nền</span>
+                <BackgroundPicker />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Sound Settings */}
           <div className="mb-4 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3">
@@ -113,6 +128,11 @@ export function SettingsDropdown() {
               <span className="text-sm font-semibold text-[var(--navy)]">💡 LED RGB</span>
               <LedToggle />
             </div>
+          </div>
+
+          {/* Seasonal Experience */}
+          <div data-seasonal-controls className="mt-4 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3">
+            <SeasonalControl />
           </div>
         </div>
       )}

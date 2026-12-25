@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { UserMenu } from "./UserMenu";
 import { ThemeToggle } from "./ThemeToggle";
+import { SeasonalBadge } from "./SeasonalBadge";
 
 import { getUserRankSummary, recordNewAchievementUnlocks } from "@/lib/ranks";
 import { AchievementUnlockToast } from "./AchievementUnlockToast";
@@ -29,6 +30,7 @@ export async function Header() {
 
   const tools = (
     <>
+      <SeasonalBadge />
       <ThemeToggle />
     </>
   );
@@ -75,7 +77,7 @@ export async function Header() {
               </Link>
             ) : null}
 
-            <PrimaryNav />
+            <PrimaryNav isAdmin={user?.role === "ADMIN"} />
 
             <div className="ds-header-actions">
               <div className="ds-header-tools">{tools}</div>

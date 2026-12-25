@@ -8,6 +8,7 @@ const SECTIONS = [
   { prefix: "/settings", href: "/settings", index: "08", label: "Cài đặt" },
   { prefix: "/profile", href: "/profile", index: "07", label: "Hồ sơ" },
   { prefix: "/users", href: "/users", index: "06", label: "Thành viên" },
+  { prefix: "/lessons", href: "/lessons", index: "05", label: "Tạo bài học" },
   { prefix: "/wiki/roadmap", href: "/wiki/roadmap", index: "05", label: "Lộ trình" },
   { prefix: "/wiki", href: "/wiki", index: "05", label: "Sổ tay Wiki" },
   { prefix: "/leaderboard", href: "/leaderboard", index: "04", label: "Bảng xếp hạng" },
@@ -76,6 +77,9 @@ function getLeafLabel(pathname: string) {
       if (third === "edit") return "Biên tập";
       if (third === "submissions") return "Bài nộp";
       return "Đề bài";
+    case "lessons":
+      if (second === "generate") return "Tạo nhanh";
+      return second ? "Bản nháp" : "Lịch sử";
     case "contests":
       if (second === "new") return "Tạo kỳ thi";
       if (second === "practice") return "Luyện tập";
@@ -95,6 +99,7 @@ function getLeafLabel(pathname: string) {
     case "settings":
       return second ? "Tuỳ chọn" : "Cài đặt";
     case "admin":
+      if (second === "seasonal") return "Mùa lễ";
       return second ? "Quản trị" : "Bảng quản trị";
     default:
       return "Chi tiết";

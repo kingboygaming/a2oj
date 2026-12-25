@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Markdown } from "@/components/Markdown";
 import { useRouter } from "next/navigation";
 import { parseTestCaseZip } from "@/lib/testcase-zip";
+import { parseProblemPackageZip } from "@/lib/problem-package";
 import {
   MAX_PROBLEM_STATEMENT_PDF_SIZE,
   PDF_STATEMENT_PLACEHOLDER,
@@ -106,6 +108,9 @@ export function ContributeForm({
   const [pending, setPending] = useState(false);
   const [importMessage, setImportMessage] = useState("");
   const [importError, setImportError] = useState("");
+  const [packageMessage, setPackageMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [packagePreview, setPackagePreview] = useState<{ title?: string; samples: number; tests: number; warnings: string[]; format: string } | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   function updateCase(i: number, patch: Partial<Case>) {
     setCases((prev) => prev.map((c, idx) => (idx === i ? { ...c, ...patch } : c)));
@@ -133,6 +138,47 @@ export function ContributeForm({
       setImportError(
         cause instanceof Error ? cause.message : "Không đọc được file ZIP.",
       );
+    }
+  }
+
+  async function handleImportProblemPackage(file?: File) {
+    setPackageMessage(null);
+    setPackagePreview(null);
+    if (!file) return;
+    try {
+      const pkg = parseProblemPackageZip(new Uint8Array(await file.arrayBuffer()));
+      const hasData = title.trim() || statement.trim() || cases.some((c) => c.input.trim() || c.output.trim());
+      if (hasData) {
+        const ok = window.confirm("Form đang có dữ liệu. Import package sẽ thay thế các trường tương ứng. Tiếp tục?");
+        if (!ok) return;
+      }
+      if (pkg.title) setTitle(pkg.title);
+      if (pkg.slug) setSlug(pkg.slug);
+      if (pkg.statement) {
+        setStatement(pkg.statement);
+        setStatementPdfFile(null);
+        setUploadedPdfPath("");
+        setHasStatementPdf(false);
+        setRemoveStatementPdf(true);
+      }
+      if (pkg.difficulty) setDifficulty(pkg.difficulty);
+      if (typeof pkg.timeLimitMs === "number") setTimeLimitMs(pkg.timeLimitMs);
+      if (typeof pkg.memoryLimitMb === "number") setMemoryLimitMb(pkg.memoryLimitMb);
+      if (pkg.ioMode) setIoMode(pkg.ioMode);
+      if (pkg.inputFile) setInputFile(pkg.inputFile);
+      if (pkg.outputFile) setOutputFile(pkg.outputFile);
+      if (pkg.judgeType) setJudgeType(pkg.judgeType);
+      if (pkg.scoringMode) setScoringMode(pkg.scoringMode);
+      const nextCases: Case[] = [
+        ...pkg.samples.map((s) => ({ input: s.input, output: s.output, isSample: true, points: 0, name: s.name })),
+        ...pkg.tests.map((t) => ({ input: t.input, output: t.output, isSample: false, points: 100, name: t.name })),
+      ];
+      if (nextCases.length > 0) setCases(nextCases);
+      setPackagePreview({ title: pkg.title, samples: pkg.samples.length, tests: pkg.tests.length, warnings: pkg.warnings, format: pkg.sourceFormat });
+      const warnText = pkg.warnings.length ? ` Cảnh báo: ${pkg.warnings.join(" ")}` : "";
+      setPackageMessage({ type: "success", text: `Đã nhập package (${pkg.sourceFormat}). Samples: ${pkg.samples.length}, hidden tests: ${pkg.tests.length}.${warnText}` });
+    } catch (cause) {
+      setPackageMessage({ type: "error", text: cause instanceof Error ? cause.message : "Không đọc được package." });
     }
   }
 
@@ -585,16 +631,27 @@ export function ContributeForm({
           </div>
         )}
       </div>
-      <label className="block text-sm">
-        Đề bài (Markdown + KaTeX){hasStatementPdf || statementPdfFile ? " — có thể để trống khi dùng PDF" : ""}
+            <div className="block text-sm">
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor="problem-statement" className="font-medium">Đề bài (Markdown + KaTeX){hasStatementPdf || statementPdfFile ? " - có thể để trống khi dùng PDF" : ""}</label>
+          <button type="button" className="ds-btn ds-btn-sm" onClick={() => setShowPreview((v) => !v)}>{showPreview ? "Ẩn preview" : "Xem preview"}</button>
+        </div>
+        <p className="mt-1 text-xs text-[var(--muted)]">Gợi ý mục: Mô tả, Input, Output, Giới hạn, Ví dụ/giải thích.</p>
         <textarea
+          id="problem-statement"
           required={!statementPdfFile && (!hasStatementPdf || removeStatementPdf)}
-          rows={12}
+          rows={14}
           className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 font-mono text-sm"
           value={statement}
           onChange={(e) => setStatement(e.target.value)}
         />
-      </label>
+        {showPreview && (
+          <div className="mt-3 rounded-md border border-[var(--line)] bg-[var(--paper)] p-4">
+            <p className="mb-2 text-xs font-semibold text-[var(--muted)]">Preview đề bài</p>
+            <div className="problem-md prose prose-sm max-w-none"><Markdown source={statement || "_(trống)_"} /></div>
+          </div>
+        )}
+      </div>
       <div className="rounded-lg border border-dashed border-[var(--line)] bg-[var(--paper)] p-4">
         <label className="block text-sm font-medium text-[var(--navy)]">
           Đề bài từ file PDF (không cần nhập lại nội dung dài)
@@ -662,7 +719,35 @@ export function ContributeForm({
             + Thêm test
           </button>
         </div>
-        <label className="mt-3 block rounded-lg border border-dashed border-[var(--line)] bg-[var(--paper)] p-4 text-sm">
+                <label className="mt-3 block rounded-lg border border-dashed border-[var(--line)] bg-[var(--paper)] p-4 text-sm">
+          <span className="font-medium text-[var(--navy)]">Nhập package đề (ZIP)</span>
+          <input
+            type="file"
+            accept=".zip,application/zip"
+            className="mt-2 block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-[var(--surface-strong)] file:px-3 file:py-2 file:text-white"
+            onChange={(event) => {
+              void handleImportProblemPackage(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+          <span className="mt-2 block text-xs text-[var(--muted)]">
+            1 file ZIP chứa problem.json + statement.md + samples/ + tests/ (hoặc package Polygon cơ bản). Samples/hidden tests sẽ được phân biệt. Hidden test chỉ hiển thị số lượng, không lộ nội dung.
+          </span>
+        </label>
+        {packageMessage && (
+          <p role={packageMessage.type === "error" ? "alert" : "status"} className={`mt-2 text-sm ${packageMessage.type === "error" ? "text-rose-700" : "text-emerald-700"}`}>
+            {packageMessage.text}
+          </p>
+        )}
+        {packagePreview && (
+          <div className="mt-2 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3 text-xs text-[var(--muted)]">
+            <div><b>Preview:</b> {packagePreview.title || "(không có title)"} · format: {packagePreview.format}</div>
+            <div>Samples: {packagePreview.samples} · Hidden tests: {packagePreview.tests} (nội dung hidden test không hiển thị)</div>
+            {packagePreview.warnings.length > 0 && <ul className="mt-1 list-disc pl-4">{packagePreview.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul>}
+          </div>
+        )}
+
+<label className="mt-3 block rounded-lg border border-dashed border-[var(--line)] bg-[var(--paper)] p-4 text-sm">
           <span className="font-medium text-[var(--navy)]">Nhập test từ file ZIP</span>
           <input
             type="file"

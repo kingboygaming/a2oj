@@ -1276,7 +1276,7 @@ main p { line-height: 1.6; }
 .ds-sample-list { margin-top: 0; }
 
 .ds-sample {
-  padding: 16px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--ds-border);
 }
 
@@ -1286,14 +1286,15 @@ main p { line-height: 1.6; }
   align-items: baseline;
   justify-content: space-between;
   gap: 6px 16px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .ds-sample-index {
   color: var(--ds-accent);
   font-family: var(--ds-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -1302,15 +1303,24 @@ main p { line-height: 1.6; }
 .ds-sample-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ds-surface) 72%, var(--ds-bg));
 }
 
 .ds-sample-grid > div {
   min-width: 0;
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 .ds-sample-grid > div + div { border-left: 1px solid var(--ds-border); }
+
+.ds-sample-grid .ds-kicker {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: var(--ds-muted);
+}
 
 .ds-sample-grid pre {
   margin: 8px 0 0;
@@ -1318,11 +1328,37 @@ main p { line-height: 1.6; }
   color: var(--ds-text-strong);
   font-family: var(--ds-mono);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  tab-size: 4;
 }
 
+.ds-sample-grid pre:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+
+.problem-statement .problem-md {
+  max-width: 72ch;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.problem-statement .problem-md h2,
+.problem-statement .problem-md h3 {
+  scroll-margin-top: calc(var(--ds-header-h) + 16px);
+}
+
+.problem-statement .problem-md pre {
+  max-width: 100%;
+}
+
+.problem-statement .problem-md table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
 /* ---------- Contest fixture band ---------- */
 
 .ds-fixture {

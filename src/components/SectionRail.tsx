@@ -45,6 +45,7 @@ export function SectionRail({ isAdmin = false, isAuthed = false }: SectionRailPr
         { href: "/status", label: "Bài nộp", meta: "02" },
         { href: "/wiki", label: "Sổ tay Wiki", meta: "05" },
         { href: "/wiki/roadmap", label: "Lộ trình", meta: "05" },
+        { href: "/lessons", label: "Tạo bài học", meta: "05" },
       ],
     },
     {
@@ -82,7 +83,10 @@ export function SectionRail({ isAdmin = false, isAuthed = false }: SectionRailPr
     groups.push({
       label: "Quản trị",
       index: "05",
-      links: [{ href: "/admin", label: "Bảng quản trị", meta: "09" }],
+      links: [
+        { href: "/admin", label: "Bảng quản trị", meta: "09" },
+        { href: "/admin/seasonal", label: "Mùa lễ", meta: "09" },
+      ],
     });
   }
 
