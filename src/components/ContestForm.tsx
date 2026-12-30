@@ -1,15 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { parseTestCaseZip } from "@/lib/testcase-zip";
-import { parseProblemPackageZip } from "@/lib/problem-package";
+import {
+  parseProblemPackageZip,
+  parseProblemSource,
+  expandImportedTestCases,
+  slugifyProblemTitle,
+  type ImportedProblemPackage,
+} from "@/lib/problem-package";
 import {
   MAX_PROBLEM_STATEMENT_PDF_SIZE,
   PDF_STATEMENT_PLACEHOLDER,
 } from "@/lib/problem-statement-pdf-constants";
 import { uploadProblemStatementPdf } from "@/lib/problem-statement-pdf-upload";
 import { TestGeneratorPanel } from "@/components/TestGeneratorPanel";
+import { Markdown } from "@/components/Markdown";
+import { SLUG_REGEX, isSafeIoFilename, parseTagsInput } from "@/lib/batch-import";
 
 const DEFAULT_CONTEST_STATEMENT =
   "Cho số nguyên $n$. In ra kết quả...\n\n## Input\n\n## Output\n";
@@ -91,6 +99,43 @@ function createProblemDraft(): ProblemDraft {
   };
 }
 
+type QuickOverrideState = {
+  title: string;
+  slug: string;
+  difficulty: "EASY" | "MEDIUM" | "HARD";
+  timeLimitMs: number;
+  memoryLimitMb: number;
+  scoringMode: "ICPC" | "VNOI";
+  ioMode: "STDIO" | "FILE";
+  inputFile: string;
+  outputFile: string;
+  tagsInput: string;
+  useSamplesAsTests: boolean;
+  judgeType: "STANDARD" | "HEURISTIC" | "INTERACTIVE";
+  interactorSource: string;
+  heuristicTolerancePercent: number;
+};
+
+function buildQuickInitialOverrides(pkg: ImportedProblemPackage): QuickOverrideState {
+  const title = pkg.title ?? "";
+  return {
+    title,
+    slug: pkg.slug ?? (title ? slugifyProblemTitle(title) : ""),
+    difficulty: pkg.difficulty ?? "EASY",
+    timeLimitMs: pkg.timeLimitMs ?? 1000,
+    memoryLimitMb: pkg.memoryLimitMb ?? 256,
+    scoringMode: pkg.scoringMode ?? "ICPC",
+    ioMode: pkg.ioMode ?? "STDIO",
+    inputFile: pkg.inputFile ?? "",
+    outputFile: pkg.outputFile ?? "",
+    tagsInput: pkg.tags?.join(", ") ?? "",
+    useSamplesAsTests: false,
+    judgeType: pkg.judgeType ?? "STANDARD",
+    interactorSource: pkg.interactorSource ?? "",
+    heuristicTolerancePercent: pkg.heuristicTolerancePercent ?? 5,
+  };
+}
+
 function toLocalDatetimeString(isoString: string): string {
   if (!isoString) return "";
   const d = new Date(isoString);
@@ -168,6 +213,17 @@ export function ContestForm({
   const [pending, setPending] = useState(false);
   const [zipMessages, setZipMessages] = useState<Record<number, string>>({});
   const [packageMessages, setPackageMessages] = useState<Record<number, string>>({});
+
+  /* Thêm bài nhanh bằng file (ZIP / Markdown / JSON) — nạp dữ liệu và thêm thẳng vào danh sách bài mới của contest */
+  const quickFileInputRef = useRef<HTMLInputElement | null>(null);
+  const [quickImportOpen, setQuickImportOpen] = useState(false);
+  const [quickSourceFile, setQuickSourceFile] = useState<File | null>(null);
+  const [quickSourceText, setQuickSourceText] = useState("");
+  const [quickParsed, setQuickParsed] = useState<ImportedProblemPackage | null>(null);
+  const [quickOverrides, setQuickOverrides] = useState<QuickOverrideState | null>(null);
+  const [quickSlugTouched, setQuickSlugTouched] = useState(false);
+  const [quickParseError, setQuickParseError] = useState("");
+  const [quickSubmitError, setQuickSubmitError] = useState("");
 
   function toggle(id: string) {
     setProblemIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -318,6 +374,160 @@ export function ContestForm({
         [problemIndex]: err instanceof Error ? err.message : "Lỗi đọc package.",
       }));
     }
+  }
+
+  /* ===== Thêm bài nhanh bằng file (ZIP / Markdown / JSON) ===== */
+
+  function applyQuickParsed(pkg: ImportedProblemPackage, file: File | null) {
+    setQuickParsed(pkg);
+    setQuickSourceFile(file);
+    setQuickOverrides(buildQuickInitialOverrides(pkg));
+    setQuickSlugTouched(Boolean(pkg.slug));
+    setQuickParseError("");
+    setQuickSubmitError("");
+  }
+
+  async function handleQuickFile(file?: File) {
+    if (!file) return;
+    setQuickParseError("");
+    setQuickSubmitError("");
+    try {
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith(".zip")) {
+        const pkg = parseProblemPackageZip(new Uint8Array(await file.arrayBuffer()));
+        setQuickSourceText("");
+        applyQuickParsed(pkg, file);
+      } else {
+        const text = await file.text();
+        setQuickSourceText(text);
+        const pkg = parseProblemSource(text, file.name);
+        applyQuickParsed(pkg, file);
+      }
+    } catch (err) {
+      setQuickParsed(null);
+      setQuickOverrides(null);
+      setQuickSourceFile(null);
+      setQuickParseError(err instanceof Error ? err.message : "Không thể đọc file.");
+    }
+  }
+
+  function handleQuickParseText(nextText?: string) {
+    const raw = nextText ?? quickSourceText;
+    setQuickParseError("");
+    setQuickSubmitError("");
+    if (!raw.trim()) {
+      setQuickParsed(null);
+      setQuickOverrides(null);
+      return;
+    }
+    try {
+      const pkg = parseProblemSource(raw);
+      applyQuickParsed(pkg, null);
+    } catch (err) {
+      setQuickParsed(null);
+      setQuickOverrides(null);
+      setQuickParseError(err instanceof Error ? err.message : "Nội dung không hợp lệ.");
+    }
+  }
+
+  function clearQuickSource() {
+    setQuickSourceText("");
+    setQuickSourceFile(null);
+    setQuickParsed(null);
+    setQuickOverrides(null);
+    setQuickParseError("");
+    setQuickSubmitError("");
+    setQuickSlugTouched(false);
+  }
+
+  const quickExpandedCases = useMemo(
+    () => (quickParsed && quickOverrides ? expandImportedTestCases(quickParsed, { useSamplesAsTests: quickOverrides.useSamplesAsTests }) : []),
+    [quickParsed, quickOverrides],
+  );
+
+  function addQuickProblemToContest() {
+    if (!quickParsed || !quickOverrides) return;
+    setQuickSubmitError("");
+    const overrides = quickOverrides;
+    const title = overrides.title.trim();
+    const slug = overrides.slug.trim().toLowerCase();
+    if (title.length < 2 || title.length > 120) {
+      setQuickSubmitError("Tiêu đề phải dài từ 2 đến 120 ký tự.");
+      return;
+    }
+    if (slug.length < 2 || slug.length > 64 || !SLUG_REGEX.test(slug)) {
+      setQuickSubmitError("Slug phải dài từ 2 đến 64 ký tự và chỉ gồm chữ thường, số, dấu gạch nối.");
+      return;
+    }
+    if (!Number.isInteger(overrides.timeLimitMs) || overrides.timeLimitMs < 100 || overrides.timeLimitMs > 15000) {
+      setQuickSubmitError("Time limit phải là số nguyên từ 100 đến 15000 ms.");
+      return;
+    }
+    if (!Number.isInteger(overrides.memoryLimitMb) || overrides.memoryLimitMb < 16 || overrides.memoryLimitMb > 1024) {
+      setQuickSubmitError("Memory limit phải là số nguyên từ 16 đến 1024 MB.");
+      return;
+    }
+    if (overrides.ioMode === "FILE") {
+      if (overrides.inputFile.trim() && !isSafeIoFilename(overrides.inputFile.trim())) {
+        setQuickSubmitError("Tên file input không hợp lệ.");
+        return;
+      }
+      if (overrides.outputFile.trim() && !isSafeIoFilename(overrides.outputFile.trim())) {
+        setQuickSubmitError("Tên file output không hợp lệ.");
+        return;
+      }
+    }
+    const tagCheck = parseTagsInput(overrides.tagsInput);
+    if (tagCheck.errors.length > 0) {
+      setQuickSubmitError(tagCheck.errors.join(" "));
+      return;
+    }
+    const statement = (quickParsed.statement ?? "").trim();
+    if (statement.length < 10) {
+      setQuickSubmitError("Đề bài (statement) cần ít nhất 10 ký tự từ nội dung file nhập.");
+      return;
+    }
+    const expanded = quickExpandedCases;
+    if (expanded.length === 0) {
+      setQuickSubmitError("Cần ít nhất 1 sample hoặc test case để tạo bài.");
+      return;
+    }
+    if (overrides.judgeType === "INTERACTIVE" && !overrides.interactorSource.trim()) {
+      setQuickSubmitError("Bài Interactive cần mã interactor C++.");
+      return;
+    }
+
+    const draft: ProblemDraft = {
+      slug,
+      title,
+      statement,
+      statementPdfFile: null,
+      difficulty: overrides.difficulty,
+      timeLimitMs: overrides.timeLimitMs,
+      memoryLimitMb: overrides.memoryLimitMb,
+      judgeType: overrides.judgeType,
+      interactorSource: overrides.judgeType === "INTERACTIVE" ? overrides.interactorSource.trim() : "",
+      scoringMode: overrides.scoringMode,
+      ioMode: overrides.judgeType === "INTERACTIVE" ? "STDIO" : overrides.ioMode,
+      inputFile:
+        overrides.judgeType !== "INTERACTIVE" && overrides.ioMode === "FILE"
+          ? overrides.inputFile.trim() || `${slug.toUpperCase()}.INP`
+          : "",
+      outputFile:
+        overrides.judgeType !== "INTERACTIVE" && overrides.ioMode === "FILE"
+          ? overrides.outputFile.trim() || `${slug.toUpperCase()}.OUT`
+          : "",
+      testCases: expanded.map((tc) => ({
+        input: tc.input,
+        output: tc.output,
+        isSample: tc.isSample,
+        points: tc.points,
+      })),
+    };
+
+    setNewProblems((current) => [...current, draft]);
+    setQuickImportOpen(false);
+    clearQuickSource();
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -842,13 +1052,22 @@ export function ContestForm({
               Các bài này độc lập, chỉ xuất hiện và chấm trong contest, không ảnh hưởng đến kho bài tập chung.
             </p>
           </div>
-          <button
-            type="button"
-            className="rounded-md border border-[var(--teal)] bg-[var(--teal)]/10 px-3 py-1.5 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/20"
-            onClick={() => setNewProblems((current) => [...current, createProblemDraft()])}
-          >
-            + Thêm bài mới vào contest
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="rounded-md border border-[var(--teal)] bg-[var(--teal)]/10 px-3 py-1.5 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/20"
+              onClick={() => setNewProblems((current) => [...current, createProblemDraft()])}
+            >
+              + Thêm bài mới vào contest
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-[var(--teal)] bg-[var(--teal)]/10 px-3 py-1.5 text-xs font-medium text-[var(--teal)] hover:bg-[var(--teal)]/20"
+              onClick={() => setQuickImportOpen(true)}
+            >
+              + Thêm bài nhanh từ file
+            </button>
+          </div>
         </div>
 
         {newProblems.map((problem, problemIndex) => (
@@ -1275,6 +1494,458 @@ export function ContestForm({
             </div>
           </fieldset>
         ))}
+
+        {/* Nhập bài nhanh từ file (ZIP / Markdown / JSON) */}
+        {quickImportOpen && (
+          <div className="mt-4 space-y-4 rounded-lg border border-[var(--teal)]/40 bg-[var(--paper)] p-4 sm:p-5">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="text-sm font-semibold text-[var(--navy)]">Thêm bài nhanh từ file</h3>
+              <button
+                type="button"
+                onClick={() => setQuickImportOpen(false)}
+                className="text-xs text-[var(--muted)] underline hover:text-[var(--navy)]"
+              >
+                Đóng
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Hỗ trợ <strong>.zip</strong> (A2OJ package / Polygon / bộ test Themis),{" "}
+              <strong>.json</strong>, <strong>.md</strong> và <strong>.txt</strong>. Dữ liệu được đọc từ file và thêm thẳng
+              vào danh sách bài mới của contest — bạn vẫn có thể chỉnh sửa trước khi lưu kỳ thi.
+            </p>
+
+            <div className="grid gap-4 lg:grid-cols-12">
+              {/* Dropzone */}
+              <div className="lg:col-span-4">
+                <button
+                  type="button"
+                  onClick={() => quickFileInputRef.current?.click()}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                  }}
+                  onDragLeave={() => {}}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    handleQuickFile(Array.from(e.dataTransfer.files ?? [])[0]);
+                  }}
+                  className={`flex h-full min-h-[170px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)] ${
+                    quickSourceFile
+                      ? "border-[var(--teal)] bg-[var(--teal)]/10"
+                      : "border-[var(--line)] hover:border-[var(--teal)]/60 hover:bg-[var(--background)]/40"
+                  }`}
+                >
+                  {quickSourceFile ? (
+                    <>
+                      <div className="size-7 text-[var(--teal)]" aria-hidden="true">📦</div>
+                      <p className="mt-2 break-all text-sm font-medium text-[var(--navy)]">
+                        {quickSourceFile.name}
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--muted)]">
+                        nhấn để chọn file khác
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="size-7 text-[var(--muted)]" aria-hidden="true">⬆</div>
+                      <p className="mt-2 text-sm font-medium text-[var(--navy)]">
+                        Kéo thả file vào đây
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--muted)]">.zip, .json, .md hoặc .txt</p>
+                    </>
+                  )}
+                </button>
+                <input
+                  ref={quickFileInputRef}
+                  type="file"
+                  tabIndex={-1}
+                  accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
+                  className="sr-only"
+                  onChange={(e) => {
+                    handleQuickFile(e.target.files?.[0]);
+                    e.currentTarget.value = "";
+                  }}
+                />
+              </div>
+
+              {/* Paste editor */}
+              <div className="flex flex-col lg:col-span-8">
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
+                  <label htmlFor="quick-contest-source" className="font-medium text-[var(--navy)]">
+                    Hoặc dán trực tiếp Markdown / JSON
+                  </label>
+                  <div className="flex items-center gap-2">
+                    {(quickSourceText || quickSourceFile) && (
+                      <button
+                        type="button"
+                        onClick={clearQuickSource}
+                        className="inline-flex items-center gap-1 text-[var(--muted)] hover:text-[var(--navy)]"
+                      >
+                        Xóa
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleQuickParseText()}
+                      className="ds-btn ds-btn-sm ds-btn-secondary"
+                    >
+                      Đọc & xem trước
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  id="quick-contest-source"
+                  value={quickSourceText}
+                  onChange={(e) => {
+                    setQuickSourceText(e.target.value);
+                    if (quickSourceFile) setQuickSourceFile(null);
+                  }}
+                  spellCheck={false}
+                  rows={8}
+                  placeholder={`---\ntitle: Tên bài\ndifficulty: EASY\ntimeLimitMs: 1000\n---\n\nMô tả đề bài...\n\n=== sample+test\n--- in\n1 2\n--- out\n3`}
+                  className="w-full flex-1 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3 font-mono text-xs leading-5 text-[var(--ink)] focus:border-[var(--teal)] focus:outline-none"
+                />
+                <p className="mt-1.5 text-[11px] text-[var(--muted)]">
+                  Mẹo: dùng <code>=== sample+test</code> để vừa hiển thị làm ví dụ vừa chấm điểm mà không phải nhập hai lần.
+                </p>
+              </div>
+            </div>
+
+            {quickParseError && (
+              <div role="alert" className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+                <span className="mt-0.5 size-4 shrink-0" aria-hidden="true">⚠</span>
+                <span>{quickParseError}</span>
+              </div>
+            )}
+
+            {/* Preview & overrides */}
+            {quickParsed && quickOverrides && (
+              <section className="space-y-3 rounded-xl border border-[var(--teal)]/40 bg-[var(--paper)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="ds-badge ds-badge-accent">{quickParsed.sourceFormat}</span>
+                    <span className="ds-badge">
+                      {quickExpandedCases.filter((c) => c.isSample).length} ví dụ
+                    </span>
+                    <span className="ds-badge">
+                      {quickExpandedCases.filter((c) => !c.isSample).length} test ẩn
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={addQuickProblemToContest}
+                      className="ds-btn ds-btn-sm ds-btn-primary"
+                    >
+                      Thêm bài này vào contest
+                    </button>
+                  </div>
+                </div>
+
+                {quickSubmitError && (
+                  <div role="alert" className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+                    <span className="mt-0.5 size-4 shrink-0" aria-hidden="true">⚠</span>
+                    <span>{quickSubmitError}</span>
+                  </div>
+                )}
+
+                {/* Quick Metadata Tweaks */}
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <label className="text-xs font-medium text-[var(--muted)] sm:col-span-2">
+                    Tiêu đề
+                    <input
+                      type="text"
+                      value={quickOverrides.title}
+                      onChange={(e) => {
+                        const nextTitle = e.target.value;
+                        setQuickOverrides((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                title: nextTitle,
+                                slug: quickSlugTouched ? prev.slug : slugifyProblemTitle(nextTitle),
+                              }
+                            : prev,
+                        );
+                      }}
+                      placeholder="Ví dụ: Tổng hai số"
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    />
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)] sm:col-span-2">
+                    Slug
+                    <input
+                      type="text"
+                      value={quickOverrides.slug}
+                      onChange={(e) => {
+                        setQuickSlugTouched(true);
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, slug: e.target.value.toLowerCase() } : prev,
+                        );
+                      }}
+                      placeholder="tong-hai-so"
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 font-mono text-sm text-[var(--ink)]"
+                    />
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)]">
+                    Độ khó
+                    <select
+                      value={quickOverrides.difficulty}
+                      onChange={(e) =>
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, difficulty: e.target.value as "EASY" | "MEDIUM" | "HARD" } : prev,
+                        )
+                      }
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    >
+                      <option value="EASY">Dễ</option>
+                      <option value="MEDIUM">Trung bình</option>
+                      <option value="HARD">Khó</option>
+                    </select>
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)]">
+                    Kiểu chấm điểm
+                    <select
+                      value={quickOverrides.scoringMode}
+                      onChange={(e) =>
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, scoringMode: e.target.value as "ICPC" | "VNOI" } : prev,
+                        )
+                      }
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    >
+                      <option value="ICPC">ICPC</option>
+                      <option value="VNOI">VNOI</option>
+                    </select>
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)]">
+                    Time limit (ms)
+                    <input
+                      type="number"
+                      min={100}
+                      max={15000}
+                      value={quickOverrides.timeLimitMs}
+                      onChange={(e) =>
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, timeLimitMs: Number(e.target.value) } : prev,
+                        )
+                      }
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    />
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)]">
+                    Memory limit (MB)
+                    <input
+                      type="number"
+                      min={16}
+                      max={1024}
+                      value={quickOverrides.memoryLimitMb}
+                      onChange={(e) =>
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, memoryLimitMb: Number(e.target.value) } : prev,
+                        )
+                      }
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    />
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)] sm:col-span-2">
+                    Tags (phân cách bởi dấu phẩy)
+                    <input
+                      type="text"
+                      value={quickOverrides.tagsInput}
+                      onChange={(e) =>
+                        setQuickOverrides((prev) =>
+                          prev ? { ...prev, tagsInput: e.target.value } : prev,
+                        )
+                      }
+                      placeholder="math, implementation"
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                    />
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)] sm:col-span-2">
+                    Bộ chấm
+                    <div className="mt-1 flex items-center gap-2">
+                      <select
+                        value={quickOverrides.judgeType}
+                        onChange={(e) =>
+                          setQuickOverrides((prev) =>
+                            prev ? { ...prev, judgeType: e.target.value as QuickOverrideState["judgeType"] } : prev,
+                          )
+                        }
+                        className="rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                      >
+                        <option value="STANDARD">Chuẩn (Standard)</option>
+                        <option value="HEURISTIC">Heuristic (Xấp xỉ)</option>
+                        <option value="INTERACTIVE">Interactive</option>
+                      </select>
+                      {quickOverrides.judgeType === "INTERACTIVE" && (
+                        <select
+                          value={quickOverrides.ioMode}
+                          onChange={(e) =>
+                            setQuickOverrides((prev) =>
+                              prev ? { ...prev, ioMode: e.target.value as "STDIO" | "FILE" } : prev,
+                            )
+                          }
+                          disabled
+                          className="rounded-md border border-[var(--line)] bg-gray-200 px-2.5 py-1.5 text-sm text-[var(--ink)] opacity-60 cursor-not-allowed"
+                        >
+                          <option value="STDIO">stdin/stdout (bắt buộc)</option>
+                        </select>
+                      )}
+                      {quickOverrides.judgeType !== "INTERACTIVE" && (
+                        <select
+                          value={quickOverrides.ioMode}
+                          onChange={(e) =>
+                            setQuickOverrides((prev) =>
+                              prev ? { ...prev, ioMode: e.target.value as "STDIO" | "FILE" } : prev,
+                            )
+                        }
+                          className="rounded-md border border-[var(--line)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--ink)]"
+                        >
+                          <option value="STDIO">stdin / stdout</option>
+                          <option value="FILE">File (.INP / .OUT)</option>
+                        </select>
+                      )}
+                      {quickOverrides.ioMode === "FILE" && quickOverrides.judgeType !== "INTERACTIVE" && (
+                        <>
+                          <input
+                            type="text"
+                            value={quickOverrides.inputFile}
+                            onChange={(e) =>
+                              setQuickOverrides((prev) =>
+                                prev ? { ...prev, inputFile: e.target.value } : prev,
+                              )
+                            }
+                            placeholder="BAI.INP"
+                            className="w-28 rounded-md border border-[var(--line)] bg-[var(--background)] px-2 py-1.5 font-mono text-xs text-[var(--ink)]"
+                          />
+                          <input
+                            type="text"
+                            value={quickOverrides.outputFile}
+                            onChange={(e) =>
+                              setQuickOverrides((prev) =>
+                                prev ? { ...prev, outputFile: e.target.value } : prev,
+                              )
+                            }
+                            placeholder="BAI.OUT"
+                            className="w-28 rounded-md border border-[var(--line)] bg-[var(--background)] px-2 py-1.5 font-mono text-xs text-[var(--ink)]"
+                          />
+                        </>
+                      )}
+                    </div>
+                  </label>
+                  <label className="text-xs font-medium text-[var(--muted)] sm:col-span-2">
+                    Dùng sample làm test chấm
+                    <div className="mt-1 flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={quickOverrides.useSamplesAsTests}
+                        onChange={(e) =>
+                          setQuickOverrides((prev) =>
+                            prev ? { ...prev, useSamplesAsTests: e.target.checked } : prev,
+                          )
+                        }
+                        className="mt-0.5 accent-[var(--teal)]"
+                      />
+                      <span className="text-[var(--muted)] text-xs leading-5">
+                        Bật để tự thêm bản sao chấm điểm cho các ví dụ chưa trùng lặp (khi đã có test ẩn).
+                      </span>
+                    </div>
+                  </label>
+                </div>
+
+                {quickOverrides.judgeType === "INTERACTIVE" && (
+                  <div className="rounded border border-[var(--line)] bg-gray-50/50 p-3 text-xs space-y-2">
+                    <div className="flex items-start gap-2">
+                      <span className="font-semibold text-[var(--navy)]">Mã interactor C++17:</span>
+                      <textarea
+                        required
+                        maxLength={64_000}
+                        rows={6}
+                        className="mt-1 w-full rounded border border-[var(--line)] p-2 font-mono text-xs"
+                        value={quickOverrides.interactorSource}
+                        onChange={(event) =>
+                          setQuickOverrides((prev) =>
+                            prev ? { ...prev, interactorSource: event.target.value } : prev,
+                          )
+                        }
+                        placeholder={'// argv[1]: input, argv[2]: đáp án; stdin: câu trả lời contestant; stdout: phản hồi'}
+                      />
+                    </div>
+                    <p className="mt-1 text-[11px] text-[var(--muted)]">
+                      Đọc contestant từ stdin, gửi phản hồi qua stdout. `argv[1]` là input, `argv[2]` là đáp án; mã thoát 0 =
+                      AC.
+                    </p>
+                  </div>
+                )}
+
+                {quickParsed.warnings.length > 0 && (
+                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                    <ul className="list-disc space-y-1 pl-4">
+                      {quickParsed.warnings.map((w, idx) => (
+                        <li key={idx}>{w}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="rounded-lg border border-[var(--line)] bg-[var(--background)]/40">
+                  <div
+                    role="tablist"
+                    aria-label="Xem trước nội dung bài"
+                    className="flex border-b border-[var(--line)] px-2 pt-2"
+                  >
+                    <button
+                      id="quick-contest-preview-tab-statement"
+                      type="button"
+                      role="tab"
+                      aria-selected={true}
+                      aria-controls="quick-contest-preview-panel"
+                      tabIndex={0}
+                      className="border-b-2 px-3 pb-2 text-xs font-medium border-[var(--teal)] text-[var(--navy)]"
+                    >
+                      Xem trước đề bài (Markdown + LaTeX)
+                    </button>
+                  </div>
+                  <div id="quick-contest-preview-panel" role="tabpanel" aria-labelledby="quick-contest-preview-tab-statement" className="max-h-[420px] overflow-y-auto p-4">
+                    {quickParsed.statement?.trim() ? (
+                      <Markdown source={quickParsed.statement} />
+                    ) : (
+                      <p className="text-xs italic text-[var(--muted)]">Chưa có nội dung đề bài.</p>
+                    )}
+                    {quickParsed.samples.length > 0 && (
+                      <div className="mt-4 space-y-3">
+                        <p className="mb-2 text-xs font-semibold text-[var(--muted)]">
+                          Ví dụ hiển thị ({quickParsed.samples.length})
+                        </p>
+                        {quickParsed.samples.map((s, idx) => (
+                          <div key={idx} className="rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3">
+                            <p className="mb-2 text-xs font-semibold text-[var(--muted)]">
+                              Ví dụ {idx + 1} · {s.name}
+                            </p>
+                            <div className="grid gap-3 sm:grid-cols-2">
+                              <div>
+                                <span className="ds-label">Input</span>
+                                <pre className="mt-1 overflow-x-auto rounded border border-[var(--line)] bg-[var(--background)] p-2 font-mono text-xs">
+                                  {s.input || "(Rỗng)"}
+                                </pre>
+                              </div>
+                              <div>
+                                <span className="ds-label">Output</span>
+                                <pre className="mt-1 overflow-x-auto rounded border border-[var(--line)] bg-[var(--background)] p-2 font-mono text-xs">
+                                  {s.output || "(Rỗng)"}
+                                </pre>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+        )}
       </section>
 
       {error && (
