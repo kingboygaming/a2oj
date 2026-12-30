@@ -8,7 +8,10 @@ import rehypeKatex from "rehype-katex";
 export function Markdown({ source }: { source: string }) {
   return (
     <div className="problem-md">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[[rehypeKatex, { trust: false, maxSize: 10, maxExpand: 500 }]]}
+      >
         {source}
       </ReactMarkdown>
     </div>

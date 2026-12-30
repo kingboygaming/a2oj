@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { canManageContests, getCurrentUser } from "@/lib/auth";
+import { createTokenBucketLimiter } from "@/lib/rate-limit";
 import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import {
   getProblemPdfStorage,
@@ -8,6 +9,9 @@ import {
 } from "@/lib/problem-statement-pdf";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
+
+const pdfUploadLimiter = createTokenBucketLimiter({ capacity: 20, refillPerSecond: 0.5 });
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
@@ -15,17 +19,19 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });
   }
-
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host") ?? "";
-  let originHost = "";
-  try {
-    originHost = origin ? new URL(origin).host.toLowerCase() : "";
-  } catch {
-    originHost = "";
+  if (!canManageContests(user.role)) {
+    return NextResponse.json(
+      { error: "Chỉ giáo viên hoặc quản trị viên mới được tải PDF đề bài." },
+      { status: 403 },
+    );
   }
-  if (!originHost || !host || originHost !== host.toLowerCase()) {
-    return NextResponse.json({ error: "Yêu cầu phải đến từ cùng địa chỉ A2OJ." }, { status: 403 });
+
+  const decision = pdfUploadLimiter(user.id);
+  if (!decision.allowed) {
+    return NextResponse.json(
+      { error: "Bạn đang tạo yêu cầu tải PDF quá nhanh. Vui lòng thử lại sau." },
+      { status: 429, headers: { "Retry-After": String(decision.retryAfterSeconds) } },
+    );
   }
 
   let storage: ReturnType<typeof getProblemPdfStorage>;

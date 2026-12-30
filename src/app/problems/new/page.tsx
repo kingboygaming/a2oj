@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContributeForm } from "@/components/ContributeForm";
-import { getCurrentUser } from "@/lib/auth";
+import { canPublish, getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Clock3, FilePlus2, LockKeyhole, Pencil } from "lucide-react";
@@ -60,7 +60,7 @@ export default async function NewProblemPage() {
             Tạo / đóng góp bài tập
           </h1>
           <p className="ds-page-subtitle">
-            Import nhanh từ 1 file Markdown, JSON, ZIP (A2OJ/Polygon/Themis) hoặc soạn thủ công. Giáo viên/Admin đăng luôn; học sinh chờ duyệt.
+            Import nhanh từ 1 file hoặc hàng loạt (Markdown, JSON, ZIP A2OJ/Polygon/Themis) hoặc soạn thủ công. Giáo viên/Admin đăng luôn; học sinh chờ duyệt.
           </p>
         </div>
       </header>
@@ -100,7 +100,7 @@ export default async function NewProblemPage() {
         </section>
       )}
 
-      <ContributeForm specialCards={specialCards} />
+      <ContributeForm specialCards={specialCards} canBatchImport={canPublish(user.role)} />
     </div>
   );
 }

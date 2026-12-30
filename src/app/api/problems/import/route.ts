@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { canPublish, getCurrentUser } from "@/lib/auth";
@@ -9,13 +10,38 @@ import {
   slugifyProblemTitle,
   type ImportedProblemPackage,
 } from "@/lib/problem-package";
+import { createTokenBucketLimiter } from "@/lib/rate-limit";
 import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { SCORING_MODES } from "@/lib/scoring";
 
 export const maxDuration = 60;
 
+export type ImportErrorCode =
+  | "AUTH_REQUIRED"
+  | "ORIGIN_FORBIDDEN"
+  | "UNSUPPORTED_FORMAT"
+  | "INVALID_PACKAGE"
+  | "VALIDATION_FAILED"
+  | "SLUG_CONFLICT"
+  | "PAYLOAD_TOO_LARGE"
+  | "RATE_LIMITED"
+  | "SERVER_ERROR";
+
 const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
 const MAX_TEXT_BYTES = 5 * 1024 * 1024;
+const ALLOWED_UPLOAD_EXTENSIONS = [".zip", ".json", ".md", ".txt"] as const;
+const ALLOWED_TEXT_EXTENSIONS = [".json", ".md", ".txt"] as const;
+const SAFE_IO_FILENAME_RE = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
+
+const staffImportLimiter = createTokenBucketLimiter({ capacity: 20, refillPerSecond: 0.5 });
+const studentImportLimiter = createTokenBucketLimiter({ capacity: 5, refillPerSecond: 5 / 60 });
+const dryRunLimiter = createTokenBucketLimiter({ capacity: 40, refillPerSecond: 1 });
+
+const safeIoFilenameSchema = z
+  .string()
+  .trim()
+  .max(100)
+  .regex(SAFE_IO_FILENAME_RE, "Tên file I/O không hợp lệ (chỉ gồm chữ, số, '.', '_', '-', không chứa '/' hoặc '..').");
 
 const overridesSchema = z.object({
   slug: z.string().trim().toLowerCase().min(2).max(64).regex(/^[a-z0-9-]+$/).optional(),
@@ -25,8 +51,8 @@ const overridesSchema = z.object({
   timeLimitMs: z.number().int().min(100).max(15000).optional(),
   memoryLimitMb: z.number().int().min(16).max(1024).optional(),
   ioMode: z.enum(["STDIO", "FILE"]).optional(),
-  inputFile: z.string().trim().max(100).nullable().optional(),
-  outputFile: z.string().trim().max(100).nullable().optional(),
+  inputFile: safeIoFilenameSchema.nullable().optional(),
+  outputFile: safeIoFilenameSchema.nullable().optional(),
   judgeType: z.enum(["STANDARD", "HEURISTIC", "INTERACTIVE"]).optional(),
   interactorSource: z.string().max(64_000).nullable().optional(),
   heuristicTolerancePercent: z.number().int().min(0).max(100).optional(),
@@ -35,7 +61,7 @@ const overridesSchema = z.object({
 });
 
 const jsonRequestSchema = z.object({
-  content: z.string().max(MAX_TEXT_BYTES).optional(),
+  content: z.string().optional(),
   filename: z.string().max(255).optional(),
   useSamplesAsTests: z.boolean().optional().default(false),
   dryRun: z.boolean().optional().default(false),
@@ -61,8 +87,8 @@ const finalProblemSchema = z
     interactorSource: z.string().max(64_000).nullable().optional(),
     heuristicTolerancePercent: z.number().int().min(0).max(100).default(5),
     scoringMode: z.enum(SCORING_MODES).default("ICPC"),
-    inputFile: z.string().trim().max(100).nullable().optional(),
-    outputFile: z.string().trim().max(100).nullable().optional(),
+    inputFile: safeIoFilenameSchema.nullable().optional(),
+    outputFile: safeIoFilenameSchema.nullable().optional(),
     tags: z
       .array(z.string().trim().toLowerCase().min(2).max(32))
       .max(10)
@@ -133,17 +159,106 @@ function parseTagsField(value: FormDataEntryValue | null): string[] | undefined 
     .filter(Boolean);
 }
 
+function hasAllowedExtension(filename: string, allowed: readonly string[]): boolean {
+  const lower = filename.toLowerCase();
+  return allowed.some((ext) => lower.endsWith(ext));
+}
+
+function getPrismaP2002Target(error: unknown): string | null {
+  if (!error || typeof error !== "object") return null;
+  const rec = error as { code?: unknown; message?: unknown; meta?: { target?: unknown } };
+  if (rec.code !== "P2002") return null;
+  const target = rec.meta?.target;
+  if (Array.isArray(target)) return target.map(String).join(",").toLowerCase();
+  if (typeof target === "string") return target.toLowerCase();
+  if (typeof rec.message === "string") return rec.message.toLowerCase();
+  return "";
+}
+
+type ImportLogPayload = {
+  requestId: string;
+  sourceFormat: string | null;
+  outcome: "ok" | "error";
+  httpStatus: number;
+  errorCode: ImportErrorCode | null;
+  durationMs: number;
+  fileSizeBytes: number | null;
+  sampleCount: number | null;
+  hiddenTestCount: number | null;
+  dryRun: boolean;
+  role: string | null;
+};
+
+function logImportEvent(payload: ImportLogPayload) {
+  const line = JSON.stringify({ event: "problem_import", ...payload });
+  if (payload.httpStatus >= 500) console.error(line);
+  else console.info(line);
+}
+
 export async function POST(request: Request) {
-  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
+  const startedAt = Date.now();
+  const requestId = randomUUID();
+  let sourceFormat: string | null = null;
+  let fileSizeBytes: number | null = null;
+  let sampleCount: number | null = null;
+  let hiddenTestCount: number | null = null;
+  let dryRun = false;
+  let role: string | null = null;
+
+  const fail = (
+    status: number,
+    code: ImportErrorCode,
+    error: string,
+    extra?: Record<string, unknown>,
+    headers?: Record<string, string>,
+  ) => {
+    logImportEvent({
+      requestId,
+      sourceFormat,
+      outcome: "error",
+      httpStatus: status,
+      errorCode: code,
+      durationMs: Date.now() - startedAt,
+      fileSizeBytes,
+      sampleCount,
+      hiddenTestCount,
+      dryRun,
+      role,
+    });
+    return NextResponse.json({ error, code, ...extra }, { status, headers });
+  };
+
+  if (!isSameOrigin(request)) {
+    return fail(403, "ORIGIN_FORBIDDEN", sameOriginError().error);
+  }
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });
+    return fail(401, "AUTH_REQUIRED", "Cần đăng nhập.");
   }
+  role = user.role;
+
+  const enforceRateLimit = (isDryRun: boolean) => {
+    const limiter = isDryRun
+      ? dryRunLimiter
+      : canPublish(user.role)
+        ? staffImportLimiter
+        : studentImportLimiter;
+    const decision = limiter(user.id);
+    if (!decision.allowed) {
+      return fail(
+        429,
+        "RATE_LIMITED",
+        "Bạn đang gửi quá nhiều yêu cầu import. Vui lòng thử lại sau.",
+        undefined,
+        { "Retry-After": String(decision.retryAfterSeconds) },
+      );
+    }
+    return null;
+  };
 
   let pkg: ImportedProblemPackage;
   let overrides: z.infer<typeof overridesSchema> = {};
   let useSamplesAsTests = false;
-  let dryRun = false;
 
   const contentType = request.headers.get("content-type") ?? "";
   try {
@@ -153,6 +268,9 @@ export async function POST(request: Request) {
       const content = formData.get("content");
       useSamplesAsTests = parseBool(formData.get("useSamplesAsTests"));
       dryRun = parseBool(formData.get("dryRun"));
+
+      const limited = enforceRateLimit(dryRun);
+      if (limited) return limited;
 
       const rawOverrides = {
         slug: typeof formData.get("slug") === "string" && String(formData.get("slug")).trim() ? String(formData.get("slug")).trim() : undefined,
@@ -164,57 +282,107 @@ export async function POST(request: Request) {
         ioMode: typeof formData.get("ioMode") === "string" && String(formData.get("ioMode")).trim() ? String(formData.get("ioMode")).trim().toUpperCase() : undefined,
         inputFile: typeof formData.get("inputFile") === "string" ? String(formData.get("inputFile")).trim() || null : undefined,
         outputFile: typeof formData.get("outputFile") === "string" ? String(formData.get("outputFile")).trim() || null : undefined,
+        judgeType: typeof formData.get("judgeType") === "string" && String(formData.get("judgeType")).trim() ? String(formData.get("judgeType")).trim().toUpperCase() : undefined,
+        interactorSource: typeof formData.get("interactorSource") === "string" && String(formData.get("interactorSource")).trim() ? String(formData.get("interactorSource")) : undefined,
+        heuristicTolerancePercent: parseOptionalInt(formData.get("heuristicTolerancePercent")),
         scoringMode: typeof formData.get("scoringMode") === "string" && String(formData.get("scoringMode")).trim() ? String(formData.get("scoringMode")).trim().toUpperCase() : undefined,
         tags: parseTagsField(formData.get("tags")),
       };
       const parsedOverrides = overridesSchema.safeParse(rawOverrides);
       if (!parsedOverrides.success) {
-        return NextResponse.json(
-          { error: "Thông tin ghi đè không hợp lệ.", details: parsedOverrides.error.flatten() },
-          { status: 400 },
-        );
+        return fail(400, "VALIDATION_FAILED", "Thông tin ghi đè không hợp lệ.", {
+          details: parsedOverrides.error.flatten(),
+        });
       }
       overrides = parsedOverrides.data;
 
       if (file instanceof File && file.size > 0) {
+        fileSizeBytes = file.size;
+        if (!hasAllowedExtension(file.name, ALLOWED_UPLOAD_EXTENSIONS)) {
+          return fail(
+            400,
+            "UNSUPPORTED_FORMAT",
+            "Định dạng file không được hỗ trợ. Chỉ chấp nhận .zip, .json, .md hoặc .txt.",
+          );
+        }
         if (file.size > MAX_UPLOAD_BYTES) {
-          return NextResponse.json({ error: "File vượt quá giới hạn 50 MB." }, { status: 413 });
+          return fail(413, "PAYLOAD_TOO_LARGE", "File vượt quá giới hạn 50 MB.");
         }
         const lower = file.name.toLowerCase();
         if (lower.endsWith(".zip")) {
           pkg = parseProblemPackageZip(new Uint8Array(await file.arrayBuffer()));
         } else {
           if (file.size > MAX_TEXT_BYTES) {
-            return NextResponse.json({ error: "File JSON/Markdown vượt quá giới hạn 5 MB." }, { status: 413 });
+            return fail(413, "PAYLOAD_TOO_LARGE", "File JSON/Markdown vượt quá giới hạn 5 MB.");
           }
           pkg = parseProblemSource(await file.text(), file.name);
         }
       } else if (typeof content === "string" && content.trim()) {
+        const contentBytes = Buffer.byteLength(content, "utf8");
+        fileSizeBytes = contentBytes;
+        if (contentBytes > MAX_TEXT_BYTES) {
+          return fail(413, "PAYLOAD_TOO_LARGE", "Nội dung JSON/Markdown vượt quá giới hạn 5 MB.");
+        }
         pkg = parseProblemSource(content);
       } else {
-        return NextResponse.json(
-          { error: "Hãy gửi file (.zip / .json / .md) hoặc nội dung text." },
-          { status: 400 },
-        );
+        return fail(400, "VALIDATION_FAILED", "Hãy gửi file (.zip / .json / .md) hoặc nội dung text.");
       }
     } else {
       const json = await request.json().catch(() => null);
       const parsedReq = jsonRequestSchema.safeParse(json);
       if (!parsedReq.success || !parsedReq.data.content?.trim()) {
-        return NextResponse.json(
-          { error: "Payload import không hợp lệ. Cần trường content (JSON hoặc Markdown)." },
-          { status: 400 },
+        return fail(
+          400,
+          "VALIDATION_FAILED",
+          "Payload import không hợp lệ. Cần trường content (JSON hoặc Markdown).",
         );
       }
-      useSamplesAsTests = parsedReq.data.useSamplesAsTests;
       dryRun = parsedReq.data.dryRun;
+
+      const limited = enforceRateLimit(dryRun);
+      if (limited) return limited;
+
+      const contentBytes = Buffer.byteLength(parsedReq.data.content, "utf8");
+      fileSizeBytes = contentBytes;
+      if (contentBytes > MAX_TEXT_BYTES) {
+        return fail(413, "PAYLOAD_TOO_LARGE", "Nội dung JSON/Markdown vượt quá giới hạn 5 MB.");
+      }
+      if (
+        parsedReq.data.filename &&
+        parsedReq.data.filename.includes(".") &&
+        !hasAllowedExtension(parsedReq.data.filename, ALLOWED_TEXT_EXTENSIONS)
+      ) {
+        return fail(
+          400,
+          "UNSUPPORTED_FORMAT",
+          "Định dạng file không được hỗ trợ. Chỉ chấp nhận .json, .md hoặc .txt.",
+        );
+      }
+
+      useSamplesAsTests = parsedReq.data.useSamplesAsTests;
       overrides = parsedReq.data.overrides ?? {};
       pkg = parseProblemSource(parsedReq.data.content, parsedReq.data.filename);
     }
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Không thể đọc gói đề bài." },
-      { status: 400 },
+    return fail(
+      400,
+      "INVALID_PACKAGE",
+      error instanceof Error ? error.message : "Không thể đọc gói đề bài.",
+    );
+  }
+
+  sourceFormat = pkg.sourceFormat;
+
+  const effectiveJudgeType = overrides.judgeType ?? pkg.judgeType ?? "STANDARD";
+  const effectiveInteractorSource = overrides.interactorSource ?? pkg.interactorSource ?? null;
+  if (
+    (effectiveJudgeType === "INTERACTIVE" || Boolean(effectiveInteractorSource?.trim())) &&
+    !canPublish(user.role)
+  ) {
+    return fail(
+      403,
+      "ORIGIN_FORBIDDEN",
+      "Chỉ giáo viên hoặc quản trị viên mới được nhập bài Interactive hoặc mã interactor.",
     );
   }
 
@@ -231,8 +399,8 @@ export async function POST(request: Request) {
     timeLimitMs: overrides.timeLimitMs ?? pkg.timeLimitMs ?? 1000,
     memoryLimitMb: overrides.memoryLimitMb ?? pkg.memoryLimitMb ?? 256,
     ioMode,
-    judgeType: overrides.judgeType ?? pkg.judgeType ?? "STANDARD",
-    interactorSource: overrides.interactorSource ?? pkg.interactorSource ?? null,
+    judgeType: effectiveJudgeType,
+    interactorSource: effectiveInteractorSource,
     heuristicTolerancePercent: overrides.heuristicTolerancePercent ?? pkg.heuristicTolerancePercent ?? 5,
     scoringMode: overrides.scoringMode ?? pkg.scoringMode ?? "ICPC",
     inputFile:
@@ -255,20 +423,34 @@ export async function POST(request: Request) {
   const validated = finalProblemSchema.safeParse(candidate);
   if (!validated.success) {
     const messages = validated.error.issues.map((issue) => issue.message);
-    return NextResponse.json(
+    return fail(
+      400,
+      "VALIDATION_FAILED",
+      `Dữ liệu đề bài chưa đủ hoặc không hợp lệ: ${messages.join(" ")}`,
       {
-        error: `Dữ liệu đề bài chưa đủ hoặc không hợp lệ: ${messages.join(" ")}`,
         details: validated.error.flatten(),
         warnings: pkg.warnings,
       },
-      { status: 400 },
     );
   }
 
-  const sampleCount = validated.data.testCases.filter((tc) => tc.isSample).length;
-  const hiddenTestCount = validated.data.testCases.filter((tc) => !tc.isSample).length;
+  sampleCount = validated.data.testCases.filter((tc) => tc.isSample).length;
+  hiddenTestCount = validated.data.testCases.filter((tc) => !tc.isSample).length;
 
   if (dryRun) {
+    logImportEvent({
+      requestId,
+      sourceFormat,
+      outcome: "ok",
+      httpStatus: 200,
+      errorCode: null,
+      durationMs: Date.now() - startedAt,
+      fileSizeBytes,
+      sampleCount,
+      hiddenTestCount,
+      dryRun: true,
+      role,
+    });
     return NextResponse.json({
       valid: true,
       sourceFormat: pkg.sourceFormat,
@@ -292,51 +474,94 @@ export async function POST(request: Request) {
     select: { id: true },
   });
   if (exists) {
-    return NextResponse.json(
-      { error: `Slug "${validated.data.slug}" đã tồn tại. Hãy đổi slug khác rồi thử lại.` },
-      { status: 409 },
+    return fail(
+      409,
+      "SLUG_CONFLICT",
+      `Slug "${validated.data.slug}" đã tồn tại. Hãy đổi slug khác rồi thử lại.`,
     );
   }
 
-  const created = await prisma.problem.create({
-    data: {
-      slug: validated.data.slug,
-      title: validated.data.title,
-      statement: validated.data.statement,
-      difficulty: validated.data.difficulty,
-      timeLimitMs: validated.data.timeLimitMs,
-      memoryLimitMb: validated.data.memoryLimitMb,
-      ioMode: validated.data.ioMode,
-      judgeType: validated.data.judgeType,
-      interactorSource: validated.data.judgeType === "INTERACTIVE" ? validated.data.interactorSource?.trim() ?? null : null,
-      heuristicTolerancePercent: validated.data.heuristicTolerancePercent,
-      scoringMode: validated.data.scoringMode,
-      inputFile: validated.data.ioMode === "FILE" ? validated.data.inputFile : null,
-      outputFile: validated.data.ioMode === "FILE" ? validated.data.outputFile : null,
-      published: canPublish(user.role),
-      authorId: user.id,
-      tags: {
-        connectOrCreate: validated.data.tags.map((name) => ({
-          where: { name },
-          create: { name },
-        })),
-      },
-      testCases: {
-        create: validated.data.testCases.map((tc, order) => ({
-          input: tc.input,
-          output: tc.output,
-          isSample: tc.isSample,
-          points: tc.points,
-          order,
-        })),
-      },
-    },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      published: true,
-    },
+  let created: { id: string; slug: string; title: string; published: boolean } | null = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      created = await prisma.problem.create({
+        data: {
+          slug: validated.data.slug,
+          title: validated.data.title,
+          statement: validated.data.statement,
+          difficulty: validated.data.difficulty,
+          timeLimitMs: validated.data.timeLimitMs,
+          memoryLimitMb: validated.data.memoryLimitMb,
+          ioMode: validated.data.ioMode,
+          judgeType: validated.data.judgeType,
+          interactorSource:
+            validated.data.judgeType === "INTERACTIVE"
+              ? validated.data.interactorSource?.trim() ?? null
+              : null,
+          heuristicTolerancePercent: validated.data.heuristicTolerancePercent,
+          scoringMode: validated.data.scoringMode,
+          inputFile: validated.data.ioMode === "FILE" ? validated.data.inputFile : null,
+          outputFile: validated.data.ioMode === "FILE" ? validated.data.outputFile : null,
+          published: canPublish(user.role),
+          authorId: user.id,
+          tags: {
+            connectOrCreate: validated.data.tags.map((name) => ({
+              where: { name },
+              create: { name },
+            })),
+          },
+          testCases: {
+            create: validated.data.testCases.map((tc, order) => ({
+              input: tc.input,
+              output: tc.output,
+              isSample: tc.isSample,
+              points: tc.points,
+              order,
+            })),
+          },
+        },
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          published: true,
+        },
+      });
+      break;
+    } catch (error) {
+      const target = getPrismaP2002Target(error);
+      if (target !== null) {
+        if (target.includes("slug")) {
+          return fail(
+            409,
+            "SLUG_CONFLICT",
+            `Slug "${validated.data.slug}" đã tồn tại. Hãy đổi slug khác rồi thử lại.`,
+          );
+        }
+        if ((target.includes("name") || target.includes("tag")) && attempt === 0) {
+          continue;
+        }
+      }
+      return fail(500, "SERVER_ERROR", "Không thể lưu đề bài. Vui lòng thử lại.");
+    }
+  }
+
+  if (!created) {
+    return fail(500, "SERVER_ERROR", "Không thể lưu đề bài. Vui lòng thử lại.");
+  }
+
+  logImportEvent({
+    requestId,
+    sourceFormat,
+    outcome: "ok",
+    httpStatus: 201,
+    errorCode: null,
+    durationMs: Date.now() - startedAt,
+    fileSizeBytes,
+    sampleCount,
+    hiddenTestCount,
+    dryRun: false,
+    role,
   });
 
   return NextResponse.json(

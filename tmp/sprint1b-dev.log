@@ -1,0 +1,41 @@
+Γû▓ Next.js 16.5.0 (Turbopack)
+- Local:         http://localhost:3199
+- Network:       http://26.140.97.49:3199
+- Environments: .env
+Γ£ô Ready in 2.3s
+Γ£ô Running next.config.ts took 168ms
+
+Γùï Compiling /login ...
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].contest.findFirst()` invocation in
+D:\a2clttoj\.next\dev\server\chunks\ssr\[root-of-the-server]__0n6pbqt0u6h6m._.js:278:144
+
+  275 const now = new Date();
+  276 const [user, liveContest] = await Promise.all([
+  277     (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["getCurrentUser"])(),
+ΓåÆ 278     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].contest.findFirst(
+The table `main.Contest` does not exist in the current database.
+Γ¿» Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./src/lib/prisma.ts}["prisma"].contest.findFirst()` invocation in
+D:\a2clttoj\.next\dev\server\chunks\ssr\[root-of-the-server]__0n6pbqt0u6h6m._.js:278:144
+
+  275 const now = new Date();
+  276 const [user, liveContest] = await Promise.all([
+  277     (0, {imported module ./src/lib/auth.ts}["getCurrentUser"])(),
+ΓåÆ 278     {imported module ./src/lib/prisma.ts}["prisma"].contest.findFirst(
+The table `main.Contest` does not exist in the current database.
+    at async Header (src\components\Header.tsx:17:31)
+  15 | export async function Header() {
+  16 |   const now = new Date();
+> 17 |   const [user, liveContest] = await Promise.all([
+     |                               ^
+  18 |     getCurrentUser(),
+  19 |     prisma.contest.findFirst({
+  20 |       where: { startAt: { lte: now }, endAt: { gte: now } }, {
+  code: 'P2021',
+  meta: { modelName: 'Contest', table: 'main.Contest' },
+  clientVersion: '6.19.0',
+  digest: '803294452'
+}
+ GET /login 500 in 1899ms (next.js: 431ms, application-code: 1468ms)
+[?25h

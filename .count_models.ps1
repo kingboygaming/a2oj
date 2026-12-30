@@ -1,0 +1,1 @@
+ = Get-Content .head_schema.txt;  = 0;  = 0; foreach ( in ) { if ( -match '^model ') { ++ } };  = Get-Content prisma/schema.prisma; foreach ( in ) { if ( -match '^model ') { ++ } }; Write-Host 'HEAD:'  'WT:' 

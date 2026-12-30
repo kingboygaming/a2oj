@@ -1,0 +1,173 @@
+--- 210-260 ---
+211:   line-height: 1.2 !important;
+212: }
+213: 
+214: .ds-eyebrow,
+215: .ds-chapter-mark,
+216: .ds-dateline,
+217: .ds-kicker {
+218:   font-family: var(--ds-mono);
+219:   font-size: 10px;
+220:   font-weight: 500;
+221:   letter-spacing: 0.18em;
+222:   text-transform: uppercase;
+223: }
+224: 
+225: .ds-eyebrow {
+226:   margin-bottom: 8px;
+227:   color: var(--ds-accent);
+228: }
+229: 
+230: .ds-mono { font-family: var(--ds-mono); }
+231: 
+232: main p { line-height: 1.6; }
+233: 
+234: .problem-statement .problem-md {
+235:   max-width: 70ch;
+236:   line-height: 1.78;
+237: }
+238: 
+239: /* ---------- Masthead ---------- */
+240: 
+241: .site-header {
+242:   position: sticky;
+243:   top: 0;
+244:   z-index: 110;
+245:   height: auto;
+246:   min-height: 0;
+247:   border-bottom: 1px solid var(--ds-border-strong);
+248:   background: color-mix(in srgb, var(--ds-bg) 96%, transparent);
+249:   -webkit-backdrop-filter: blur(10px) !important;
+250:   backdrop-filter: blur(10px) !important;
+251: }
+252: 
+253: .site-header > div {
+254:   max-width: var(--ds-canvas);
+255:   min-height: 0;
+256:   padding: 0 clamp(20px, 4vw, 56px);
+257: }
+258: 
+259: .masthead-wire {
+260:   display: flex;
+--- 560-610 ---
+561: 
+562: .ds-chapter h1 { margin: 12px 0 0; }
+563: 
+564: .ds-chapter-sub {
+565:   margin: 12px 0 0;
+566:   max-width: 62ch;
+567:   color: var(--ds-muted);
+568:   font-size: 14px;
+569:   line-height: 1.65;
+570: }
+571: 
+572: .ds-chapter-aside {
+573:   display: flex;
+574:   flex-direction: column;
+575:   align-items: flex-end;
+576:   justify-self: end;
+577:   gap: 10px;
+578: }
+579: 
+580: .ds-page-header {
+581:   display: grid;
+582:   grid-template-columns: minmax(0, 1fr) auto;
+583:   align-items: end;
+584:   gap: 20px 32px;
+585:   padding: 12px 0 24px;
+586:   border-top: 2px solid var(--ds-text-strong);
+587:   border-bottom: 1px solid var(--ds-border);
+588: }
+589: 
+590: .ds-page-header h1 { margin-top: 10px; }
+591: 
+592: .ds-hero {
+593:   display: grid;
+594:   grid-template-columns: minmax(0, 1fr) auto;
+595:   align-items: end;
+596:   gap: 24px;
+597:   padding: 14px 0 34px;
+598:   border-top: 2px solid var(--ds-text-strong);
+599:   border-bottom: 1px solid var(--ds-border);
+600: }
+601: 
+602: .ds-hero h1 { margin: 0; }
+603: 
+604: .ds-page-subtitle {
+605:   margin-top: 8px;
+606:   color: var(--ds-muted);
+607:   font-size: 13px;
+608:   line-height: 1.6;
+609: }
+610: 
+--- 4875-4945 ---
+4876: main h3 {
+4877:   font-weight: 600 !important;
+4878:   letter-spacing: -0.02em !important;
+4879: }
+4880: 
+4881: .ds-eyebrow,
+4882: .ds-chapter-mark,
+4883: .ds-dateline,
+4884: .ds-kicker,
+4885: .ds-figure-label,
+4886: .ds-rail-group-label {
+4887:   font-family: var(--ds-mono);
+4888:   letter-spacing: 0.16em;
+4889:   text-transform: uppercase;
+4890: }
+4891: 
+4892: .ds-display-accent { font-style: normal; }
+4893: 
+4894: /* Long-form reading keeps the proportional face. */
+4895: .problem-md,
+4896: .roadmap-lesson-content .problem-md {
+4897:   font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+4898:   font-size: 14px;
+4899:   line-height: 1.78;
+4900: }
+4901: 
+4902: .problem-md :is(h1, h2, h3, h4),
+4903: main .problem-md :is(h1, h2, h3, h4) {
+4904:   font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif !important;
+4905:   letter-spacing: -0.012em !important;
+4906:   text-transform: none !important;
+4907: }
+4908: 
+4909: .problem-md :is(p, li) { line-height: 1.78; }
+4910: 
+4911: .problem-md pre,
+4912: .problem-md code,
+4913: .code-workspace,
+4914: .ds-mono {
+4915:   font-family: var(--ds-mono);
+4916: }
+4917: 
+4918: /* ---------- Persistent section rail ---------- */
+4919: 
+4920: .ds-rail { display: none; }
+4921: 
+4922: .ds-rail-top {
+4923:   flex: 0 0 auto;
+4924:   display: flex;
+4925:   flex-direction: column;
+4926:   gap: 10px;
+4927:   padding: 18px 18px 14px;
+4928:   border-bottom: 1px solid var(--ds-border-strong);
+4929: }
+4930: 
+4931: .ds-rail-brand {
+4932:   display: flex;
+4933:   align-items: center;
+4934:   gap: 11px;
+4935:   color: var(--ds-text-strong);
+4936:   text-decoration: none !important;
+4937: }
+4938: 
+4939: .ds-rail-mark {
+4940:   display: grid;
+4941:   width: 36px;
+4942:   height: 36px;
+4943:   flex: none;
+4944:   place-items: center;
+4945:   border: 1px solid color-mix(in srgb, var(--ds-accent) 58%, var(--ds-border-strong));

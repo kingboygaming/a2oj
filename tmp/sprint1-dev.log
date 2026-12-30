@@ -1,0 +1,53 @@
+Γû▓ Next.js 16.5.0 (Turbopack)
+- Local:         http://localhost:3199
+- Network:       http://26.140.97.49:3199
+- Environments: .env
+Γ£ô Ready in 1579ms
+Γ£ô Running next.config.ts took 356ms
+
+Γùï Compiling /login ...
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].contest.findFirst()` invocation in
+D:\a2clttoj\.next\dev\server\chunks\ssr\[root-of-the-server]__0n6pbqt0u6h6m._.js:278:144
+
+  275 const now = new Date();
+  276 const [user, liveContest] = await Promise.all([
+  277     (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["getCurrentUser"])(),
+ΓåÆ 278     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].contest.findFirst(
+The table `main.Contest` does not exist in the current database.
+Γ¿» Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./src/lib/prisma.ts}["prisma"].contest.findFirst()` invocation in
+D:\a2clttoj\.next\dev\server\chunks\ssr\[root-of-the-server]__0n6pbqt0u6h6m._.js:278:144
+
+  275 const now = new Date();
+  276 const [user, liveContest] = await Promise.all([
+  277     (0, {imported module ./src/lib/auth.ts}["getCurrentUser"])(),
+ΓåÆ 278     {imported module ./src/lib/prisma.ts}["prisma"].contest.findFirst(
+The table `main.Contest` does not exist in the current database.
+    at async Header (src\components\Header.tsx:17:31)
+  15 | export async function Header() {
+  16 |   const now = new Date();
+> 17 |   const [user, liveContest] = await Promise.all([
+     |                               ^
+  18 |     getCurrentUser(),
+  19 |     prisma.contest.findFirst({
+  20 |       where: { startAt: { lte: now }, endAt: { gte: now } }, {
+  code: 'P2021',
+  meta: { modelName: 'Contest', table: 'main.Contest' },
+  clientVersion: '6.19.0',
+  digest: '803294452'
+}
+ GET /login 500 in 2.3s (next.js: 583ms, application-code: 1719ms)
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\D:\\a2clttoj\\prisma\\tmp\\sprint1-security.db-journal").
+ GET /login 200 in 257ms (next.js: 8ms, application-code: 250ms)
+ POST /api/auth/login 200 in 856ms (next.js: 402ms, application-code: 453ms)
+ POST /api/auth/login 200 in 396ms (next.js: 18ms, application-code: 378ms)
+ POST /api/auth/login 200 in 247ms (next.js: 11ms, application-code: 236ms)
+ POST /api/admin/achievements 403 in 128ms (next.js: 84ms, application-code: 45ms)
+ PATCH /api/profile 403 in 156ms (next.js: 103ms, application-code: 52ms)
+ POST /api/market/convert 403 in 122ms (next.js: 86ms, application-code: 37ms)
+ POST /api/world/research 403 in 561ms (next.js: 486ms, application-code: 75ms)
+ POST /api/study/progress 403 in 147ms (next.js: 90ms, application-code: 57ms)
+ POST /api/study/tracks 403 in 160ms (next.js: 91ms, application-code: 69ms)
+ POST /api/study/progress 200 in 98ms (next.js: 10ms, application-code: 88ms)
+ PATCH /api/profile 200 in 77ms (next.js: 10ms, application-code: 67ms)

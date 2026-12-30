@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-sidebar-concept="ambient" data-layout="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2OJ (2OJ-CLTT) — Sidebar &amp; Ambient Layout Redesign</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Studio Slate — Dark (Default) */
+      --bg-base: #070D14;
+      --bg-surface: rgba(13, 21, 32, 0.78);
+      --bg-surface-solid: #0E1724;
+      --bg-elevated: rgba(18, 29, 44, 0.88);
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+
+      --border-default: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #9FB0C4;
+      --text-muted: #6E8299;
+
+      /* Studio Slate Accents (Teal + Amber) */
+      --accent-teal: #2DD4BF;
+      --accent-teal-strong: #14B8A6;
+      --accent-teal-soft: rgba(45, 212, 191, 0.12);
+      --accent-teal-text: #5EEAD4;
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.12);
+
+      /* Ambient Radial Lighting */
+      --amb-teal: rgba(20, 184, 166, 0.16);
+      --amb-amber: rgba(245, 158, 11, 0.11);
+      --amb-grid: rgba(148, 163, 184, 0.06);
+      --amb-noise-opacity: 0.045;
+      --amb-edge-bar: linear-gradient(90deg, #14B8A6, #F59E0B);
+
+      /* Sidebar Surfaces (Ambient Studio default) */
+      --sb-bg: rgba(9, 16, 26, 0.78);
+      --sb-border: rgba(148, 163, 184, 0.14);
+      --sb-active-bg: rgba(45, 212, 191, 0.12);
+      --sb-active-text: #5EEAD4;
+      --sb-active-bar: #2DD4BF;
+
+      /* Verdicts */
+      --v-ac: #4ADE80; --v-ac-bg: rgba(34, 197, 94, 0.14);
+      --v-wa: #FB7185; --v-wa-bg: rgba(244, 63, 94, 0.14);
+      --v-tle: #FBBF24; --v-tle-bg: rgba(245, 158, 11, 0.14);
+      --v-pac: #38BDF8; --v-pac-bg: rgba(56, 189, 248, 0.14);
+      --v-rte: #C084FC; --v-rte-bg: rgba(192, 132, 252, 0.14);
+
+      --code-bg: rgba(5, 10, 16, 0.78);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.38);
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --sb-width-expanded: 236px;
+      --sb-width-collapsed: 68px;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #F4F7F9;
+      --bg-surface: rgba(255, 255, 255, 0.84);
+      --bg-surface-solid: #FFFFFF;
+      --bg-elevated: rgba(255, 255, 255, 0.96);
+      --bg-subtle: rgba(15, 23, 42, 0.04);
+
+      --border-default: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-teal: #0D9488;
+      --accent-teal-strong: #0F766E;
+      --accent-teal-soft: rgba(13, 148, 136, 0.10);
+      --accent-teal-text: #0F766E;
+      --accent-amber: #B45309;
+      --accent-amber-soft: rgba(217, 119, 6, 0.11);
+
+      --amb-teal: rgba(13, 148, 136, 0.11);
+      --amb-amber: rgba(217, 119, 6, 0.09);
+      --amb-grid: rgba(15, 23, 42, 0.045);
+      --amb-noise-opacity: 0.028;
+
+      --sb-bg: rgba(255, 255, 255, 0.78);
+      --sb-border: rgba(15, 23, 42, 0.10);
+      --sb-active-bg: rgba(13, 148, 136, 0.10);
+      --sb-active-text: #0F766E;
+      --sb-active-bar: #0D9488;
+
+      --v-ac: #15803D; --v-ac-bg: #DCFCE7;
+      --v-wa: #BE123C; --v-wa-bg: #FFE4E6;
+      --v-tle: #B45309; --v-tle-bg: #FEF3C7;
+      --v-pac: #0369A1; --v-pac-bg: #E0F2FE;
+      --v-rte: #7E22CE; --v-rte-bg: #F3E8FF;
+
+      --code-bg: #F1F5F9;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    /* LGBT Theme Variant — Tasteful, atmospheric, contrast-safe */
+    html[data-theme="lgbt"] {
+      --bg-base: #0A0D14;
+      --bg-surface: rgba(16, 20, 32, 0.80);
+      --bg-surface-solid: #111623;
+      --bg-elevated: rgba(22, 28, 44, 0.90);
+      --bg-subtle: rgba(255, 255, 255, 0.045);
+
+      --border-default: rgba(196, 181, 253, 0.14);
+      --border-strong: rgba(196, 181, 253, 0.25);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #B4BDD0;
+      --text-muted: #7C879E;
+
+      --accent-teal: #5EEAD4;
+      --accent-teal-strong: #2DD4BF;
+      --accent-teal-soft: rgba(94, 234, 212, 0.12);
+      --accent-teal-text: #99F6E4;
+      --accent-amber: #FBBF24;
+      --accent-amber-soft: rgba(244, 114, 182, 0.14);
+
+      --amb-teal: rgba(56, 189, 248, 0.14);
+      --amb-amber: rgba(244, 114, 182, 0.13);
+      --amb-grid: rgba(226, 232, 240, 0.05);
+      --amb-noise-opacity: 0.04;
+      --amb-edge-bar: linear-gradient(90deg, #F87171, #FBBF24, #4ADE80, #38BDF8, #C084FC, #F472B6);
+
+      --sb-bg: rgba(11, 14, 24, 0.82);
+      --sb-border: rgba(196, 181, 253, 0.14);
+      --sb-active-bg: rgba(192, 132, 252, 0.14);
+      --sb-active-text: #E9D5FF;
+      --sb-active-bar: linear-gradient(180deg, #F87171, #FBBF24, #4ADE80, #38BDF8, #C084FC);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: #05080D;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* ---- EXISTING AMBIENT BACKGROUND (Preserved & Complemented) ---- */
+    .ambient-stage {
+      position: relative;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: calc(100vh - 48px);
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 280ms ease;
+    }
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .ambient-orb-teal {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: -220px;
+      left: -140px;
+      background: radial-gradient(circle, var(--amb-teal) 0%, transparent 66%);
+      animation: driftTeal 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb-amber {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      bottom: -240px;
+      right: -120px;
+      background: radial-gradient(circle, var(--amb-amber) 0%, transparent 68%);
+      animation: driftAmber 26s ease-in-out infinite alternate;
+    }
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--amb-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--amb-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 35%, transparent 100%);
+    }
+    .ambient-noise {
+      position: absolute;
+      inset: 0;
+      opacity: var(--amb-noise-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    @keyframes driftTeal {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(90px, 55px, 0) scale(1.08); }
+    }
+    @keyframes driftAmber {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-85px, -45px, 0) scale(1.06); }
+    }
+    .motion-reduced .ambient-orb-teal,
+    .motion-reduced .ambient-orb-amber,
+    .motion-reduced .live-dot {
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb-teal, .ambient-orb-amber, .live-dot { animation: none !important; }
+    }
+
+    /* Subtle top edge accent bar */
+    .ambient-top-hairline {
+      height: 2px;
+      width: 100%;
+      background: var(--amb-edge-bar);
+      opacity: 0.72;
+    }
+
+    /* Layered Surface Cards */
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+    }
+    .solid-card {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .subtle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+    }
+
+    /* ---- SIDEBAR CONCEPTS (A, B, C) ---- */
+    .app-sidebar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      width: var(--sb-width-expanded);
+      border-right: 1px solid var(--sb-border);
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+    }
+    .app-sidebar.is-collapsed { width: var(--sb-width-collapsed); }
+
+    /* Concept A: Minimal Technical */
+    html[data-sidebar-concept="minimal"] .app-sidebar {
+      background: var(--bg-surface-solid);
+      backdrop-filter: none;
+    }
+    html[data-sidebar-concept="minimal"] .nav-item {
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    html[data-sidebar-concept="minimal"] .nav-item.active {
+      background: var(--bg-subtle);
+      color: var(--accent-teal-text);
+      border-left: 2px solid var(--accent-teal);
+      border-radius: 0 6px 6px 0;
+    }
+    html[data-sidebar-concept="minimal"] .nav-item.active::before { display: none; }
+
+    /* Concept B: Ambient Studio (Selected Default) */
+    html[data-sidebar-concept="ambient"] .app-sidebar {
+      background: var(--sb-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    html[data-sidebar-concept="ambient"] .nav-item {
+      border-radius: 9px;
+      padding: 8.5px 11px;
+      font-size: 13.5px;
+    }
+    html[data-sidebar-concept="ambient"] .nav-item.active {
+      background: var(--sb-active-bg);
+      color: var(--sb-active-text);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.16);
+    }
+    html[data-sidebar-concept="ambient"] .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--sb-active-bar);
+    }
+
+    /* Concept C: Distinctive Editorial */
+    html[data-sidebar-concept="editorial"] .app-sidebar {
+      background: var(--bg-surface-solid);
+      border-right: 1px solid var(--border-strong);
+      width: 248px;
+    }
+    html[data-sidebar-concept="editorial"] .app-sidebar.is-collapsed { width: 72px; }
+    html[data-sidebar-concept="editorial"] .nav-item {
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    html[data-sidebar-concept="editorial"] .nav-item.active {
+      background: var(--accent-amber-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent-amber);
+    }
+    html[data-sidebar-concept="editorial"] .nav-item.active::before { display: none; }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .nav-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .app-sidebar.is-collapsed .sb-hide { display: none !important; }
+    .app-sidebar.is-collapsed .nav-item { justify-content: center; padding: 9px 0; }
+    .app-sidebar.is-collapsed .nav-item.active::before { left: -6px; }
+
+    /* Viewport Frame Modes */
+    .ambient-stage.vp-1440 { width: 100%; }
+    .ambient-stage.vp-1024 {
+      width: 1024px; max-width: 100%; margin: 16px auto 32px;
+      border-radius: 14px; border: 5px solid #1E293B; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .ambient-stage.vp-768 {
+      width: 768px; max-width: 100%; margin: 16px auto 32px;
+      border-radius: 18px; border: 6px solid #1E293B; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .ambient-stage.vp-390 {
+      width: 390px; max-width: 100%; margin: 16px auto 32px;
+      border-radius: 28px; border: 8px solid #1E293B; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+
+    .mobile-only { display: none; }
+    .desktop-only { display: flex; }
+    .ambient-stage.vp-768 .desktop-only,
+    .ambient-stage.vp-390 .desktop-only { display: none !important; }
+    .ambient-stage.vp-768 .mobile-only,
+    .ambient-stage.vp-390 .mobile-only { display: flex !important; }
+
+    .ambient-stage.vp-390 .r-grid-dash,
+    .ambient-stage.vp-390 .r-detail-split { grid-template-columns: 1fr !important; }
+    .ambient-stage.vp-390 .r-kpi-grid { grid-template-columns: 1fr 1fr !important; }
+    .ambient-stage.vp-390 .r-meta-grid { grid-template-columns: 1fr 1fr !important; }
+    .ambient-stage.vp-390 .r-hide-sm { display: none !important; }
+    .ambient-stage.vp-390 .r-pad { padding: 14px !important; }
+
+    .ambient-stage.vp-768 .r-detail-split { grid-template-columns: 1fr !important; }
+    .ambient-stage.vp-768 .r-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+    /* Difficulty 3-bar */
+    .diff-bars { display: inline-flex; gap: 2.5px; align-items: center; }
+    .diff-bar { width: 9px; height: 4px; border-radius: 2px; background: var(--border-strong); }
+    .diff-easy .diff-bar:nth-child(1) { background: var(--v-ac); }
+    .diff-med .diff-bar:nth-child(1), .diff-med .diff-bar:nth-child(2) { background: var(--v-tle); }
+    .diff-hard .diff-bar { background: var(--v-wa); }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 99px; background: #10B981; animation: softPulse 1.8s ease-in-out infinite; }
+
+    /* Studio Control Bar */
+    .st-tab {
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      color: #94A3B8; cursor: pointer; white-space: nowrap; transition: background 140ms, color 140ms;
+    }
+    .st-tab:hover { color: #FFF; background: rgba(255,255,255,0.08); }
+    .st-tab.active { color: #042F2E; background: #5EEAD4; font-weight: 700; }
+
+    .st-ctrl {
+      padding: 4px 8px; border-radius: 6px; font-size: 11.5px; color: #CBD5E1;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .st-ctrl:hover { background: rgba(255,255,255,0.12); color: #FFF; }
+    .st-ctrl.active { background: rgba(45,212,191,0.18); color: #5EEAD4; border-color: rgba(45,212,191,0.45); }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+      background: #0F172A; color: #F8FAFC; border: 1px solid #2DD4BF;
+      padding: 9px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      transform: translateY(12px); opacity: 0; pointer-events: none; transition: 180ms ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ---- HORIZONTAL TOP NAVIGATION ("Sidebar ngang nằm trên cùng") ---- */
+    .top-nav-bar {
+      position: sticky;
+      top: 48px;
+      z-index: 25;
+      height: 60px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--sb-border);
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+    html[data-layout="top"] .top-nav-bar { display: flex; }
+    html[data-layout="top"] .app-sidebar { display: none !important; }
+    html[data-layout="top"] #ctx-header-bar { display: none !important; }
+    html[data-layout="top"] #focus-sb-hint { display: none !important; }
+
+    /* Respect mobile/tablet frames even when layout=top */
+    .ambient-stage.vp-768 .top-nav-bar,
+    .ambient-stage.vp-390 .top-nav-bar { display: none !important; }
+
+    /* Concept A: Minimal Technical Top Bar */
+    html[data-sidebar-concept="minimal"] .top-nav-bar {
+      background: var(--bg-surface-solid);
+      backdrop-filter: none;
+    }
+    html[data-sidebar-concept="minimal"] .top-nav-item {
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    html[data-sidebar-concept="minimal"] .top-nav-item.active {
+      color: var(--accent-teal-text);
+      background: var(--bg-subtle);
+    }
+    html[data-sidebar-concept="minimal"] .top-nav-item.active::after {
+      content: "";
+      position: absolute;
+      left: 8px; right: 8px; bottom: -12px;
+      height: 2px;
+      background: var(--accent-teal);
+    }
+
+    /* Concept B: Ambient Studio Top Bar (Default) */
+    html[data-sidebar-concept="ambient"] .top-nav-bar {
+      background: var(--sb-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html[data-sidebar-concept="ambient"] .top-nav-item {
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+    html[data-sidebar-concept="ambient"] .top-nav-item.active {
+      color: var(--sb-active-text);
+      background: var(--sb-active-bg);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.22);
+    }
+    html[data-sidebar-concept="ambient"] .top-nav-item.active::after {
+      content: "";
+      position: absolute;
+      left: 12px; right: 12px; bottom: -11px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--sb-active-bar);
+    }
+
+    /* Concept C: Distinctive Editorial Top Bar */
+    html[data-sidebar-concept="editorial"] .top-nav-bar {
+      background: var(--bg-surface-solid);
+      border-bottom: 1px solid var(--border-strong);
+      height: 64px;
+    }
+    html[data-sidebar-concept="editorial"] .top-nav-item {
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    html[data-sidebar-concept="editorial"] .top-nav-item.active {
+      color: var(--text-primary);
+      background: var(--accent-amber-soft);
+      font-weight: 700;
+    }
+    html[data-sidebar-concept="editorial"] .top-nav-item.active::after {
+      content: "";
+      position: absolute;
+      left: 10px; right: 10px; bottom: -13px;
+      height: 2.5px;
+      background: var(--accent-amber);
+    }
+
+    .top-nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .top-nav-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Compact nicely at 1024px */
+    .ambient-stage.vp-1024 .top-nav-bar { padding: 0 14px; gap: 8px; }
+    .ambient-stage.vp-1024 .top-nav-item { padding: 6px 8px; font-size: 12px; gap: 5px; }
+    .ambient-stage.vp-1024 .top-hide-1024 { display: none !important; }
+
+    /* ---- SEASONAL AMBIENT PARTICLES & MASCOT ---- */
+    .seasonal-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+      transition: opacity 280ms ease;
+    }
+    .seasonal-particles.is-hidden { opacity: 0; }
+    .s-particle {
+      position: absolute;
+      top: -26px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: sFall 11s linear infinite;
+    }
+    .s-particle.is-float-up {
+      top: auto;
+      bottom: -24px;
+      animation-name: sFloatUp;
+    }
+    .s-particle.is-twinkle {
+      top: auto;
+      animation-name: sTwinkle;
+      animation-timing-function: ease-in-out;
+    }
+    .motion-reduced .s-particle { animation-play-state: paused !important; opacity: 0.25 !important; }
+    @keyframes sFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--p-op, 0.55); }
+      52% { transform: translate3d(var(--p-drift, 24px), 50vh, 0) rotate(170deg); opacity: var(--p-op, 0.55); }
+      90% { opacity: var(--p-op, 0.5); }
+      100% { transform: translate3d(calc(var(--p-drift, 24px) * -0.5), 98vh, 0) rotate(330deg); opacity: 0; }
+    }
+    @keyframes sFloatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      18% { opacity: var(--p-op, 0.55); }
+      60% { transform: translate3d(var(--p-drift, 16px), -48vh, 0) scale(1.05); opacity: var(--p-op, 0.55); }
+      100% { transform: translate3d(calc(var(--p-drift, 16px) * -0.4), -94vh, 0) scale(0.9); opacity: 0; }
+    }
+    @keyframes sTwinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.75); }
+      50% { opacity: var(--p-op, 0.78); transform: scale(1.16); }
+    }
+
+    .mascot-widget {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .mascot-widget.is-hidden {
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+    }
+    .mascot-bubble {
+      max-width: 210px;
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px 13px 4px 13px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: var(--shadow-md);
+    }
+    .mascot-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: var(--bg-surface-solid);
+      border: 2px solid var(--accent-teal);
+      box-shadow: var(--shadow-md);
+      padding: 4px;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mascot-btn:hover { transform: translateY(-4px) rotate(-3deg); }
+
+    .season-card { transition: transform 160ms ease, border-color 160ms ease; }
+    .season-card:hover { transform: translateY(-2px); }
+    .season-card.is-active { border: 2px solid var(--accent-teal) !important; }
+
+    /* ---- VERDICT CELEBRATION & STORY OVERLAY ---- */
+    .verdict-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 10, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .verdict-overlay.is-open { display: flex; animation: vFadeIn 220ms ease; }
+    @keyframes vFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .verdict-stage-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 24px 24px 20px;
+      text-align: center;
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+      animation: vPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes vPopIn {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .verdict-scene {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-default);
+    }
+    .verdict-spark {
+      position: absolute;
+      font-size: 16px;
+      pointer-events: none;
+      animation: vBurst 1.3s ease-out forwards;
+    }
+    @keyframes vBurst {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+      100% { transform: translate(var(--bx), var(--by)) scale(1.25); opacity: 0; }
+    }
+
+    /* Keyframes for Koi -> Dragon & other holiday stories */
+    @keyframes koiLeapTransform {
+      0%   { transform: translateY(44px) scale(0.9) rotate(-18deg); opacity: 1; }
+      38%  { transform: translateY(-28px) scale(1.08) rotate(-32deg); opacity: 1; }
+      52%  { transform: translateY(-38px) scale(1.18) rotate(-8deg); opacity: 0; }
+      100% { transform: translateY(-48px) scale(1.2) rotate(0deg); opacity: 0; }
+    }
+    @keyframes dragonEmerge {
+      0%, 42% { transform: translateY(22px) scale(0.5); opacity: 0; }
+      62%     { transform: translateY(-10px) scale(1.08); opacity: 1; }
+      82%     { transform: translateY(-16px) scale(1); opacity: 1; }
+      100%    { transform: translateY(-22px) scale(1.03); opacity: 1; }
+    }
+    @keyframes gateGlow {
+      0%, 40% { opacity: 0.45; }
+      55%     { opacity: 1; filter: drop-shadow(0 0 18px #FACC15); }
+      100%    { opacity: 0.9; }
+    }
+    @keyframes koiHalfJump {
+      0%   { transform: translateY(42px) rotate(-14deg); }
+      45%  { transform: translateY(-10px) rotate(-22deg); }
+      75%  { transform: translateY(18px) rotate(16deg); }
+      100% { transform: translateY(24px) rotate(0deg); }
+    }
+    @keyframes koiBonkFall {
+      0%   { transform: translateY(44px) rotate(-20deg); }
+      34%  { transform: translateY(-22px) rotate(-35deg); }
+      44%  { transform: translateY(-16px) rotate(28deg) scaleX(0.92); }
+      72%  { transform: translateY(46px) rotate(110deg); }
+      88%  { transform: translateY(38px) rotate(150deg); }
+      100% { transform: translateY(46px) rotate(165deg); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-6deg); }
+      40% { transform: translateX(8px) rotate(6deg); }
+      60% { transform: translateX(-6px) rotate(-4deg); }
+      80% { transform: translateX(5px) rotate(3deg); }
+    }
+    @keyframes bloomScale {
+      0% { transform: scale(0.45); opacity: 0.5; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes lanternRise {
+      0% { transform: translateY(48px) scale(0.85); opacity: 0.8; }
+      100% { transform: translateY(-22px) scale(1.06); opacity: 1; }
+    }
+    @keyframes ringDraw {
+      0% { stroke-dashoffset: 220; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .anim-koi-win { animation: koiLeapTransform 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: center; }
+    .anim-dragon-win { animation: dragonEmerge 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: center; }
+    .anim-gate-glow { animation: gateGlow 2.3s ease forwards; }
+    .anim-koi-pac { animation: koiHalfJump 1.8s ease-in-out forwards; transform-origin: center; }
+    .anim-koi-fail { animation: koiBonkFall 1.85s cubic-bezier(0.36, 0, 0.66, -0.15) forwards; transform-origin: center; }
+    .anim-float { animation: gentleFloat 2.1s ease-in-out infinite; transform-origin: center; }
+    .anim-shake { animation: gentleShake 0.7s ease-in-out 1; transform-origin: center; }
+    .anim-bloom { animation: bloomScale 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: center; }
+    .anim-rise { animation: lanternRise 1.6s ease-out forwards; transform-origin: center; }
+    .anim-ring { stroke-dasharray: 220; animation: ringDraw 0.9s ease-out forwards; }
+
+    .motion-reduced .verdict-scene svg *,
+    .motion-reduced .verdict-spark { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+
+    /* Upgraded Illustrated Verdict Artwork */
+    .verdict-stage-card { max-width: 510px; }
+    .verdict-scene { height: 236px; background: #0B1117; }
+    .v-art-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .v-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v-art-ac { animation: vArtZoomIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .v-art-pac { animation: vArtFloat 3s ease-in-out infinite; }
+    .v-art-wa { animation: vArtBonk 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1; }
+    .v-art-shimmer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(254, 240, 138, 0.42) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: vShimmerSweep 1.8s ease-out 0.3s 2;
+    }
+    @keyframes vArtZoomIn {
+      0% { transform: scale(1.16); filter: brightness(0.75) saturate(1.15); }
+      100% { transform: scale(1.0); filter: brightness(1.06) saturate(1.1); }
+    }
+    @keyframes vArtFloat {
+      0%, 100% { transform: scale(1.04) translateY(0px); }
+      50% { transform: scale(1.06) translateY(-6px); }
+    }
+    @keyframes vArtBonk {
+      0%, 100% { transform: scale(1.04) translateX(0) rotate(0deg); }
+      18% { transform: scale(1.06) translateX(-10px) rotate(-2deg); }
+      36% { transform: scale(1.05) translateX(10px) rotate(2deg); }
+      56% { transform: scale(1.04) translateX(-6px) rotate(-1deg); }
+      78% { transform: scale(1.04) translateX(4px) rotate(1deg); }
+    }
+    @keyframes vShimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    .v-art-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    /* ---- DYNAMIC CINEMATIC FX LAYERS ON VERDICT ARTWORK ---- */
+    .v-art-ac {
+      animation: vKinAc 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, vAcBreathe 3.8s ease-in-out 3.2s infinite;
+    }
+    .v-art-pac {
+      animation: vKinPac 3.2s ease-in-out infinite;
+    }
+    .v-art-wa {
+      animation: vKinWa 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1, vWaBob 2.6s ease-in-out 1.05s infinite;
+    }
+    @keyframes vKinAc {
+      0% { transform: scale(1.24) translateY(8px); filter: brightness(0.7) contrast(1.1); }
+      28% { transform: scale(1.06) translateY(-4px); filter: brightness(1.22) saturate(1.25); }
+      100% { transform: scale(1.02) translateY(0); filter: brightness(1.08) saturate(1.16); }
+    }
+    @keyframes vAcBreathe {
+      0%, 100% { transform: scale(1.02) translateY(0); }
+      50% { transform: scale(1.06) translateY(-4px); }
+    }
+    @keyframes vKinPac {
+      0%, 100% { transform: scale(1.05) translateY(3px) rotate(-0.6deg); filter: brightness(0.98); }
+      50% { transform: scale(1.09) translateY(-8px) rotate(0.8deg); filter: brightness(1.12); }
+    }
+    @keyframes vKinWa {
+      0% { transform: scale(1.14) translateY(-10px); }
+      14% { transform: scale(1.08) translateX(-14px) rotate(-3deg); filter: brightness(1.3); }
+      28% { transform: scale(1.07) translateX(13px) rotate(2.5deg); filter: brightness(0.92); }
+      44% { transform: scale(1.05) translateX(-9px) rotate(-1.5deg); }
+      62% { transform: scale(1.04) translateX(6px) rotate(1deg); }
+      100% { transform: scale(1.03) translateY(0) rotate(0deg); filter: brightness(0.94) saturate(0.88); }
+    }
+    @keyframes vWaBob {
+      0%, 100% { transform: scale(1.03) translateY(0) rotate(0deg); }
+      50% { transform: scale(1.04) translateY(4px) rotate(-0.6deg); }
+    }
+
+    /* Golden lightning flash for AC */
+    .v-fx-flash {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 52% 40%, rgba(254, 240, 138, 0.72), transparent 62%);
+      opacity: 0;
+      animation: vFlash 1.5s ease-out 0.12s 1;
+    }
+    @keyframes vFlash {
+      0% { opacity: 0; }
+      14% { opacity: 0.9; }
+      30% { opacity: 0.15; }
+      42% { opacity: 0.7; }
+      100% { opacity: 0; }
+    }
+    /* Expanding shockwave ring */
+    .v-fx-ring {
+      position: absolute; left: 50%; top: 46%;
+      width: 24px; height: 24px;
+      margin: -12px 0 0 -12px;
+      border-radius: 999px;
+      border: 3px solid rgba(250, 204, 21, 0.9);
+      pointer-events: none;
+      opacity: 0;
+      animation: vRingExpand 1.3s ease-out 0.15s forwards;
+    }
+    .v-fx-ring.delay { animation-delay: 0.45s; border-color: rgba(254, 240, 138, 0.65); }
+    @keyframes vRingExpand {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      100% { transform: scale(14); opacity: 0; }
+    }
+
+    /* Continuous dynamic particles overlaid on image */
+    .v-fx-particle {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+    .v-fx-ember {
+      bottom: -12px;
+      animation: vEmberUp var(--d, 2.4s) ease-out var(--dl, 0s) infinite;
+    }
+    @keyframes vEmberUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translate3d(var(--dx, 20px), -230px, 0) scale(1.15) rotate(180deg); opacity: 0; }
+    }
+    .v-fx-splash {
+      bottom: 20px;
+      left: 50%;
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: rgba(224, 242, 254, 0.92);
+      box-shadow: 0 0 6px rgba(125, 211, 252, 0.8);
+      animation: vSplashArc var(--d, 1.05s) cubic-bezier(0.2, 0.7, 0.3, 1) var(--dl, 0s) forwards;
+    }
+    @keyframes vSplashArc {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      55% { transform: translate3d(var(--dx, 60px), var(--dy, -95px), 0) scale(0.95); opacity: 0.95; }
+      100% { transform: translate3d(calc(var(--dx, 60px) * 1.45), 40px, 0) scale(0.35); opacity: 0; }
+    }
+    .v-fx-rain {
+      top: -20px;
+      width: 2px; height: 22px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, transparent, rgba(186, 230, 253, 0.65));
+      animation: vRainFall var(--d, 0.9s) linear var(--dl, 0s) infinite;
+    }
+    @keyframes vRainFall {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(270px) translateX(-14px); opacity: 0; }
+    }
+    .v-fx-ripple {
+      position: absolute; bottom: 8px; left: 50%;
+      width: 70px; height: 18px;
+      margin-left: -35px;
+      border-radius: 999px;
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      pointer-events: none;
+      animation: vRipple 2.1s ease-out var(--dl, 0s) infinite;
+    }
+    @keyframes vRipple {
+      0% { transform: scale(0.45); opacity: 0.85; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+
+    /* ---- PLAYFUL 2D VECTOR CHARACTER ANIMATIONS ---- */
+    @keyframes waveSlideA {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-60px); }
+    }
+    @keyframes waveSlideB {
+      0% { transform: translateX(-40px); }
+      100% { transform: translateX(20px); }
+    }
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes koi2dLeap {
+      0%   { transform: translate(0, 56px) rotate(-18deg) scale(0.95); opacity: 1; }
+      28%  { transform: translate(0, -10px) rotate(-28deg) scale(1.06); opacity: 1; }
+      44%  { transform: translate(0, -34px) rotate(-8deg) scale(1.18); opacity: 1; }
+      52%  { transform: translate(0, -40px) rotate(0deg) scale(1.3); opacity: 0; }
+      100% { transform: translate(0, -40px) scale(0); opacity: 0; }
+    }
+    @keyframes dragon2dAppear {
+      0%, 46% { transform: translateY(20px) scale(0.45); opacity: 0; }
+      62%     { transform: translateY(-6px) scale(1.08); opacity: 1; }
+      78%     { transform: translateY(-2px) scale(1.0); opacity: 1; }
+      100%    { transform: translateY(-8px) scale(1.03); opacity: 1; }
+    }
+    @keyframes dragonFloat {
+      0%, 100% { transform: translateY(-6px); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes koi2dHalf {
+      0%   { transform: translateY(44px) rotate(-16deg); }
+      38%  { transform: translateY(-10px) rotate(-24deg); }
+      55%  { transform: translateY(-6px) rotate(4deg); }
+      82%  { transform: translateY(22px) rotate(14deg); }
+      100% { transform: translateY(34px) rotate(-8deg); }
+    }
+    @keyframes koi2dBonk {
+      0%   { transform: translateY(48px) rotate(-20deg); }
+      28%  { transform: translateY(-30px) rotate(-32deg); }
+      36%  { transform: translateY(-26px) rotate(18deg) scaleX(0.86) scaleY(1.12); }
+      52%  { transform: translateY(-6px) rotate(68deg) scale(1); }
+      74%  { transform: translateY(48px) rotate(148deg); }
+      88%  { transform: translateY(38px) rotate(168deg); }
+      100% { transform: translateY(46px) rotate(176deg); }
+    }
+    @keyframes bonkPop {
+      0%, 30% { opacity: 0; transform: scale(0.2); }
+      38% { opacity: 1; transform: scale(1.15); }
+      56% { opacity: 0.9; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(1.2); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(12px); }
+    }
+
+    .anim-wave-a { animation: waveSlideA 4.2s linear infinite alternate; }
+    .anim-wave-b { animation: waveSlideB 3.6s linear infinite alternate; }
+    .anim-lantern { animation: lanternSway 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-tail { animation: tailWag 0.32s ease-in-out infinite; transform-box: fill-box; transform-origin: right center; }
+    .anim-koi2d-win { animation: koi2dLeap 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-box: fill-box; transform-origin: center; }
+    .anim-dragon2d-win { animation: dragon2dAppear 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards, dragonFloat 2.8s ease-in-out 2.5s infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-koi2d-pac { animation: koi2dHalf 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-koi2d-bonk { animation: koi2dBonk 2.1s cubic-bezier(0.32, 0, 0.65, 0.1) forwards; transform-box: fill-box; transform-origin: center; }
+    .anim-bonk-pop { animation: bonkPop 2.1s ease forwards; transform-box: fill-box; transform-origin: center; }
+    .anim-cloud { animation: cloudDrift 5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <!-- TOP STUDIO CONTROL BAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10" style="background: rgba(5, 9, 15, 0.94); backdrop-filter: blur(10px);">
+    <div class="max-w-[1640px] mx-auto px-3 h-12 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-6 h-6 rounded-md flex items-center justify-center font-mono text-[10px] font-bold" style="background: linear-gradient(135deg,#2DD4BF,#0D9488); color:#042F2E;">A2</span>
+        <span class="text-white text-xs font-semibold hidden sm:inline">A2OJ Sidebar Redesign</span>
+      </div>
+
+      <nav class="flex items-center gap-1 shrink-0" aria-label="Studio Sections">
+        <button class="st-tab active" data-mode="shell">App Shell (5 Screens)</button>
+        <button class="st-tab" data-mode="concepts">3 Sidebar Concepts</button>
+        <button class="st-tab" data-mode="seasonal">Chủ đề Lễ hội</button>
+        <button class="st-tab" data-mode="tokens">Tokens &amp; Handoff</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Responsive Frame -->
+        <div class="hidden md:flex items-center gap-0.5 p-0.5 rounded-lg bg-white/5 border border-white/10">
+          <button class="st-ctrl active" data-vp="1440" title="Desktop 1440px">1440</button>
+          <button class="st-ctrl" data-vp="1024" title="Laptop 1024px (Auto-collapse)">1024</button>
+          <button class="st-ctrl" data-vp="768" title="Tablet 768px">768</button>
+          <button class="st-ctrl" data-vp="390" title="Mobile 390px">390</button>
+        </div>
+
+        <!-- Concept Switcher -->
+        <div class="flex items-center gap-0.5 p-0.5 rounded-lg bg-white/5 border border-white/10" title="Vị trí thanh điều hướng">
+          <button class="st-ctrl active" data-layout-btn="top">Ngang (Top)</button>
+          <button class="st-ctrl" data-layout-btn="left">Dọc (Left)</button>
+        </div>
+        <select id="concept-select" class="st-ctrl bg-[#0F172A]" title="Switch sidebar concept">
+          <option value="ambient">Sidebar B: Ambient</option>
+          <option value="minimal">Sidebar A: Minimal</option>
+          <option value="editorial">Sidebar C: Editorial</option>
+        </select>
+
+        <!-- Motion toggle (reduced-motion demo) -->
+        <select id="season-select" class="st-ctrl bg-[#0F172A]" title="Chủ đề nền đặc biệt">
+          <option value="default">Nền: Mặc định</option>
+          <option value="noel">❄ Noel</option>
+          <option value="tet">🧧 Tết</option>
+          <option value="valentine">♥ Valentine</option>
+          <option value="womensday">🌷 8/3</option>
+          <option value="midautumn">🏮 Trung Thu</option>
+          <option value="teachersday">🍂 20/11</option>
+        </select>
+        <button id="motion-toggle" class="st-ctrl active" title="Toggle ambient drift animation">Drift: On</button>
+
+        <!-- Theme: Dark / Light / LGBT -->
+        <div class="flex items-center gap-0.5 p-0.5 rounded-lg bg-white/5 border border-white/10">
+          <button class="st-ctrl active" data-theme-btn="dark">Dark</button>
+          <button class="st-ctrl" data-theme-btn="light">Light</button>
+          <button class="st-ctrl" data-theme-btn="lgbt">LGBT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODE 1: LIVE APPLICATION SHELL (5 SCREENS) -->
+  <section id="mode-shell" class="mode-panel">
+    <div id="ambient-stage" class="ambient-stage vp-1440 flex flex-col">
+      <!-- EXISTING AMBIENT BACKGROUND LAYER -->
+      <div class="ambient-layer" aria-hidden="true">
+        <div class="ambient-orb-teal"></div>
+        <div class="ambient-orb-amber"></div>
+        <div class="ambient-grid"></div>
+        <div class="ambient-noise"></div>
+        <div id="seasonal-particles" class="seasonal-particles is-hidden"></div>
+      </div>
+      <div class="ambient-top-hairline relative z-20"></div>
+
+      <!-- Mobile / Tablet Top Header (768px & 390px) -->
+      <div class="mobile-only relative z-20 items-center justify-between px-4 h-14 border-b" style="background: var(--sb-bg); border-color: var(--sb-border); backdrop-filter: blur(12px);">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid var(--accent-teal);">A2</div>
+          <div>
+            <div class="font-display font-bold text-sm leading-none">A2OJ</div>
+            <div class="font-mono text-[9.5px] uppercase tracking-widest mt-0.5" style="color: var(--text-muted);">Chuyên Tin</div>
+          </div>
+        </div>
+        <button id="drawer-open-btn" class="p-2 rounded-lg" style="color: var(--text-primary);" aria-label="Mở menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Slide-over Mobile Drawer -->
+      <div id="mobile-drawer" class="fixed inset-0 z-[100] hidden">
+        <div id="drawer-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <aside class="relative w-72 max-w-[82vw] h-full p-4 flex flex-col justify-between" style="background: var(--bg-surface-solid); border-right: 1px solid var(--border-strong);">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-extrabold text-base">A2OJ · 2OJ-CLTT</span>
+              <button id="drawer-close-btn" class="p-1.5 rounded-lg" style="color: var(--text-secondary);"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="drawer-links" class="space-y-1"></div>
+          </div>
+          <div class="pt-3 border-t text-xs" style="border-color: var(--border-default); color: var(--text-muted);">
+            Học sinh mẫu · Lớp 11 Tin
+          </div>
+        </aside>
+      </div>
+
+      <!-- HORIZONTAL TOP NAVIGATION ("Sidebar ngang nằm trên cùng") -->
+      <nav id="top-nav-bar" class="top-nav-bar" aria-label="Điều hướng chính ngang">
+        <div class="flex items-center gap-5 min-w-0">
+          <!-- Brand -->
+          <button class="flex items-center gap-2.5 shrink-0 text-left" data-nav="dashboard">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid rgba(45,212,191,0.34);">
+              <span class="font-mono font-extrabold text-xs">A2</span>
+            </div>
+            <div class="top-hide-1024">
+              <div class="font-display font-extrabold text-[14px] leading-none tracking-tight">A2OJ</div>
+              <div class="font-mono text-[9px] uppercase tracking-[0.14em] mt-0.5" style="color: var(--text-muted);">Chuyên Tin</div>
+            </div>
+          </button>
+
+          <!-- Primary Horizontal Items -->
+          <div class="flex items-center gap-1 min-w-0 overflow-x-auto">
+            <button class="top-nav-item active" data-nav="dashboard">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+              <span>Tổng quan</span>
+            </button>
+            <button class="top-nav-item" data-nav="problems">
+              <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+              <span>Bài tập</span>
+              <span class="top-hide-1024 font-mono text-[10px] px-1.5 py-0.2 rounded" style="background: var(--bg-subtle); color: var(--text-muted);">128</span>
+            </button>
+            <button class="top-nav-item" data-nav="detail">
+              <i data-lucide="code-2" class="w-4 h-4 shrink-0"></i>
+              <span>Đề bài</span>
+            </button>
+            <button class="top-nav-item" data-nav="contest">
+              <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+              <span>Kỳ thi</span>
+              <span class="live-dot" title="Đang diễn ra"></span>
+            </button>
+            <button class="top-nav-item" data-nav="submissions">
+              <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+              <span>Bài nộp</span>
+            </button>
+            <button class="top-nav-item top-hide-1024" data-placeholder="Xếp hạng">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>Xếp hạng</span>
+            </button>
+            <button class="top-nav-item top-hide-1024" data-placeholder="Cài đặt">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+              <span>Cài đặt</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Quick Actions & Profile -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="top-search-btn" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs border transition" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-secondary);" title="Tìm nhanh bài tập">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            <span class="top-hide-1024">Tìm bài...</span>
+            <kbd class="top-hide-1024 font-mono text-[10px] opacity-65">/</kbd>
+          </button>
+          <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" style="background: var(--accent-teal-strong); color: #042F2E;" data-nav="contest">
+            <span class="live-dot" style="background:#042F2E;"></span>
+            <span class="top-hide-1024">Vào thi</span>
+          </button>
+          <div class="flex items-center gap-2 pl-2 border-l" style="border-color: var(--sb-border);">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center font-mono text-[10.5px] font-bold" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid rgba(45,212,191,0.3);">HS</div>
+            <span class="top-hide-1024 text-xs font-medium hidden xl:inline">Học sinh mẫu</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- DESKTOP SHELL: LEFT SIDEBAR + MAIN -->
+      <div class="relative z-10 flex flex-1 min-h-0">
+        <!-- PERSISTENT LEFT SIDEBAR -->
+        <aside id="app-sidebar" class="app-sidebar desktop-only p-3">
+          <div class="flex flex-col gap-5">
+            <!-- Brand Area -->
+            <div class="flex items-center justify-between px-1.5 pt-1">
+              <button class="flex items-center gap-2.5 text-left" data-nav="dashboard">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid rgba(45,212,191,0.32);">
+                  <span class="font-mono font-extrabold text-xs">A2</span>
+                </div>
+                <div class="sb-hide">
+                  <div class="font-display font-extrabold text-[15px] leading-none tracking-tight">A2OJ</div>
+                  <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] mt-1" style="color: var(--text-muted);">Studio Slate</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Primary Nav Group -->
+            <div class="space-y-4">
+              <div>
+                <div class="sb-hide px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--text-muted);" id="grp-label-1">Luyện tập</div>
+                <div class="space-y-1">
+                  <div class="nav-item active" data-nav="dashboard" title="Tổng quan">
+                    <i data-lucide="layout-dashboard" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Tổng quan</span>
+                  </div>
+                  <div class="nav-item" data-nav="problems" title="Bài tập">
+                    <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Bài tập</span>
+                    <span class="sb-hide ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: var(--bg-subtle); color: var(--text-muted);">128</span>
+                  </div>
+                  <div class="nav-item" data-nav="detail" title="Đề bài (Kiểm tra số nguyên tố)">
+                    <i data-lucide="code-2" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Đề bài</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondary Nav Group -->
+              <div>
+                <div class="sb-hide px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--text-muted);" id="grp-label-2">Thi đấu</div>
+                <div class="space-y-1">
+                  <div class="nav-item" data-nav="contest" title="Kỳ thi">
+                    <i data-lucide="trophy" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Kỳ thi</span>
+                    <span class="sb-hide ml-auto flex items-center gap-1 text-[10px] font-mono" style="color: var(--v-ac);"><span class="live-dot"></span>Live</span>
+                  </div>
+                  <div class="nav-item" data-nav="submissions" title="Bài nộp">
+                    <i data-lucide="history" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Bài nộp</span>
+                  </div>
+                  <div class="nav-item" data-placeholder="Xếp hạng" title="Xếp hạng">
+                    <i data-lucide="bar-chart-3" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Xếp hạng</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- System Nav Group -->
+              <div>
+                <div class="sb-hide px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--text-muted);" id="grp-label-3">Tài khoản</div>
+                <div class="space-y-1">
+                  <div class="nav-item" data-placeholder="Khám phá" title="Khám phá">
+                    <i data-lucide="compass" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Khám phá</span>
+                  </div>
+                  <div class="nav-item" data-placeholder="Cài đặt" title="Cài đặt">
+                    <i data-lucide="settings" class="w-[18px] h-[18px] shrink-0"></i>
+                    <span class="sb-hide">Cài đặt</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer: Collapse + Profile -->
+          <div class="pt-3 border-t space-y-2" style="border-color: var(--sb-border);">
+            <button id="sb-collapse-btn" class="nav-item w-full" title="Thu gọn / Mở rộng Sidebar">
+              <i data-lucide="panel-left-close" class="w-4 h-4 shrink-0" id="sb-collapse-icon"></i>
+              <span class="sb-hide text-xs">Thu gọn thanh bên</span>
+            </button>
+            <div class="flex items-center gap-2.5 px-1.5 py-1">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid rgba(45,212,191,0.3);">HS</div>
+              <div class="sb-hide min-w-0 flex-1">
+                <div class="text-xs font-semibold truncate">Học sinh mẫu</div>
+                <div class="text-[10.5px] font-mono truncate" style="color: var(--text-muted);">Lớp 11 Tin · Demo</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT REGION -->
+        <div class="flex-1 flex flex-col min-w-0">
+          <!-- Minimal Contextual Header -->
+          <div id="ctx-header-bar" class="h-14 px-4 sm:px-6 flex items-center justify-between gap-3 border-b" style="background: var(--sb-bg); border-color: var(--sb-border); backdrop-filter: blur(8px);">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="ctx-breadcrumb" class="font-mono text-xs uppercase tracking-wider truncate" style="color: var(--text-muted);">A2OJ / TỔNG QUAN</span>
+              <span id="ctx-concept-pill" class="hidden sm:inline font-mono text-[10px] px-2 py-0.5 rounded-full" style="background: var(--accent-amber-soft); color: var(--accent-amber);">B · Ambient Studio</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="quick-search-btn" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-secondary);">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                <span>Tìm bài tập</span>
+                <kbd class="font-mono text-[10px] opacity-70">/</kbd>
+              </button>
+              <button class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" style="background: var(--accent-teal-strong); color: #042F2E;" data-nav="contest">
+                <span class="live-dot" style="background:#042F2E;"></span>
+                <span class="hidden sm:inline">Kỳ thi đang mở</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SCREENS -->
+          <main class="r-pad flex-1 p-5 sm:p-7 max-w-[1280px] w-full mx-auto">
+            <!-- 1. DASHBOARD -->
+            <div id="screen-dashboard" class="screen-view space-y-5">
+              <div class="glass-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="max-w-2xl">
+                  <div class="font-mono text-[11px] uppercase tracking-[0.12em] mb-1.5" style="color: var(--accent-teal-text);">Chào mừng trở lại · Chuyên Tin CLTT</div>
+                  <h1 class="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight">Không gian luyện tập tập trung trên nền Studio Slate.</h1>
+                  <p class="text-sm mt-2" style="color: var(--text-secondary);">Thanh điều hướng bên trái giữ bố cục rõ ràng nhưng vẫn nhường không gian cho ánh sáng nền teal/amber và lưới 32px.</p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <button class="px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5" style="background: var(--accent-teal-strong); color: #042F2E;" data-nav="detail">
+                      <span>Mở đề bài mẫu</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button class="px-4 py-2 rounded-lg text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-default);" data-nav="submissions">Xem lịch sử nộp</button>
+                  </div>
+                </div>
+                <div class="subtle-box p-4 lg:w-[270px] shrink-0" style="border-left: 3px solid var(--accent-amber);">
+                  <div class="flex items-center justify-between text-[10.5px] font-mono mb-1">
+                    <span class="flex items-center gap-1.5 font-semibold" style="color: var(--v-ac);"><span class="live-dot"></span>Đang diễn ra</span>
+                    <span style="color: var(--text-muted);">ICPC</span>
+                  </div>
+                  <div class="font-display font-bold text-sm">CLTT Weekly Round #14</div>
+                  <div class="mt-2.5 flex items-end justify-between">
+                    <span class="font-mono text-xl font-bold countdown-clock" style="color: var(--accent-amber);">01:38:42</span>
+                    <button class="text-xs font-semibold hover:underline" style="color: var(--accent-teal-text);" data-nav="contest">Vào thi →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KPI Row -->
+              <div class="r-kpi-grid grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card p-4">
+                  <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Đã giải (AC)</div>
+                  <div class="mt-1 flex items-baseline gap-1.5"><span class="font-display text-2xl font-extrabold">42</span><span class="font-mono text-xs" style="color: var(--text-muted);">/128</span></div>
+                  <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width:33%; background: var(--accent-teal);"></div></div>
+                </div>
+                <div class="glass-card p-4">
+                  <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">AC tuần này</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">11</div>
+                  <div class="text-xs mt-1" style="color: var(--v-ac);">+3 so với tuần trước</div>
+                </div>
+                <div class="glass-card p-4">
+                  <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Tỷ lệ AC</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">68%</div>
+                  <div class="text-xs mt-1" style="color: var(--text-muted);">62 lượt nộp</div>
+                </div>
+                <div class="glass-card p-4" style="border-top: 2px solid var(--accent-amber);">
+                  <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Xếp hạng lớp</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">#08</div>
+                  <div class="text-xs mt-1" style="color: var(--accent-amber);">340 điểm · Mẫu</div>
+                </div>
+              </div>
+
+              <!-- Chart + Recent Activity -->
+              <div class="r-grid-dash grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="glass-card p-5 lg:col-span-7">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-display text-sm font-bold">Biểu đồ nộp bài 7 ngày (mẫu)</h2>
+                    <span class="text-[11px] font-mono" style="color: var(--text-muted);">Teal: AC · Amber: Khác</span>
+                  </div>
+                  <div class="relative h-52 w-full"><canvas id="dashChart"></canvas></div>
+                </div>
+                <div class="glass-card p-5 lg:col-span-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-display text-sm font-bold">Hoạt động gần đây</h2>
+                    <button class="text-xs hover:underline" style="color: var(--accent-teal-text);" data-nav="submissions">Tất cả</button>
+                  </div>
+                  <div id="dash-recent" class="divide-y" style="border-color: var(--border-default);"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. PROBLEM LIST -->
+            <div id="screen-problems" class="screen-view hidden space-y-4">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent-teal-text);">Kho bài tập</div>
+                  <h1 class="font-display text-2xl font-extrabold">Danh sách bài tập</h1>
+                </div>
+                <span class="font-mono text-xs" style="color: var(--text-muted);"><span id="prob-count">8</span> bài mẫu</span>
+              </div>
+
+              <div class="glass-card p-3 flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                  <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
+                  <input id="prob-search" type="text" placeholder="Tìm theo tên hoặc slug..." class="w-full pl-9 pr-3 py-1.5 rounded-lg text-sm border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);" />
+                </div>
+                <select id="prob-diff" class="px-3 py-1.5 rounded-lg text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);">
+                  <option value="all">Độ khó: Tất cả</option>
+                  <option value="easy">Dễ</option>
+                  <option value="medium">Trung bình</option>
+                  <option value="hard">Khó</option>
+                </select>
+                <select id="prob-status" class="px-3 py-1.5 rounded-lg text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);">
+                  <option value="all">Trạng thái: Tất cả</option>
+                  <option value="ac">Đã AC</option>
+                  <option value="tried">Đang làm</option>
+                  <option value="todo">Chưa làm</option>
+                </select>
+              </div>
+
+              <div class="glass-card overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="border-b text-[11px] font-mono uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                        <th class="py-3 px-4 w-12 text-center">TT</th>
+                        <th class="py-3 px-4">Tên bài tập</th>
+                        <th class="py-3 px-4 w-36">Độ khó</th>
+                        <th class="py-3 px-4 w-28 r-hide-sm">Cách chấm</th>
+                        <th class="py-3 px-4 w-32">Tỷ lệ AC</th>
+                      </tr>
+                    </thead>
+                    <tbody id="prob-tbody" class="divide-y" style="border-color: var(--border-default);"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. PROBLEM DETAIL (Reading Width Protected!) -->
+            <div id="screen-detail" class="screen-view hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button class="inline-flex items-center gap-1.5 text-xs hover:underline" style="color: var(--text-secondary);" data-nav="problems">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Danh sách bài tập
+                </button>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10.5px] px-2 py-0.5 rounded border" style="color: var(--v-ac); background: var(--v-ac-bg); border-color: var(--v-ac);">ĐÃ XUẤT BẢN</span>
+                  <button id="focus-sb-hint" class="hidden lg:inline-flex items-center gap-1 font-mono text-[10.5px] px-2 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-secondary);" title="Thu gọn sidebar để mở rộng vùng đọc">
+                    <i data-lucide="maximize-2" class="w-3 h-3"></i> Mở rộng vùng đọc
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-mono">
+                  <span id="dt-chapter" class="px-2 py-0.5 rounded-full font-semibold" style="background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid var(--accent-teal);">CHƯƠNG 02</span>
+                  <span style="color: var(--text-muted);">/ ĐỀ BÀI</span>
+                </div>
+                <h1 id="dt-title" class="font-display text-3xl font-extrabold tracking-tight inline-block pb-1" style="border-bottom: 2px solid var(--accent-amber);">Kiểm tra số nguyên tố</h1>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span id="dt-slug" class="font-mono text-xs px-2 py-0.5 rounded" style="background: var(--bg-subtle); color: var(--text-secondary);">so-nguyen-to</span>
+                  <span id="dt-diff"></span>
+                  <span class="font-mono text-xs" style="color: var(--text-muted);" id="dt-author">Cô Minh</span>
+                </div>
+              </div>
+
+              <!-- Horizontal Metadata Rail -->
+              <div class="r-meta-grid glass-card grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y sm:divide-y-0 overflow-hidden" style="border-color: var(--border-default);">
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Thời gian</div><div class="font-mono text-sm font-semibold mt-0.5" id="dt-tl">1000 ms</div></div>
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Bộ nhớ</div><div class="font-mono text-sm font-semibold mt-0.5" id="dt-ml">256 MB</div></div>
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Vào / Ra</div><div class="font-mono text-sm font-semibold mt-0.5">stdin / stdout</div></div>
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Cách chấm</div><div class="text-sm font-semibold mt-0.5" id="dt-judge">ICPC · toàn bộ</div></div>
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Người ra đề</div><div class="text-sm font-semibold mt-0.5" id="dt-author2">Cô Minh</div></div>
+                <div class="p-3" style="border-color: var(--border-default);"><div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Phần thưởng</div><div class="font-mono text-xs font-semibold mt-1" id="dt-reward">AC 5–10 · PAC 0–5</div></div>
+              </div>
+
+              <!-- Reading + Submit Split -->
+              <div class="r-detail-split grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-8 space-y-4">
+                  <div class="solid-card p-6 space-y-4 text-[15px] leading-[1.75]">
+                    <p id="dt-statement"></p>
+                    <p id="dt-note" class="text-sm" style="color: var(--text-secondary);"></p>
+                    <div class="pt-4 border-t grid grid-cols-1 sm:grid-cols-2 gap-4" style="border-color: var(--border-default);">
+                      <div><h3 class="font-mono text-xs font-bold uppercase mb-1" style="color: var(--accent-teal-text);">Input</h3><p id="dt-in" class="text-sm"></p></div>
+                      <div><h3 class="font-mono text-xs font-bold uppercase mb-1" style="color: var(--accent-teal-text);">Output</h3><p id="dt-out" class="text-sm"></p></div>
+                    </div>
+                  </div>
+                  <div id="dt-examples" class="space-y-3"></div>
+                </div>
+
+                <aside class="lg:col-span-4 solid-card p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-semibold uppercase" style="color: var(--text-muted);">Bàn nộp bài</span>
+                    <button id="auth-toggle" class="font-mono text-[10px] px-2 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-default);">Chế độ: Đăng nhập</button>
+                  </div>
+                  <div id="pane-locked" class="hidden rounded-xl p-6 text-center border border-dashed" style="border-color: var(--border-strong); background: var(--bg-subtle);">
+                    <i data-lucide="lock" class="w-5 h-5 mx-auto mb-2" style="color: var(--text-muted);"></i>
+                    <div class="text-sm font-semibold">Đăng nhập để mở editor</div>
+                    <p class="text-xs mt-1" style="color: var(--text-muted);">Prototype giao diện — không kết nối Judge thật.</p>
+                  </div>
+                  <div id="pane-active" class="space-y-2.5">
+                    <select class="w-full px-2.5 py-1.5 rounded-lg font-mono text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);">
+                      <option>C++20 (g++ -O2)</option>
+                      <option>Python 3.12</option>
+                      <option>Java 21</option>
+                    </select>
+                    <textarea rows="7" class="w-full p-2.5 rounded-lg font-mono text-xs border resize-none" style="background: var(--code-bg); border-color: var(--border-default); color: var(--text-primary);">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+  long long n;
+  cin &gt;&gt; n;
+  cout &lt;&lt; "YES\n";
+}</textarea>
+                    <div class="pt-1 space-y-2">
+                      <div class="flex items-center justify-between text-[10.5px] font-mono" style="color: var(--text-muted);">
+                        <span>Thử hiệu ứng theo kết quả:</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <button class="py-2 rounded-lg text-xs font-mono font-bold transition hover:opacity-90" style="background: var(--v-ac-bg); color: var(--v-ac); border: 1px solid var(--v-ac);" onclick="playVerdict('AC')">Nộp AC</button>
+                        <button class="py-2 rounded-lg text-xs font-mono font-bold transition hover:opacity-90" style="background: var(--v-pac-bg); color: var(--v-pac); border: 1px solid var(--v-pac);" onclick="playVerdict('PAC')">Nộp PAC</button>
+                        <button class="py-2 rounded-lg text-xs font-mono font-bold transition hover:opacity-90" style="background: var(--v-wa-bg); color: var(--v-wa); border: 1px solid var(--v-wa);" onclick="playVerdict('WA')">Nộp WA</button>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- 4. CONTEST -->
+            <div id="screen-contest" class="screen-view hidden space-y-5">
+              <div class="glass-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5" style="border-left: 3px solid var(--accent-teal);">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                    <span class="px-2 py-0.5 rounded-full font-semibold flex items-center gap-1.5" style="background: var(--v-ac-bg); color: var(--v-ac);"><span class="live-dot"></span>ĐANG DIỄN RA</span>
+                    <span style="color: var(--text-muted);">ICPC · Phạt 20 phút · 54 thí sinh</span>
+                  </div>
+                  <h1 class="font-display text-2xl sm:text-3xl font-extrabold">CLTT Weekly Round #14</h1>
+                  <p class="text-sm" style="color: var(--text-secondary);">Chủ đề: Số học, sàng nguyên tố &amp; tham lam.</p>
+                </div>
+                <div class="subtle-box p-4 min-w-[210px]">
+                  <div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Thời gian còn lại</div>
+                  <div class="font-mono text-3xl font-bold countdown-clock mt-0.5" style="color: var(--accent-amber);">01:38:42</div>
+                </div>
+              </div>
+
+              <div class="flex gap-1 border-b" style="border-color: var(--border-default);">
+                <button class="ct-tab px-4 py-2 text-xs font-semibold border-b-2" data-ctab="probs" style="border-color: var(--accent-teal); color: var(--accent-teal-text);">Danh sách bài</button>
+                <button class="ct-tab px-4 py-2 text-xs font-medium border-b-2 border-transparent" data-ctab="stand" style="color: var(--text-muted);">Bảng xếp hạng</button>
+              </div>
+              <div id="ctab-probs" class="glass-card overflow-hidden">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b font-mono text-[11px] uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                      <th class="py-3 px-4 w-14">Mã</th><th class="py-3 px-4">Tên bài</th><th class="py-3 px-4 w-28">Giới hạn</th><th class="py-3 px-4 w-24">AC</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contest-probs" class="divide-y" style="border-color: var(--border-default);"></tbody>
+                </table>
+              </div>
+              <div id="ctab-stand" class="hidden glass-card overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs font-mono">
+                  <thead>
+                    <tr class="border-b uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                      <th class="py-3 px-3 text-center">#</th><th class="py-3 px-4 font-sans">Thí sinh (mẫu)</th><th class="py-3 px-3 text-center">AC</th><th class="py-3 px-3 text-center">Phạt</th><th class="py-3 px-2 text-center">A</th><th class="py-3 px-2 text-center">B</th><th class="py-3 px-2 text-center">C</th><th class="py-3 px-2 text-center">D</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contest-stand" class="divide-y" style="border-color: var(--border-default);"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 5. SUBMISSION HISTORY (New Target Screen!) -->
+            <div id="screen-submissions" class="screen-view hidden space-y-4">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent-teal-text);">Nhật ký chấm bài</div>
+                  <h1 class="font-display text-2xl font-extrabold">Lịch sử bài nộp</h1>
+                </div>
+                <span class="font-mono text-xs" style="color: var(--text-muted);"><span id="sub-count">7</span> lượt nộp mẫu</span>
+              </div>
+
+              <div class="glass-card p-3 flex flex-wrap gap-2.5">
+                <input id="sub-search" type="text" placeholder="Tìm tên bài hoặc slug..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg text-sm border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);" />
+                <select id="sub-verdict" class="px-3 py-1.5 rounded-lg text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);">
+                  <option value="all">Kết quả: Tất cả</option>
+                  <option value="AC">AC</option>
+                  <option value="WA">WA</option>
+                  <option value="TLE">TLE</option>
+                  <option value="PAC">PAC</option>
+                  <option value="RTE">RTE</option>
+                </select>
+                <select id="sub-lang" class="px-3 py-1.5 rounded-lg text-xs border" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);">
+                  <option value="all">Ngôn ngữ: Tất cả</option>
+                  <option value="C++20">C++20</option>
+                  <option value="Python 3">Python 3</option>
+                </select>
+              </div>
+
+              <div class="glass-card overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b font-mono text-[11px] uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                      <th class="py-3 px-4">ID</th>
+                      <th class="py-3 px-4">Bài tập</th>
+                      <th class="py-3 px-4">Kết quả</th>
+                      <th class="py-3 px-4 r-hide-sm">Ngôn ngữ</th>
+                      <th class="py-3 px-4 r-hide-sm">Thời gian / Bộ nhớ</th>
+                      <th class="py-3 px-4 text-right">Thời điểm</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sub-tbody" class="divide-y font-mono text-xs" style="border-color: var(--border-default);"></tbody>
+                </table>
+              </div>
+            </div>
+          </main>
+
+          <!-- Mobile Bottom Bar (390px & 768px) -->
+          <nav class="mobile-only sticky bottom-0 z-20 h-16 border-t items-center justify-around px-1" style="background: var(--sb-bg); border-color: var(--sb-border); backdrop-filter: blur(12px);" id="mob-bottom">
+            <button class="flex flex-col items-center gap-0.5 text-[10.5px]" data-nav="dashboard"><i data-lucide="home" class="w-4 h-4"></i><span>Tổng quan</span></button>
+            <button class="flex flex-col items-center gap-0.5 text-[10.5px]" data-nav="problems"><i data-lucide="book-open" class="w-4 h-4"></i><span>Bài tập</span></button>
+            <button class="flex flex-col items-center gap-0.5 text-[10.5px]" data-nav="contest"><i data-lucide="trophy" class="w-4 h-4"></i><span>Kỳ thi</span></button>
+            <button class="flex flex-col items-center gap-0.5 text-[10.5px]" data-nav="submissions"><i data-lucide="history" class="w-4 h-4"></i><span>Bài nộp</span></button>
+            <button class="flex flex-col items-center gap-0.5 text-[10.5px]" data-nav="detail"><i data-lucide="code-2" class="w-4 h-4"></i><span>Đề bài</span></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: THREE SIDEBAR CONCEPTS -->
+  <section id="mode-concepts" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-base); min-height: calc(100vh - 48px);">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent-teal-text);">Step 3–5 · Sidebar Comparison</div>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Ba concept Sidebar trên nền Studio Slate</h1>
+        <p class="text-sm mt-1.5" style="color: var(--text-secondary);">Nhấn nút trên mỗi thẻ để áp dụng trực tiếp lên Application Shell và kiểm chứng ở 1440px / 1024px / 768px / 390px.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Concept A -->
+        <div class="solid-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold" style="color: var(--text-muted);">CONCEPT A</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded" style="background: var(--bg-subtle);">228px / 68px</span>
+            </div>
+            <h2 class="font-display font-bold text-lg">Minimal Technical</h2>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Nền đặc sạch, không blur, góc bo nhỏ 6px, thanh active trái 2px. Tối đa tốc độ quét mắt cho người luyện đề cường độ cao.</p>
+            <div class="p-3 rounded-lg border text-xs space-y-1.5" style="background: var(--bg-base); border-color: var(--border-default);">
+              <div class="px-2 py-1 border-l-2 font-semibold" style="border-color: var(--accent-teal); color: var(--accent-teal-text);">Tổng quan</div>
+              <div class="px-2 py-1" style="color: var(--text-muted);">Bài tập</div>
+              <div class="px-2 py-1" style="color: var(--text-muted);">Kỳ thi</div>
+            </div>
+          </div>
+          <button class="w-full py-2 rounded-lg text-xs font-semibold border" style="background: var(--bg-subtle); border-color: var(--border-strong);" onclick="setConcept('minimal'); switchStudio('shell');">Thử Concept A →</button>
+        </div>
+
+        <!-- Concept B (Selected) -->
+        <div class="solid-card p-5 flex flex-col justify-between space-y-4" style="border: 2px solid var(--accent-teal);">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-teal-text);">CONCEPT B · ĐƯỢC CHỌN</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded" style="background: var(--accent-teal-soft); color: var(--accent-teal-text);">236px / 68px</span>
+            </div>
+            <h2 class="font-display font-bold text-lg">Ambient Studio</h2>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Hòa nhịp với nền ambient teal/amber hiện có bằng lớp bán trong suốt nhẹ (<code>blur(12px)</code>), viền hairline và thanh chỉ báo trái 3px rõ nét.</p>
+            <div class="p-3 rounded-lg border text-xs space-y-1.5" style="background: rgba(13,21,32,0.72); border-color: var(--border-default);">
+              <div class="px-2.5 py-1.5 rounded-lg font-semibold flex items-center justify-between" style="background: rgba(45,212,191,0.14); color: #5EEAD4; box-shadow: inset 0 0 0 1px rgba(45,212,191,0.22);">Tổng quan <span class="w-1.5 h-1.5 rounded-full bg-teal-300"></span></div>
+              <div class="px-2.5 py-1 text-slate-400">Bài tập</div>
+              <div class="px-2.5 py-1 text-slate-400">Kỳ thi</div>
+            </div>
+          </div>
+          <button class="w-full py-2 rounded-lg text-xs font-semibold" style="background: var(--accent-teal-strong); color: #042F2E;" onclick="setConcept('ambient'); switchStudio('shell');">Áp dụng Concept B →</button>
+        </div>
+
+        <!-- Concept C -->
+        <div class="solid-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-amber);">CONCEPT C</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded" style="background: var(--bg-subtle);">248px / 72px</span>
+            </div>
+            <h2 class="font-display font-bold text-lg">Distinctive Editorial</h2>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Typography <em>Plus Jakarta Sans</em> đậm nét hơn, nhóm đánh số (01/02/03), active nền amber ấm gạch chân.</p>
+            <div class="p-3 rounded-lg border text-xs space-y-1.5" style="background: var(--bg-base); border-color: var(--border-strong);">
+              <div class="px-2.5 py-1.5 rounded-lg font-bold border-b-2" style="background: var(--accent-amber-soft); border-color: var(--accent-amber);">Tổng quan</div>
+              <div class="px-2.5 py-1" style="color: var(--text-muted);">Bài tập</div>
+              <div class="px-2.5 py-1" style="color: var(--text-muted);">Kỳ thi</div>
+            </div>
+          </div>
+          <button class="w-full py-2 rounded-lg text-xs font-semibold border" style="background: var(--bg-subtle); border-color: var(--border-strong);" onclick="setConcept('editorial'); switchStudio('shell');">Thử Concept C →</button>
+        </div>
+      </div>
+
+      <!-- Rationale Note -->
+      <div class="solid-card p-5 text-xs leading-relaxed" style="color: var(--text-secondary);">
+        <strong style="color: var(--text-primary);">Lý do chọn Concept B (Ambient Studio):</strong> Duy nhất concept này tương tác có chiều sâu với ánh sáng radial teal/amber và lưới 32px đã có của A2OJ mà không tạo cảm giác neon hay che mờ chữ. Trên màn hình <code>1024px</code> và khi mở <strong>Problem Detail</strong>, sidebar tự gợi ý thu gọn về <code>68px</code> để bảo toàn vùng đọc đề bài.
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE: SEASONAL AMBIENT THEMES -->
+  <section id="mode-seasonal" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-base); min-height: calc(100vh - 48px);">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent-teal-text);">Ambient Background · Special Holidays</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Chủ đề nền đặc biệt theo ngày lễ</h1>
+          <p class="text-sm mt-1.5 max-w-3xl" style="color: var(--text-secondary);">
+            Kế thừa trọn vẹn kiến trúc <strong>Studio Slate ambient</strong> (ánh sáng radial + lưới 32px + noise + Drift/reduced-motion) và bổ sung màu nền, hiệu ứng rơi nhẹ cùng linh vật vector cho từng dịp trong năm.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="t-particles" class="px-3 py-1.5 rounded-lg text-xs font-medium border" style="background: var(--bg-surface-solid); border-color: var(--border-default);">Hiệu ứng: Bật</button>
+          <button id="t-mascot" class="px-3 py-1.5 rounded-lg text-xs font-medium border" style="background: var(--bg-surface-solid); border-color: var(--border-default);">Linh vật: Hiện</button>
+          <button id="t-focus" class="px-3 py-1.5 rounded-lg text-xs font-medium border" style="background: var(--accent-teal-soft); border-color: var(--accent-teal); color: var(--accent-teal-text);">Tập trung đọc đề: Bật</button>
+        </div>
+      </div>
+
+      <!-- Interactive Verdict Effects Preview Bar -->
+      <div class="solid-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 3px solid var(--accent-teal);">
+        <div class="text-xs space-y-0.5">
+          <div class="font-display font-bold text-sm" style="color: var(--text-primary);">Thử hiệu ứng nộp bài theo chủ đề đang chọn</div>
+          <p style="color: var(--text-secondary);">VD với <strong>Tết</strong>: <code>AC</code> = Cá chép vượt Vũ Môn hóa rồng, <code>PAC</code> = Vượt nửa cổng, <code>WA</code> = Cá chép hụt đà rơi thác.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button class="px-3.5 py-2 rounded-lg font-mono text-xs font-bold transition hover:opacity-90" style="background: var(--v-ac-bg); color: var(--v-ac); border: 1px solid var(--v-ac);" onclick="playVerdict('AC')">Thử AC</button>
+          <button class="px-3.5 py-2 rounded-lg font-mono text-xs font-bold transition hover:opacity-90" style="background: var(--v-pac-bg); color: var(--v-pac); border: 1px solid var(--v-pac);" onclick="playVerdict('PAC')">Thử PAC</button>
+          <button class="px-3.5 py-2 rounded-lg font-mono text-xs font-bold transition hover:opacity-90" style="background: var(--v-wa-bg); color: var(--v-wa); border: 1px solid var(--v-wa);" onclick="playVerdict('WA')">Thử WA</button>
+        </div>
+      </div>
+
+      <div id="season-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- MODE 3: TOKENS & ENGINEERING HANDOFF -->
+  <section id="mode-tokens" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-base); min-height: calc(100vh - 48px);">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent-teal-text);">Design Tokens &amp; Handoff Spec</div>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Thông số kỹ thuật cho giai đoạn triển khai</h1>
+      </div>
+
+      <div class="solid-card p-5 overflow-x-auto">
+        <h2 class="font-display font-bold text-sm mb-3">Kích thước Application Shell</h2>
+        <table class="w-full text-left border-collapse text-xs font-mono">
+          <thead>
+            <tr class="border-b uppercase" style="border-color: var(--border-default); color: var(--text-muted);">
+              <th class="py-2 px-3">Thành phần</th><th class="py-2 px-3">Desktop (1440)</th><th class="py-2 px-3">Laptop (1024)</th><th class="py-2 px-3">Tablet / Mobile</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-default);">
+            <tr><td class="py-2 px-3 font-sans font-semibold">Sidebar trái</td><td class="py-2 px-3">236px (Expanded)</td><td class="py-2 px-3">68px (Auto-collapse)</td><td class="py-2 px-3">Drawer + Bottom 5 tab</td></tr>
+            <tr><td class="py-2 px-3 font-sans font-semibold">Header ngữ cảnh</td><td class="py-2 px-3">56px sticky</td><td class="py-2 px-3">56px sticky</td><td class="py-2 px-3">56px + Menu icon</td></tr>
+            <tr><td class="py-2 px-3 font-sans font-semibold">Lưới nền ambient</td><td class="py-2 px-3">32px × 32px</td><td class="py-2 px-3">32px × 32px</td><td class="py-2 px-3">32px × 32px</td></tr>
+            <tr><td class="py-2 px-3 font-sans font-semibold">Max width content</td><td class="py-2 px-3">1280px</td><td class="py-2 px-3">Fluid</td><td class="py-2 px-3">Fluid (padding 14px)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs leading-relaxed">
+        <div class="solid-card p-5 space-y-2" style="color: var(--text-secondary);">
+          <h3 class="font-display font-bold text-sm" style="color: var(--text-primary);">Quy tắc bảo toàn Ambient Background</h3>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Giữ nguyên 2 quầng sáng radial teal/amber + lưới 32px + noise SVG nhẹ.</li>
+            <li>Đặt <code>backdrop-filter: blur(8px–12px)</code> ở Sidebar và Header; dùng nền đặc hơn (<code>solid-card</code>) cho khu vực đọc đề bài.</li>
+            <li>Hỗ trợ <code>@media (prefers-reduced-motion: reduce)</code> để tắt animation trôi nền và hiệu ứng chấm Live.</li>
+            <li>Phiên bản <strong>LGBT</strong> chỉ nhấn bằng đường hairline chuyển sắc tinh tế + ánh sáng nền dịu, tuyệt đối không làm giảm độ tương phản chữ.</li>
+          </ul>
+        </div>
+        <div class="solid-card p-5 space-y-2" style="color: var(--text-secondary);">
+          <h3 class="font-display font-bold text-sm" style="color: var(--text-primary);">Lưu ý phạm vi (Design Only)</h3>
+          <p>Do môi trường này không truy cập trực tiếp được thư mục máy cục bộ <code>D:\a2clttoj</code>, bản thiết kế bám sát mô tả nền ambient + 6 ảnh chụp màn hình A2OJ bạn đã gửi trước đó. Tất cả số liệu, bài tập, thí sinh và bài nộp đều là dữ liệu minh họa cho mục đích review giao diện.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submission Inspect Modal -->
+  <div id="sub-modal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" id="sub-modal-bg"></div>
+    <div class="relative solid-card w-full max-w-md p-5 space-y-3" style="box-shadow: 0 24px 60px rgba(0,0,0,0.5);">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs font-bold" id="modal-sub-id">#10482</span>
+        <button id="sub-modal-close" class="p-1 rounded hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modal-sub-body" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <div id="mascot-widget" class="mascot-widget is-hidden" aria-live="polite">
+    <div id="mascot-bubble" class="mascot-bubble hidden"></div>
+    <button id="mascot-btn" class="mascot-btn" title="Nhấn để đổi lời chúc từ linh vật A2OJ" aria-label="Linh vật A2OJ"></button>
+  </div>
+  <!-- VERDICT CELEBRATION / STORY OVERLAY -->
+  <div id="verdict-overlay" class="verdict-overlay" role="dialog" aria-modal="true" aria-live="assertive">
+    <div class="verdict-stage-card">
+      <button id="verdict-close" class="absolute top-3.5 right-3.5 p-1.5 rounded-lg hover:bg-white/10" style="color: var(--text-muted);" aria-label="Đóng">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="verdict-scene" class="verdict-scene"></div>
+
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button class="px-3 py-1.5 rounded-lg text-[11.5px] font-mono font-bold border" style="background: var(--v-ac-bg); color: var(--v-ac); border-color: var(--v-ac);" onclick="playVerdict('AC')">AC</button>
+        <button class="px-3 py-1.5 rounded-lg text-[11.5px] font-mono font-bold border" style="background: var(--v-pac-bg); color: var(--v-pac); border-color: var(--v-pac);" onclick="playVerdict('PAC')">PAC</button>
+        <button class="px-3 py-1.5 rounded-lg text-[11.5px] font-mono font-bold border" style="background: var(--v-wa-bg); color: var(--v-wa); border-color: var(--v-wa);" onclick="playVerdict('WA')">WA</button>
+        <button class="px-3.5 py-1.5 rounded-lg text-[11.5px] font-semibold border ml-1" style="background: var(--bg-subtle); border-color: var(--border-default);" onclick="closeVerdict()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PROBLEMS = [
+      { id: 'so-nguyen-to', title: 'Kiểm tra số nguyên tố', chapter: 'CHƯƠNG 02', diff: 'medium', diffLabel: 'Trung bình', status: 'tried', judge: 'ICPC · toàn bộ', acRate: 61, tl: '1000 ms', ml: '256 MB', author: 'Cô Minh', reward: 'AC 5–10 · PAC 0–5', statement: 'Cho số nguyên n. In YES nếu n là số nguyên tố, ngược lại in NO.', note: 'Số nguyên tố là số nguyên > 1 chỉ có đúng hai ước: 1 và chính nó.', input: 'Một số nguyên n (1 ≤ n ≤ 10¹²).', output: 'YES hoặc NO.', examples: [{ in: '7', out: 'YES' }, { in: '1', out: 'NO' }] },
+      { id: 'tong-hai-so', title: 'Tổng hai số nguyên', chapter: 'CHƯƠNG 01', diff: 'easy', diffLabel: 'Dễ', status: 'ac', judge: 'ICPC · toàn bộ', acRate: 94, tl: '1000 ms', ml: '128 MB', author: 'Thầy Nam', reward: 'AC 2', statement: 'Cho hai số nguyên a và b. In ra tổng a + b.', note: 'Dùng kiểu 64-bit để tránh tràn số.', input: 'Hai số nguyên a, b.', output: 'Tổng a + b.', examples: [{ in: '12 30', out: '42' }] },
+      { id: 'sang-eratosthenes', title: 'Đếm số nguyên tố trong đoạn', chapter: 'CHƯƠNG 02', diff: 'medium', diffLabel: 'Trung bình', status: 'ac', judge: 'ICPC · toàn bộ', acRate: 52, tl: '1000 ms', ml: '256 MB', author: 'Cô Minh', reward: 'AC 8', statement: 'Đếm số lượng số nguyên tố trong đoạn [L, R].', note: 'Dùng sàng Eratosthenes + mảng cộng dồn.', input: 'L, R (1 ≤ L ≤ R ≤ 10⁶).', output: 'Một số nguyên.', examples: [{ in: '1 10', out: '4' }] },
+      { id: 'day-con-tang-dai-nhat', title: 'Dãy con tăng dài nhất', chapter: 'CHƯƠNG 04', diff: 'hard', diffLabel: 'Khó', status: 'todo', judge: 'OI · subtask', acRate: 34, tl: '1000 ms', ml: '256 MB', author: 'Thầy Hùng', reward: 'AC 15 · PAC 0–10', statement: 'Tìm độ dài dãy con tăng nghiêm ngặt dài nhất.', note: 'Tối ưu O(N log N) bằng binary search.', input: 'N và dãy aᵢ.', output: 'Độ dài lớn nhất.', examples: [{ in: '6\n1 3 2 5 4 7', out: '4' }] },
+      { id: 'dem-xau-doi-xung', title: 'Kiểm tra xâu đối xứng', chapter: 'CHƯƠNG 03', diff: 'easy', diffLabel: 'Dễ', status: 'ac', judge: 'ICPC · toàn bộ', acRate: 83, tl: '500 ms', ml: '128 MB', author: 'Cô Lan', reward: 'AC 4', statement: 'Kiểm tra xem xâu s có đối xứng không.', note: 'Hai con trỏ từ hai đầu xâu.', input: 'Xâu s.', output: 'YES / NO.', examples: [{ in: 'radar', out: 'YES' }] },
+      { id: 'ucln-bcnn', title: 'Ước chung lớn nhất & BCNN', chapter: 'CHƯƠNG 02', diff: 'easy', diffLabel: 'Dễ', status: 'ac', judge: 'ICPC · toàn bộ', acRate: 79, tl: '1000 ms', ml: '128 MB', author: 'Cô Minh', reward: 'AC 4', statement: 'Tính UCLN và BCNN của hai số nguyên dương.', note: 'Thuật toán Euclid.', input: 'a, b.', output: 'GCD LCM.', examples: [{ in: '12 18', out: '6 36' }] },
+      { id: 'quy-hoach-dong-cai-tui', title: 'Bài toán cái túi 0/1', chapter: 'CHƯƠNG 04', diff: 'hard', diffLabel: 'Khó', status: 'todo', judge: 'OI · subtask', acRate: 28, tl: '1000 ms', ml: '256 MB', author: 'Thầy Hùng', reward: 'AC 15', statement: 'Chọn tập đồ vật tổng trọng lượng ≤ W để giá trị lớn nhất.', note: 'Quy hoạch động 1 chiều.', input: 'N, W và danh sách (wᵢ, vᵢ).', output: 'Tổng giá trị lớn nhất.', examples: [{ in: '3 4\n1 15\n3 20\n4 30', out: '35' }] },
+      { id: 'tong-tien-to-2d', title: 'Tổng hình chữ nhật con', chapter: 'CHƯƠNG 03', diff: 'medium', diffLabel: 'Trung bình', status: 'tried', judge: 'ICPC · toàn bộ', acRate: 48, tl: '1000 ms', ml: '256 MB', author: 'Thầy Nam', reward: 'AC 8', statement: 'Trả lời Q truy vấn tổng hình chữ nhật con.', note: 'Mảng cộng dồn 2D.', input: 'N, M, Q và bảng.', output: 'Kết quả từng truy vấn.', examples: [{ in: '2 2 1\n1 2\n3 4\n1 1 2 2', out: '10' }] }
+    ];
+
+    const SUBMISSIONS = [
+      { id: '#10482', slug: 'so-nguyen-to', title: 'Kiểm tra số nguyên tố', verdict: 'TLE', lang: 'C++20', time: '1000 ms', mem: '3.4 MB', at: '14 phút trước', note: 'Vượt quá giới hạn thời gian ở test 18/25.' },
+      { id: '#10479', slug: 'sang-eratosthenes', title: 'Đếm số nguyên tố trong đoạn', verdict: 'AC', lang: 'C++20', time: '42 ms', mem: '6.1 MB', at: '2 giờ trước', note: 'Đạt 25/25 test case.' },
+      { id: '#10471', slug: 'tong-tien-to-2d', title: 'Tổng hình chữ nhật con', verdict: 'WA', lang: 'C++20', time: '18 ms', mem: '5.2 MB', at: 'Hôm qua', note: 'Sai đáp án ở test biên 1×1.' },
+      { id: '#10465', slug: 'day-con-tang-dai-nhat', title: 'Dãy con tăng dài nhất', verdict: 'PAC', lang: 'Python 3', time: '640 ms', mem: '19.4 MB', at: '2 ngày trước', note: 'Đạt 60/100 điểm (subtask 1–2).' },
+      { id: '#10459', slug: 'ucln-bcnn', title: 'Ước chung lớn nhất & BCNN', verdict: 'AC', lang: 'C++20', time: '4 ms', mem: '3.1 MB', at: '2 ngày trước', note: 'Đạt 100% test.' },
+      { id: '#10452', slug: 'dem-xau-doi-xung', title: 'Kiểm tra xâu đối xứng', verdict: 'AC', lang: 'Python 3', time: '38 ms', mem: '14.2 MB', at: '3 ngày trước', note: 'Đạt 100% test.' },
+      { id: '#10440', slug: 'tong-hai-so', title: 'Tổng hai số nguyên', verdict: 'RTE', lang: 'Python 3', time: '—', mem: '—', at: '4 ngày trước', note: 'Lỗi tách dữ liệu input dòng trống.' }
+    ];
+
+    const SEASONS = {
+      default: {
+        id: 'default', name: 'Mặc định · Studio Slate', icon: '✦', period: 'Quanh năm',
+        mascotName: 'Monogram A2', effectLabel: 'Không có hạt rơi', effectType: 'none',
+        note: 'Giữ ánh sáng nền teal/amber chuẩn của A2OJ.',
+        swatches: ['#070D14', '#14B8A6', '#F59E0B'],
+        greetings: ['Chúc bạn luyện tập thật tập trung!'],
+        particles: [],
+        vars: {
+          '--amb-teal': 'rgba(20, 184, 166, 0.16)', '--amb-amber': 'rgba(245, 158, 11, 0.11)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #14B8A6, #F59E0B)'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="8" y="8" width="48" height="48" rx="14" fill="#0D9488"/><path d="M19 42L27 22L35 42" stroke="#FFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 35H31.5" stroke="#FFF" stroke-width="3.2" stroke-linecap="round"/><path d="M38 27C38 24.2 40 22.5 42.5 22.5C45 22.5 47 24.2 47 26.8C47 30 39 34.5 38 42H47.5" stroke="#FCD34D" stroke-width="3.4" stroke-linecap="round"/></svg>`
+      },
+      noel: {
+        id: 'noel', name: 'Noel · Winter Study', icon: '❄', period: 'Tháng 12',
+        mascotName: 'Cú Tuyết A2', effectLabel: 'Tuyết rơi nhẹ', effectType: 'fall',
+        note: 'Ánh sáng nền xanh thông lạnh kết hợp đỏ berry & vàng ấm.',
+        swatches: ['#0B1F1B', '#E11D48', '#2DD4BF', '#F59E0B'],
+        greetings: ['Giáng sinh an lành! Code ấm tay, AC đầy bảng nhé ❄️', 'Noel này tặng bản thân một chuỗi AC xanh rực nào!'],
+        particles: ['❄', '❅', '·'],
+        pColors: ['#CBD5E1', '#99F6E4', '#FDA4AF'],
+        vars: {
+          '--amb-teal': 'rgba(20, 184, 166, 0.20)', '--amb-amber': 'rgba(225, 29, 72, 0.14)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #0D9488, #E11D48, #F59E0B)',
+          '--accent-teal': '#2DD4BF', '--accent-amber': '#FB7185', '--sb-active-bar': '#FB7185'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="37" r="18" fill="#E2E8F0"/><circle cx="32" cy="38" r="12" fill="#FFF"/><path d="M16 26C18 14 40 10 46 25L16 26Z" fill="#BE123C"/><rect x="14" y="24" width="34" height="5" rx="2.5" fill="#FFF"/><circle cx="48" cy="23" r="4" fill="#FFF"/><circle cx="26" cy="35" r="2.7" fill="#0F172A"/><circle cx="38" cy="35" r="2.7" fill="#0F172A"/><path d="M29 40L32 43L35 40" fill="#F59E0B"/><path d="M19 46C24 49 40 49 45 46" stroke="#BE123C" stroke-width="5" stroke-linecap="round"/></svg>`
+      },
+      tet: {
+        id: 'tet', name: 'Tết · Khai Bút Đầu Xuân', icon: '🧧', period: 'Tháng 1–2',
+        mascotName: 'Bao Lì Xì AC', effectLabel: 'Hoa mai vàng & đào rơi', effectType: 'fall',
+        note: 'Quầng sáng đỏ sơn mài & vàng mai ấm áp trên lưới 32px.',
+        swatches: ['#240B0E', '#DC2626', '#FACC15'],
+        greetings: ['Chúc mừng năm mới! Khai bút một bài AC cả năm suôn sẻ 🧧', 'Vạn sự như ý — không WA, không TLE!'],
+        particles: ['✿', '❀', '·'],
+        pColors: ['#FACC15', '#FDE047', '#FDA4AF'],
+        vars: {
+          '--amb-teal': 'rgba(220, 38, 38, 0.16)', '--amb-amber': 'rgba(250, 204, 21, 0.15)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #DC2626, #FACC15, #DC2626)',
+          '--accent-teal': '#FACC15', '--accent-amber': '#F87171', '--sb-active-bar': '#FACC15'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="18" y="16" width="28" height="36" rx="5" fill="#B91C1C" stroke="#FACC15" stroke-width="2"/><path d="M18 26Q32 34 46 26" stroke="#FACC15" stroke-width="2" fill="#991B1B"/><circle cx="32" cy="31" r="6" fill="#FACC15"/><text x="32" y="34" text-anchor="middle" font-size="6.5" font-weight="800" fill="#7F1D1D" font-family="monospace">AC</text></svg>`
+      },
+      valentine: {
+        id: 'valentine', name: 'Valentine 14/02 · Code & Heart', icon: '♥', period: '14 tháng 2',
+        mascotName: 'Cú Tim {♥}', effectLabel: 'Trái tim & ánh sao bay lên', effectType: 'float-up',
+        note: 'Quầng sáng hồng berry & tím mận dịu mắt.',
+        swatches: ['#200E1B', '#EC4899', '#FBBF24'],
+        greetings: ['Happy Valentine! Code biên dịch mượt như tình cảm nhé ♥', 'Thả tim cho mọi thuật toán chạy đúng O(n log n)!'],
+        particles: ['♥', '♡', '✦'],
+        pColors: ['#F472B6', '#FB7185', '#FBCFE8'],
+        vars: {
+          '--amb-teal': 'rgba(236, 72, 153, 0.16)', '--amb-amber': 'rgba(192, 132, 252, 0.13)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #EC4899, #F472B6, #FBBF24)',
+          '--accent-teal': '#F472B6', '--accent-amber': '#FBBF24', '--sb-active-bar': '#F472B6'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="34" r="20" fill="#FCE7F3"/><path d="M18 22C15 22 14 25 14 28C14 31 12 32 12 32C12 32 14 33 14 36C14 39 15 42 18 42" stroke="#BE185D" stroke-width="2.6" stroke-linecap="round"/><path d="M46 22C49 22 50 25 50 28C50 31 52 32 52 32C52 32 50 33 50 36C50 39 49 42 46 42" stroke="#BE185D" stroke-width="2.6" stroke-linecap="round"/><path d="M32 43C32 43 21 36.2 21 29.8C21 26.5 23.6 24 26.8 24C29 24 31 25.3 32 27C33 25.3 35 24 37.2 24C40.4 24 43 26.5 43 29.8C43 36.2 32 43 32 43Z" fill="#BE185D"/></svg>`
+      },
+      womensday: {
+        id: 'womensday', name: 'Quốc tế Phụ nữ · 08/03', icon: '🌷', period: '08 tháng 3',
+        mascotName: 'Tuy-líp A2', effectLabel: 'Cánh hoa tím hồng rơi êm', effectType: 'fall',
+        note: 'Sắc tím iris kết hợp hồng coral thanh lịch.',
+        swatches: ['#1C1228', '#A855F7', '#FB7185'],
+        greetings: ['Chúc mừng 8/3! Chúc các bạn nữ & cô giáo luôn rạng rỡ 🌷', 'Cảm ơn cô giáo và các bạn nữ đã đồng hành cùng A2OJ!'],
+        particles: ['✿', '✦', '·'],
+        pColors: ['#C084FC', '#E9D5FF', '#F9A8D4'],
+        vars: {
+          '--amb-teal': 'rgba(168, 85, 247, 0.16)', '--amb-amber': 'rgba(244, 63, 94, 0.12)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #A855F7, #EC4899)',
+          '--accent-teal': '#C084FC', '--accent-amber': '#FB7185', '--sb-active-bar': '#C084FC'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M32 34V54" stroke="#15803D" stroke-width="3" stroke-linecap="round"/><path d="M32 48C24 47 19 42 20 35C25 36 30 40 32 48Z" fill="#22C55E"/><path d="M32 48C40 47 45 42 44 35C39 36 34 40 32 48Z" fill="#16A34A"/><path d="M21 20C21 15 26 12 32 10C38 12 43 15 43 20C43 29 38 35 32 35C26 35 21 29 21 20Z" fill="#9333EA"/></svg>`
+      },
+      midautumn: {
+        id: 'midautumn', name: 'Trung Thu · Đêm Trăng', icon: '🏮', period: 'Rằm tháng 8 ÂL',
+        mascotName: 'Trăng & Đèn Sao', effectLabel: 'Sao lấp lánh dịu mắt', effectType: 'twinkle',
+        note: 'Nền trời indigo sâu cùng ánh trăng hổ phách.',
+        swatches: ['#0E152B', '#F59E0B', '#EA580C'],
+        greetings: ['Trung thu vui vẻ! Code xong bài này rồi đi phá cỗ nhé 🏮', 'Đèn ông sao sáng, test case qua hết nhé!'],
+        particles: ['✦', '★', '·'],
+        pColors: ['#FCD34D', '#FB923C', '#FEF08A'],
+        vars: {
+          '--amb-teal': 'rgba(59, 130, 246, 0.14)', '--amb-amber': 'rgba(245, 158, 11, 0.16)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #3B82F6, #F59E0B, #EA580C)',
+          '--accent-teal': '#FBBF24', '--accent-amber': '#FB923C', '--sb-active-bar': '#FBBF24'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="32" r="21" fill="#1E293B"/><path d="M38 14C28 16 22 24 22 33C22 42 30 49 40 49C33 52 24 49 19 42C14 34 16 22 24 16C28 13 33 12.5 38 14Z" fill="#FCD34D"/><path d="M41 21L43.2 26.5H49L44.3 30L46 35.5L41 32.2L36 35.5L37.7 30L33 26.5H38.8L41 21Z" fill="#EA580C"/></svg>`
+      },
+      teachersday: {
+        id: 'teachersday', name: 'Nhà Giáo VN · 20/11', icon: '🍂', period: '20 tháng 11',
+        mascotName: 'Sổ Tay Bút Vàng', effectLabel: 'Lá thu vàng rơi chậm', effectType: 'fall',
+        note: 'Học thuật ấm áp: xanh navy, vàng hổ phách và xanh lá.',
+        swatches: ['#0F1A2E', '#D97706', '#22C55E'],
+        greetings: ['Chào mừng 20/11! Tri ân thầy cô luôn đồng hành cùng A2OJ 🍂', 'Chúc thầy cô thật nhiều sức khỏe và niềm vui!'],
+        particles: ['🍂', '✦', '·'],
+        pColors: ['#F59E0B', '#D97706', '#86EFAC'],
+        vars: {
+          '--amb-teal': 'rgba(34, 197, 94, 0.13)', '--amb-amber': 'rgba(217, 119, 6, 0.15)',
+          '--amb-edge-bar': 'linear-gradient(90deg, #15803D, #D97706)',
+          '--accent-teal': '#F59E0B', '--accent-amber': '#4ADE80', '--sb-active-bar': '#F59E0B'
+        },
+        svg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="14" y="13" width="36" height="40" rx="6" fill="#0F1A2E"/><rect x="18" y="17" width="28" height="32" rx="3" fill="#FEF3C7"/><path d="M24 27H40M24 33H36M24 39H32" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><path d="M38 17V31L42 28L46 31V17" fill="#B45309"/></svg>`
+      }
+    };
+
+    let state = {
+      studioMode: 'shell',
+      screen: 'dashboard',
+      theme: 'dark',
+      layout: 'top',
+      concept: 'ambient',
+      vp: '1440',
+      collapsed: false,
+      drift: true,
+      selectedId: 'so-nguyen-to',
+      loggedIn: true,
+      season: 'default',
+      particlesOn: true,
+      mascotOn: true,
+      focusRead: true,
+      quoteIdx: 0
+    };
+    let chart = null;
+    let countdown = 1 * 3600 + 38 * 60 + 42;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã copy: ' + label)).catch(() => fallbackCopy(text, label));
+      } else fallbackCopy(text, label);
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea'); ta.value = text;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); showToast('Đã copy: ' + label);
+    }
+
+    function vBadge(v) {
+      const c = { AC: '--v-ac', WA: '--v-wa', TLE: '--v-tle', PAC: '--v-pac', RTE: '--v-rte' }[v] || '--text-muted';
+      const b = c + '-bg';
+      return `<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded" style="color:var(${c}); background:var(${b});">${v}</span>`;
+    }
+    function dBars(d, l) {
+      const cls = d === 'easy' ? 'diff-easy' : d === 'hard' ? 'diff-hard' : 'diff-med';
+      return `<span class="inline-flex items-center gap-2 text-xs"><span class="diff-bars ${cls}"><span class="diff-bar"></span><span class="diff-bar"></span><span class="diff-bar"></span></span><span>${l}</span></span>`;
+    }
+    function sIcon(s) {
+      if (s === 'ac') return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-xs" style="background:var(--v-ac-bg);color:var(--v-ac);">✓</span>`;
+      if (s === 'tried') return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center font-mono text-xs" style="background:var(--v-tle-bg);color:var(--v-tle);">~</span>`;
+      return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-xs" style="color:var(--text-muted);">○</span>`;
+    }
+
+    function applySeason(id, silent) {
+      if (!SEASONS[id]) id = 'default';
+      state.season = id;
+      const rootStyle = document.documentElement.style;
+      // Clear overrides first so Light/Dark/LGBT base tokens cleanly re-assert
+      ['--amb-teal','--amb-amber','--amb-edge-bar','--accent-teal','--accent-amber','--sb-active-bar'].forEach(k => rootStyle.removeProperty(k));
+      const cfg = SEASONS[id];
+      if (id !== 'default') {
+        Object.entries(cfg.vars).forEach(([k, v]) => rootStyle.setProperty(k, v));
+      }
+      document.getElementById('season-select').value = id;
+      renderParticles();
+      renderMascot();
+      renderSeasonCards();
+      if (!silent) showToast('Chủ đề nền: ' + cfg.name);
+    }
+
+    function renderParticles() {
+      const el = document.getElementById('seasonal-particles');
+      if (!el) return;
+      const cfg = SEASONS[state.season];
+      const hide = !state.particlesOn || !cfg.particles.length || (state.focusRead && state.screen === 'detail') || state.studioMode !== 'shell';
+      el.classList.toggle('is-hidden', hide);
+      if (hide) { el.innerHTML = ''; return; }
+      const count = cfg.effectType === 'twinkle' ? 16 : 14;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const ch = cfg.particles[i % cfg.particles.length];
+        const left = ((i * 7.7 + (i % 3) * 9) % 94) + 3;
+        const size = ch === '·' ? 14 : 11 + (i % 4) * 3;
+        const dur = cfg.effectType === 'twinkle' ? 2.5 + (i % 4) * 0.7 : 9 + (i % 5) * 2;
+        const delay = -(i * 1.1);
+        const drift = (i % 2 ? -1 : 1) * (14 + (i % 4) * 7);
+        const cls = cfg.effectType === 'float-up' ? 's-particle is-float-up' : cfg.effectType === 'twinkle' ? 's-particle is-twinkle' : 's-particle';
+        const topS = cfg.effectType === 'twinkle' ? `top:${(i * 19 + 8) % 80}%;` : '';
+        const col = (cfg.pColors || ['#FFF'])[i % (cfg.pColors || ['#FFF']).length];
+        html += `<span class="${cls}" style="left:${left}%;${topS}font-size:${size}px;color:${col};animation-duration:${dur}s;animation-delay:${delay}s;--p-drift:${drift}px;--p-op:${state.theme === 'light' ? 0.48 : 0.58};">${ch}</span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function renderMascot() {
+      const w = document.getElementById('mascot-widget');
+      const b = document.getElementById('mascot-btn');
+      const bub = document.getElementById('mascot-bubble');
+      if (!w || !b || !bub) return;
+      const cfg = SEASONS[state.season];
+      const show = state.mascotOn && state.season !== 'default' && state.studioMode === 'shell';
+      w.classList.toggle('is-hidden', !show);
+      if (show) {
+        b.innerHTML = cfg.svg;
+        bub.textContent = cfg.greetings[state.quoteIdx % cfg.greetings.length];
+        bub.classList.toggle('hidden', state.focusRead && state.screen === 'detail');
+      }
+    }
+
+    function renderSeasonCards() {
+      const grid = document.getElementById('season-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = Object.values(SEASONS).map(s => {
+        const active = state.season === s.id;
+        return `
+          <div class="solid-card season-card p-4 flex flex-col justify-between gap-3 ${active ? 'is-active' : ''}">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl p-1.5 shrink-0 flex items-center justify-center" style="background: rgba(255,255,255,0.95); box-shadow: 0 6px 16px rgba(0,0,0,0.22);">${s.svg}</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-mono text-[10px] uppercase" style="color: var(--text-muted);">${s.icon} ${s.period}</div>
+                <div class="font-display font-bold text-sm truncate">${s.name}</div>
+                <div class="flex gap-1.5 mt-1.5">${s.swatches.map(h => `<span class="w-3.5 h-3.5 rounded-full border border-white/25" style="background:${h};"></span>`).join('')}</div>
+              </div>
+            </div>
+            <div class="text-xs space-y-1" style="color: var(--text-secondary);">
+              <div><strong style="color: var(--text-primary);">Linh vật:</strong> ${s.mascotName}</div>
+              <div><strong style="color: var(--text-primary);">Hiệu ứng:</strong> ${s.effectLabel}</div>
+              <p class="pt-0.5">${s.note}</p>
+            </div>
+            <button class="w-full py-2 rounded-lg text-xs font-semibold" style="${active ? 'background: var(--accent-teal-soft); color: var(--accent-teal-text); border: 1px solid var(--accent-teal);' : 'background: var(--accent-teal-strong); color: #042F2E;'}" onclick="applySeason('${s.id}'); switchStudio('shell');">
+              ${active ? 'Đang áp dụng · Mở App Shell' : 'Áp dụng nền này →'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchStudio(mode) {
+      state.studioMode = mode;
+      document.querySelectorAll('.st-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'mode-' + mode));
+      if (mode === 'shell' && chart) setTimeout(() => chart.resize(), 60);
+      renderParticles(); renderMascot();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme));
+      renderChart();
+      applySeason(state.season, true);
+    }
+
+    function setLayout(layout) {
+      state.layout = layout;
+      document.documentElement.setAttribute('data-layout', layout);
+      document.querySelectorAll('[data-layout-btn]').forEach(b => b.classList.toggle('active', b.dataset.layoutBtn === layout));
+      showToast(layout === 'top' ? 'Bố cục: Sidebar ngang trên cùng' : 'Bố cục: Sidebar dọc bên trái');
+      setTimeout(() => { if (chart) chart.resize(); }, 200);
+    }
+
+    function setConcept(c) {
+      state.concept = c;
+      document.documentElement.setAttribute('data-sidebar-concept', c);
+      document.getElementById('concept-select').value = c;
+      const labels = { minimal: 'A · Minimal Technical', ambient: 'B · Ambient Studio', editorial: 'C · Distinctive Editorial' };
+      document.getElementById('ctx-concept-pill').textContent = labels[c];
+      document.getElementById('grp-label-1').textContent = c === 'editorial' ? '01 · Luyện tập' : 'Luyện tập';
+      document.getElementById('grp-label-2').textContent = c === 'editorial' ? '02 · Thi đấu' : 'Thi đấu';
+      document.getElementById('grp-label-3').textContent = c === 'editorial' ? '03 · Tài khoản' : 'Tài khoản';
+      showToast('Sidebar: ' + labels[c]);
+    }
+
+    function setViewport(vp) {
+      state.vp = vp;
+      const st = document.getElementById('ambient-stage');
+      st.classList.remove('vp-1440', 'vp-1024', 'vp-768', 'vp-390');
+      st.classList.add('vp-' + vp);
+      document.querySelectorAll('[data-vp]').forEach(b => b.classList.toggle('active', b.dataset.vp === vp));
+      // Thoughtful responsive behavior: auto-collapse on 1024px laptop
+      if (state.layout === 'left') {
+        if (vp === '1024' && !state.collapsed) toggleSidebar(true);
+        if (vp === '1440' && state.collapsed) toggleSidebar(false);
+      }
+      setTimeout(() => { if (chart) chart.resize(); }, 280);
+    }
+
+    function toggleSidebar(force) {
+      state.collapsed = typeof force === 'boolean' ? force : !state.collapsed;
+      document.getElementById('app-sidebar').classList.toggle('is-collapsed', state.collapsed);
+      document.getElementById('sb-collapse-icon').setAttribute('data-lucide', state.collapsed ? 'panel-left-open' : 'panel-left-close');
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { if (chart) chart.resize(); }, 230);
+    }
+
+    function navigate(screen, problemId) {
+      if (problemId) state.selectedId = problemId;
+      state.screen = screen;
+      document.querySelectorAll('.screen-view').forEach(s => s.classList.toggle('hidden', s.id !== 'screen-' + screen));
+      document.querySelectorAll('.app-sidebar .nav-item[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === screen));
+      document.querySelectorAll('.top-nav-bar .top-nav-item[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === screen));
+      document.querySelectorAll('#mob-bottom button').forEach(b => {
+        const active = b.dataset.nav === screen;
+        b.style.color = active ? 'var(--accent-teal-text)' : 'var(--text-muted)';
+        b.style.fontWeight = active ? '700' : '500';
+      });
+      const titles = {
+        dashboard: 'A2OJ / TỔNG QUAN',
+        problems: 'A2OJ / BÀI TẬP',
+        detail: 'A2OJ / ĐỀ BÀI / ' + state.selectedId.toUpperCase(),
+        contest: 'A2OJ / KỲ THI / WEEKLY #14',
+        submissions: 'A2OJ / LỊCH SỬ BÀI NỘP'
+      };
+      document.getElementById('ctx-breadcrumb').textContent = titles[screen] || 'A2OJ';
+      if (screen === 'detail') renderDetail();
+      if (screen === 'problems') renderProblems();
+      if (screen === 'submissions') renderSubmissions();
+      if (screen === 'dashboard' && chart) setTimeout(() => chart.resize(), 40);
+      renderParticles(); renderMascot();
+      document.getElementById('mobile-drawer').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('dashChart');
+      if (!ctx || !window.Chart) return;
+      const isLight = state.theme === 'light';
+      const teal = isLight ? '#0D9488' : '#2DD4BF';
+      const amber = isLight ? '#D97706' : '#F59E0B';
+      const tick = isLight ? '#64748B' : '#7C8FA6';
+      const grid = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)';
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+          datasets: [
+            { label: 'AC', data: [2, 1, 3, 2, 1, 2, 0], backgroundColor: teal, borderRadius: 4, barThickness: 18 },
+            { label: 'Khác', data: [1, 2, 1, 0, 2, 1, 0], backgroundColor: amber, borderRadius: 4, barThickness: 18 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: tick, font: { family: 'JetBrains Mono', size: 11 } } },
+            y: { stacked: true, beginAtZero: true, grid: { color: grid }, ticks: { color: tick, stepSize: 1, font: { family: 'JetBrains Mono', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderDashRecent() {
+      document.getElementById('dash-recent').innerHTML = SUBMISSIONS.slice(0, 5).map(s => `
+        <div class="py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:opacity-80" onclick="navigate('detail','${s.slug}')">
+          <div class="min-w-0">
+            <div class="text-sm font-medium truncate">${s.title}</div>
+            <div class="font-mono text-[11px]" style="color:var(--text-muted);">${s.id} · ${s.at}</div>
+          </div>
+          ${vBadge(s.verdict)}
+        </div>
+      `).join('');
+    }
+
+    function renderProblems() {
+      const q = document.getElementById('prob-search').value.trim().toLowerCase();
+      const d = document.getElementById('prob-diff').value;
+      const st = document.getElementById('prob-status').value;
+      const rows = PROBLEMS.filter(p => {
+        if (d !== 'all' && p.diff !== d) return false;
+        if (st !== 'all' && p.status !== st) return false;
+        if (q && !(p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('prob-count').textContent = rows.length;
+      document.getElementById('prob-tbody').innerHTML = rows.map(p => `
+        <tr class="cursor-pointer transition hover:opacity-90" onclick="navigate('detail','${p.id}')">
+          <td class="py-3 px-4 text-center">${sIcon(p.status)}</td>
+          <td class="py-3 px-4">
+            <div class="font-semibold">${p.title}</div>
+            <div class="font-mono text-[11px]" style="color:var(--text-muted);">${p.id} · ${p.chapter}</div>
+          </td>
+          <td class="py-3 px-4">${dBars(p.diff, p.diffLabel)}</td>
+          <td class="py-3 px-4 font-mono text-xs r-hide-sm" style="color:var(--text-secondary);">${p.judge.split('·')[0]}</td>
+          <td class="py-3 px-4 font-mono text-xs">${p.acRate}%</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-10 text-center text-xs" style="color:var(--text-muted);">Không có bài phù hợp.</td></tr>`;
+    }
+
+    function renderDetail() {
+      const p = PROBLEMS.find(x => x.id === state.selectedId) || PROBLEMS[0];
+      document.getElementById('dt-chapter').textContent = p.chapter;
+      document.getElementById('dt-title').textContent = p.title;
+      document.getElementById('dt-slug').textContent = p.id;
+      document.getElementById('dt-diff').innerHTML = dBars(p.diff, p.diffLabel);
+      document.getElementById('dt-author').textContent = p.author;
+      document.getElementById('dt-author2').textContent = p.author;
+      document.getElementById('dt-tl').textContent = p.tl;
+      document.getElementById('dt-ml').textContent = p.ml;
+      document.getElementById('dt-judge').textContent = p.judge;
+      document.getElementById('dt-reward').textContent = p.reward;
+      document.getElementById('dt-statement').textContent = p.statement;
+      document.getElementById('dt-note').textContent = p.note;
+      document.getElementById('dt-in').textContent = p.input;
+      document.getElementById('dt-out').textContent = p.output;
+      document.getElementById('dt-examples').innerHTML = p.examples.map((ex, i) => `
+        <div class="solid-card overflow-hidden">
+          <div class="px-4 py-2 border-b flex items-center justify-between font-mono text-[11px]" style="background:var(--bg-subtle); border-color:var(--border-default); color:var(--accent-teal-text);">
+            <span>VÍ DỤ 0${i+1}</span>
+            <button onclick="copyText(${JSON.stringify(ex.in)}, 'Input mẫu 0${i+1}')" style="color:var(--text-secondary);">Copy Input</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x font-mono text-xs" style="border-color:var(--border-default);">
+            <pre class="p-3.5 m-0 whitespace-pre-wrap">${ex.in}</pre>
+            <pre class="p-3.5 m-0 whitespace-pre-wrap font-semibold">${ex.out}</pre>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderContest() {
+      document.getElementById('contest-probs').innerHTML = [
+        { c: 'A', id: 'tong-hai-so', t: 'Tổng hai số nguyên', l: '1s / 128MB', ac: '49/54' },
+        { c: 'B', id: 'so-nguyen-to', t: 'Kiểm tra số nguyên tố', l: '1s / 256MB', ac: '31/54' },
+        { c: 'C', id: 'sang-eratosthenes', t: 'Đếm số nguyên tố trong đoạn', l: '1s / 256MB', ac: '18/54' },
+        { c: 'D', id: 'tong-tien-to-2d', t: 'Tổng hình chữ nhật con', l: '1s / 256MB', ac: '9/54' }
+      ].map(x => `<tr class="cursor-pointer hover:opacity-85" onclick="navigate('detail','${x.id}')"><td class="py-3 px-4 font-mono font-bold" style="color:var(--accent-teal-text);">${x.c}</td><td class="py-3 px-4 font-semibold">${x.t}</td><td class="py-3 px-4 font-mono text-xs" style="color:var(--text-muted);">${x.l}</td><td class="py-3 px-4 font-mono text-xs">${x.ac}</td></tr>`).join('');
+
+      document.getElementById('contest-stand').innerHTML = [
+        { r: 1, n: 'Thí sinh #01 (Mẫu)', a: 4, p: 142, c: ['+1', '+1', '+2', '+1'] },
+        { r: 2, n: 'Thí sinh #02 (Mẫu)', a: 3, p: 98, c: ['+1', '+1', '+1', '-2'] },
+        { r: 3, n: 'Học sinh mẫu (Bạn)', a: 1, p: 18, c: ['+1', '-1', '—', '—'] }
+      ].map(s => `<tr style="${s.n.includes('Bạn') ? 'background:var(--accent-teal-soft);' : ''}"><td class="py-3 px-3 text-center font-bold">${s.r}</td><td class="py-3 px-4 font-sans font-semibold">${s.n}</td><td class="py-3 px-3 text-center font-bold">${s.a}</td><td class="py-3 px-3 text-center" style="color:var(--text-muted);">${s.p}</td>${s.c.map(v => `<td class="py-2 px-1 text-center"><span class="px-2 py-0.5 rounded" style="${v.startsWith('+') ? 'background:var(--v-ac-bg);color:var(--v-ac);' : v.startsWith('-') ? 'background:var(--v-wa-bg);color:var(--v-wa);' : 'color:var(--text-muted);'}">${v}</span></td>`).join('')}</tr>`).join('');
+    }
+
+    function renderSubmissions() {
+      const q = document.getElementById('sub-search').value.trim().toLowerCase();
+      const v = document.getElementById('sub-verdict').value;
+      const l = document.getElementById('sub-lang').value;
+      const rows = SUBMISSIONS.filter(s => {
+        if (v !== 'all' && s.verdict !== v) return false;
+        if (l !== 'all' && s.lang !== l) return false;
+        if (q && !(s.title.toLowerCase().includes(q) || s.slug.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('sub-count').textContent = rows.length;
+      document.getElementById('sub-tbody').innerHTML = rows.map(s => `
+        <tr class="cursor-pointer hover:opacity-85" onclick="openSubModal('${s.id}')">
+          <td class="py-3 px-4" style="color:var(--text-muted);">${s.id}</td>
+          <td class="py-3 px-4 font-sans font-semibold text-xs">${s.title}</td>
+          <td class="py-3 px-4">${vBadge(s.verdict)}</td>
+          <td class="py-3 px-4 r-hide-sm">${s.lang}</td>
+          <td class="py-3 px-4 r-hide-sm" style="color:var(--text-muted);">${s.time} · ${s.mem}</td>
+          <td class="py-3 px-4 text-right" style="color:var(--text-muted);">${s.at}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openSubModal(id) {
+      const s = SUBMISSIONS.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('modal-sub-id').textContent = 'Bài nộp ' + s.id;
+      document.getElementById('modal-sub-body').innerHTML = `
+        <div class="flex items-center justify-between"><span class="font-semibold text-sm">${s.title}</span>${vBadge(s.verdict)}</div>
+        <div class="font-mono" style="color:var(--text-muted);">${s.lang} · ${s.time} · ${s.mem}</div>
+        <p class="p-3 rounded-lg" style="background:var(--bg-subtle);">${s.note}</p>
+        <button class="w-full py-2 rounded-lg font-semibold" style="background:var(--accent-teal-strong); color:#042F2E;" onclick="document.getElementById('sub-modal').classList.add('hidden'); navigate('detail','${s.slug}');">Mở lại đề bài</button>
+      `;
+      document.getElementById('sub-modal').classList.remove('hidden');
+      document.getElementById('sub-modal').classList.add('flex');
+    }
+
+    function renderDrawerLinks() {
+      const items = [
+        ['dashboard', 'layout-dashboard', 'Tổng quan'],
+        ['problems', 'book-open', 'Bài tập'],
+        ['detail', 'code-2', 'Đề bài mẫu'],
+        ['contest', 'trophy', 'Kỳ thi'],
+        ['submissions', 'history', 'Lịch sử bài nộp']
+      ];
+      document.getElementById('drawer-links').innerHTML = items.map(([k, ic, lbl]) => `
+        <button class="nav-item w-full text-left py-2.5 px-3 rounded-lg" onclick="navigate('${k}')">
+          <i data-lucide="${ic}" class="w-4 h-4"></i><span>${lbl}</span>
+        </button>
+      `).join('');
+    }
+
+    // Event Wiring
+    document.querySelectorAll('.st-tab').forEach(b => b.addEventListener('click', () => switchStudio(b.dataset.mode)));
+    document.querySelectorAll('[data-vp]').forEach(b => b.addEventListener('click', () => setViewport(b.dataset.vp)));
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeBtn)));
+    document.querySelectorAll('[data-layout-btn]').forEach(b => b.addEventListener('click', () => setLayout(b.dataset.layoutBtn)));
+    document.getElementById('top-search-btn').addEventListener('click', () => { navigate('problems'); setTimeout(() => document.getElementById('prob-search').focus(), 80); });
+    document.getElementById('concept-select').addEventListener('change', e => setConcept(e.target.value));
+    document.getElementById('motion-toggle').addEventListener('click', e => {
+      state.drift = !state.drift;
+      document.getElementById('ambient-stage').classList.toggle('motion-reduced', !state.drift);
+      e.currentTarget.classList.toggle('active', state.drift);
+      e.currentTarget.textContent = state.drift ? 'Drift: On' : 'Drift: Off';
+    });
+    document.getElementById('sb-collapse-btn').addEventListener('click', () => toggleSidebar());
+    document.getElementById('focus-sb-hint').addEventListener('click', () => toggleSidebar(true));
+    document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
+    document.querySelectorAll('[data-placeholder]').forEach(el => el.addEventListener('click', () => showToast('Mục "' + el.dataset.placeholder + '" giữ nguyên theo điều hướng hiện có.')));
+    document.getElementById('quick-search-btn').addEventListener('click', () => { navigate('problems'); setTimeout(() => document.getElementById('prob-search').focus(), 80); });
+    document.getElementById('prob-search').addEventListener('input', renderProblems);
+    document.getElementById('prob-diff').addEventListener('change', renderProblems);
+    document.getElementById('prob-status').addEventListener('change', renderProblems);
+    document.getElementById('sub-search').addEventListener('input', renderSubmissions);
+    document.getElementById('sub-verdict').addEventListener('change', renderSubmissions);
+    document.getElementById('sub-lang').addEventListener('change', renderSubmissions);
+    document.getElementById('drawer-open-btn').addEventListener('click', () => document.getElementById('mobile-drawer').classList.remove('hidden'));
+    document.getElementById('drawer-close-btn').addEventListener('click', () => document.getElementById('mobile-drawer').classList.add('hidden'));
+    document.getElementById('drawer-backdrop').addEventListener('click', () => document.getElementById('mobile-drawer').classList.add('hidden'));
+    document.getElementById('sub-modal-close').addEventListener('click', () => { document.getElementById('sub-modal').classList.add('hidden'); document.getElementById('sub-modal').classList.remove('flex'); });
+    document.getElementById('sub-modal-bg').addEventListener('click', () => { document.getElementById('sub-modal').classList.add('hidden'); document.getElementById('sub-modal').classList.remove('flex'); });
+    document.getElementById('auth-toggle').addEventListener('click', e => {
+      state.loggedIn = !state.loggedIn;
+      document.getElementById('pane-active').classList.toggle('hidden', !state.loggedIn);
+      document.getElementById('pane-locked').classList.toggle('hidden', state.loggedIn);
+      e.currentTarget.textContent = state.loggedIn ? 'Chế độ: Đăng nhập' : 'Chế độ: Khách';
+    });
+    document.querySelectorAll('.ct-tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.ct-tab').forEach(t => {
+        const a = t === b;
+        t.style.borderColor = a ? 'var(--accent-teal)' : 'transparent';
+        t.style.color = a ? 'var(--accent-teal-text)' : 'var(--text-muted)';
+        t.style.fontWeight = a ? '600' : '500';
+      });
+      document.getElementById('ctab-probs').classList.toggle('hidden', b.dataset.ctab !== 'probs');
+      document.getElementById('ctab-stand').classList.toggle('hidden', b.dataset.ctab !== 'stand');
+    }));
+
+    // -------- VERDICT ANIMATION STORIES (Per Season × AC / PAC / WA) --------
+    const VERDICT_STORIES = {
+      tet: {
+        AC: {
+          bg: 'linear-gradient(180deg, #450A0A 0%, #7F1D1D 52%, #0F3D3A 100%)',
+          title: 'Cá Chép Vượt Vũ Môn Hóa Rồng!',
+          desc: 'Xuất sắc! Cá chép vẫy đuôi bật qua cổng Vũ Môn, hóa rồng vàng rực rỡ — AC 100% 🧧',
+          sparks: ['✨', '🧧', '★', '✿', '✦', '✨'],
+          svg: `<svg viewBox="0 0 380 210" class="w-full h-full">
+            <!-- Soft Golden Aura Sun -->
+            <circle cx="190" cy="86" r="68" fill="#FACC15" opacity="0.14"/>
+            <circle cx="190" cy="86" r="46" fill="#FDE047" opacity="0.16"/>
+            <!-- Drifting Clouds -->
+            <g class="anim-cloud" opacity="0.32" fill="#FEF3C7">
+              <ellipse cx="72" cy="54" rx="28" ry="10"/><circle cx="62" cy="48" r="10"/><circle cx="80" cy="47" r="12"/>
+              <ellipse cx="312" cy="60" rx="26" ry="9"/><circle cx="304" cy="54" r="9"/><circle cx="322" cy="53" r="11"/>
+            </g>
+            <!-- Ornate Vũ Môn Gate -->
+            <g class="anim-gate-glow">
+              <rect x="86" y="76" width="14" height="84" rx="3" fill="#991B1B" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="280" y="76" width="14" height="84" rx="3" fill="#991B1B" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="76" y="72" width="228" height="12" rx="3" fill="#B91C1C" stroke="#FACC15" stroke-width="2"/>
+              <path d="M56 72Q190 22 324 72Z" fill="#991B1B" stroke="#FACC15" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M62 66Q190 30 318 66" fill="none" stroke="#FDE047" stroke-width="2"/>
+              <rect x="150" y="54" width="80" height="22" rx="5" fill="#7F1D1D" stroke="#FACC15" stroke-width="2.2"/>
+              <text x="190" y="69" text-anchor="middle" fill="#FEF08A" font-size="10.5" font-weight="800" font-family="monospace">VŨ MÔN</text>
+              <!-- Swinging Red Lanterns -->
+              <g class="anim-lantern">
+                <line x1="112" y1="84" x2="112" y2="94" stroke="#FACC15" stroke-width="1.5"/>
+                <rect x="103" y="94" width="18" height="22" rx="8" fill="#DC2626" stroke="#FACC15" stroke-width="1.5"/>
+                <line x1="112" y1="116" x2="112" y2="124" stroke="#FDE047" stroke-width="1.5"/>
+              </g>
+              <g class="anim-lantern">
+                <line x1="268" y1="84" x2="268" y2="94" stroke="#FACC15" stroke-width="1.5"/>
+                <rect x="259" y="94" width="18" height="22" rx="8" fill="#DC2626" stroke="#FACC15" stroke-width="1.5"/>
+                <line x1="268" y1="116" x2="268" y2="124" stroke="#FDE047" stroke-width="1.5"/>
+              </g>
+            </g>
+            <!-- Cute-Heroic 2D Koi leaping up -->
+            <g class="anim-koi2d-win">
+              <g class="anim-tail">
+                <path d="M164 128L138 112Q144 128 138 144Z" fill="#FB923C" stroke="#FEF08A" stroke-width="1.5"/>
+              </g>
+              <ellipse cx="190" cy="128" rx="28" ry="15" fill="#F97316" stroke="#FDE047" stroke-width="2"/>
+              <path d="M174 128Q190 138 206 128" fill="#FFEDD5" opacity="0.7"/>
+              <path d="M176 115Q188 102 198 115" fill="#FACC15"/>
+              <circle cx="206" cy="124" r="4" fill="#FFFFFF"/>
+              <circle cx="207" cy="124" r="2.2" fill="#0F172A"/>
+              <path d="M214 129Q224 124 228 130" stroke="#FDE047" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="182" cy="124" r="3" fill="#FDE047" opacity="0.65"/>
+              <circle cx="191" cy="121" r="2.8" fill="#FDE047" opacity="0.65"/>
+            </g>
+            <!-- Adorable Majestic 2D Golden Dragon -->
+            <g class="anim-dragon2d-win">
+              <!-- Coiled Dragon Body -->
+              <path d="M112 124Q138 92 168 108T226 98T262 84" fill="none" stroke="#EA580C" stroke-width="24" stroke-linecap="round"/>
+              <path d="M112 124Q138 92 168 108T226 98T262 84" fill="none" stroke="#FACC15" stroke-width="18" stroke-linecap="round"/>
+              <path d="M112 124Q138 92 168 108T226 98T262 84" fill="none" stroke="#FEF08A" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 9"/>
+              <!-- Dragon Mane & Horns -->
+              <path d="M244 72L230 50M256 68L252 44" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+              <path d="M246 80Q234 94 242 102" stroke="#DC2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Dragon Head -->
+              <ellipse cx="266" cy="80" rx="22" ry="15" fill="#FACC15" stroke="#FEF08A" stroke-width="2"/>
+              <path d="M276 74Q290 70 294 82Q284 90 274 86" fill="#F59E0B"/>
+              <circle cx="268" cy="75" r="4.2" fill="#FFFFFF"/>
+              <circle cx="269" cy="75" r="2.2" fill="#7F1D1D"/>
+              <path d="M286 80Q300 72 308 76M284 85Q298 92 306 88" stroke="#DC2626" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Tiny Golden Pearl -->
+              <circle cx="308" cy="60" r="7" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
+              <!-- Label Pill -->
+              <rect x="142" y="130" width="96" height="22" rx="11" fill="#7F1D1D" stroke="#FACC15" stroke-width="1.8"/>
+              <text x="190" y="145" text-anchor="middle" fill="#FEF08A" font-size="10.5" font-weight="800" font-family="monospace">HÓA RỒNG</text>
+            </g>
+            <!-- Animated Layered Jade Waves -->
+            <g class="anim-wave-a">
+              <path d="M-40 166Q0 150 40 166T120 166T200 166T280 166T360 166T440 166V210H-40Z" fill="#0F766E" opacity="0.82"/>
+            </g>
+            <g class="anim-wave-b">
+              <path d="M-60 178Q-10 162 40 178T140 178T240 178T340 178T440 178V210H-60Z" fill="#115E59"/>
+            </g>
+          </svg>`
+        },
+        PAC: {
+          bg: 'linear-gradient(180deg, #422006 0%, #713F12 58%, #0F3D3A 100%)',
+          title: 'Cá Chép Vượt Nửa Cổng Vũ Môn',
+          desc: 'Cố thêm chút nữa! Cá chép đã nhảy rất cao rồi — tối ưu trường hợp biên để hóa rồng nhé.',
+          sparks: ['✿', '✦', '·', '✿'],
+          svg: `<svg viewBox="0 0 380 210" class="w-full h-full">
+            <circle cx="190" cy="84" r="56" fill="#FDE68A" opacity="0.13"/>
+            <g opacity="0.82">
+              <rect x="92" y="76" width="12" height="86" rx="3" fill="#92400E" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="276" y="76" width="12" height="86" rx="3" fill="#92400E" stroke="#F59E0B" stroke-width="2"/>
+              <path d="M68 76Q190 32 312 76Z" fill="#78350F" stroke="#FCD34D" stroke-width="3"/>
+              <rect x="156" y="58" width="68" height="19" rx="4" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="190" y="71" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="800" font-family="monospace">VŨ MÔN</text>
+            </g>
+            <!-- Cute Hopeful Koi -->
+            <g class="anim-koi2d-pac">
+              <g class="anim-tail">
+                <path d="M164 118L138 102Q144 118 138 134Z" fill="#FBBF24"/>
+              </g>
+              <ellipse cx="190" cy="118" rx="28" ry="15" fill="#F59E0B" stroke="#FEF08A" stroke-width="2"/>
+              <path d="M174 118Q190 128 206 118" fill="#FEF3C7" opacity="0.72"/>
+              <path d="M176 105Q188 94 198 105" fill="#FDE047"/>
+              <circle cx="206" cy="114" r="4" fill="#FFF"/>
+              <circle cx="207" cy="114" r="2.2" fill="#0F172A"/>
+              <circle cx="202" cy="121" r="2.6" fill="#FB7185" opacity="0.5"/>
+            </g>
+            <g class="anim-wave-a">
+              <path d="M-40 166Q0 152 40 166T120 166T200 166T280 166T360 166T440 166V210H-40Z" fill="#0F766E" opacity="0.82"/>
+            </g>
+            <g class="anim-wave-b">
+              <path d="M-60 178Q-10 164 40 178T140 178T240 178T340 178T440 178V210H-60Z" fill="#115E59"/>
+            </g>
+            <rect x="148" y="176" width="84" height="20" rx="10" fill="rgba(69,26,3,0.85)" stroke="#F59E0B" stroke-width="1.4"/>
+            <text x="190" y="190" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="800" font-family="monospace">SẮP QUA</text>
+          </svg>`
+        },
+        WA: {
+          bg: 'linear-gradient(180deg, #172033 0%, #3B1D2A 62%, #0F2537 100%)',
+          title: 'Cá Chép Hóa Rồng Thất Bại…',
+          desc: 'BONK! Hụt đà đập trúng xà ngang rơi xuống thác rồi — xem lại điều kiện biên nhé.',
+          sparks: ['💧', '💦', '·'],
+          svg: `<svg viewBox="0 0 380 210" class="w-full h-full">
+            <!-- Misty Gate -->
+            <g opacity="0.78">
+              <rect x="92" y="76" width="12" height="86" rx="3" fill="#475569"/>
+              <rect x="276" y="76" width="12" height="86" rx="3" fill="#475569"/>
+              <path d="M68 76Q190 32 312 76Z" fill="#334155" stroke="#FB7185" stroke-width="3"/>
+              <rect x="156" y="58" width="68" height="19" rx="4" fill="#1E293B" stroke="#FB7185" stroke-width="1.5"/>
+              <text x="190" y="71" text-anchor="middle" fill="#FECDD3" font-size="9.5" font-weight="800" font-family="monospace">VŨ MÔN</text>
+            </g>
+            <!-- BONK! Impact Burst -->
+            <g class="anim-bonk-pop">
+              <polygon points="190,60 198,74 214,68 204,82 218,92 200,92 194,106 186,92 170,94 180,82 168,70 184,74" fill="#FDE047" stroke="#F43F5E" stroke-width="2"/>
+              <text x="190" y="88" text-anchor="middle" fill="#9F1239" font-size="9.5" font-weight="900" font-family="monospace">BONK!</text>
+            </g>
+            <!-- Dizzy Comical Koi tumbling down -->
+            <g class="anim-koi2d-bonk">
+              <g class="anim-tail">
+                <path d="M164 114L138 98Q144 114 138 130Z" fill="#F43F5E"/>
+              </g>
+              <ellipse cx="190" cy="114" rx="28" ry="15" fill="#FB7185" stroke="#FECDD3" stroke-width="2"/>
+              <path d="M174 114Q190 124 206 114" fill="#FFE4E6" opacity="0.72"/>
+              <!-- Dizzy X Eye -->
+              <path d="M203 107L210 114M210 107L203 114" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="218" cy="116" r="3" fill="#0F172A" opacity="0.7"/>
+            </g>
+            <g class="anim-wave-a">
+              <path d="M-40 166Q0 150 40 166T120 166T200 166T280 166T360 166T440 166V210H-40Z" fill="#1E3A5F" opacity="0.88"/>
+            </g>
+            <g class="anim-wave-b">
+              <path d="M-60 178Q-10 164 40 178T140 178T240 178T340 178T440 178V210H-60Z" fill="#0F2537"/>
+            </g>
+            <rect x="148" y="176" width="84" height="20" rx="10" fill="rgba(15,23,42,0.88)" stroke="#FB7185" stroke-width="1.4"/>
+            <text x="190" y="190" text-anchor="middle" fill="#FECDD3" font-size="9.5" font-weight="800" font-family="monospace">HỤT ĐÀ</text>
+          </svg>`
+        }
+      },
+      noel: {
+        AC: { bg: 'linear-gradient(180deg,#062C25,#0F172A)', title: 'Cây Thông Bừng Sáng!', desc: 'Ngôi sao đã lên đỉnh! Code qua trọn vẹn mọi test đêm Noel ❄️', sparks: ['❄️','⭐','✨','🎄','★'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><polygon points="180,30 124,132 236,132" fill="#0F766E"/><polygon points="180,52 136,118 224,118" fill="#14B8A6"/><rect x="172" y="132" width="16" height="22" rx="3" fill="#78350F"/><path class="anim-bloom" d="M180 16L185 28H198L187 35L191 47L180 39L169 47L173 35L162 28H175Z" fill="#FACC15"/><circle cx="164" cy="92" r="5" fill="#F43F5E"/><circle cx="196" cy="100" r="5" fill="#FBBF24"/><circle cx="180" cy="76" r="4.5" fill="#FEF08A"/></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#1E293B,#0F172A)', title: 'Cây Thông Sáng Một Nửa', desc: 'Ánh đèn đã bật nhưng còn thiếu vài test nữa để sáng rực!', sparks: ['❄️','·'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><polygon points="180,36 128,136 232,136" fill="#334155"/><polygon points="180,86 146,136 214,136" fill="#F59E0B" opacity="0.65"/><circle cx="168" cy="116" r="5" fill="#FDE047"/><circle cx="194" cy="118" r="5" fill="#38BDF8"/></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#1E293B,#3B1622)', title: 'Dính Quả Cầu Tuyết!', desc: 'Cú tuyết bị lăn tuyết trúng rồi — xem lại logic chút nhé.', sparks: ['❄️','💨'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><circle cx="180" cy="96" r="36" fill="#E2E8F0"/><circle cx="168" cy="88" r="4" fill="#0F172A"/><circle cx="192" cy="88" r="4" fill="#0F172A"/><path d="M170 108Q180 100 190 108" stroke="#BE123C" stroke-width="3.5" fill="none" stroke-linecap="round"/></g><circle cx="222" cy="66" r="14" fill="#CBD5E1"/></svg>` }
+      },
+      valentine: {
+        AC: { bg: 'linear-gradient(180deg,#4A044E,#831843)', title: 'Trái Tim {♥} Hợp Nhất!', desc: '100% khớp đề bài — ngọt ngào hơn cả ngày 14/02!', sparks: ['♥','💕','✨','♡'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-bloom"><path d="M180 132C180 132 118 94 118 60C118 40 134 26 154 26C166 26 175 33 180 42C185 33 194 26 206 26C226 26 242 40 242 60C242 94 180 132 180 132Z" fill="#EC4899"/></g><text x="180" y="158" text-anchor="middle" fill="#FBCFE8" font-size="11" font-family="monospace" font-weight="700">{ AC · 100% }</text></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#3B0764,#1E1B4B)', title: 'Rung Động Nửa Vời…', desc: 'Cũng gần đúng rồi nhưng trái tim test case vẫn thiếu nửa còn lại.', sparks: ['♡','·'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-float"><path d="M180 128C180 128 126 94 126 62C126 44 140 32 158 32C169 32 176 38 180 45C184 38 191 32 202 32C220 32 234 44 234 62C234 94 180 128 180 128Z" fill="none" stroke="#F472B6" stroke-width="5"/></g></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#1F172A,#4C0519)', title: 'Trái Tim Lệch Nhịp!', desc: 'Code bị lệch một chút với đáp án — sửa rồi thử lại nhé.', sparks: ['💔'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><path d="M180 128C180 128 126 94 126 62C126 44 140 32 158 32C169 32 176 38 180 45C184 38 191 32 202 32C220 32 234 44 234 62C234 94 180 128 180 128Z" fill="#9F1239"/><path d="M180 45L172 68L188 84L176 112" stroke="#FFE4E6" stroke-width="4" fill="none" stroke-linejoin="round"/></g></svg>` }
+      },
+      womensday: {
+        AC: { bg: 'linear-gradient(180deg,#3B0764,#1E1B4B)', title: 'Đóa Tuy-líp Nở Rộ!', desc: 'Rực rỡ và trọn vẹn — toàn bộ test case đã AC!', sparks: ['🌷','✨','✿','★'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><line x1="180" y1="88" x2="180" y2="152" stroke="#22C55E" stroke-width="6"/><g class="anim-bloom"><path d="M148 56C148 38 164 26 180 22C196 26 212 38 212 56C212 82 196 96 180 96C164 96 148 82 148 56Z" fill="#A855F7"/><path d="M148 56C164 52 172 68 180 96C188 68 196 52 212 56" stroke="#F5D0FE" stroke-width="3" fill="none"/></g></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#2E1065,#0F172A)', title: 'Nụ Hoa Hé Nở', desc: 'Đạt một phần điểm — thêm chút tối ưu để hoa nở trọn!', sparks: ['✿'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><line x1="180" y1="98" x2="180" y2="152" stroke="#22C55E" stroke-width="5"/><g class="anim-float"><ellipse cx="180" cy="76" rx="20" ry="30" fill="#C084FC"/></g></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#1F1630,#3F1D2B)', title: 'Cánh Hoa Bay Lệch', desc: 'Gió thổi lệch một vài test case — thử xem lại input/output nhé.', sparks: ['🍃'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><path d="M180 148Q172 112 196 84" stroke="#4ADE80" stroke-width="5" fill="none"/><ellipse cx="200" cy="74" rx="18" ry="22" transform="rotate(24 200 74)" fill="#F472B6"/></g></svg>` }
+      },
+      midautumn: {
+        AC: { bg: 'linear-gradient(180deg,#0C1445,#1E293B)', title: 'Đèn Lồng Chạm Trăng Rằm!', desc: 'Sáng rực giữa đêm Trung Thu — AC 100% test!', sparks: ['🏮','★','✦','✨'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><circle cx="238" cy="56" r="28" fill="#FDE047" opacity="0.92"/><g class="anim-rise"><rect x="132" y="88" width="44" height="54" rx="18" fill="#EA580C" stroke="#FCD34D" stroke-width="3"/><line x1="154" y1="142" x2="154" y2="162" stroke="#FCD34D" stroke-width="3"/></g></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#0F172A,#1E293B)', title: 'Đèn Lồng Bay Nửa Trời', desc: 'Đạt điểm thành phần — thêm xíu gió để chạm trăng tròn nhé.', sparks: ['✦'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-float"><rect x="158" y="64" width="44" height="54" rx="18" fill="#F59E0B"/></g></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#0F172A,#334155)', title: 'Mây Che Mất Trăng', desc: 'Test case vướng đám mây nhỏ rồi — kiểm tra lại code nhé.', sparks: ['☁️'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><rect x="158" y="70" width="40" height="48" rx="16" fill="#64748B"/><ellipse cx="188" cy="84" rx="34" ry="18" fill="#94A3B8"/></g></svg>` }
+      },
+      teachersday: {
+        AC: { bg: 'linear-gradient(180deg,#0F1A2E,#14532D)', title: 'Điểm 10 Tròn Trĩnh!', desc: 'Bài làm chuẩn mực, trình bày gọn gàng — AC toàn bộ test!', sparks: ['🍂','✨','★'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><circle cx="180" cy="90" r="46" fill="none" stroke="#FACC15" stroke-width="5" class="anim-ring"/><text x="180" y="103" text-anchor="middle" fill="#FDE047" font-size="34" font-weight="800" font-family="sans-serif">10</text></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#0F1A2E,#451A03)', title: 'Lời Phê Khích Lệ', desc: 'Ý tưởng đúng hướng rồi — hoàn thiện nốt subtask còn lại nhé.', sparks: ['🍂'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><circle cx="180" cy="90" r="42" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="140 80"/><text x="180" y="102" text-anchor="middle" fill="#FCD34D" font-size="26" font-weight="800" font-family="monospace">PAC</text></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#0F1A2E,#4C0519)', title: 'Xem Lại Chỗ Sai Nhé', desc: 'Gặp lỗi nhỏ ở vài test — bình tĩnh kiểm tra lại từng dòng code.', sparks: ['✎'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><path d="M126 112Q144 98 162 112T198 112T234 112" stroke="#FB7185" stroke-width="5" fill="none" stroke-linecap="round"/><text x="180" y="88" text-anchor="middle" fill="#FECDD3" font-size="26" font-weight="800" font-family="monospace">WA</text></g></svg>` }
+      },
+      default: {
+        AC: { bg: 'linear-gradient(180deg,#042F2E,#0F172A)', title: 'Accepted · Toàn bộ test!', desc: 'Code chạy sạch sẽ và tối ưu — chuẩn Studio Slate.', sparks: ['✨','✦','★'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><circle cx="180" cy="90" r="44" fill="none" stroke="#2DD4BF" stroke-width="6" class="anim-ring"/><path d="M158 92L173 107L204 74" stroke="#5EEAD4" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+        PAC: { bg: 'linear-gradient(180deg,#0C2340,#0F172A)', title: 'Partial Accepted', desc: 'Bạn đã đạt một phần điểm — tối ưu thêm để xanh trọn bảng nhé.', sparks: ['✦'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><circle cx="180" cy="90" r="44" fill="none" stroke="#38BDF8" stroke-width="6" stroke-dasharray="150 90"/><text x="180" y="99" text-anchor="middle" fill="#7DD3FC" font-size="22" font-weight="800" font-family="monospace">PAC</text></svg>` },
+        WA: { bg: 'linear-gradient(180deg,#2D121D,#0F172A)', title: 'Wrong Answer', desc: 'Kết quả chưa khớp ở một số test case — debug thêm chút nhé.', sparks: ['×'], svg: `<svg viewBox="0 0 360 180" class="w-full h-full"><g class="anim-shake"><circle cx="180" cy="90" r="42" fill="none" stroke="#FB7185" stroke-width="5"/><path d="M162 72L198 108M198 72L162 108" stroke="#FDA4AF" stroke-width="6" stroke-linecap="round"/></g></svg>` }
+      }
+    };
+
+    function buildDynamicFx(verdict) {
+      if (!state.drift) return '';
+      if (verdict === 'AC') {
+        let html = '<div class="v-fx-flash"></div><div class="v-fx-ring"></div><div class="v-fx-ring delay"></div>';
+        const icons = ['✨', '✿', '✦', '•', '★', '✿'];
+        for (let i = 0; i < 16; i++) {
+          const left = 6 + ((i * 6.1) % 88);
+          const dx = (i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 10);
+          const dur = (1.8 + (i % 4) * 0.45).toFixed(2);
+          const dl = ((i % 6) * 0.28).toFixed(2);
+          const col = i % 2 === 0 ? '#FEF08A' : '#FACC15';
+          const sz = i % 3 === 0 ? 14 : 11;
+          html += `<span class="v-fx-particle v-fx-ember" style="left:${left}%;font-size:${sz}px;color:${col};--dx:${dx}px;--d:${dur}s;--dl:${dl}s;">${icons[i % icons.length]}</span>`;
+        }
+        return html;
+      }
+      if (verdict === 'PAC') {
+        let html = '<div class="v-fx-ripple" style="--dl:0s;"></div><div class="v-fx-ripple" style="--dl:0.9s;"></div>';
+        for (let i = 0; i < 10; i++) {
+          const left = 12 + i * 8;
+          const dx = (i % 2 === 0 ? 1 : -1) * (8 + (i % 3) * 7);
+          const dur = (2.1 + (i % 3) * 0.5).toFixed(2);
+          const dl = (i * 0.24).toFixed(2);
+          html += `<span class="v-fx-particle v-fx-ember" style="left:${left}%;font-size:10px;color:#FDE68A;--dx:${dx}px;--d:${dur}s;--dl:${dl}s;">✦</span>`;
+        }
+        return html;
+      }
+      // WA: dynamic splash arc + light rain streaks
+      let html = '<div class="v-fx-ripple" style="border-color:rgba(186,230,253,0.7);--dl:0.15s;"></div>';
+      for (let i = 0; i < 14; i++) {
+        const dx = Math.round(((i - 6.5) / 6.5) * 140);
+        const dy = -Math.round(55 + (i % 4) * 26);
+        const dl = (0.08 + (i % 5) * 0.04).toFixed(2);
+        html += `<span class="v-fx-particle v-fx-splash" style="--dx:${dx}px;--dy:${dy}px;--dl:${dl}s;"></span>`;
+      }
+      for (let i = 0; i < 12; i++) {
+        const left = 5 + i * 8;
+        const dl = ((i % 4) * 0.22).toFixed(2);
+        html += `<span class="v-fx-particle v-fx-rain" style="left:${left}%;--dl:${dl}s;"></span>`;
+      }
+      return html;
+    }
+
+    function playVerdict(verdict) {
+      const seasonKey = VERDICT_STORIES[state.season] ? state.season : 'default';
+      const story = VERDICT_STORIES[seasonKey][verdict] || VERDICT_STORIES.default[verdict];
+      const ov = document.getElementById('verdict-overlay');
+      const scene = document.getElementById('verdict-scene');
+      // Force clean animation restart on repeated clicks
+      scene.innerHTML = '';
+      void scene.offsetWidth;
+      scene.style.background = story.bg;
+      let fxHtml = buildDynamicFx(verdict);
+      let sparksHtml = '';
+      if (state.drift && story.sparks && !story.svg.includes('v-art-wrap')) {
+        story.sparks.forEach((sp, idx) => {
+          const angle = (idx / story.sparks.length) * Math.PI * 2;
+          const bx = Math.round(Math.cos(angle) * (65 + (idx % 2) * 38)) + 'px';
+          const by = Math.round(Math.sin(angle) * (45 + (idx % 2) * 28)) + 'px';
+          sparksHtml += `<span class="verdict-spark" style="left:50%;top:45%;--bx:${bx};--by:${by};animation-delay:${0.18 + idx * 0.08}s;">${sp}</span>`;
+        });
+      }
+      scene.innerHTML = story.svg + fxHtml + sparksHtml;
+
+      const card = ov.querySelector('.verdict-stage-card');
+      if (card) {
+        card.style.borderColor = verdict === 'AC' ? 'var(--v-ac)' : verdict === 'PAC' ? 'var(--v-pac)' : 'var(--v-wa)';
+      }
+
+
+      ov.classList.add('is-open');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeVerdict() {
+      document.getElementById('verdict-overlay').classList.remove('is-open');
+    }
+
+    document.getElementById('verdict-close').addEventListener('click', closeVerdict);
+    document.getElementById('verdict-overlay').addEventListener('click', e => {
+      if (e.target.id === 'verdict-overlay') closeVerdict();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVerdict(); });
+
+    // Seasonal Controls
+    document.getElementById('season-select').addEventListener('change', e => applySeason(e.target.value));
+    document.getElementById('t-particles').addEventListener('click', e => {
+      state.particlesOn = !state.particlesOn;
+      e.currentTarget.textContent = state.particlesOn ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt';
+      renderParticles();
+    });
+    document.getElementById('t-mascot').addEventListener('click', e => {
+      state.mascotOn = !state.mascotOn;
+      e.currentTarget.textContent = state.mascotOn ? 'Linh vật: Hiện' : 'Linh vật: Ẩn';
+      renderMascot();
+    });
+    document.getElementById('t-focus').addEventListener('click', e => {
+      state.focusRead = !state.focusRead;
+      e.currentTarget.textContent = state.focusRead ? 'Tập trung đọc đề: Bật' : 'Tập trung đọc đề: Tắt';
+      renderParticles(); renderMascot();
+    });
+    document.getElementById('mascot-btn').addEventListener('click', () => {
+      state.quoteIdx++;
+      const bub = document.getElementById('mascot-bubble');
+      bub.textContent = SEASONS[state.season].greetings[state.quoteIdx % SEASONS[state.season].greetings.length];
+      bub.classList.remove('hidden');
+    });
+
+    // Init
+    applySeason('default', true);
+    renderDashRecent();
+    renderProblems();
+    renderDetail();
+    renderContest();
+    renderSubmissions();
+    renderDrawerLinks();
+    renderChart();
+    navigate('dashboard');
+    setInterval(() => {
+      if (countdown > 0) countdown--;
+      const h = String(Math.floor(countdown / 3600)).padStart(2, '0');
+      const m = String(Math.floor((countdown % 3600) / 60)).padStart(2, '0');
+      const s = String(countdown % 60).padStart(2, '0');
+      document.querySelectorAll('.countdown-clock').forEach(el => { el.textContent = `${h}:${m}:${s}`; });
+    }, 1000);
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

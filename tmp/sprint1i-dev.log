@@ -1,0 +1,16 @@
+Γû▓ Next.js 16.5.0 (Turbopack)
+- Local:         http://localhost:3199
+- Network:       http://26.140.97.49:3199
+- Environments: .env
+Γ£ô Ready in 1061ms
+Γ£ô Running next.config.ts took 92ms
+
+ GET /login 200 in 587ms (next.js: 185ms, application-code: 402ms)
+ POST /api/auth/login 200 in 384ms (next.js: 143ms, application-code: 241ms)
+ POST /api/auth/login 200 in 166ms (next.js: 4ms, application-code: 162ms)
+ POST /api/auth/login 200 in 249ms (next.js: 5ms, application-code: 244ms)
+ POST /api/admin/contests/nonexistent-contest-id/rejudge 403 in 1654ms (next.js: 1633ms, application-code: 21ms)
+ POST /api/admin/contests/nonexistent-contest-id/rejudge 403 in 48ms (next.js: 13ms, application-code: 34ms)
+ POST /api/admin/contests/nonexistent-contest-id/rejudge 403 in 25ms (next.js: 3ms, application-code: 22ms)
+ POST /api/admin/contests/nonexistent-contest-id/rejudge 404 in 21ms (next.js: 3ms, application-code: 18ms)
+[?25h

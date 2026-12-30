@@ -1,4 +1,11 @@
-import { strToU8, unzipSync, zipSync } from "fflate";
+import {
+  strToU8,
+  Unzip,
+  UnzipInflate,
+  zipSync,
+  type AsyncFlateStreamHandler,
+  type UnzipDecoder,
+} from "fflate";
 
 export type ImportedCase = {
   name: string;
@@ -46,11 +53,19 @@ export type PackageValidationError = { path?: string; message: string };
 
 const MAX_ARCHIVE_BYTES = 50 * 1024 * 1024;
 const MAX_ENTRY_BYTES = 30 * 1024 * 1024;
-const MAX_TOTAL_BYTES = 200 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
+const MAX_ZIP_ENTRIES = 1000;
+const MAX_COMPRESSION_RATIO = 50;
+const RATIO_CHECK_MIN_BYTES = 4096;
+const INFLATE_SLICE_BYTES = 4096;
 const MAX_CASES = 200;
 const MAX_MANIFEST_BYTES = 1024 * 1024;
 const MAX_STATEMENT_BYTES = 2 * 1024 * 1024;
 const MAX_SOURCE_BYTES = 5 * 1024 * 1024;
+
+const CONTROL_OR_BIDI_RE = /[\u0000-\u001f\u007f\u202A-\u202E\u2066-\u2069]/;
+const ENCODED_TRAVERSAL_RE = /%2e%2e|%2f|%5c/i;
+const UTF8_DECODER = new TextDecoder("utf-8", { fatal: false });
 
 const DIFFICULTIES = new Set(["EASY", "MEDIUM", "HARD"]);
 const IOMODES = new Set(["STDIO", "FILE"]);
@@ -84,7 +99,7 @@ function normalizeTags(raw: unknown): string[] | undefined {
 }
 
 function normalizeName(name: string): string {
-  return name.replace(/\\/g, "/").replace(/^\.?\//, "").trim();
+  return name.normalize("NFC").replace(/\\/g, "/").replace(/^\.?\//, "").trim();
 }
 
 function basename(path: string): string {
@@ -100,18 +115,137 @@ function dirname(path: string): string {
 }
 
 function isUnsafePath(name: string): boolean {
-  const n = name.replace(/\\/g, "/");
-  if (!n || n.includes("\0")) return true;
-  if (n.startsWith("/") || /^[A-Za-z]:/.test(n)) return true;
-  return n.split("/").some((p) => p === ".." || p === "");
+  if (!name || name.includes("\\") || CONTROL_OR_BIDI_RE.test(name) || ENCODED_TRAVERSAL_RE.test(name)) {
+    return true;
+  }
+  if (name.startsWith("/") || /^[A-Za-z]:/.test(name)) return true;
+  return name.split("/").some((p) => p === ".." || p === "");
+}
+
+function isUnsafeZipEntryName(rawName: string): boolean {
+  const target = rawName.endsWith("/") ? rawName.slice(0, -1) : rawName;
+  return isUnsafePath(target);
+}
+
+function decodeZipEntryName(bytes: Uint8Array, isUtf8: boolean): string {
+  if (isUtf8) return UTF8_DECODER.decode(bytes);
+  let out = "";
+  for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+  return out;
+}
+
+function hasValidZipMagic(data: Uint8Array): boolean {
+  if (data.byteLength < 4) return false;
+  if (data[0] !== 0x50 || data[1] !== 0x4b) return false;
+  return (data[2] === 0x03 && data[3] === 0x04) || (data[2] === 0x05 && data[3] === 0x06);
+}
+
+type ZipCentralEntry = {
+  compressionMethod: number;
+  compressedSize: number;
+  uncompressedSize: number;
+};
+
+function inspectZipCentralDirectory(data: Uint8Array): {
+  totalEntries: number;
+  entriesByName: Map<string, ZipCentralEntry[]>;
+} {
+  const minEocdSize = 22;
+  if (data.byteLength < minEocdSize) {
+    throw new Error("File ZIP bị lỗi hoặc không đúng định dạng.");
+  }
+
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const searchStart = Math.max(0, data.byteLength - minEocdSize - 65535);
+  let eocdOffset = -1;
+  for (let i = data.byteLength - minEocdSize; i >= searchStart; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) {
+    throw new Error("File ZIP bị lỗi hoặc thiếu Central Directory.");
+  }
+
+  const totalEntriesDisk = view.getUint16(eocdOffset + 8, true);
+  const totalEntries = view.getUint16(eocdOffset + 10, true);
+  const cdSize = view.getUint32(eocdOffset + 12, true);
+  const cdOffset = view.getUint32(eocdOffset + 16, true);
+
+  if (totalEntries === 0xffff || cdOffset === 0xffffffff || cdSize === 0xffffffff) {
+    throw new Error("Định dạng ZIP64 không được hỗ trợ.");
+  }
+  if (totalEntries > MAX_ZIP_ENTRIES || totalEntriesDisk > MAX_ZIP_ENTRIES) {
+    throw new Error(`ZIP chứa quá nhiều entry (tối đa ${MAX_ZIP_ENTRIES}).`);
+  }
+  if (cdOffset + cdSize > eocdOffset) {
+    throw new Error("File ZIP bị lỗi (Central Directory vượt quá kích thước file).");
+  }
+
+  const entriesByName = new Map<string, ZipCentralEntry[]>();
+  let pos = cdOffset;
+  for (let i = 0; i < totalEntries; i++) {
+    if (pos + 46 > cdOffset + cdSize || view.getUint32(pos, true) !== 0x02014b50) {
+      throw new Error("File ZIP bị lỗi (Central Directory entry không hợp lệ).");
+    }
+    const flags = view.getUint16(pos + 8, true);
+    const compressionMethod = view.getUint16(pos + 10, true);
+    const compressedSize = view.getUint32(pos + 20, true);
+    const uncompressedSize = view.getUint32(pos + 24, true);
+    const nameLen = view.getUint16(pos + 28, true);
+    const extraLen = view.getUint16(pos + 30, true);
+    const commentLen = view.getUint16(pos + 32, true);
+    const externalAttrs = view.getUint32(pos + 38, true);
+
+    const nextPos = pos + 46 + nameLen + extraLen + commentLen;
+    if (nextPos > cdOffset + cdSize) {
+      throw new Error("File ZIP bị lỗi (Central Directory entry bị cắt ngắn).");
+    }
+
+    const posixMode = (externalAttrs >>> 16) & 0o170000;
+    if (posixMode === 0o120000) {
+      throw new Error("ZIP chứa symlink không được phép.");
+    }
+
+    if (compressionMethod !== 0 && compressionMethod !== 8) {
+      throw new Error("ZIP chỉ hỗ trợ file không nén hoặc nén Deflate.");
+    }
+
+    const isUtf8 = (flags & 0x800) !== 0;
+    const rawName = decodeZipEntryName(data.subarray(pos + 46, pos + 46 + nameLen), isUtf8);
+    if (isUnsafeZipEntryName(rawName)) {
+      throw new Error("ZIP chứa đường dẫn không an toàn.");
+    }
+
+    const bucket = entriesByName.get(rawName);
+    const meta: ZipCentralEntry = { compressionMethod, compressedSize, uncompressedSize };
+    if (bucket) bucket.push(meta);
+    else entriesByName.set(rawName, [meta]);
+
+    pos = nextPos;
+  }
+
+  return { totalEntries, entriesByName };
+}
+
+function concatChunks(chunks: Uint8Array[], totalBytes: number): Uint8Array {
+  if (chunks.length === 0) return new Uint8Array(0);
+  if (chunks.length === 1) return chunks[0];
+  const merged = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return merged;
 }
 
 function textOf(bytes: Uint8Array, maxBytes = MAX_ENTRY_BYTES, label = "file"): string {
   if (bytes.byteLength > maxBytes) throw new Error(`${label} vượt quá giới hạn ${Math.round(maxBytes / (1024 * 1024))} MB.`);
-  // Reject obvious binary (NUL bytes) to avoid garbage import.
-  const sample = bytes.subarray(0, Math.min(bytes.length, 4096));
-  for (let i = 0; i < sample.length; i++) if (sample[i] === 0) throw new Error(`${label} có nội dung nhị phân không hợp lệ.`);
-  return new TextDecoder("utf-8", { fatal: false }).decode(bytes).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  // Reject obvious binary (NUL bytes anywhere in buffer) to avoid garbage import.
+  if (bytes.includes(0)) throw new Error(`${label} có nội dung nhị phân không hợp lệ.`);
+  return UTF8_DECODER.decode(bytes).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 }
 
 function parseIntField(v: unknown, min: number, max: number): number | undefined {
@@ -446,41 +580,148 @@ function classifyTestDir(dir: string): "sample" | "test" | null {
 
 export function parseProblemPackageZip(data: Uint8Array): ImportedProblemPackage {
   if (data.byteLength > MAX_ARCHIVE_BYTES) throw new Error("File ZIP vượt quá giới hạn 50 MB.");
-
-  let totalUncompressedBytes = 0;
-  let relevantFileCount = 0;
-  const files = new Map<string, Uint8Array>();
-  let unzipped: Record<string, Uint8Array>;
-  try {
-    unzipped = unzipSync(data, {
-      filter(file) {
-        if (file.name.endsWith("/")) return false;
-        const name = file.name;
-        if (isUnsafePath(name)) throw new Error("ZIP chứa đường dẫn không an toàn.");
-        // allow known text/data files only (including .inp for Themis/VNOI)
-        const base = basename(name).toLowerCase();
-        if (base === ".ds_store" || base === "thumbs.db") return false;
-        const allowed = /\.(in|inp|out|ans|a|txt|md|json|xml|tex|html)$/i.test(base) || /^[^.]+$/.test(base);
-        if (!allowed) return false;
-        if (file.originalSize != null && file.originalSize > MAX_ENTRY_BYTES) {
-          throw new Error(`File "${base}" vượt quá giới hạn 30 MB.`);
-        }
-        totalUncompressedBytes += file.originalSize ?? 0;
-        if (totalUncompressedBytes > MAX_TOTAL_BYTES) throw new Error("Tổng dung lượng test giải nén vượt quá 200 MB.");
-        relevantFileCount++;
-        if (relevantFileCount > MAX_CASES * 4) throw new Error("ZIP chứa quá nhiều file.");
-        return true;
-      },
-    });
-  } catch (e) {
-    if (e instanceof Error) throw e;
-    throw new Error("Không thể đọc file ZIP.");
+  if (!hasValidZipMagic(data)) {
+    throw new Error("File không phải định dạng ZIP hợp lệ.");
   }
 
-  for (const [name, bytes] of Object.entries(unzipped)) {
-    const norm = normalizeName(name);
-    if (isUnsafePath(norm)) throw new Error("ZIP chứa đường dẫn không an toàn.");
-    files.set(norm, bytes);
+  const { entriesByName } = inspectZipCentralDirectory(data);
+
+  let totalUncompressedBytes = 0;
+  let totalSeenEntries = 0;
+  let relevantFileCount = 0;
+  let abortError: Error | null = null;
+  const setAbort = (err: Error) => {
+    if (!abortError) abortError = err;
+  };
+
+  class BoundedUnzipInflate implements UnzipDecoder {
+    static compression = 8;
+    ondata!: AsyncFlateStreamHandler;
+    private inner = new UnzipInflate();
+    constructor() {
+      this.inner.ondata = (err, dat, final) => {
+        if (abortError) return;
+        this.ondata(err, dat, final);
+      };
+    }
+    push(chunk: Uint8Array, final: boolean) {
+      if (abortError) throw abortError;
+      if (chunk.length <= INFLATE_SLICE_BYTES) {
+        this.inner.push(chunk, final);
+      } else {
+        for (let offset = 0; offset < chunk.length; offset += INFLATE_SLICE_BYTES) {
+          if (abortError) throw abortError;
+          const end = Math.min(offset + INFLATE_SLICE_BYTES, chunk.length);
+          this.inner.push(chunk.subarray(offset, end), final && end === chunk.length);
+        }
+      }
+      if (abortError) throw abortError;
+    }
+  }
+
+  const files = new Map<string, Uint8Array>();
+
+  try {
+    const unzipper = new Unzip((file) => {
+      if (abortError) throw abortError;
+      totalSeenEntries += 1;
+      if (totalSeenEntries > MAX_ZIP_ENTRIES) {
+        throw new Error(`ZIP chứa quá nhiều entry (tối đa ${MAX_ZIP_ENTRIES}).`);
+      }
+
+      const name = file.name;
+      if (isUnsafeZipEntryName(name)) {
+        throw new Error("ZIP chứa đường dẫn không an toàn.");
+      }
+
+      const cdQueue = entriesByName.get(name);
+      const cdEntry = cdQueue?.shift();
+      if (!cdEntry) {
+        throw new Error("File ZIP bị lỗi (entry không khớp Central Directory).");
+      }
+
+      if (file.compression !== 0 && file.compression !== 8) {
+        throw new Error("ZIP chỉ hỗ trợ file không nén hoặc nén Deflate.");
+      }
+
+      if (name.endsWith("/")) return;
+
+      // allow known text/data files only (including .inp for Themis/VNOI)
+      const base = basename(name).toLowerCase();
+      if (base === ".ds_store" || base === "thumbs.db") return;
+      const allowed = /\.(in|inp|out|ans|a|txt|md|json|xml|tex|html)$/i.test(base) || /^[^.]+$/.test(base);
+      if (!allowed) return;
+
+      relevantFileCount += 1;
+      if (relevantFileCount > MAX_CASES * 4) {
+        throw new Error("ZIP chứa quá nhiều file.");
+      }
+
+      const compressedSize = cdEntry.compressedSize > 0 ? cdEntry.compressedSize : (file.size ?? 0);
+      if (file.originalSize !== undefined && file.originalSize > MAX_ENTRY_BYTES) {
+        throw new Error(`File "${base}" vượt quá giới hạn 30 MB.`);
+      }
+
+      const norm = normalizeName(name);
+      if (isUnsafePath(norm)) {
+        throw new Error("ZIP chứa đường dẫn không an toàn.");
+      }
+
+      const chunks: Uint8Array[] = [];
+      let entryBytes = 0;
+
+      file.ondata = (err, chunk, final) => {
+        if (abortError) return;
+        if (err) {
+          setAbort(new Error("File ZIP bị lỗi hoặc chứa dữ liệu không thể giải nén."));
+          return;
+        }
+        if (chunk && chunk.byteLength > 0) {
+          entryBytes += chunk.byteLength;
+          totalUncompressedBytes += chunk.byteLength;
+
+          if (entryBytes > MAX_ENTRY_BYTES) {
+            setAbort(new Error(`File "${base}" vượt quá giới hạn 30 MB.`));
+            file.terminate();
+            return;
+          }
+          if (totalUncompressedBytes > MAX_TOTAL_BYTES) {
+            setAbort(new Error("Tổng dung lượng test giải nén vượt quá 50 MB."));
+            file.terminate();
+            return;
+          }
+          if (
+            entryBytes >= RATIO_CHECK_MIN_BYTES &&
+            (compressedSize <= 0 || entryBytes / compressedSize > MAX_COMPRESSION_RATIO)
+          ) {
+            setAbort(new Error(`File "${base}" có tỷ lệ nén vượt quá ${MAX_COMPRESSION_RATIO}:1.`));
+            file.terminate();
+            return;
+          }
+          chunks.push(chunk);
+        }
+        if (final) {
+          if (
+            entryBytes >= RATIO_CHECK_MIN_BYTES &&
+            (compressedSize <= 0 || entryBytes / compressedSize > MAX_COMPRESSION_RATIO)
+          ) {
+            setAbort(new Error(`File "${base}" có tỷ lệ nén vượt quá ${MAX_COMPRESSION_RATIO}:1.`));
+            return;
+          }
+          files.set(norm, concatChunks(chunks, entryBytes));
+        }
+      };
+
+      file.start();
+      if (abortError) throw abortError;
+    });
+    unzipper.register(BoundedUnzipInflate);
+    unzipper.push(data, true);
+    if (abortError) throw abortError;
+  } catch (e) {
+    if (abortError) throw abortError;
+    if (e instanceof Error) throw e;
+    throw new Error("Không thể đọc file ZIP.");
   }
 
   const a2oj = detectA2oj(files);
@@ -522,6 +763,7 @@ export function parseProblemPackageZip(data: Uint8Array): ImportedProblemPackage
       const flat = pickCasePairs(files, () => "test");
       const flatDecoded = decodeCases(flat.pairs);
       if (flatDecoded.tests.length > 0) {
+        if (flatDecoded.tests.length > MAX_CASES) throw new Error(`Package vượt quá ${MAX_CASES} test cases.`);
         warnings.push("Không có thư mục samples/tests rõ ràng; các cặp .in/.inp/.out được nhập như hidden test.");
         const detectedIo = detectFileIoFromPairs(flat.pairs);
         return {
@@ -822,6 +1064,10 @@ export function parseProblemMarkdown(raw: string): ImportedProblemPackage {
 
   if (metaObj.useSamplesAsTests === true || metaObj.includeSamplesInTests === true) {
     tests = appendUniqueSampleGradingCopies(samples, tests);
+  }
+
+  if (samples.length + tests.length > MAX_CASES) {
+    throw new Error(`Số lượng test vượt quá giới hạn ${MAX_CASES}.`);
   }
 
   return {

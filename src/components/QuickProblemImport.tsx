@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
@@ -15,6 +15,16 @@ import {
   X,
 } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
+import { BatchProblemImport } from "@/components/BatchProblemImport";
+import {
+  SLUG_REGEX,
+  TEXT_IMPORT_TIMEOUT_MS,
+  ZIP_IMPORT_TIMEOUT_MS,
+  classifyHttpError,
+  isBatchImportEnabled,
+  isSafeIoFilename,
+  parseTagsInput,
+} from "@/lib/batch-import";
 import {
   AI_PROBLEM_CONVERSION_PROMPT,
   SAMPLE_PROBLEM_JSON,
@@ -68,6 +78,7 @@ function buildInitialOverrides(pkg: ImportedProblemPackage): QuickOverrideState 
 
 export function QuickProblemImport({
   onApplyToForm,
+  canBatchImport = false,
 }: {
   onApplyToForm: (pkg: ImportedProblemPackage, options: {
     title: string;
@@ -82,9 +93,16 @@ export function QuickProblemImport({
     tags: string[];
     useSamplesAsTests: boolean;
   }) => void;
+  canBatchImport?: boolean;
 }) {
   const router = useRouter();
+  const batchFlagEnabled = isBatchImportEnabled();
+  const batchAllowed = batchFlagEnabled && canBatchImport;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [importMode, setImportMode] = useState<"single" | "batch">("single");
+  const [pendingBatchFiles, setPendingBatchFiles] = useState<File[] | undefined>(undefined);
+  const [modeNotice, setModeNotice] = useState("");
+  const [multiFileRestrictedNotice, setMultiFileRestrictedNotice] = useState("");
   const [dragging, setDragging] = useState(false);
   const [sourceText, setSourceText] = useState("");
   const [sourceFile, setSourceFile] = useState<File | null>(null);
@@ -96,6 +114,75 @@ export function QuickProblemImport({
   const [pending, setPending] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [previewTab, setPreviewTab] = useState<"statement" | "samples">("statement");
+
+  const handleConsumeInitialFiles = useCallback(() => {
+    setPendingBatchFiles(undefined);
+  }, []);
+
+  function switchImportMode(nextMode: "single" | "batch") {
+    if (nextMode === "batch" && !batchAllowed) return;
+    setImportMode(nextMode);
+    setMultiFileRestrictedNotice("");
+    if (nextMode === "single") {
+      setModeNotice("");
+    }
+  }
+
+  function handleModeTabKeyDown(current: "single" | "batch", e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const next =
+        e.key === "Home"
+          ? "single"
+          : e.key === "End"
+            ? "batch"
+            : current === "single"
+              ? "batch"
+              : "single";
+      switchImportMode(next);
+      document.getElementById(`quick-import-mode-tab-${next}`)?.focus();
+    }
+  }
+
+  function handlePreviewTabKeyDown(current: "statement" | "samples", e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const next =
+        e.key === "Home"
+          ? "statement"
+          : e.key === "End"
+            ? "samples"
+            : current === "statement"
+              ? "samples"
+              : "statement";
+      setPreviewTab(next);
+      document.getElementById(`quick-preview-tab-${next}`)?.focus();
+    }
+  }
+
+  function handleIncomingFiles(files: File[]) {
+    if (files.length === 0) return;
+    setMultiFileRestrictedNotice("");
+
+    if (files.length >= 2) {
+      if (batchAllowed) {
+        setPendingBatchFiles(files);
+        setImportMode("batch");
+        setModeNotice(`Đã chuyển sang chế độ hàng loạt (${files.length} file).`);
+      } else if (!batchFlagEnabled) {
+        setMultiFileRestrictedNotice(
+          `Bạn đã chọn ${files.length} file. Chế độ nhập hàng loạt hiện đang tạm tắt — vui lòng chọn 1 file mỗi lần.`,
+        );
+      } else {
+        setMultiFileRestrictedNotice(
+          `Bạn đã chọn ${files.length} file. Chế độ nhập hàng loạt chỉ dành cho Giáo viên / Admin — vui lòng chọn 1 file mỗi lần.`,
+        );
+      }
+      return;
+    }
+
+    void handleFile(files[0]);
+  }
 
   function applyParsed(pkg: ImportedProblemPackage, file: File | null) {
     setParsed(pkg);
@@ -205,12 +292,37 @@ export function QuickProblemImport({
   async function createImmediately() {
     if (!parsed || !overrides) return;
     setSubmitError("");
-    if (!overrides.title.trim()) {
-      setSubmitError("Hãy nhập tiêu đề bài trước khi tạo.");
+    const title = overrides.title.trim();
+    const slug = overrides.slug.trim().toLowerCase();
+    if (title.length < 2 || title.length > 120) {
+      setSubmitError("Tiêu đề phải dài từ 2 đến 120 ký tự.");
       return;
     }
-    if (!overrides.slug.trim()) {
-      setSubmitError("Hãy nhập slug cho bài (chữ thường, số và dấu gạch nối).");
+    if (slug.length < 2 || slug.length > 64 || !SLUG_REGEX.test(slug)) {
+      setSubmitError("Slug phải dài từ 2 đến 64 ký tự và chỉ gồm chữ thường, số, dấu gạch nối.");
+      return;
+    }
+    if (!Number.isInteger(overrides.timeLimitMs) || overrides.timeLimitMs < 100 || overrides.timeLimitMs > 15000) {
+      setSubmitError("Time limit phải là số nguyên từ 100 đến 15000 ms.");
+      return;
+    }
+    if (!Number.isInteger(overrides.memoryLimitMb) || overrides.memoryLimitMb < 16 || overrides.memoryLimitMb > 1024) {
+      setSubmitError("Memory limit phải là số nguyên từ 16 đến 1024 MB.");
+      return;
+    }
+    if (overrides.ioMode === "FILE") {
+      if (overrides.inputFile.trim() && !isSafeIoFilename(overrides.inputFile.trim())) {
+        setSubmitError("Tên file input không hợp lệ.");
+        return;
+      }
+      if (overrides.outputFile.trim() && !isSafeIoFilename(overrides.outputFile.trim())) {
+        setSubmitError("Tên file output không hợp lệ.");
+        return;
+      }
+    }
+    const tagCheck = parseTagsInput(overrides.tagsInput);
+    if (tagCheck.errors.length > 0) {
+      setSubmitError(tagCheck.errors.join(" "));
       return;
     }
     if (!parsed.statement?.trim() || parsed.statement.trim().length < 10) {
@@ -222,14 +334,23 @@ export function QuickProblemImport({
       return;
     }
 
+    const isZip = Boolean(sourceFile && sourceFile.name.toLowerCase().endsWith(".zip"));
+    const timeoutMs = isZip ? ZIP_IMPORT_TIMEOUT_MS : TEXT_IMPORT_TIMEOUT_MS;
+    const timeoutController = new AbortController();
+    let didTimeout = false;
+    const timer = window.setTimeout(() => {
+      didTimeout = true;
+      timeoutController.abort();
+    }, timeoutMs);
+
     setPending(true);
     try {
       let res: Response;
       if (sourceFile) {
         const formData = new FormData();
         formData.set("file", sourceFile);
-        formData.set("title", overrides.title.trim());
-        formData.set("slug", overrides.slug.trim());
+        formData.set("title", title);
+        formData.set("slug", slug);
         formData.set("difficulty", overrides.difficulty);
         formData.set("timeLimitMs", String(overrides.timeLimitMs));
         formData.set("memoryLimitMb", String(overrides.memoryLimitMb));
@@ -239,13 +360,17 @@ export function QuickProblemImport({
           if (overrides.inputFile.trim()) formData.set("inputFile", overrides.inputFile.trim());
           if (overrides.outputFile.trim()) formData.set("outputFile", overrides.outputFile.trim());
         }
-        if (overrides.tagsInput.trim()) formData.set("tags", overrides.tagsInput.trim());
+        if (tagCheck.tags.length > 0) {
+          formData.set("tags", tagCheck.tags.join(","));
+        } else if (parsed.tags && parsed.tags.length > 0) {
+          formData.set("tags", "[]");
+        }
         formData.set("useSamplesAsTests", overrides.useSamplesAsTests ? "true" : "false");
 
         res = await fetch("/api/problems/import", {
           method: "POST",
           body: formData,
-          signal: AbortSignal.timeout(120_000),
+          signal: timeoutController.signal,
         });
       } else {
         res = await fetch("/api/problems/import", {
@@ -255,8 +380,8 @@ export function QuickProblemImport({
             content: sourceText,
             useSamplesAsTests: overrides.useSamplesAsTests,
             overrides: {
-              title: overrides.title.trim(),
-              slug: overrides.slug.trim(),
+              title,
+              slug,
               difficulty: overrides.difficulty,
               timeLimitMs: overrides.timeLimitMs,
               memoryLimitMb: overrides.memoryLimitMb,
@@ -264,27 +389,37 @@ export function QuickProblemImport({
               ioMode: overrides.ioMode,
               inputFile: overrides.ioMode === "FILE" ? overrides.inputFile.trim() || null : null,
               outputFile: overrides.ioMode === "FILE" ? overrides.outputFile.trim() || null : null,
-              tags: parsedTags(overrides.tagsInput),
+              tags: tagCheck.tags,
             },
           }),
-          signal: AbortSignal.timeout(120_000),
+          signal: timeoutController.signal,
         });
       }
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setSubmitError(data.error ?? "Không thể tạo bài từ gói dữ liệu.");
+        const classified = classifyHttpError(res.status, data, res.headers.get("retry-after"));
+        if (classified.code === "RATE_LIMITED" && classified.retryAfterSeconds !== undefined) {
+          setSubmitError(`${classified.error} (thử lại sau ${classified.retryAfterSeconds}s).`);
+        } else {
+          setSubmitError(classified.error);
+        }
+        return;
+      }
+      if (!data || typeof data.slug !== "string") {
+        setSubmitError("Phản hồi từ máy chủ không hợp lệ.");
         return;
       }
       router.push(`/problems/${data.slug}`);
       router.refresh();
     } catch (err) {
-      if (err instanceof DOMException && err.name === "TimeoutError") {
-        setSubmitError("Tạo bài quá thời gian chờ. Hãy giảm kích thước gói dữ liệu hoặc thử lại.");
+      if (didTimeout || (err instanceof DOMException && err.name === "TimeoutError")) {
+        setSubmitError(`Tạo bài quá thời gian chờ (${Math.round(timeoutMs / 1000)}s). Hãy giảm kích thước gói dữ liệu hoặc thử lại.`);
       } else {
         setSubmitError(err instanceof Error ? err.message : "Không thể kết nối máy chủ.");
       }
     } finally {
+      window.clearTimeout(timer);
       setPending(false);
     }
   }
@@ -307,6 +442,85 @@ export function QuickProblemImport({
 
   return (
     <div className="mt-5 space-y-5">
+      <div role="status" aria-live="polite" className="sr-only">
+        {modeNotice}
+      </div>
+
+      {batchAllowed && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div
+            role="tablist"
+            aria-label="Chế độ import nhanh"
+            className="inline-flex rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] p-1 text-xs"
+          >
+            <button
+              id="quick-import-mode-tab-single"
+              type="button"
+              role="tab"
+              aria-selected={importMode === "single"}
+              aria-controls="quick-import-mode-panel-single"
+              tabIndex={importMode === "single" ? 0 : -1}
+              onClick={() => switchImportMode("single")}
+              onKeyDown={(e) => handleModeTabKeyDown("single", e)}
+              className={`min-h-9 rounded-md px-3 py-1.5 font-medium transition-colors ${
+                importMode === "single"
+                  ? "bg-[var(--ds-accent)] text-[#0d141b]"
+                  : "text-[var(--ds-muted)] hover:text-[var(--ds-text-strong)]"
+              }`}
+            >
+              1 bài
+            </button>
+            <button
+              id="quick-import-mode-tab-batch"
+              type="button"
+              role="tab"
+              aria-selected={importMode === "batch"}
+              aria-controls="quick-import-mode-panel-batch"
+              tabIndex={importMode === "batch" ? 0 : -1}
+              onClick={() => switchImportMode("batch")}
+              onKeyDown={(e) => handleModeTabKeyDown("batch", e)}
+              className={`min-h-9 rounded-md px-3 py-1.5 font-medium transition-colors ${
+                importMode === "batch"
+                  ? "bg-[var(--ds-accent)] text-[#0d141b]"
+                  : "text-[var(--ds-muted)] hover:text-[var(--ds-text-strong)]"
+              }`}
+            >
+              Nhiều file (hàng loạt)
+            </button>
+          </div>
+          {importMode === "batch" && sourceText.trim().length > 0 && (
+            <p className="text-xs text-[var(--ds-muted)]">
+              Nội dung bạn đã dán ở tab &ldquo;1 bài&rdquo; vẫn được giữ nguyên.
+            </p>
+          )}
+        </div>
+      )}
+
+      {batchAllowed && importMode === "batch" ? (
+        <div
+          id="quick-import-mode-panel-batch"
+          role="tabpanel"
+          aria-labelledby="quick-import-mode-tab-batch"
+          className="space-y-3"
+        >
+          {modeNotice && (
+            <p className="rounded-lg border border-[var(--ds-accent)]/35 bg-[var(--ds-surface-2)] px-3 py-2 text-xs text-[var(--ds-text)]">
+              {modeNotice}
+            </p>
+          )}
+          <BatchProblemImport
+            onApplyToForm={onApplyToForm}
+            initialFiles={pendingBatchFiles}
+            onConsumeInitialFiles={handleConsumeInitialFiles}
+          />
+        </div>
+      ) : (
+        <div
+          id="quick-import-mode-panel-single"
+          role={batchAllowed ? "tabpanel" : undefined}
+          aria-labelledby={batchAllowed ? "quick-import-mode-tab-single" : undefined}
+          className="space-y-5"
+        >
       <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -374,16 +588,9 @@ export function QuickProblemImport({
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
           {/* Dropzone */}
           <div className="lg:col-span-4">
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  fileInputRef.current?.click();
-                }
-              }}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDragging(true);
@@ -392,24 +599,14 @@ export function QuickProblemImport({
               onDrop={(e) => {
                 e.preventDefault();
                 setDragging(false);
-                void handleFile(e.dataTransfer.files?.[0]);
+                handleIncomingFiles(Array.from(e.dataTransfer.files ?? []));
               }}
-              className={`flex h-full min-h-[190px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
+              className={`flex h-full min-h-[190px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-accent)] ${
                 dragging
                   ? "border-[var(--teal)] bg-[var(--teal)]/10"
                   : "border-[var(--line)] hover:border-[var(--teal)]/60 hover:bg-[var(--background)]/40"
               }`}
             >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
-                className="sr-only"
-                onChange={(e) => {
-                  void handleFile(e.target.files?.[0]);
-                  e.currentTarget.value = "";
-                }}
-              />
               {sourceFile ? (
                 <>
                   <FileArchive className="size-7 text-[var(--teal)]" aria-hidden="true" />
@@ -427,11 +624,25 @@ export function QuickProblemImport({
                     Kéo thả file vào đây
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted)]">
-                    .zip, .json, .md hoặc .txt
+                    {batchAllowed
+                      ? ".zip, .json, .md, .txt (thả ≥ 2 file để tự chuyển hàng loạt)"
+                      : ".zip, .json, .md hoặc .txt"}
                   </p>
                 </>
               )}
-            </div>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              tabIndex={-1}
+              accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
+              className="sr-only"
+              onChange={(e) => {
+                handleIncomingFiles(Array.from(e.target.files ?? []));
+                e.currentTarget.value = "";
+              }}
+            />
           </div>
 
           {/* Paste editor */}
@@ -483,6 +694,16 @@ export function QuickProblemImport({
             </p>
           </div>
         </div>
+
+        {multiFileRestrictedNotice && (
+          <div
+            role="status"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--ds-warning)]/40 bg-[var(--ds-surface-2)] p-3 text-xs text-[var(--ds-warning)]"
+          >
+            <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{multiFileRestrictedNotice}</span>
+          </div>
+        )}
 
         {parseError && (
           <div
@@ -736,10 +957,20 @@ export function QuickProblemImport({
 
           {/* Statement / Samples Preview Tabs */}
           <div className="rounded-lg border border-[var(--line)] bg-[var(--background)]/40">
-            <div className="flex border-b border-[var(--line)] px-2 pt-2">
+            <div
+              role="tablist"
+              aria-label="Xem trước nội dung bài"
+              className="flex border-b border-[var(--line)] px-2 pt-2"
+            >
               <button
+                id="quick-preview-tab-statement"
                 type="button"
+                role="tab"
+                aria-selected={previewTab === "statement"}
+                aria-controls="quick-preview-panel"
+                tabIndex={previewTab === "statement" ? 0 : -1}
                 onClick={() => setPreviewTab("statement")}
+                onKeyDown={(e) => handlePreviewTabKeyDown("statement", e)}
                 className={`border-b-2 px-3 pb-2 text-xs font-medium transition-colors ${
                   previewTab === "statement"
                     ? "border-[var(--teal)] text-[var(--navy)]"
@@ -749,8 +980,14 @@ export function QuickProblemImport({
                 Xem trước đề bài (Markdown + LaTeX)
               </button>
               <button
+                id="quick-preview-tab-samples"
                 type="button"
+                role="tab"
+                aria-selected={previewTab === "samples"}
+                aria-controls="quick-preview-panel"
+                tabIndex={previewTab === "samples" ? 0 : -1}
                 onClick={() => setPreviewTab("samples")}
+                onKeyDown={(e) => handlePreviewTabKeyDown("samples", e)}
                 className={`border-b-2 px-3 pb-2 text-xs font-medium transition-colors ${
                   previewTab === "samples"
                     ? "border-[var(--teal)] text-[var(--navy)]"
@@ -760,7 +997,12 @@ export function QuickProblemImport({
                 Ví dụ hiển thị ({parsed.samples.length})
               </button>
             </div>
-            <div className="max-h-[420px] overflow-y-auto p-4">
+            <div
+              id="quick-preview-panel"
+              role="tabpanel"
+              aria-labelledby={`quick-preview-tab-${previewTab}`}
+              className="max-h-[420px] overflow-y-auto p-4"
+            >
               {previewTab === "statement" ? (
                 parsed.statement?.trim() ? (
                   <Markdown source={parsed.statement} />
@@ -811,6 +1053,8 @@ export function QuickProblemImport({
             </div>
           )}
         </section>
+      )}
+        </div>
       )}
     </div>
   );

@@ -62,10 +62,12 @@ export function ContributeForm({
   problem,
   returnUrl,
   specialCards = [],
+  canBatchImport = false,
 }: {
   problem?: ProblemDraft;
   returnUrl?: string;
   specialCards?: { id: string; name: string; rarity: string }[];
+  canBatchImport?: boolean;
 }) {
   const router = useRouter();
   const [entryMode, setEntryMode] = useState<"quick" | "manual">(problem ? "manual" : "quick");
@@ -437,7 +439,7 @@ export function ContributeForm({
                 : "text-[var(--muted)] hover:text-[var(--navy)]"
             }`}
           >
-            Import nhanh (1 nguồn)
+            Import nhanh
           </button>
           <button
             type="button"
@@ -456,7 +458,10 @@ export function ContributeForm({
       )}
 
       {!problem && entryMode === "quick" ? (
-        <QuickProblemImport onApplyToForm={applyQuickImportToForm} />
+        <QuickProblemImport
+          canBatchImport={canBatchImport}
+          onApplyToForm={applyQuickImportToForm}
+        />
       ) : (
     <form onSubmit={onSubmit} className="mt-6 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">

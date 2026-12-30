@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2OJ (2OJ-CLTT) — Visual Design Exploration &amp; Prototype</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Direction A: Oxford Signal — Light Mode */
+      --bg-canvas: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFEA;
+      --bg-elevated: #FFFFFF;
+      --bg-studio: #111618;
+      --border-default: #E4E1D9;
+      --border-strong: #CBC6BA;
+
+      --text-primary: #141C1B;
+      --text-secondary: #4B5956;
+      --text-muted: #707E7B;
+
+      /* Signature Sidebar — Deep Forest Obsidian */
+      --sidebar-bg: #0D1C19;
+      --sidebar-surface: #142925;
+      --sidebar-border: #1E3A35;
+      --sidebar-text: #D5E2DF;
+      --sidebar-muted: #7F9A94;
+      --sidebar-active-bg: rgba(45, 212, 191, 0.14);
+      --sidebar-active-text: #5EEAD4;
+      --sidebar-active-bar: #2DD4BF;
+
+      /* Accents */
+      --accent-primary: #0D9488;
+      --accent-primary-hover: #0F766E;
+      --accent-primary-soft: #E6F6F4;
+      --accent-primary-text: #0F766E;
+
+      --accent-brass: #B45309;
+      --accent-brass-soft: #FEF3C7;
+      --accent-brass-line: #D97706;
+
+      /* Semantic Verdicts */
+      --verdict-ac: #15803D;
+      --verdict-ac-bg: #DCFCE7;
+      --verdict-wa: #BE123C;
+      --verdict-wa-bg: #FFE4E6;
+      --verdict-tle: #B45309;
+      --verdict-tle-bg: #FEF3C7;
+      --verdict-pac: #0369A1;
+      --verdict-pac-bg: #E0F2FE;
+
+      --code-bg: #F3F2EE;
+      --code-border: #E2DFD7;
+      --shadow-sm: 0 1px 2px rgba(13, 28, 25, 0.05);
+      --shadow-md: 0 6px 20px rgba(13, 28, 25, 0.08);
+      --shadow-lg: 0 18px 42px rgba(13, 28, 25, 0.14);
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --grid-line: rgba(13, 28, 25, 0.035);
+    }
+
+    html[data-theme="dark"] {
+      /* Direction A: Oxford Signal — Dark Mode */
+      --bg-canvas: #0B1112;
+      --bg-surface: #121B1D;
+      --bg-subtle: #182325;
+      --bg-elevated: #1B2729;
+      --bg-studio: #070A0B;
+      --border-default: #223235;
+      --border-strong: #32484C;
+
+      --text-primary: #ECF3F2;
+      --text-secondary: #A6B9B6;
+      --text-muted: #768B88;
+
+      --sidebar-bg: #081210;
+      --sidebar-surface: #0F201D;
+      --sidebar-border: #1B332E;
+      --sidebar-text: #D1E2DE;
+      --sidebar-muted: #6C8983;
+      --sidebar-active-bg: rgba(45, 212, 191, 0.16);
+      --sidebar-active-text: #5EEAD4;
+      --sidebar-active-bar: #2DD4BF;
+
+      --accent-primary: #14B8A6;
+      --accent-primary-hover: #2DD4BF;
+      --accent-primary-soft: rgba(20, 184, 166, 0.14);
+      --accent-primary-text: #5EEAD4;
+
+      --accent-brass: #F59E0B;
+      --accent-brass-soft: rgba(245, 158, 11, 0.14);
+      --accent-brass-line: #F59E0B;
+
+      --verdict-ac: #4ADE80;
+      --verdict-ac-bg: rgba(34, 197, 94, 0.14);
+      --verdict-wa: #FB7185;
+      --verdict-wa-bg: rgba(244, 63, 94, 0.15);
+      --verdict-tle: #FBBF24;
+      --verdict-tle-bg: rgba(245, 158, 11, 0.15);
+      --verdict-pac: #38BDF8;
+      --verdict-pac-bg: rgba(56, 189, 248, 0.15);
+
+      --code-bg: #0D1517;
+      --code-border: #243538;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.6);
+
+      --grid-line: rgba(94, 234, 212, 0.032);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-studio);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Subtle geometric lattice signature for A2OJ */
+    .a2oj-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-subtle {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+    }
+
+    .surface-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Smooth viewport simulator */
+    .viewport-stage {
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 280ms ease;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+    .viewport-stage.is-tablet {
+      width: 768px;
+      max-width: 100%;
+      margin: 18px auto 32px;
+      border-radius: 18px;
+      border: 6px solid #262E30;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .viewport-stage.is-mobile {
+      width: 390px;
+      max-width: 100%;
+      margin: 18px auto 32px;
+      border-radius: 28px;
+      border: 8px solid #262E30;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    /* Sidebar transitions */
+    .app-sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-border);
+      color: var(--sidebar-text);
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .app-sidebar.is-collapsed { width: 76px; }
+    .app-sidebar.is-expanded { width: 252px; }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--sidebar-text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 140ms ease, color 140ms ease;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .nav-item.active {
+      background: var(--sidebar-active-bg);
+      color: var(--sidebar-active-text);
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--sidebar-active-bar);
+    }
+    .app-sidebar.is-collapsed .nav-label,
+    .app-sidebar.is-collapsed .nav-group-label,
+    .app-sidebar.is-collapsed .nav-badge,
+    .app-sidebar.is-collapsed .sidebar-hide-collapsed {
+      display: none;
+    }
+    .app-sidebar.is-collapsed .nav-item {
+      justify-content: center;
+      padding: 10px 0;
+    }
+    .app-sidebar.is-collapsed .nav-item.active::before {
+      left: -6px;
+    }
+
+    /* Difficulty 3-bar indicator */
+    .diff-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+    }
+    .diff-bar {
+      width: 9px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+    }
+    .diff-easy .diff-bar:nth-child(1) { background: var(--verdict-ac); }
+    .diff-med .diff-bar:nth-child(1),
+    .diff-med .diff-bar:nth-child(2) { background: var(--accent-brass-line); }
+    .diff-hard .diff-bar { background: var(--verdict-wa); }
+
+    /* Focus rings */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 138, 136, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128, 138, 136, 0.55); }
+
+    /* Pulse indicator for live contest */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: #10B981;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #0D1C19;
+      color: #ECFDF5;
+      border: 1px solid #2DD4BF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Studio top bar buttons */
+    .studio-tab {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #9CA3AF;
+      transition: background 140ms, color 140ms;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .studio-tab:hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+    .studio-tab.active { color: #0D1C19; background: #5EEAD4; font-weight: 600; }
+
+    .vp-btn {
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #9CA3AF;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 140ms, color 140ms;
+    }
+    .vp-btn:hover { color: #FFF; background: rgba(255,255,255,0.08); }
+    .vp-btn.active { color: #FFF; background: rgba(255,255,255,0.16); }
+
+    /* Loading skeleton animation */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-default) 50%, var(--bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+      border-radius: 6px;
+    }
+
+    /* Responsive adjustments inside simulated mobile/tablet frame */
+    .mobile-only { display: none; }
+    .desktop-only { display: flex; }
+    .viewport-stage.is-mobile .desktop-only,
+    .viewport-stage.is-tablet .desktop-only { display: none !important; }
+    .viewport-stage.is-mobile .mobile-only,
+    .viewport-stage.is-tablet .mobile-only { display: flex !important; }
+
+    .viewport-stage.is-mobile .proto-grid-dash { grid-template-columns: 1fr !important; }
+    .viewport-stage.is-mobile .proto-kpi-grid { grid-template-columns: 1fr 1fr !important; }
+    .viewport-stage.is-mobile .proto-detail-split { grid-template-columns: 1fr !important; }
+    .viewport-stage.is-mobile .proto-meta-grid { grid-template-columns: 1fr 1fr !important; }
+    .viewport-stage.is-mobile .proto-examples-grid { grid-template-columns: 1fr !important; }
+    .viewport-stage.is-mobile .hide-in-mobile { display: none !important; }
+    .viewport-stage.is-mobile .proto-main-pad { padding: 14px !important; }
+
+    .viewport-stage.is-tablet .proto-detail-split { grid-template-columns: 1fr !important; }
+    .viewport-stage.is-tablet .proto-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .viewport-stage.is-tablet .proto-main-pad { padding: 20px !important; }
+
+    /* -------- SEASONAL THEMES, PARTICLES & MASCOT -------- */
+    #viewport-stage { position: relative; }
+    .seasonal-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 35;
+      transition: opacity 280ms ease;
+    }
+    .seasonal-particles.is-hidden { opacity: 0; }
+    .s-particle {
+      position: absolute;
+      top: -28px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: sFallSway;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .s-particle.is-float-up {
+      top: auto;
+      bottom: -24px;
+      animation-name: sFloatUp;
+    }
+    .s-particle.is-twinkle {
+      top: auto;
+      animation-name: sTwinkle;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes sFallSway {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: var(--p-opacity, 0.72); }
+      50% { transform: translate3d(var(--p-drift, 26px), 48vh, 0) rotate(180deg); opacity: var(--p-opacity, 0.72); }
+      90% { opacity: var(--p-opacity, 0.65); }
+      100% { transform: translate3d(calc(var(--p-drift, 26px) * -0.6), 98vh, 0) rotate(340deg); opacity: 0; }
+    }
+    @keyframes sFloatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      18% { opacity: var(--p-opacity, 0.68); }
+      55% { transform: translate3d(var(--p-drift, 18px), -45vh, 0) scale(1.05); opacity: var(--p-opacity, 0.68); }
+      100% { transform: translate3d(calc(var(--p-drift, 18px) * -0.5), -92vh, 0) scale(0.9); opacity: 0; }
+    }
+    @keyframes sTwinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.75); }
+      50% { opacity: var(--p-opacity, 0.85); transform: scale(1.18); }
+    }
+
+    .mascot-companion {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 44;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+    .mascot-companion.is-hidden {
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      pointer-events: none;
+    }
+    .mascot-bubble {
+      max-width: 215px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px 14px 4px 14px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: var(--shadow-md);
+    }
+    .mascot-avatar-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-primary);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 4px;
+    }
+    .mascot-avatar-btn:hover { transform: translateY(-4px) rotate(-3deg); }
+
+    .seasonal-card {
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .seasonal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .seasonal-card.is-selected {
+      border: 2px solid var(--accent-primary) !important;
+    }
+    .seasonal-select {
+      background: rgba(255,255,255,0.08);
+      color: #F3F4F6;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seasonal-select option {
+      background: #111618;
+      color: #F3F4F6;
+    }
+    #hero-deco-layer {
+      transition: opacity 280ms ease, color 280ms ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP STUDIO CONTROL BAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10" style="background: rgba(13, 20, 21, 0.96); backdrop-filter: blur(8px);">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-6 h-6 rounded-md flex items-center justify-center font-mono text-[10px] font-bold" style="background:#2DD4BF; color:#0D1C19;">A2</div>
+        <span class="text-white text-xs sm:text-[13px] font-semibold tracking-tight hidden sm:inline">A2OJ Design Exploration</span>
+        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-teal-300 hidden md:inline">OXFORD SIGNAL</span>
+      </div>
+
+      <!-- Studio Mode Switcher -->
+      <nav class="flex items-center gap-1 shrink-0" aria-label="Studio Mode">
+        <button class="studio-tab active" data-mode="prototype">Prototype</button>
+        <button class="studio-tab" data-mode="explorations">3 Directions</button>
+        <button class="studio-tab" data-mode="sidebar-lab">Sidebar Lab</button>
+        <button class="studio-tab" data-mode="seasonal">Chủ đề Lễ hội</button>
+        <button class="studio-tab" data-mode="design-system">Design System</button>
+        <button class="studio-tab" data-mode="review">Review &amp; Spec</button>
+      </nav>
+
+      <!-- Viewport & Theme Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="hidden sm:flex items-center gap-0.5 p-0.5 rounded-lg bg-white/5 border border-white/10" id="vp-controls">
+          <button class="vp-btn active" data-vp="desktop" title="Desktop viewport">
+            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+          </button>
+          <button class="vp-btn" data-vp="tablet" title="Tablet 768px">
+            <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
+          </button>
+          <button class="vp-btn" data-vp="mobile" title="Mobile 390px">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <button id="studio-sidebar-toggle" class="vp-btn border border-white/10 bg-white/5 px-2 hidden md:inline-flex" title="Toggle sidebar expanded/collapsed">
+          <i data-lucide="panel-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline">Sidebar</span>
+        </button>
+
+        <select id="studio-seasonal-select" class="seasonal-select" title="Chọn chủ đề mùa lễ hội">
+          <option value="default">Mặc định</option>
+          <option value="noel">❄ Noel</option>
+          <option value="tet">🧧 Tết</option>
+          <option value="valentine">💕 Valentine</option>
+          <option value="womensday">🌷 8/3</option>
+          <option value="midautumn">🏮 Trung Thu</option>
+          <option value="teachersday">🍂 20/11</option>
+        </select>
+        <button id="theme-toggle" class="vp-btn border border-white/10 bg-white/5 px-2.5" title="Toggle Light / Dark theme">
+          <i data-lucide="moon" class="w-3.5 h-3.5" id="theme-icon"></i>
+          <span id="theme-label" class="hidden sm:inline">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="studio-root" class="min-h-[calc(100vh-48px)]">
+    <!-- MODE 1: LIVE PROTOTYPE -->
+    <section id="mode-prototype" class="mode-panel">
+      <div id="viewport-stage" class="viewport-stage is-desktop min-h-[calc(100vh-48px)] flex flex-col">
+        <div id="seasonal-particles" class="seasonal-particles is-hidden" aria-hidden="true"></div>
+        <!-- Mobile / Tablet Top Header -->
+        <div class="mobile-only items-center justify-between px-4 h-14 border-b" style="background: var(--sidebar-bg); border-color: var(--sidebar-border); color: #FFF;">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold" style="background:#2DD4BF; color:#0D1C19;">A2</div>
+            <div>
+              <div class="font-display font-bold text-sm leading-none tracking-tight">A2OJ</div>
+              <div class="text-[9.5px] font-mono tracking-widest uppercase mt-0.5" style="color: var(--sidebar-muted);">Chuyên Tin</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="mobile-menu-open" class="p-2 rounded-lg hover:bg-white/10" aria-label="Open menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Slide-over Drawer -->
+        <div id="mobile-drawer" class="fixed inset-0 z-[100] hidden">
+          <div class="absolute inset-0 bg-black/60" id="mobile-drawer-backdrop"></div>
+          <aside class="relative w-72 max-w-[82vw] h-full p-4 flex flex-col gap-5" style="background: var(--sidebar-bg); color: var(--sidebar-text); border-right: 1px solid var(--sidebar-border);">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold" style="background:#2DD4BF; color:#0D1C19;">A2</div>
+                <span class="font-display font-bold text-white text-base">A2OJ</span>
+              </div>
+              <button id="mobile-menu-close" class="p-1.5 rounded-lg hover:bg-white/10 text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1" id="drawer-nav-links"></div>
+          </aside>
+        </div>
+
+        <!-- App Shell (Desktop Sidebar + Content Area) -->
+        <div class="flex flex-1 min-h-0">
+          <!-- Distinctive Deep Forest-Obsidian Sidebar -->
+          <aside id="app-sidebar" class="app-sidebar is-expanded desktop-only flex-col justify-between p-3 select-none">
+            <div class="flex flex-col gap-5">
+              <!-- Brand Identity -->
+              <div class="flex items-center justify-between px-1.5 pt-1">
+                <div class="flex items-center gap-2.5 cursor-pointer" data-screen="dashboard">
+                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%); color:#081613;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 17L10 6L15 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M7.2 13H12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M16 9C16 7.5 17.1 6.5 18.5 6.5C19.9 6.5 21 7.5 21 8.8C21 10.6 16.5 13 16 17H21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="sidebar-hide-collapsed">
+                    <div class="font-display font-extrabold text-white text-[15px] tracking-tight leading-none">A2OJ</div>
+                    <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] mt-1" style="color: var(--sidebar-muted);">CLTT · Online Judge</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation Groups -->
+              <div class="flex flex-col gap-4">
+                <div>
+                  <div class="nav-group-label px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--sidebar-muted);">Học tập &amp; Luyện tập</div>
+                  <div class="flex flex-col gap-1">
+                    <div class="nav-item active" data-screen="dashboard" title="Tổng quan">
+                      <i data-lucide="layout-dashboard" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Tổng quan</span>
+                    </div>
+                    <div class="nav-item" data-screen="problems" title="Bài tập">
+                      <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Bài tập</span>
+                      <span class="nav-badge ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded-full" style="background: rgba(255,255,255,0.08); color: #A7F3D0;">128</span>
+                    </div>
+                    <div class="nav-item" data-screen="detail" title="Đề bài mẫu (Kiểm tra số nguyên tố)">
+                      <i data-lucide="code-2" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Đề bài</span>
+                      <span class="nav-badge ml-auto text-[9px] font-mono px-1.5 py-0.5 rounded" style="background: rgba(245,158,11,0.18); color: #FCD34D;">Ch.02</span>
+                    </div>
+                    <div class="nav-item" data-screen-action="submissions" title="Bài nộp">
+                      <i data-lucide="activity" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Bài nộp</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="nav-group-label px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--sidebar-muted);">Thi đấu &amp; Cộng đồng</div>
+                  <div class="flex flex-col gap-1">
+                    <div class="nav-item" data-screen="contest" title="Kỳ thi">
+                      <i data-lucide="trophy" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Kỳ thi</span>
+                      <span class="nav-badge ml-auto flex items-center gap-1.5 text-[10px] font-mono text-emerald-300">
+                        <span class="live-dot"></span>Live
+                      </span>
+                    </div>
+                    <div class="nav-item" data-screen-action="rankings" title="Xếp hạng">
+                      <i data-lucide="bar-chart-3" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Xếp hạng</span>
+                    </div>
+                    <div class="nav-item" data-screen-action="explore" title="Khám phá">
+                      <i data-lucide="compass" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Khám phá</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="nav-group-label px-3 mb-1.5 text-[10px] font-mono uppercase tracking-[0.14em]" style="color: var(--sidebar-muted);">Hệ thống</div>
+                  <div class="flex flex-col gap-1">
+                    <div class="nav-item" data-screen-action="settings" title="Cài đặt">
+                      <i data-lucide="settings" class="w-[18px] h-[18px] shrink-0"></i>
+                      <span class="nav-label">Cài đặt</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="pt-3 border-t flex flex-col gap-2" style="border-color: var(--sidebar-border);">
+              <div class="sidebar-hide-collapsed rounded-xl p-2.5" style="background: var(--sidebar-surface); border: 1px solid var(--sidebar-border);">
+                <div class="flex items-center justify-between text-[11px] mb-1.5">
+                  <span class="font-medium text-teal-200">Chuỗi luyện tập</span>
+                  <span class="font-mono font-bold text-amber-300">12 ngày</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="h-1.5 flex-1 rounded-full bg-teal-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-teal-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-teal-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-teal-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-teal-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-amber-400"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-white/15"></span>
+                </div>
+              </div>
+
+              <button id="sidebar-collapse-btn" class="nav-item w-full justify-between" title="Thu gọn / Mở rộng thanh bên">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="panel-left-close" class="w-4 h-4 shrink-0" id="sidebar-collapse-icon"></i>
+                  <span class="nav-label text-xs">Thu gọn thanh bên</span>
+                </span>
+              </button>
+
+              <div class="flex items-center gap-2.5 px-2 py-1.5">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0" style="background: #1F423C; color: #5EEAD4; border: 1px solid #2DD4BF44;">HS</div>
+                <div class="sidebar-hide-collapsed min-w-0 flex-1">
+                  <div class="text-xs font-semibold text-white truncate">Học sinh mẫu</div>
+                  <div class="text-[10.5px] font-mono truncate" style="color: var(--sidebar-muted);">Lớp 11 Tin · Demo</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content Area -->
+          <div class="flex-1 flex flex-col min-w-0 a2oj-grid-bg">
+            <!-- Contextual Page Header -->
+            <div class="h-14 px-4 sm:px-6 flex items-center justify-between gap-3 border-b sticky top-12 z-20" style="background: var(--bg-canvas); border-color: var(--border-default);">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="page-breadcrumb" class="text-xs font-mono uppercase tracking-wider truncate" style="color: var(--text-muted);">A2OJ / TỔNG QUAN</span>
+                <button id="header-seasonal-badge" type="button" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full transition hover:opacity-85 cursor-pointer" style="background: var(--accent-brass-soft); color: var(--accent-brass);" title="Mở bộ sưu tập chủ đề lễ hội">
+                  <span id="header-seasonal-icon">✦</span>
+                  <span id="header-seasonal-text">Chủ đề: Mặc định</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="header-search-btn" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs border transition" style="background: var(--bg-surface); border-color: var(--border-default); color: var(--text-secondary);">
+                  <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                  <span>Tìm nhanh bài tập...</span>
+                  <kbd class="font-mono text-[10px] px-1 py-0.5 rounded" style="background: var(--bg-subtle); color: var(--text-muted);">/</kbd>
+                </button>
+                <button class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5" style="background: var(--accent-primary); color: #FFFFFF;" data-jump="contest">
+                  <span class="live-dot" style="background:#FFF;"></span>
+                  <span class="hidden sm:inline">Vào kỳ thi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SCREEN CONTAINERS -->
+            <main class="proto-main-pad flex-1 p-5 sm:p-7 max-w-[1260px] w-full mx-auto">
+              <!-- SCREEN 1: MAIN DASHBOARD -->
+              <div id="screen-dashboard" class="screen-view space-y-6">
+                <!-- Asymmetric Editorial Hero -->
+                <div class="surface-card p-5 sm:p-6 relative overflow-hidden">
+                  <div id="hero-deco-layer" class="absolute right-0 top-0 bottom-0 w-72 pointer-events-none opacity-[0.09] hidden md:block" style="color: var(--accent-primary);">
+                    <svg viewBox="0 0 280 180" fill="none" class="w-full h-full">
+                      <circle cx="220" cy="90" r="88" stroke="currentColor" stroke-width="1.2"/>
+                      <circle cx="220" cy="90" r="58" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+                      <path d="M120 180L220 20L320 180" stroke="currentColor" stroke-width="1.2"/>
+                      <rect x="176" y="46" width="88" height="88" stroke="currentColor" stroke-width="0.9" transform="rotate(45 220 90)"/>
+                    </svg>
+                  </div>
+
+                  <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="max-w-2xl">
+                      <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.12em] mb-2" style="color: var(--accent-primary-text);">
+                        <span class="w-4 h-[2px] rounded-full" style="background: var(--accent-primary);"></span>
+                        <span>Bàn học tập · Chuyên Tin CLTT</span>
+                      </div>
+                      <h1 class="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight" style="color: var(--text-primary);">
+                        Tập trung luyện tập, từng bài một.
+                      </h1>
+                      <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Chào mừng trở lại. Bạn đang ở <strong style="color: var(--text-primary);">Chương 02 — Số học cơ bản</strong>. Hoàn thành bài tiếp theo để giữ chuỗi luyện tập <span class="font-mono font-semibold" style="color: var(--accent-brass);">12 ngày</span>.
+                      </p>
+                      <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition hover:opacity-95" style="background: var(--accent-primary); color: #FFF;" data-jump="detail">
+                          <span>Tiếp tục: Kiểm tra số nguyên tố</span>
+                          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 border transition" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);" data-jump="problems">
+                          <i data-lucide="list" class="w-4 h-4"></i>
+                          <span>Danh sách bài tập</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Live Contest Mini Card inside Hero -->
+                    <div class="surface-subtle p-4 w-full lg:w-[290px] shrink-0" style="border-left: 3px solid var(--accent-brass-line);">
+                      <div class="flex items-center justify-between text-[11px] font-mono uppercase mb-1.5">
+                        <span class="flex items-center gap-1.5 font-semibold" style="color: var(--verdict-ac);">
+                          <span class="live-dot"></span> Đang diễn ra
+                        </span>
+                        <span style="color: var(--text-muted);">ICPC</span>
+                      </div>
+                      <div class="font-display font-bold text-sm leading-snug" style="color: var(--text-primary);">CLTT Weekly Round #14</div>
+                      <div class="mt-2.5 flex items-end justify-between">
+                        <div>
+                          <div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">Thời gian còn lại</div>
+                          <div class="font-mono text-xl font-bold tracking-tight countdown-clock" style="color: var(--accent-brass);">01:42:18</div>
+                        </div>
+                        <button class="text-xs font-semibold px-2.5 py-1.5 rounded-lg" style="background: var(--accent-primary-soft); color: var(--accent-primary-text);" data-jump="contest">Mở →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Asymmetric KPI Row (Hero Mastery + 3 Focused Counters) -->
+                <div class="proto-kpi-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-4">
+                  <!-- Mastery Breakdown Card (wider, distinct layout) -->
+                  <div class="surface-card p-5 xl:col-span-5 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Tiến độ giải bài</div>
+                        <div class="mt-1 flex items-baseline gap-2">
+                          <span class="font-display text-3xl font-extrabold tabular" style="color: var(--text-primary);">42</span>
+                          <span class="text-sm font-mono" style="color: var(--text-muted);">/ 128 bài</span>
+                        </div>
+                      </div>
+                      <span class="text-xs font-mono font-semibold px-2 py-1 rounded-md" style="background: var(--accent-primary-soft); color: var(--accent-primary-text);">32.8%</span>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-3 text-xs">
+                      <div>
+                        <div class="flex justify-between mb-1"><span style="color: var(--text-secondary);">Dễ</span><span class="font-mono font-semibold">24/45</span></div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width:53%; background: var(--verdict-ac);"></div></div>
+                      </div>
+                      <div>
+                        <div class="flex justify-between mb-1"><span style="color: var(--text-secondary);">Trung bình</span><span class="font-mono font-semibold">15/58</span></div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width:26%; background: var(--accent-brass-line);"></div></div>
+                      </div>
+                      <div>
+                        <div class="flex justify-between mb-1"><span style="color: var(--text-secondary);">Khó</span><span class="font-mono font-semibold">3/25</span></div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width:12%; background: var(--verdict-wa);"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Focused Stat 1 -->
+                  <div class="surface-card p-5 xl:col-span-2 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">AC tuần</span>
+                      <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--verdict-ac);"></i>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-display text-2xl font-extrabold tabular">11</div>
+                      <div class="text-xs mt-0.5 font-medium" style="color: var(--verdict-ac);">+3 so với tuần trước</div>
+                    </div>
+                  </div>
+
+                  <!-- Focused Stat 2 -->
+                  <div class="surface-card p-5 xl:col-span-2 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Tỷ lệ AC</span>
+                      <i data-lucide="target" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-display text-2xl font-extrabold tabular">68%</div>
+                      <div class="text-xs mt-0.5" style="color: var(--text-muted);">62 lượt nộp</div>
+                    </div>
+                  </div>
+
+                  <!-- Focused Stat 3 -->
+                  <div class="surface-card p-5 xl:col-span-3 flex flex-col justify-between" style="border-top: 3px solid var(--accent-brass-line);">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Xếp hạng lớp</span>
+                      <i data-lucide="award" class="w-4 h-4" style="color: var(--accent-brass);"></i>
+                    </div>
+                    <div class="mt-3 flex items-baseline justify-between">
+                      <div>
+                        <div class="font-display text-2xl font-extrabold tabular">#08</div>
+                        <div class="text-xs mt-0.5" style="color: var(--text-muted);">340 điểm · Mẫu</div>
+                      </div>
+                      <span class="text-[11px] font-mono px-2 py-0.5 rounded" style="background: var(--bg-subtle); color: var(--text-secondary);">Top 15%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Two-Column Workspace: Chart + Recent Activity -->
+                <div class="proto-grid-dash grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  <!-- Submission Activity Chart -->
+                  <div class="surface-card p-5 lg:col-span-7 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div>
+                        <h2 class="font-display text-base font-bold">Hoạt động nộp bài</h2>
+                        <p class="text-xs mt-0.5" style="color: var(--text-muted);">Dữ liệu minh họa 7 ngày gần nhất (phân loại AC / chưa đạt)</p>
+                      </div>
+                      <div class="flex items-center gap-3 text-[11px] font-mono">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--accent-primary);"></span> AC</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--accent-brass-line);"></span> WA / TLE</span>
+                      </div>
+                    </div>
+                    <div class="relative h-56 w-full">
+                      <canvas id="activityChart"></canvas>
+                    </div>
+                  </div>
+
+                  <!-- Recent Submissions Feed -->
+                  <div class="surface-card p-5 lg:col-span-5 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                      <h2 class="font-display text-base font-bold">Lịch sử gần đây</h2>
+                      <button class="text-xs font-medium hover:underline" style="color: var(--accent-primary-text);" data-jump="problems">Tất cả</button>
+                    </div>
+                    <div class="divide-y" style="border-color: var(--border-default);" id="dashboard-recent-list"></div>
+                  </div>
+                </div>
+
+                <!-- Chapter Quick Access -->
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-display text-base font-bold">Lộ trình theo chương</h2>
+                    <span class="text-xs font-mono" style="color: var(--text-muted);">4 chuyên đề nổi bật</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="chapter-cards"></div>
+                </div>
+              </div>
+
+              <!-- SCREEN 2: PROBLEM LIST -->
+              <div id="screen-problems" class="screen-view hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-mono uppercase tracking-[0.12em] mb-1" style="color: var(--accent-primary-text);">Kho lưu trữ đề bài</div>
+                    <h1 class="font-display text-2xl font-extrabold tracking-tight">Danh sách bài tập</h1>
+                  </div>
+                  <div class="text-xs font-mono" style="color: var(--text-muted);">
+                    Hiển thị <span id="problem-count-display" class="font-semibold" style="color: var(--text-primary);">0</span> bài tập (dữ liệu mẫu)
+                  </div>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="surface-card p-3.5 flex flex-col lg:flex-row lg:items-center gap-3">
+                  <div class="relative flex-1 min-w-[200px]">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
+                    <input id="problem-search" type="text" placeholder="Tìm tên bài, mã slug hoặc chủ đề..." class="w-full pl-9 pr-3 py-2 rounded-lg text-sm border" style="background: var(--bg-canvas); border-color: var(--border-default); color: var(--text-primary);" />
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-lg p-0.5 border" style="background: var(--bg-subtle); border-color: var(--border-default);" id="diff-filter-group">
+                      <button class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium active" data-diff="all">Tất cả</button>
+                      <button class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium" data-diff="easy">Dễ</button>
+                      <button class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium" data-diff="medium">Trung bình</button>
+                      <button class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium" data-diff="hard">Khó</button>
+                    </div>
+
+                    <select id="status-filter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border" style="background: var(--bg-canvas); border-color: var(--border-default); color: var(--text-primary);">
+                      <option value="all">Trạng thái: Tất cả</option>
+                      <option value="ac">Đã AC</option>
+                      <option value="tried">Đang làm</option>
+                      <option value="todo">Chưa làm</option>
+                    </select>
+
+                    <select id="chapter-filter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border" style="background: var(--bg-canvas); border-color: var(--border-default); color: var(--text-primary);">
+                      <option value="all">Chương: Tất cả</option>
+                      <option value="CHƯƠNG 01">Chương 01</option>
+                      <option value="CHƯƠNG 02">Chương 02</option>
+                      <option value="CHƯƠNG 03">Chương 03</option>
+                      <option value="CHƯƠNG 04">Chương 04</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Problem Table -->
+                <div class="surface-card overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                      <thead>
+                        <tr class="border-b text-[11px] font-mono uppercase tracking-wider" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                          <th class="py-3 px-4 w-12 text-center">TT</th>
+                          <th class="py-3 px-4">Tên bài tập</th>
+                          <th class="py-3 px-4 w-36">Độ khó</th>
+                          <th class="py-3 px-4 w-28 hide-in-mobile">Chấm</th>
+                          <th class="py-3 px-4 w-32">Tỷ lệ AC</th>
+                          <th class="py-3 px-4 w-28 text-right hide-in-mobile">Phần thưởng</th>
+                        </tr>
+                      </thead>
+                      <tbody id="problems-tbody" class="divide-y" style="border-color: var(--border-default);"></tbody>
+                    </table>
+                  </div>
+
+                  <!-- Empty State -->
+                  <div id="problems-empty" class="hidden py-14 px-6 text-center">
+                    <div class="w-12 h-12 rounded-xl mx-auto flex items-center justify-center mb-3" style="background: var(--bg-subtle); color: var(--text-muted);">
+                      <i data-lucide="search-x" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-display font-bold text-base">Không tìm thấy bài tập phù hợp</div>
+                    <p class="text-xs mt-1 mb-4" style="color: var(--text-muted);">Thử xóa bộ lọc hoặc nhập từ khóa khác.</p>
+                    <button id="reset-filters-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold" style="background: var(--accent-primary); color: #FFF;">Đặt lại bộ lọc</button>
+                  </div>
+
+                  <!-- Pagination -->
+                  <div class="px-4 py-3 border-t flex items-center justify-between text-xs" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                    <span id="pagination-info" class="font-mono">Trang 1 / 2</span>
+                    <div class="flex items-center gap-1" id="pagination-controls"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN 3: PROBLEM DETAIL (Refined Evolution of Attached Screenshots) -->
+              <div id="screen-detail" class="screen-view hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button class="inline-flex items-center gap-1.5 text-xs font-medium hover:underline" style="color: var(--text-secondary);" data-jump="problems">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Danh sách bài tập</span>
+                  </button>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded border" style="color: var(--verdict-ac); border-color: currentColor; background: var(--verdict-ac-bg);">ĐÃ XUẤT BẢN</span>
+                    <span class="text-[11px] font-mono" style="color: var(--text-muted);" id="detail-author-top">CÔ MINH</span>
+                  </div>
+                </div>
+
+                <!-- Problem Title Block -->
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span id="detail-chapter" class="text-[10.5px] font-mono font-semibold uppercase px-2.5 py-1 rounded-full" style="background: var(--accent-primary-soft); color: var(--accent-primary-text); border: 1px solid var(--accent-primary);">CHƯƠNG 02</span>
+                    <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">/ ĐỀ BÀI</span>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                      <h1 id="detail-title" class="font-display text-3xl sm:text-[34px] font-extrabold tracking-tight leading-tight inline-block pb-1" style="border-bottom: 3px solid var(--accent-brass-line);">Kiểm tra số nguyên tố</h1>
+                      <div class="mt-2.5 flex flex-wrap items-center gap-3">
+                        <span id="detail-slug" class="font-mono text-xs px-2 py-0.5 rounded" style="background: var(--bg-subtle); color: var(--text-secondary);">so-nguyen-to</span>
+                        <span id="detail-diff-badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-medium border" style="background: var(--bg-surface); border-color: var(--border-default);">
+                          <span class="diff-bars diff-med"><span class="diff-bar"></span><span class="diff-bar"></span><span class="diff-bar"></span></span>
+                          <span>Trung bình</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Crisp Horizontal Metadata Rail (Solves vertical bloat on desktop & tablet) -->
+                <div class="proto-meta-grid surface-card grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x overflow-hidden" style="border-color: var(--border-default);">
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Thời gian</div>
+                    <div class="font-mono text-sm font-semibold mt-0.5" id="detail-tl">1000 ms</div>
+                  </div>
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Bộ nhớ</div>
+                    <div class="font-mono text-sm font-semibold mt-0.5" id="detail-ml">256 MB</div>
+                  </div>
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Vào / Ra</div>
+                    <div class="font-mono text-sm font-semibold mt-0.5">stdin / stdout</div>
+                  </div>
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Cách chấm</div>
+                    <div class="text-sm font-semibold mt-0.5" id="detail-judge">ICPC · toàn bộ test</div>
+                  </div>
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Người ra đề</div>
+                    <div class="text-sm font-semibold mt-0.5" id="detail-author">Cô Minh</div>
+                  </div>
+                  <div class="p-3.5" style="border-color: var(--border-default);">
+                    <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Phần thưởng</div>
+                    <div class="font-mono text-xs font-semibold mt-1" id="detail-reward">AC 5–10 · PAC 0–5</div>
+                  </div>
+                </div>
+
+                <!-- Statement + Submission Panel Split -->
+                <div class="proto-detail-split grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <!-- Left Reading Column -->
+                  <div class="lg:col-span-8 space-y-5">
+                    <!-- Detail Tabs -->
+                    <div class="flex items-center gap-1 border-b" style="border-color: var(--border-default);">
+                      <button class="detail-tab px-4 py-2 text-xs font-semibold border-b-2 transition" data-dtab="statement" style="border-color: var(--accent-primary); color: var(--accent-primary-text);">Đề bài</button>
+                      <button class="detail-tab px-4 py-2 text-xs font-medium border-b-2 border-transparent transition" data-dtab="subs" style="color: var(--text-muted);">Lịch sử nộp</button>
+                      <button class="detail-tab px-4 py-2 text-xs font-medium border-b-2 border-transparent transition" data-dtab="notes" style="color: var(--text-muted);">Gợi ý thuật toán</button>
+                    </div>
+
+                    <div id="dtab-statement" class="space-y-5">
+                      <!-- Statement prose card (High legibility, clean ~68ch reading rhythm) -->
+                      <div class="surface-card p-6 sm:p-7 space-y-5 text-[15px] leading-[1.75]" style="color: var(--text-primary);">
+                        <div id="detail-body">
+                          <p>Cho số nguyên <code class="font-mono px-1.5 py-0.5 rounded text-[13.5px]" style="background: var(--code-bg); border: 1px solid var(--code-border);">n</code>. In <code class="font-mono px-1.5 py-0.5 rounded text-[13.5px]" style="background: var(--code-bg); border: 1px solid var(--code-border);">YES</code> nếu <code class="font-mono px-1.5 py-0.5 rounded text-[13.5px]" style="background: var(--code-bg); border: 1px solid var(--code-border);">n</code> là số nguyên tố, ngược lại in <code class="font-mono px-1.5 py-0.5 rounded text-[13.5px]" style="background: var(--code-bg); border: 1px solid var(--code-border);">NO</code>.</p>
+                          <p class="mt-3" style="color: var(--text-secondary);">Số nguyên tố là số nguyên &gt; 1 chỉ có đúng hai ước: 1 và chính nó.</p>
+                        </div>
+
+                        <div class="pt-4 border-t grid grid-cols-1 md:grid-cols-2 gap-5" style="border-color: var(--border-default);">
+                          <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent-primary-text);">Input</h3>
+                            <p id="detail-input" class="text-sm leading-relaxed" style="color: var(--text-primary);">Một số nguyên <span class="font-mono font-semibold">n</span> (<span class="font-mono">1 ≤ n ≤ 10<sup>12</sup></span>).</p>
+                          </div>
+                          <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent-primary-text);">Output</h3>
+                            <p id="detail-output" class="text-sm leading-relaxed" style="color: var(--text-primary);">In ra <code class="font-mono px-1.5 py-0.5 rounded text-xs" style="background: var(--code-bg);">YES</code> hoặc <code class="font-mono px-1.5 py-0.5 rounded text-xs" style="background: var(--code-bg);">NO</code>.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Examples Block -->
+                      <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                          <h2 class="font-display text-lg font-bold">Ví dụ mẫu</h2>
+                          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full" style="background: var(--bg-subtle); color: var(--text-muted);">2 mẫu</span>
+                        </div>
+                        <div class="space-y-3" id="detail-examples"></div>
+                      </div>
+                    </div>
+
+                    <div id="dtab-subs" class="hidden surface-card p-5">
+                      <div class="text-xs font-mono uppercase mb-3" style="color: var(--text-muted);">Các lượt nộp mẫu của bạn cho bài này</div>
+                      <div class="space-y-2 text-sm">
+                        <div class="flex items-center justify-between p-2.5 rounded-lg" style="background: var(--bg-subtle);">
+                          <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-ac-bg); color: var(--verdict-ac);">AC</span>
+                            <span class="font-mono text-xs">C++20</span>
+                          </div>
+                          <span class="font-mono text-xs" style="color: var(--text-muted);">12 ms · 3.4 MB</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-lg" style="background: var(--bg-subtle);">
+                          <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-tle-bg); color: var(--verdict-tle);">TLE</span>
+                            <span class="font-mono text-xs">C++20</span>
+                          </div>
+                          <span class="font-mono text-xs" style="color: var(--text-muted);">1000 ms · vòng lặp O(n)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="dtab-notes" class="hidden surface-card p-5 text-sm space-y-2" style="color: var(--text-secondary);">
+                      <div class="font-display font-bold" style="color: var(--text-primary);">Gợi ý độ phức tạp</div>
+                      <p>Vì giới hạn <span class="font-mono">n ≤ 10<sup>12</sup></span>, kiểm tra ước từ <span class="font-mono">2</span> đến <span class="font-mono">√n</span> giúp giảm số phép lặp xuống tối đa khoảng <span class="font-mono">10<sup>6</sup></span>. Đừng quên xử lý trường hợp <span class="font-mono">n &lt; 2</span> và dùng kiểu <span class="font-mono">long long</span> trong C++.</p>
+                    </div>
+                  </div>
+
+                  <!-- Right Sticky Submission Desk ("Bàn nộp bài") -->
+                  <aside class="lg:col-span-4 space-y-3">
+                    <div class="surface-card p-4">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-mono font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Bàn nộp bài</span>
+                        <button id="auth-demo-toggle" class="text-[10.5px] font-mono px-2 py-0.5 rounded border transition" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-secondary);">Đổi: Đã đăng nhập</button>
+                      </div>
+
+                      <!-- Logged-out state (mirrors attached screenshot!) -->
+                      <div id="submit-locked" class="hidden rounded-xl p-6 text-center border border-dashed" style="background: var(--bg-subtle); border-color: var(--border-strong);">
+                        <div class="w-10 h-10 rounded-lg mx-auto flex items-center justify-center mb-3" style="background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-default);">
+                          <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-sm font-semibold">Đăng nhập để mở editor</div>
+                        <p class="text-xs mt-1 mb-4" style="color: var(--text-muted);">Lưu lịch sử nộp bài và nhận điểm thưởng AC/PAC.</p>
+                        <button class="w-full py-2 rounded-lg text-xs font-semibold" style="background: var(--accent-primary); color: #FFF;" onclick="showToast('Prototype: Mở hộp thoại đăng nhập')">Đăng nhập ngay</button>
+                      </div>
+
+                      <!-- Logged-in demo state -->
+                      <div id="submit-active" class="space-y-3">
+                        <select class="w-full px-3 py-2 rounded-lg text-xs font-mono border" style="background: var(--bg-canvas); border-color: var(--border-default); color: var(--text-primary);">
+                          <option>C++20 (g++ -O2)</option>
+                          <option>Python 3.12</option>
+                          <option>Java 21</option>
+                        </select>
+                        <textarea rows="8" class="w-full p-3 rounded-lg font-mono text-xs leading-relaxed border resize-none" style="background: var(--code-bg); border-color: var(--code-border); color: var(--text-primary);">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+  long long n;
+  cin &gt;&gt; n;
+  // Minh hoa giao dien editor
+  cout &lt;&lt; "YES\n";
+}</textarea>
+                        <div class="grid grid-cols-2 gap-2">
+                          <button class="py-2 rounded-lg text-xs font-medium border transition" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-primary);" onclick="showToast('Prototype: Chạy thử mẫu (không gọi máy chấm)')">Chạy thử</button>
+                          <button class="py-2 rounded-lg text-xs font-semibold transition" style="background: var(--accent-primary); color: #FFF;" onclick="showToast('Prototype: Đã mô phỏng gửi bài nộp')">Nộp bài</button>
+                        </div>
+                        <p class="text-[10.5px] leading-snug" style="color: var(--text-muted);">Mô phỏng giao diện — không thay đổi luồng chấm hay dữ liệu thật.</p>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
+              <!-- SCREEN 4: CONTEST PAGE -->
+              <div id="screen-contest" class="screen-view hidden space-y-5">
+                <!-- Contest Hero Banner -->
+                <div class="rounded-2xl p-6 sm:p-7 text-white relative overflow-hidden" style="background: linear-gradient(125deg, #0D1C19 0%, #15342E 60%, #0F4039 100%); border: 1px solid #1E443C;">
+                  <div class="absolute right-0 top-0 bottom-0 w-80 opacity-10 pointer-events-none">
+                    <svg viewBox="0 0 300 200" fill="none" class="w-full h-full">
+                      <circle cx="240" cy="100" r="95" stroke="#5EEAD4" stroke-width="1.5"/>
+                      <circle cx="240" cy="100" r="60" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="5 5"/>
+                    </svg>
+                  </div>
+                  <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2.5 max-w-2xl">
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold" style="background: rgba(16,185,129,0.2); color: #6EE7B7;">
+                          <span class="live-dot"></span> ĐANG DIỄN RA
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-white/10 text-teal-100">ICPC · Phạt 20 phút</span>
+                        <span class="px-2 py-0.5 rounded bg-white/10 text-teal-100">54 thí sinh</span>
+                      </div>
+                      <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">CLTT Weekly Round #14</h1>
+                      <p class="text-sm text-teal-100/80">Chủ đề: Số học, Sàng nguyên tố &amp; Tư duy tham lam. Dành cho học sinh khối 10–12.</p>
+                    </div>
+
+                    <div class="rounded-xl p-4 sm:p-5 shrink-0 min-w-[230px]" style="background: rgba(0,0,0,0.28); border: 1px solid rgba(94,234,212,0.22);">
+                      <div class="text-[10.5px] font-mono uppercase tracking-wider text-teal-200/80 mb-1">Kết thúc sau</div>
+                      <div class="font-mono text-3xl font-bold tracking-tight text-amber-300 countdown-clock">01:42:18</div>
+                      <div class="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden">
+                        <div class="h-full rounded-full bg-teal-300" style="width: 44%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Contest Sub-Tabs -->
+                <div class="flex items-center gap-1 border-b" style="border-color: var(--border-default);">
+                  <button class="contest-tab px-4 py-2 text-xs font-semibold border-b-2" data-ctab="overview" style="border-color: var(--accent-primary); color: var(--accent-primary-text);">Danh sách bài (5)</button>
+                  <button class="contest-tab px-4 py-2 text-xs font-medium border-b-2 border-transparent" data-ctab="standings" style="color: var(--text-muted);">Bảng xếp hạng</button>
+                  <button class="contest-tab px-4 py-2 text-xs font-medium border-b-2 border-transparent" data-ctab="rules" style="color: var(--text-muted);">Thể lệ</button>
+                </div>
+
+                <!-- Contest Tab: Problems -->
+                <div id="ctab-overview" class="surface-card overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                      <thead>
+                        <tr class="border-b text-[11px] font-mono uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                          <th class="py-3 px-4 w-16">Mã</th>
+                          <th class="py-3 px-4">Tên bài tập</th>
+                          <th class="py-3 px-4 w-32">Giới hạn</th>
+                          <th class="py-3 px-4 w-28">Giải đúng</th>
+                          <th class="py-3 px-4 w-28 text-right">Trạng thái</th>
+                        </tr>
+                      </thead>
+                      <tbody id="contest-problems-body" class="divide-y" style="border-color: var(--border-default);"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Contest Tab: Standings -->
+                <div id="ctab-standings" class="hidden surface-card overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                      <thead>
+                        <tr class="border-b text-[11px] font-mono uppercase" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+                          <th class="py-3 px-4 w-14 text-center">#</th>
+                          <th class="py-3 px-4">Thí sinh (mẫu)</th>
+                          <th class="py-3 px-3 text-center w-16">AC</th>
+                          <th class="py-3 px-3 text-center w-20">Phạt</th>
+                          <th class="py-3 px-2 text-center w-14">A</th>
+                          <th class="py-3 px-2 text-center w-14">B</th>
+                          <th class="py-3 px-2 text-center w-14">C</th>
+                          <th class="py-3 px-2 text-center w-14">D</th>
+                          <th class="py-3 px-2 text-center w-14">E</th>
+                        </tr>
+                      </thead>
+                      <tbody id="contest-standings-body" class="divide-y font-mono text-xs" style="border-color: var(--border-default);"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Contest Tab: Rules -->
+                <div id="ctab-rules" class="hidden surface-card p-6 space-y-3 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  <h3 class="font-display font-bold text-base" style="color: var(--text-primary);">Thể lệ kỳ thi (Minh họa)</h3>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Thể thức ICPC: chấm toàn bộ bộ test, mỗi lượt nộp sai trước khi AC cộng 20 phút phạt.</li>
+                    <li>Bảng xếp hạng tạm khóa trong 20 phút cuối để giữ tinh thần thi đấu.</li>
+                    <li>Ngôn ngữ hỗ trợ theo cấu hình Judge hiện hành của A2OJ.</li>
+                  </ul>
+                </div>
+              </div>
+            </main>
+
+            <!-- Mobile Bottom Navigation Bar -->
+            <nav class="mobile-only sticky bottom-0 z-30 border-t h-16 items-center justify-around px-1" style="background: var(--bg-surface); border-color: var(--border-default);" id="mobile-bottom-nav">
+              <button class="mob-nav-btn flex flex-col items-center gap-0.5 text-[10.5px] font-medium px-2 py-1" data-screen="dashboard">
+                <i data-lucide="home" class="w-4 h-4"></i><span>Tổng quan</span>
+              </button>
+              <button class="mob-nav-btn flex flex-col items-center gap-0.5 text-[10.5px] font-medium px-2 py-1" data-screen="problems">
+                <i data-lucide="book-open" class="w-4 h-4"></i><span>Bài tập</span>
+              </button>
+              <button class="mob-nav-btn flex flex-col items-center gap-0.5 text-[10.5px] font-medium px-2 py-1" data-screen="detail">
+                <i data-lucide="code-2" class="w-4 h-4"></i><span>Đề bài</span>
+              </button>
+              <button class="mob-nav-btn flex flex-col items-center gap-0.5 text-[10.5px] font-medium px-2 py-1" data-screen="contest">
+                <i data-lucide="trophy" class="w-4 h-4"></i><span>Kỳ thi</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: THREE VISUAL DIRECTIONS -->
+    <section id="mode-explorations" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-canvas); min-height: calc(100vh - 48px);">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-[0.14em]" style="color: var(--accent-primary-text);">Stage 1 &amp; Stage 2 · Exploration</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Ba hướng thiết kế trực quan cho A2OJ</h1>
+          <p class="text-sm mt-2 max-w-3xl" style="color: var(--text-secondary);">
+            Dựa trên 6 ảnh chụp màn hình hiện tại (<em>Studio Slate</em> với nền xanh navy tối, điểm nhấn cyan và họa tiết Giáng sinh). Lưu ý: không thể truy cập trực tiếp URL <code>a2oj-cltt.vercel.app</code> qua công cụ tải trang, nên toàn bộ đánh giá bám sát các ảnh chụp thực tế được cung cấp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Direction A -->
+          <div class="surface-card overflow-hidden flex flex-col" style="border: 2px solid var(--accent-primary);">
+            <div class="p-4 h-40 flex flex-col justify-between" style="background: linear-gradient(120deg, #0D1C19 32%, #F8F7F4 32%);">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-300 text-[#0D1C19]">ĐƯỢC CHỌN</span>
+                <span class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#0D1C19;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#0D9488;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#D97706;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#F8F7F4;"></span>
+                </span>
+              </div>
+              <div class="pl-[36%] text-[#141C1B]">
+                <div class="font-display font-extrabold text-lg leading-tight">Oxford Signal</div>
+                <div class="text-[11px] font-mono text-[#4B5956]">Forest-Obsidian × Warm Paper</div>
+              </div>
+            </div>
+            <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
+                <p><strong style="color: var(--text-primary);">Bản sắc:</strong> Phòng thí nghiệm thuật toán kết hợp tinh thần học thuật chuyên Tin. Sidebar xanh rừng sâu neo mắt mà không lấn át vùng đọc đề sáng dịu.</p>
+                <p><strong style="color: var(--text-primary);">Điểm mạnh:</strong> Đọc đề toán dài ít mỏi mắt, khác biệt hoàn toàn với dashboard admin navy đại trà, cân bằng tốt giữa học sinh, giáo viên và thi đấu.</p>
+              </div>
+              <button class="w-full py-2 rounded-lg text-xs font-semibold" style="background: var(--accent-primary); color: #FFF;" onclick="switchStudioMode('prototype')">Mở prototype đầy đủ →</button>
+            </div>
+          </div>
+
+          <!-- Direction B -->
+          <div class="surface-card overflow-hidden flex flex-col">
+            <div class="p-4 h-40 flex flex-col justify-between" style="background: linear-gradient(120deg, #16213E 32%, #F4F6FA 32%);">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/15 text-blue-200">HƯỚNG B</span>
+                <span class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#16213E;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#2563EB;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#E11D48;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#F4F6FA;"></span>
+                </span>
+              </div>
+              <div class="pl-[36%] text-[#0F172A]">
+                <div class="font-display font-extrabold text-lg leading-tight">Blueprint Terminal</div>
+                <div class="text-[11px] font-mono text-[#475569]">Cobalt Grid × Precision CAD</div>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 text-xs leading-relaxed flex-1" style="color: var(--text-secondary);">
+              <p><strong style="color: var(--text-primary);">Bản sắc:</strong> Phong cách bản vẽ kỹ thuật sắc cạnh, góc bo nhỏ (2–4px), màu xanh blueprint tương phản cao.</p>
+              <p><strong style="color: var(--text-primary);">Hạn chế:</strong> Quá gần cảm giác Studio Slate hiện tại, tạo cảm giác lạnh và hơi cứng đối với học sinh mới và giáo viên ra đề.</p>
+            </div>
+          </div>
+
+          <!-- Direction C -->
+          <div class="surface-card overflow-hidden flex flex-col">
+            <div class="p-4 h-40 flex flex-col justify-between" style="background: linear-gradient(120deg, #1C1917 32%, #FBF7F0 32%);">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/15 text-orange-200">HƯỚNG C</span>
+                <span class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#1C1917;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#C2410C;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#15803D;"></span>
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:#FBF7F0;"></span>
+                </span>
+              </div>
+              <div class="pl-[36%] text-[#1C1917]">
+                <div class="font-display font-extrabold text-lg leading-tight">Warm Editorial</div>
+                <div class="text-[11px] font-mono text-[#57534E]">Espresso Ink × Ivory Press</div>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 text-xs leading-relaxed flex-1" style="color: var(--text-secondary);">
+              <p><strong style="color: var(--text-primary);">Bản sắc:</strong> Cảm hứng tạp chí học thuật in ấn với nền giấy ngà ấm và điểm nhấn đất nung.</p>
+              <p><strong style="color: var(--text-primary);">Hạn chế:</strong> Đọc đề rất dễ chịu nhưng thiếu năng lượng “thi đấu trực tuyến / thời gian thực” ở màn hình Contest và verdict AC/WA/TLE.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Matrix -->
+        <div class="surface-card overflow-hidden">
+          <div class="px-5 py-3.5 border-b" style="border-color: var(--border-default); background: var(--bg-subtle);">
+            <h2 class="font-display font-bold text-sm">Bảng so sánh tiêu chí lựa chọn</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b font-mono uppercase" style="border-color: var(--border-default); color: var(--text-muted);">
+                  <th class="py-3 px-4">Tiêu chí</th>
+                  <th class="py-3 px-4" style="color: var(--accent-primary-text);">A · Oxford Signal</th>
+                  <th class="py-3 px-4">B · Blueprint Terminal</th>
+                  <th class="py-3 px-4">C · Warm Editorial</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-default);">
+                <tr><td class="py-2.5 px-4 font-medium">Bản sắc riêng cho A2OJ</td><td class="py-2.5 px-4 font-semibold" style="color: var(--verdict-ac);">Rất cao (khác biệt rõ)</td><td class="py-2.5 px-4">Trung bình (gần cũ)</td><td class="py-2.5 px-4">Cao</td></tr>
+                <tr><td class="py-2.5 px-4 font-medium">Đọc đề tiếng Việt &amp; công thức</td><td class="py-2.5 px-4 font-semibold" style="color: var(--verdict-ac);">Rất tốt (nền giấy dịu)</td><td class="py-2.5 px-4">Khá (hơi chói)</td><td class="py-2.5 px-4">Rất tốt</td></tr>
+                <tr><td class="py-2.5 px-4 font-medium">Tinh thần thi đấu / Judge</td><td class="py-2.5 px-4 font-semibold" style="color: var(--verdict-ac);">Cân bằng tối ưu</td><td class="py-2.5 px-4">Rất mạnh</td><td class="py-2.5 px-4">Nhẹ</td></tr>
+                <tr><td class="py-2.5 px-4 font-medium">Mở rộng Light / Dark</td><td class="py-2.5 px-4 font-semibold" style="color: var(--verdict-ac);">Đồng bộ cả hai chế độ</td><td class="py-2.5 px-4">Thiên Dark</td><td class="py-2.5 px-4">Thiên Light</td></tr>
+                <tr><td class="py-2.5 px-4 font-medium">Khả năng đáp ứng Mobile</td><td class="py-2.5 px-4 font-semibold" style="color: var(--verdict-ac);">Cao (drawer + bottom bar)</td><td class="py-2.5 px-4">Cao</td><td class="py-2.5 px-4">Trung bình</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SIDEBAR LAB -->
+    <section id="mode-sidebar-lab" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-canvas); min-height: calc(100vh - 48px);">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-[0.14em]" style="color: var(--accent-primary-text);">Section 5 · Navigation Architecture</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Sidebar &amp; Biến thể màu sắc</h1>
+          <p class="text-sm mt-1.5" style="color: var(--text-secondary);">So sánh trạng thái mở rộng (252px), thu gọn icon rail (76px) và thử nghiệm đổi màu sidebar trực tiếp trên prototype.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Expanded vs Collapsed -->
+          <div class="surface-card p-5 lg:col-span-7 space-y-4">
+            <h2 class="font-display font-bold text-sm">Trạng thái Expanded (252px) vs Collapsed Rail (76px)</h2>
+            <div class="flex gap-4 overflow-x-auto pb-2">
+              <!-- Mini Expanded -->
+              <div class="w-56 shrink-0 rounded-xl p-3 text-white flex flex-col gap-3" style="background:#0D1C19; border: 1px solid #1E3A35;">
+                <div class="flex items-center gap-2 px-1">
+                  <div class="w-7 h-7 rounded-lg flex items-center justify-center font-mono text-[10px] font-bold bg-teal-400 text-[#0D1C19]">A2</div>
+                  <span class="font-display font-bold text-sm">A2OJ</span>
+                </div>
+                <div class="space-y-1 text-xs">
+                  <div class="px-2.5 py-2 rounded-lg font-semibold flex items-center gap-2" style="background: rgba(45,212,191,0.16); color: #5EEAD4; border-left: 3px solid #2DD4BF;">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Tổng quan
+                  </div>
+                  <div class="px-2.5 py-2 rounded-lg flex items-center justify-between text-teal-100/80">
+                    <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Bài tập</span>
+                    <span class="font-mono text-[10px] px-1.5 rounded bg-white/10">128</span>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-lg flex items-center justify-between text-teal-100/80">
+                    <span class="flex items-center gap-2"><i data-lucide="trophy" class="w-3.5 h-3.5"></i> Kỳ thi</span>
+                    <span class="live-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Collapsed -->
+              <div class="w-16 shrink-0 rounded-xl p-3 text-white flex flex-col items-center gap-3" style="background:#0D1C19; border: 1px solid #1E3A35;">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center font-mono text-[10px] font-bold bg-teal-400 text-[#0D1C19]">A2</div>
+                <div class="space-y-1.5 flex flex-col items-center w-full">
+                  <div class="w-10 h-9 rounded-lg flex items-center justify-center" style="background: rgba(45,212,191,0.18); color: #5EEAD4; border-left: 3px solid #2DD4BF;">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                  </div>
+                  <div class="w-10 h-9 rounded-lg flex items-center justify-center text-teal-100/70">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                  </div>
+                  <div class="w-10 h-9 rounded-lg flex items-center justify-center text-teal-100/70">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex-1 min-w-[180px] text-xs space-y-2.5" style="color: var(--text-secondary);">
+                <div class="font-semibold" style="color: var(--text-primary);">Nguyên tắc thiết kế</div>
+                <p>1. Thanh chỉ báo trái 3px màu Verdigris giúp định vị tức thì ngay cả khi thu gọn.</p>
+                <p>2. Nhóm điều hướng tối đa 3 nhóm để tránh quá tải mắt.</p>
+                <p>3. Mobile chuyển sang top bar gọn + drawer trượt + thanh 4 tab dưới cùng.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Sidebar Palette Switcher -->
+          <div class="surface-card p-5 lg:col-span-5 space-y-3">
+            <h2 class="font-display font-bold text-sm">Thử đổi màu nhận diện Sidebar</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Chọn một bảng màu để áp dụng trực tiếp vào màn hình Prototype.</p>
+            <div class="space-y-2" id="sidebar-palette-list">
+              <button class="w-full p-3 rounded-xl border text-left flex items-center justify-between transition" data-sb-theme="forest" style="background: var(--bg-subtle); border-color: var(--accent-primary);">
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg" style="background:#0D1C19; border: 2px solid #2DD4BF;"></span>
+                  <span>
+                    <span class="block text-xs font-bold">Oxford Forest (Đề xuất)</span>
+                    <span class="block text-[11px] font-mono" style="color: var(--text-muted);">#0D1C19 · Verdigris</span>
+                  </span>
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded" style="background: var(--accent-primary-soft); color: var(--accent-primary-text);">Áp dụng</span>
+              </button>
+
+              <button class="w-full p-3 rounded-xl border text-left flex items-center justify-between transition" data-sb-theme="cobalt" style="background: var(--bg-surface); border-color: var(--border-default);">
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg" style="background:#141E33; border: 2px solid #60A5FA;"></span>
+                  <span>
+                    <span class="block text-xs font-bold">Blueprint Cobalt</span>
+                    <span class="block text-[11px] font-mono" style="color: var(--text-muted);">#141E33 · Electric Blue</span>
+                  </span>
+                </span>
+              </button>
+
+              <button class="w-full p-3 rounded-xl border text-left flex items-center justify-between transition" data-sb-theme="espresso" style="background: var(--bg-surface); border-color: var(--border-default);">
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg" style="background:#1C1917; border: 2px solid #F59E0B;"></span>
+                  <span>
+                    <span class="block text-xs font-bold">Warm Espresso</span>
+                    <span class="block text-[11px] font-mono" style="color: var(--text-muted);">#1C1917 · Amber Brass</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE: SEASONAL THEMES & MASCOTS -->
+    <section id="mode-seasonal" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-canvas); min-height: calc(100vh - 48px);">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-[0.14em]" style="color: var(--accent-primary-text);">Seasonal Identity · Colors, Effects &amp; Mascots</div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Chủ đề Lễ hội &amp; Linh vật A2OJ</h1>
+            <p class="text-sm mt-1.5 max-w-3xl" style="color: var(--text-secondary);">
+              Mở rộng hệ màu, họa tiết nền, hiệu ứng rơi nhẹ và linh vật vector riêng cho từng dịp đặc biệt trong năm học — vẫn giữ độ tương phản cao và tự động tiết chế khi đọc đề bài.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="toggle-particles-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center gap-1.5 cursor-pointer" style="background: var(--bg-surface); border-color: var(--border-default); color: var(--text-primary);">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="toggle-particles-label">Hiệu ứng: Bật</span>
+            </button>
+            <button id="toggle-mascot-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center gap-1.5 cursor-pointer" style="background: var(--bg-surface); border-color: var(--border-default); color: var(--text-primary);">
+              <i data-lucide="smile" class="w-3.5 h-3.5"></i>
+              <span id="toggle-mascot-label">Linh vật: Hiện</span>
+            </button>
+            <button id="toggle-focus-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center gap-1.5 cursor-pointer" style="background: var(--accent-primary-soft); border-color: var(--accent-primary); color: var(--accent-primary-text);">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span id="toggle-focus-label">Tập trung đọc đề: Bật</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Seasonal Theme Cards Grid -->
+        <div id="seasonal-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+        <!-- Design Principle Strip -->
+        <div class="surface-card p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed" style="color: var(--text-secondary);">
+          <div>
+            <div class="font-display font-bold text-sm mb-1" style="color: var(--text-primary);">1. Không làm mỏi mắt khi code</div>
+            <p>Màu lễ hội chỉ đổi trên Sidebar, điểm nhấn, huy hiệu và chart; nền đọc đề bài luôn giữ sắc giấy trung tính dịu mắt (hoặc nền tối trầm độ tương phản cao).</p>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-1" style="color: var(--text-primary);">2. Hiệu ứng nhẹ &amp; tự tạm dừng</div>
+            <p>Tất cả hạt rơi dùng CSS transform thuần túy (60fps, <code>pointer-events: none</code>), tự ẩn khi học sinh mở màn hình <strong>Đề bài</strong> nếu bật chế độ Tập trung đọc đề.</p>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-1" style="color: var(--text-primary);">3. Linh vật đồng hành tinh tế</div>
+            <p>Mỗi dịp có một linh vật SVG nhỏ gọn mang dấu ấn lập trình A2OJ (tách nền sạch, không che nội dung) kèm lời chúc thi đấu ngắn khi nhấn vào.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: DESIGN SYSTEM -->
+    <section id="mode-design-system" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-canvas); min-height: calc(100vh - 48px);">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-[0.14em]" style="color: var(--accent-primary-text);">Section 6 · Foundations</div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">A2OJ Design System — Oxford Signal</h1>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg" style="background: var(--bg-subtle); color: var(--text-secondary);">Nhấn vào ô màu để sao chép mã hex</span>
+        </div>
+
+        <!-- Color Tokens -->
+        <div class="surface-card p-5 space-y-4">
+          <h2 class="font-display font-bold text-sm">Bảng màu (tự động đồng bộ Light / Dark)</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="ds-colors"></div>
+        </div>
+
+        <!-- Typography -->
+        <div class="surface-card p-5 space-y-4">
+          <h2 class="font-display font-bold text-sm">Thang chữ &amp; kiểm thử dấu tiếng Việt</h2>
+          <div class="divide-y" style="border-color: var(--border-default);">
+            <div class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span class="font-display text-3xl font-extrabold tracking-tight">Kiểm tra số nguyên tố</span>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">Display · Plus Jakarta Sans · 32px / 800</span>
+            </div>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span class="font-display text-xl font-bold">Quy hoạch động &amp; Xếp hạng</span>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">Heading · Plus Jakarta Sans · 20px / 700</span>
+            </div>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span class="text-[15px]">Số nguyên tố là số nguyên lớn hơn 1 chỉ có đúng hai ước.</span>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">Body · Inter · 15px / 1.75</span>
+            </div>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span class="font-mono text-sm">1 ≤ n ≤ 10¹² · 1000 ms · 256 MB · 01:42:18</span>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">Code/Data · JetBrains Mono · tabular-nums</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component States & Skeleton -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="surface-card p-5 space-y-4">
+            <h2 class="font-display font-bold text-sm">Nút bấm, nhãn độ khó &amp; trạng thái chấm</h2>
+            <div class="flex flex-wrap gap-2">
+              <button class="px-3.5 py-2 rounded-lg text-xs font-semibold" style="background: var(--accent-primary); color: #FFF;">Primary CTA</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-default);">Secondary</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-medium" style="color: var(--accent-primary-text);">Ghost Action</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-medium opacity-50 cursor-not-allowed border" style="border-color: var(--border-default);" disabled>Disabled</button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-default);">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-ac-bg); color: var(--verdict-ac);">AC · Accepted</span>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-wa-bg); color: var(--verdict-wa);">WA · Wrong Answer</span>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-tle-bg); color: var(--verdict-tle);">TLE · Time Limit</span>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background: var(--verdict-pac-bg); color: var(--verdict-pac);">PAC · Partial</span>
+            </div>
+          </div>
+
+          <div class="surface-card p-5 space-y-4">
+            <h2 class="font-display font-bold text-sm">Spacing, Border Radius &amp; Loading Skeleton</h2>
+            <div class="flex flex-wrap gap-3 text-[11px] font-mono" style="color: var(--text-muted);">
+              <span class="px-3 py-1.5 rounded-[6px] border" style="border-color: var(--border-strong);">r-sm: 6px</span>
+              <span class="px-3 py-1.5 rounded-[10px] border" style="border-color: var(--border-strong);">r-md: 10px</span>
+              <span class="px-3 py-1.5 rounded-[12px] border" style="border-color: var(--border-strong);">r-lg: 12px</span>
+              <span class="px-3 py-1.5 rounded-full border" style="border-color: var(--border-strong);">pill: 999px</span>
+            </div>
+            <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-default);">
+              <div class="skeleton h-4 w-2/3"></div>
+              <div class="skeleton h-3 w-full"></div>
+              <div class="skeleton h-3 w-5/6"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 5: REVIEW & DECISIONS -->
+    <section id="mode-review" class="mode-panel hidden p-5 sm:p-8" style="background: var(--bg-canvas); min-height: calc(100vh - 48px);">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-[0.14em]" style="color: var(--accent-primary-text);">Stage 4 · Audit &amp; Handoff</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Đánh giá thiết kế &amp; câu hỏi mở</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="surface-card p-5 space-y-3">
+            <h2 class="font-display font-bold text-base">Những cải tiến chính so với giao diện hiện tại</h2>
+            <ul class="space-y-2 text-xs leading-relaxed list-disc pl-4" style="color: var(--text-secondary);">
+              <li><strong style="color: var(--text-primary);">Chuyển từ top bar dày sang Sidebar chuyên biệt:</strong> giải phóng chiều cao màn hình và tách biệt rõ nhóm Luyện tập / Thi đấu / Hệ thống.</li>
+              <li><strong style="color: var(--text-primary);">Dải metadata ngang gọn:</strong> trên bản cũ 320px/390px và 768px metadata chiếm gần hết màn hình đầu tiên; lưới mới giúp học sinh đọc đề bài sớm hơn.</li>
+              <li><strong style="color: var(--text-primary);">Tiết chế trang trí mùa lễ:</strong> giữ tùy chọn nhận diện nhỏ gọn thay vì hình vẽ nền phủ toàn bộ khu vực đọc đề bài.</li>
+              <li><strong style="color: var(--text-primary);">Đề cao độ tương phản khi đọc code:</strong> dùng <code>JetBrains Mono</code> tabular-nums cho giới hạn, timer, xếp hạng và input/output.</li>
+            </ul>
+          </div>
+
+          <div class="surface-card p-5 space-y-3">
+            <h2 class="font-display font-bold text-base">Câu hỏi chưa giải quyết trước khi code</h2>
+            <ul class="space-y-2 text-xs leading-relaxed list-disc pl-4" style="color: var(--text-secondary);">
+              <li>Trang chủ khi <strong>chưa đăng nhập</strong> sẽ hiển thị Dashboard giới thiệu chung hay chuyển hướng thẳng vào danh sách bài tập?</li>
+              <li>Cờ chủ đề mùa lễ (<em>Noel · Winter Study</em>) có nên là cài đặt bật/tắt cá nhân trong phần Settings thay vì bật mặc định?</li>
+              <li>Hệ thống thẻ (tag) bài tập thực tế từ backend có cấu trúc cây chương → bài hay tag tự do (DP, Graph, Số học)?</li>
+              <li>Tỷ lệ điểm <code>PAC</code> và luật khóa bảng xếp hạng thực tế có khác biệt giữa các kỳ thi ICPC và OI không?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="surface-card p-5 text-xs leading-relaxed" style="background: var(--accent-brass-soft); border-color: var(--accent-brass-line); color: var(--text-primary);">
+          <strong>Giới hạn phạm vi:</strong> Bản prototype này chỉ phục vụ khám phá giao diện (Design-Only). Dữ liệu bài tập, bảng xếp hạng, biểu đồ và bộ đếm giờ trong app đều là dữ liệu minh họa tại máy khách; không kết nối API thật và không mô tả bất kỳ thay đổi backend/Judge nào.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Seasonal Mascot Companion -->
+  <div id="mascot-companion" class="mascot-companion is-hidden" aria-live="polite">
+    <div id="mascot-bubble" class="mascot-bubble hidden"></div>
+    <button id="mascot-avatar-btn" class="mascot-avatar-btn" title="Nhấn để xem lời chúc từ linh vật A2OJ" aria-label="Linh vật A2OJ"></button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // -------- SAMPLE DATA (Explicitly illustrative UI prototype data) --------
+    const PROBLEMS = [
+      {
+        id: 'so-nguyen-to',
+        title: 'Kiểm tra số nguyên tố',
+        chapter: 'CHƯƠNG 02',
+        diff: 'medium',
+        diffLabel: 'Trung bình',
+        status: 'tried',
+        judge: 'ICPC',
+        acRate: 61,
+        reward: 'AC 5–10 · PAC 0–5',
+        tl: '1000 ms',
+        ml: '256 MB',
+        author: 'Cô Minh',
+        statement: 'Cho số nguyên n. In YES nếu n là số nguyên tố, ngược lại in NO.',
+        note: 'Số nguyên tố là số nguyên > 1 chỉ có đúng hai ước: 1 và chính nó.',
+        input: 'Một số nguyên n (1 ≤ n ≤ 10¹²).',
+        output: 'YES hoặc NO.',
+        examples: [
+          { in: '7', out: 'YES' },
+          { in: '1', out: 'NO' }
+        ]
+      },
+      {
+        id: 'tong-hai-so',
+        title: 'Tổng hai số nguyên',
+        chapter: 'CHƯƠNG 01',
+        diff: 'easy',
+        diffLabel: 'Dễ',
+        status: 'ac',
+        judge: 'ICPC',
+        acRate: 94,
+        reward: 'AC 2',
+        tl: '1000 ms',
+        ml: '128 MB',
+        author: 'Thầy Nam',
+        statement: 'Cho hai số nguyên a và b. Hãy tính và in ra tổng a + b.',
+        note: 'Chú ý kiểu dữ liệu 64-bit khi |a|, |b| có thể lên tới 10¹⁸.',
+        input: 'Một dòng chứa hai số nguyên a, b.',
+        output: 'Một số nguyên duy nhất là a + b.',
+        examples: [{ in: '12 30', out: '42' }, { in: '-5 8', out: '3' }]
+      },
+      {
+        id: 'sang-eratosthenes',
+        title: 'Đếm số nguyên tố trong đoạn',
+        chapter: 'CHƯƠNG 02',
+        diff: 'medium',
+        diffLabel: 'Trung bình',
+        status: 'ac',
+        judge: 'ICPC',
+        acRate: 52,
+        reward: 'AC 8',
+        tl: '1000 ms',
+        ml: '256 MB',
+        author: 'Cô Minh',
+        statement: 'Cho hai số nguyên L và R. Hãy đếm số lượng số nguyên tố thuộc đoạn [L, R].',
+        note: 'Áp dụng sàng Eratosthenes kết hợp mảng cộng dồn để trả lời nhanh.',
+        input: 'Hai số nguyên L, R (1 ≤ L ≤ R ≤ 10⁶).',
+        output: 'Số lượng số nguyên tố trong đoạn [L, R].',
+        examples: [{ in: '1 10', out: '4' }, { in: '10 20', out: '4' }]
+      },
+      {
+        id: 'day-con-tang-dai-nhat',
+        title: 'Dãy con tăng dài nhất',
+        chapter: 'CHƯƠNG 04',
+        diff: 'hard',
+        diffLabel: 'Khó',
+        status: 'todo',
+        judge: 'OI',
+        acRate: 34,
+        reward: 'AC 15 · PAC 0–10',
+        tl: '1000 ms',
+        ml: '256 MB',
+        author: 'Thầy Hùng',
+        statement: 'Cho dãy số nguyên gồm N phần tử. Tìm độ dài dãy con tăng nghiêm ngặt dài nhất.',
+        note: 'Với N ≤ 2·10⁵, hãy dùng thuật toán O(N log N) bằng tìm kiếm nhị phân.',
+        input: 'Dòng 1 chứa N. Dòng 2 chứa N số nguyên aᵢ.',
+        output: 'Độ dài dãy con tăng dài nhất.',
+        examples: [{ in: '6\n1 3 2 5 4 7', out: '4' }, { in: '4\n5 4 3 2', out: '1' }]
+      },
+      {
+        id: 'dem-xau-doi-xung',
+        title: 'Kiểm tra xâu đối xứng',
+        chapter: 'CHƯƠNG 03',
+        diff: 'easy',
+        diffLabel: 'Dễ',
+        status: 'ac',
+        judge: 'ICPC',
+        acRate: 83,
+        reward: 'AC 4',
+        tl: '500 ms',
+        ml: '128 MB',
+        author: 'Cô Lan',
+        statement: 'Cho một xâu ký tự s chỉ gồm chữ cái thường. Kiểm tra xem s có đọc xuôi và ngược giống nhau không.',
+        note: 'Sử dụng kỹ thuật hai con trỏ từ hai đầu xâu.',
+        input: 'Một dòng chứa xâu s (1 ≤ |s| ≤ 10⁵).',
+        output: 'YES nếu đối xứng, ngược lại in NO.',
+        examples: [{ in: 'radar', out: 'YES' }, { in: 'a2oj', out: 'NO' }]
+      },
+      {
+        id: 'ucln-bcnn',
+        title: 'Ước chung lớn nhất & BCNN',
+        chapter: 'CHƯƠNG 02',
+        diff: 'easy',
+        diffLabel: 'Dễ',
+        status: 'ac',
+        judge: 'ICPC',
+        acRate: 79,
+        reward: 'AC 4',
+        tl: '1000 ms',
+        ml: '128 MB',
+        author: 'Cô Minh',
+        statement: 'Cho hai số nguyên dương a và b. In ra UCLN và BCNN của chúng.',
+        note: 'Sử dụng thuật toán Euclid; chú ý tránh tràn số khi tính BCNN.',
+        input: 'Hai số nguyên dương a, b (1 ≤ a, b ≤ 10⁹).',
+        output: 'Hai số nguyên: GCD và LCM.',
+        examples: [{ in: '12 18', out: '6 36' }, { in: '7 5', out: '1 35' }]
+      },
+      {
+        id: 'quy-hoach-dong-cai-tui',
+        title: 'Bài toán cái túi 0/1',
+        chapter: 'CHƯƠNG 04',
+        diff: 'hard',
+        diffLabel: 'Khó',
+        status: 'todo',
+        judge: 'OI',
+        acRate: 28,
+        reward: 'AC 15 · PAC 0–12',
+        tl: '1000 ms',
+        ml: '256 MB',
+        author: 'Thầy Hùng',
+        statement: 'Có N đồ vật với trọng lượng wᵢ và giá trị vᵢ. Chọn một tập đồ vật có tổng trọng lượng không vượt quá W để tổng giá trị lớn nhất.',
+        note: 'Trạng thái quy hoạch động 1 chiều giúp tối ưu bộ nhớ.',
+        input: 'Dòng 1: N, W. N dòng tiếp theo mỗi dòng gồm wᵢ, vᵢ.',
+        output: 'Tổng giá trị lớn nhất đạt được.',
+        examples: [{ in: '3 4\n1 15\n3 20\n4 30', out: '35' }, { in: '2 3\n2 10\n2 12', out: '12' }]
+      },
+      {
+        id: 'tong-tien-to-2d',
+        title: 'Tổng hình chữ nhật con',
+        chapter: 'CHƯƠNG 03',
+        diff: 'medium',
+        diffLabel: 'Trung bình',
+        status: 'tried',
+        judge: 'ICPC',
+        acRate: 48,
+        reward: 'AC 8',
+        tl: '1000 ms',
+        ml: '256 MB',
+        author: 'Thầy Nam',
+        statement: 'Cho bảng số N×M và Q truy vấn tính tổng các phần tử trong hình chữ nhật con.',
+        note: 'Xây dựng mảng cộng dồn 2 chiều để mỗi truy vấn tốn O(1).',
+        input: 'N, M, Q followed by matrix and Q queries.',
+        output: 'Kết quả mỗi truy vấn trên một dòng.',
+        examples: [{ in: '2 2 1\n1 2\n3 4\n1 1 2 2', out: '10' }, { in: '2 2 1\n1 2\n3 4\n1 2 2 2', out: '6' }]
+      }
+    ];
+
+    const RECENT_ACTIVITY = [
+      { title: 'Kiểm tra số nguyên tố', slug: 'so-nguyen-to', verdict: 'TLE', time: '14 phút trước' },
+      { title: 'Đếm số nguyên tố trong đoạn', slug: 'sang-eratosthenes', verdict: 'AC', time: '2 giờ trước' },
+      { title: 'Tổng hình chữ nhật con', slug: 'tong-tien-to-2d', verdict: 'WA', time: 'Hôm qua' },
+      { title: 'Ước chung lớn nhất & BCNN', slug: 'ucln-bcnn', verdict: 'AC', time: '2 ngày trước' },
+      { title: 'Kiểm tra xâu đối xứng', slug: 'dem-xau-doi-xung', verdict: 'AC', time: '3 ngày trước' }
+    ];
+
+    const CHAPTERS = [
+      { code: 'CHƯƠNG 01', name: 'Nhập môn & I/O', done: 14, total: 16, active: false },
+      { code: 'CHƯƠNG 02', name: 'Số học cơ bản', done: 10, total: 24, active: true },
+      { code: 'CHƯƠNG 03', name: 'Mảng & Xâu ký tự', done: 12, total: 36, active: false },
+      { code: 'CHƯƠNG 04', name: 'Quy hoạch động', done: 6, total: 52, active: false }
+    ];
+
+    const CONTEST_PROBLEMS = [
+      { code: 'A', slug: 'tong-hai-so', title: 'Tổng hai số nguyên', limit: '1s / 128MB', solves: '49 / 54', status: 'ac' },
+      { code: 'B', slug: 'so-nguyen-to', title: 'Kiểm tra số nguyên tố', limit: '1s / 256MB', solves: '31 / 54', status: 'tried' },
+      { code: 'C', slug: 'sang-eratosthenes', title: 'Đếm số nguyên tố trong đoạn', limit: '1s / 256MB', solves: '18 / 54', status: 'todo' },
+      { code: 'D', slug: 'tong-tien-to-2d', title: 'Tổng hình chữ nhật con', limit: '1s / 256MB', solves: '9 / 54', status: 'todo' },
+      { code: 'E', slug: 'quy-hoach-dong-cai-tui', title: 'Bài toán cái túi 0/1', limit: '1s / 256MB', solves: '2 / 54', status: 'todo' }
+    ];
+
+    const STANDINGS = [
+      { rank: 1, name: 'Thí sinh #01 (Mẫu)', ac: 4, pen: 142, cells: ['+1', '+1', '+2', '+1', '-1'] },
+      { rank: 2, name: 'Thí sinh #02 (Mẫu)', ac: 4, pen: 168, cells: ['+1', '+1', '+1', '+3', '—'] },
+      { rank: 3, name: 'Thí sinh #03 (Mẫu)', ac: 3, pen: 95, cells: ['+1', '+1', '+1', '-2', '—'] },
+      { rank: 4, name: 'Thí sinh #04 (Mẫu)', ac: 2, pen: 54, cells: ['+1', '+2', '—', '—', '—'] },
+      { rank: 5, name: 'Học sinh mẫu (Bạn)', ac: 1, pen: 18, cells: ['+1', '-1', '—', '—', '—'] }
+    ];
+
+    const DS_COLORS = [
+      { name: 'Sidebar Forest', light: '#0D1C19', dark: '#081210' },
+      { name: 'Primary Verdigris', light: '#0D9488', dark: '#14B8A6' },
+      { name: 'Canvas Paper', light: '#F8F7F4', dark: '#0B1112' },
+      { name: 'Surface Card', light: '#FFFFFF', dark: '#121B1D' },
+      { name: 'Academic Brass', light: '#B45309', dark: '#F59E0B' },
+      { name: 'Verdict AC', light: '#15803D', dark: '#4ADE80' },
+      { name: 'Verdict WA', light: '#BE123C', dark: '#FB7185' },
+      { name: 'Verdict TLE', light: '#B45309', dark: '#FBBF24' },
+      { name: 'Verdict PAC', light: '#0369A1', dark: '#38BDF8' },
+      { name: 'Text Primary', light: '#141C1B', dark: '#ECF3F2' }
+    ];
+
+    // -------- SEASONAL THEMES, MASCOTS & EFFECTS --------
+    const SEASONAL_THEMES = {
+      default: {
+        id: 'default',
+        name: 'Mặc định · Oxford Signal',
+        badge: 'Chủ đề: Mặc định',
+        icon: '✦',
+        period: 'Quanh năm',
+        mascotName: 'Monogram A2',
+        mascotNote: 'Không hiển thị linh vật nổi để tối giản tối đa.',
+        effectLabel: 'Không có hạt rơi',
+        effectType: 'none',
+        decorLabel: 'Lưới kỹ thuật & compa hình học',
+        swatches: ['#0D1C19', '#0D9488', '#D97706', '#F8F7F4'],
+        greetings: [
+          'Chúc bạn luyện tập thật tập trung!',
+          'AC ngay lần nộp đầu tiên nhé!'
+        ],
+        light: {
+          '--bg-canvas': '#F8F7F4', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F1EFEA',
+          '--sidebar-bg': '#0D1C19', '--sidebar-surface': '#142925', '--sidebar-border': '#1E3A35',
+          '--sidebar-active-bg': 'rgba(45, 212, 191, 0.14)', '--sidebar-active-text': '#5EEAD4', '--sidebar-active-bar': '#2DD4BF',
+          '--accent-primary': '#0D9488', '--accent-primary-hover': '#0F766E', '--accent-primary-soft': '#E6F6F4', '--accent-primary-text': '#0F766E',
+          '--accent-brass': '#B45309', '--accent-brass-soft': '#FEF3C7', '--accent-brass-line': '#D97706'
+        },
+        dark: {
+          '--bg-canvas': '#0B1112', '--bg-surface': '#121B1D', '--bg-subtle': '#182325',
+          '--sidebar-bg': '#081210', '--sidebar-surface': '#0F201D', '--sidebar-border': '#1B332E',
+          '--sidebar-active-bg': 'rgba(45, 212, 191, 0.16)', '--sidebar-active-text': '#5EEAD4', '--sidebar-active-bar': '#2DD4BF',
+          '--accent-primary': '#14B8A6', '--accent-primary-hover': '#2DD4BF', '--accent-primary-soft': 'rgba(20, 184, 166, 0.14)', '--accent-primary-text': '#5EEAD4',
+          '--accent-brass': '#F59E0B', '--accent-brass-soft': 'rgba(245, 158, 11, 0.14)', '--accent-brass-line': '#F59E0B'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="8" y="8" width="48" height="48" rx="14" fill="#0D9488"/><path d="M19 42L27 22L35 42" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 35H31.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M38 27C38 24.2 40 22.5 42.5 22.5C45 22.5 47 24.2 47 26.8C47 30 39 34.5 38 42H47.5" stroke="#FCD34D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><circle cx="220" cy="90" r="88" stroke="currentColor" stroke-width="1.2"/><circle cx="220" cy="90" r="58" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><path d="M120 180L220 20L320 180" stroke="currentColor" stroke-width="1.2"/><rect x="176" y="46" width="88" height="88" stroke="currentColor" stroke-width="0.9" transform="rotate(45 220 90)"/></svg>`,
+        particles: []
+      },
+      noel: {
+        id: 'noel',
+        name: 'Noel · Winter Study',
+        badge: 'NOEL · WINTER STUDY',
+        icon: '❄',
+        period: 'Tháng 12',
+        mascotName: 'Cú Tuyết A2',
+        mascotNote: 'Đội mũ Noel, quàng khăn đỏ cầm ly cacao nóng — đồng hành học đêm mùa đông.',
+        effectLabel: 'Tuyết rơi nhẹ (18 bông)',
+        effectType: 'fall',
+        decorLabel: 'Viền thông mảnh & bông tuyết hình học',
+        swatches: ['#0B1F1B', '#BE123C', '#0F766E', '#F59E0B'],
+        greetings: [
+          'Giáng sinh an lành! Code ấm tay, AC đầy bảng nhé ❄️',
+          'Nhớ nghỉ ngơi uống nước ấm giữa các bài Số học!',
+          'Noel này tặng bản thân 1 chuỗi AC xanh rực nào!'
+        ],
+        light: {
+          '--bg-canvas': '#F6F8F7', '--bg-surface': '#FFFFFF', '--bg-subtle': '#EDF2F0',
+          '--sidebar-bg': '#0B1F1B', '--sidebar-surface': '#13302A', '--sidebar-border': '#1E463D',
+          '--sidebar-active-bg': 'rgba(251, 113, 133, 0.16)', '--sidebar-active-text': '#FDA4AF', '--sidebar-active-bar': '#FB7185',
+          '--accent-primary': '#BE123C', '--accent-primary-hover': '#9F1239', '--accent-primary-soft': '#FFE4E6', '--accent-primary-text': '#9F1239',
+          '--accent-brass': '#B45309', '--accent-brass-soft': '#FEF3C7', '--accent-brass-line': '#D97706'
+        },
+        dark: {
+          '--bg-canvas': '#091213', '--bg-surface': '#101E20', '--bg-subtle': '#17292B',
+          '--sidebar-bg': '#071512', '--sidebar-surface': '#0E2420', '--sidebar-border': '#1A3A34',
+          '--sidebar-active-bg': 'rgba(251, 113, 133, 0.18)', '--sidebar-active-text': '#FDA4AF', '--sidebar-active-bar': '#FB7185',
+          '--accent-primary': '#E11D48', '--accent-primary-hover': '#FB7185', '--accent-primary-soft': 'rgba(225, 29, 72, 0.16)', '--accent-primary-text': '#FDA4AF',
+          '--accent-brass': '#F59E0B', '--accent-brass-soft': 'rgba(245, 158, 11, 0.16)', '--accent-brass-line': '#FBBF24'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="37" r="18" fill="#E2E8F0"/><circle cx="32" cy="38" r="12" fill="#FFFFFF"/><path d="M16 26C18 14 40 10 46 25L16 26Z" fill="#BE123C"/><rect x="14" y="24" width="34" height="5" rx="2.5" fill="#FFFFFF"/><circle cx="48" cy="23" r="4" fill="#FFFFFF"/><circle cx="26" cy="35" r="2.8" fill="#0F172A"/><circle cx="38" cy="35" r="2.8" fill="#0F172A"/><circle cx="27" cy="34" r="1" fill="#FFF"/><circle cx="39" cy="34" r="1" fill="#FFF"/><path d="M29 40L32 43L35 40" fill="#F59E0B"/><path d="M19 46C24 49 40 49 45 46" stroke="#BE123C" stroke-width="5" stroke-linecap="round"/><path d="M40 48L44 55" stroke="#BE123C" stroke-width="4" stroke-linecap="round"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><path d="M220 18L178 96H202L168 154H272L238 96H262L220 18Z" stroke="currentColor" stroke-width="1.4"/><path d="M220 154V170" stroke="currentColor" stroke-width="1.4"/><circle cx="140" cy="44" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><path d="M140 22V66M118 44H162M124 28L156 60M156 28L124 60" stroke="currentColor" stroke-width="1"/></svg>`,
+        particles: ['❄', '❅', '·', '✦']
+      },
+      tet: {
+        id: 'tet',
+        name: 'Tết · Khai Bút Đầu Xuân',
+        badge: 'TẾT · KHAI BÚT',
+        icon: '🧧',
+        period: 'Tháng 1–2',
+        mascotName: 'Bé Rồng Lì Xì A2',
+        mascotNote: 'Cầm bao lì xì vàng khắc chữ AC — mang may mắn đầu xuân cho mọi kỳ thi.',
+        effectLabel: 'Hoa mai vàng & hoa đào rơi',
+        effectType: 'fall',
+        decorLabel: 'Họa tiết mây lành & đèn lồng tối giản',
+        swatches: ['#240B0E', '#B91C1C', '#CA8A04', '#FCF8F0'],
+        greetings: [
+          'Chúc mừng năm mới! Khai bút một bài AC cả năm suôn sẻ 🧧',
+          'Vạn sự như ý — không WA, không TLE, điểm tuyệt đối!',
+          'Xuân sang rạng rỡ, luyện đề thật vui nhé!'
+        ],
+        light: {
+          '--bg-canvas': '#FCF8F0', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F6EFE0',
+          '--sidebar-bg': '#240B0E', '--sidebar-surface': '#361217', '--sidebar-border': '#4D1D23',
+          '--sidebar-active-bg': 'rgba(250, 204, 21, 0.16)', '--sidebar-active-text': '#FDE047', '--sidebar-active-bar': '#FACC15',
+          '--accent-primary': '#B91C1C', '--accent-primary-hover': '#991B1B', '--accent-primary-soft': '#FEE2E2', '--accent-primary-text': '#991B1B',
+          '--accent-brass': '#A16207', '--accent-brass-soft': '#FEF9C3', '--accent-brass-line': '#CA8A04'
+        },
+        dark: {
+          '--bg-canvas': '#140C0D', '--bg-surface': '#1F1315', '--bg-subtle': '#2A1A1D',
+          '--sidebar-bg': '#19080A', '--sidebar-surface': '#290E12', '--sidebar-border': '#42181E',
+          '--sidebar-active-bg': 'rgba(250, 204, 21, 0.18)', '--sidebar-active-text': '#FDE047', '--sidebar-active-bar': '#FACC15',
+          '--accent-primary': '#DC2626', '--accent-primary-hover': '#F87171', '--accent-primary-soft': 'rgba(220, 38, 38, 0.18)', '--accent-primary-text': '#FCA5A5',
+          '--accent-brass': '#FACC15', '--accent-brass-soft': 'rgba(250, 204, 21, 0.15)', '--accent-brass-line': '#FACC15'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="18" y="16" width="28" height="36" rx="5" fill="#B91C1C" stroke="#FACC15" stroke-width="2"/><path d="M18 26Q32 34 46 26" stroke="#FACC15" stroke-width="2" fill="#991B1B"/><circle cx="32" cy="31" r="6" fill="#FACC15"/><text x="32" y="34" text-anchor="middle" font-size="6.5" font-weight="800" fill="#7F1D1D" font-family="monospace">AC</text><path d="M24 16L20 9M40 16L44 9" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="44" r="3" fill="#FDE047"/><circle cx="51" cy="20" r="2.5" fill="#FDA4AF"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><rect x="196" y="38" width="52" height="68" rx="22" stroke="currentColor" stroke-width="1.4"/><line x1="222" y1="16" x2="222" y2="38" stroke="currentColor" stroke-width="1.4"/><line x1="222" y1="106" x2="222" y2="144" stroke="currentColor" stroke-width="1.4"/><path d="M196 72H248" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><circle cx="148" cy="60" r="6" stroke="currentColor" stroke-width="1"/><circle cx="160" cy="54" r="6" stroke="currentColor" stroke-width="1"/><circle cx="160" cy="68" r="6" stroke="currentColor" stroke-width="1"/></svg>`,
+        particles: ['✿', '❀', '·']
+      },
+      valentine: {
+        id: 'valentine',
+        name: 'Valentine 14/02 · Code & Heart',
+        badge: 'VALENTINE · 14/02',
+        icon: '♥',
+        period: '14 tháng 2',
+        mascotName: 'Cú Tim {♥} A2',
+        mascotNote: 'Cặp cú nhí với biểu tượng ngoặc nhọn {♥} tinh nghịch — ngọt ngào mà vẫn đúng chất dev.',
+        effectLabel: 'Trái tim & ánh sáng bay lên',
+        effectType: 'float-up',
+        decorLabel: 'Đường cong tim mảnh & dấu ngoặc {♥}',
+        swatches: ['#200E1B', '#BE185D', '#B45309', '#FCF7FA'],
+        greetings: [
+          'Happy Valentine! Mong code bạn biên dịch mượt như tình cảm nhé ♥',
+          'Không có người yêu vẫn có AC làm bạn đồng hành!',
+          'Thả tim cho mọi thuật toán chạy đúng O(n log n)!'
+        ],
+        light: {
+          '--bg-canvas': '#FCF7FA', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F6ECF1',
+          '--sidebar-bg': '#200E1B', '--sidebar-surface': '#311629', '--sidebar-border': '#48213C',
+          '--sidebar-active-bg': 'rgba(244, 114, 182, 0.16)', '--sidebar-active-text': '#F9A8D4', '--sidebar-active-bar': '#F472B6',
+          '--accent-primary': '#BE185D', '--accent-primary-hover': '#9D174D', '--accent-primary-soft': '#FCE7F3', '--accent-primary-text': '#9D174D',
+          '--accent-brass': '#B45309', '--accent-brass-soft': '#FEF3C7', '--accent-brass-line': '#DB2777'
+        },
+        dark: {
+          '--bg-canvas': '#130D12', '--bg-surface': '#1D141B', '--bg-subtle': '#271B24',
+          '--sidebar-bg': '#170A13', '--sidebar-surface': '#261220', '--sidebar-border': '#3B1C32',
+          '--sidebar-active-bg': 'rgba(244, 114, 182, 0.18)', '--sidebar-active-text': '#F9A8D4', '--sidebar-active-bar': '#F472B6',
+          '--accent-primary': '#EC4899', '--accent-primary-hover': '#F472B6', '--accent-primary-soft': 'rgba(236, 72, 153, 0.18)', '--accent-primary-text': '#F9A8D4',
+          '--accent-brass': '#FBBF24', '--accent-brass-soft': 'rgba(251, 191, 36, 0.14)', '--accent-brass-line': '#F472B6'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="34" r="20" fill="#FCE7F3"/><path d="M18 22C15 22 14 25 14 28C14 31 12 32 12 32C12 32 14 33 14 36C14 39 15 42 18 42" stroke="#BE185D" stroke-width="2.6" stroke-linecap="round"/><path d="M46 22C49 22 50 25 50 28C50 31 52 32 52 32C52 32 50 33 50 36C50 39 49 42 46 42" stroke="#BE185D" stroke-width="2.6" stroke-linecap="round"/><path d="M32 43C32 43 21 36.2 21 29.8C21 26.5 23.6 24 26.8 24C29 24 31 25.3 32 27C33 25.3 35 24 37.2 24C40.4 24 43 26.5 43 29.8C43 36.2 32 43 32 43Z" fill="#BE185D"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><path d="M214 134C214 134 158 98 158 62C158 44 172 30 190 30C202 30 210 37 214 45C218 37 226 30 238 30C256 30 270 44 270 62C270 98 214 134 214 134Z" stroke="currentColor" stroke-width="1.3"/><circle cx="150" cy="118" r="14" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/></svg>`,
+        particles: ['♥', '♡', '✦']
+      },
+      womensday: {
+        id: 'womensday',
+        name: 'Quốc tế Phụ nữ · 08/03',
+        badge: '8/3 · HOA & TRÍ TUỆ',
+        icon: '🌷',
+        period: '08 tháng 3',
+        mascotName: 'Tuy-líp & Nơ A2',
+        mascotNote: 'Huy hiệu hoa tuy-líp tím thanh lịch tôn vinh các bạn nữ và cô giáo chuyên Tin.',
+        effectLabel: 'Cánh hoa tím hồng rơi êm',
+        effectType: 'fall',
+        decorLabel: 'Viền thực vật mảnh (botanical line art)',
+        swatches: ['#1C1228', '#7E22CE', '#E11D48', '#FAF8FC'],
+        greetings: [
+          'Chúc mừng ngày 8/3! Chúc các bạn nữ & cô giáo luôn rạng rỡ, tự tin 🌷',
+          'Mạnh mẽ như thuật toán tối ưu, dịu dàng như sắc hoa tuy-líp!',
+          'Cảm ơn cô giáo và các bạn nữ đã làm A2OJ thêm tuyệt vời!'
+        ],
+        light: {
+          '--bg-canvas': '#FAF8FC', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F2ECF7',
+          '--sidebar-bg': '#1C1228', '--sidebar-surface': '#2A1B3B', '--sidebar-border': '#3F2A57',
+          '--sidebar-active-bg': 'rgba(192, 132, 252, 0.16)', '--sidebar-active-text': '#E9D5FF', '--sidebar-active-bar': '#C084FC',
+          '--accent-primary': '#7E22CE', '--accent-primary-hover': '#6B21A8', '--accent-primary-soft': '#F3E8FF', '--accent-primary-text': '#6B21A8',
+          '--accent-brass': '#BE123C', '--accent-brass-soft': '#FFE4E6', '--accent-brass-line': '#C084FC'
+        },
+        dark: {
+          '--bg-canvas': '#110D17', '--bg-surface': '#1A1423', '--bg-subtle': '#241C30',
+          '--sidebar-bg': '#140C1E', '--sidebar-surface': '#211530', '--sidebar-border': '#34224A',
+          '--sidebar-active-bg': 'rgba(192, 132, 252, 0.18)', '--sidebar-active-text': '#E9D5FF', '--sidebar-active-bar': '#C084FC',
+          '--accent-primary': '#A855F7', '--accent-primary-hover': '#C084FC', '--accent-primary-soft': 'rgba(168, 85, 247, 0.18)', '--accent-primary-text': '#D8B4FE',
+          '--accent-brass': '#FB7185', '--accent-brass-soft': 'rgba(251, 113, 133, 0.15)', '--accent-brass-line': '#C084FC'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M32 34V54" stroke="#15803D" stroke-width="3" stroke-linecap="round"/><path d="M32 48C24 47 19 42 20 35C25 36 30 40 32 48Z" fill="#22C55E"/><path d="M32 48C40 47 45 42 44 35C39 36 34 40 32 48Z" fill="#16A34A"/><path d="M21 20C21 15 26 12 32 10C38 12 43 15 43 20C43 29 38 35 32 35C26 35 21 29 21 20Z" fill="#9333EA"/><path d="M21 20C26 18 29 23 32 35C35 23 38 18 43 20" stroke="#F5D0FE" stroke-width="1.8"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><path d="M220 158V54" stroke="currentColor" stroke-width="1.2"/><path d="M220 56C200 40 202 22 220 18C238 22 240 40 220 56Z" stroke="currentColor" stroke-width="1.3"/><path d="M220 118C188 112 178 92 184 74C202 80 214 96 220 118Z" stroke="currentColor" stroke-width="1.1"/><path d="M220 118C252 112 262 92 256 74C238 80 226 96 220 118Z" stroke="currentColor" stroke-width="1.1"/></svg>`,
+        particles: ['✿', '✦', '·']
+      },
+      midautumn: {
+        id: 'midautumn',
+        name: 'Trung Thu · Đêm Trăng Thuật Toán',
+        badge: 'TRUNG THU · PHÁ CỖ',
+        icon: '🏮',
+        period: 'Rằm tháng 8 ÂL',
+        mascotName: 'Thỏ Ngọc Đèn Sao',
+        mascotNote: 'Chú thỏ ngắm trăng khuyết & đèn ông sao năm cánh trên nền trời đêm Indigo.',
+        effectLabel: 'Sao lấp lánh dịu mắt',
+        effectType: 'twinkle',
+        decorLabel: 'Trăng khuyết & ngôi sao hình học',
+        swatches: ['#0E152B', '#D97706', '#EA580C', '#FAF8F3'],
+        greetings: [
+          'Trung thu vui vẻ! Code xong bài này rồi đi phá cỗ nhé 🏮',
+          'Đèn ông sao sáng, test case qua hết không trượt phát nào!',
+          'Chúc bạn một mùa trăng tròn đầy ý tưởng thuật toán!'
+        ],
+        light: {
+          '--bg-canvas': '#FAF8F3', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F3EEE3',
+          '--sidebar-bg': '#0E152B', '--sidebar-surface': '#172242', '--sidebar-border': '#253563',
+          '--sidebar-active-bg': 'rgba(251, 191, 36, 0.16)', '--sidebar-active-text': '#FCD34D', '--sidebar-active-bar': '#FBBF24',
+          '--accent-primary': '#D97706', '--accent-primary-hover': '#B45309', '--accent-primary-soft': '#FEF3C7', '--accent-primary-text': '#92400E',
+          '--accent-brass': '#C2410C', '--accent-brass-soft': '#FFEDD5', '--accent-brass-line': '#EA580C'
+        },
+        dark: {
+          '--bg-canvas': '#0B0F1A', '--bg-surface': '#131A2C', '--bg-subtle': '#1B243D',
+          '--sidebar-bg': '#090E1D', '--sidebar-surface': '#121B33', '--sidebar-border': '#202E54',
+          '--sidebar-active-bg': 'rgba(251, 191, 36, 0.18)', '--sidebar-active-text': '#FCD34D', '--sidebar-active-bar': '#FBBF24',
+          '--accent-primary': '#F59E0B', '--accent-primary-hover': '#FBBF24', '--accent-primary-soft': 'rgba(245, 158, 11, 0.16)', '--accent-primary-text': '#FCD34D',
+          '--accent-brass': '#FB923C', '--accent-brass-soft': 'rgba(251, 146, 60, 0.16)', '--accent-brass-line': '#F59E0B'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="32" r="21" fill="#1E293B"/><path d="M38 14C28 16 22 24 22 33C22 42 30 49 40 49C33 52 24 49 19 42C14 34 16 22 24 16C28 13 33 12.5 38 14Z" fill="#FCD34D"/><path d="M41 21L43.2 26.5H49L44.3 30L46 35.5L41 32.2L36 35.5L37.7 30L33 26.5H38.8L41 21Z" fill="#EA580C"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><path d="M236 28C204 34 184 62 184 94C184 126 212 150 244 148C220 158 188 148 172 124C154 96 162 56 188 38C202 28 220 25 236 28Z" stroke="currentColor" stroke-width="1.3"/><path d="M236 68L241 81H255L244 89L248 102L236 94L224 102L228 89L217 81H231L236 68Z" stroke="currentColor" stroke-width="1.2"/></svg>`,
+        particles: ['✦', '★', '·']
+      },
+      teachersday: {
+        id: 'teachersday',
+        name: 'Nhà Giáo VN · 20/11',
+        badge: '20/11 · TRI ÂN THẦY CÔ',
+        icon: '🍂',
+        period: '20 tháng 11',
+        mascotName: 'Sổ Tay & Bút Vàng A2',
+        mascotNote: 'Cuốn sổ tri ân kẹp dấu trang </> — tôn vinh tinh thần học tập và truyền cảm hứng.',
+        effectLabel: 'Lá thu vàng rơi chậm',
+        effectType: 'fall',
+        decorLabel: 'Đường kẻ vở học thuật & viền lá',
+        swatches: ['#0F1A2E', '#B45309', '#15803D', '#F9F8F3'],
+        greetings: [
+          'Chào mừng 20/11! Tri ân thầy cô luôn đồng hành cùng A2OJ 🍂',
+          'Mỗi gợi ý thuật toán của thầy cô là một bước tiến lớn!',
+          'Chúc thầy cô thật nhiều sức khỏe và niềm vui giảng dạy!'
+        ],
+        light: {
+          '--bg-canvas': '#F9F8F3', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F1EFE5',
+          '--sidebar-bg': '#0F1A2E', '--sidebar-surface': '#172845', '--sidebar-border': '#253B63',
+          '--sidebar-active-bg': 'rgba(245, 158, 11, 0.16)', '--sidebar-active-text': '#FCD34D', '--sidebar-active-bar': '#F59E0B',
+          '--accent-primary': '#B45309', '--accent-primary-hover': '#92400E', '--accent-primary-soft': '#FEF3C7', '--accent-primary-text': '#92400E',
+          '--accent-brass': '#15803D', '--accent-brass-soft': '#DCFCE7', '--accent-brass-line': '#B45309'
+        },
+        dark: {
+          '--bg-canvas': '#0C1119', '--bg-surface': '#141C29', '--bg-subtle': '#1D283A',
+          '--sidebar-bg': '#09111F', '--sidebar-surface': '#121E36', '--sidebar-border': '#1F3257',
+          '--sidebar-active-bg': 'rgba(245, 158, 11, 0.18)', '--sidebar-active-text': '#FCD34D', '--sidebar-active-bar': '#F59E0B',
+          '--accent-primary': '#F59E0B', '--accent-primary-hover': '#FBBF24', '--accent-primary-soft': 'rgba(245, 158, 11, 0.16)', '--accent-primary-text': '#FCD34D',
+          '--accent-brass': '#4ADE80', '--accent-brass-soft': 'rgba(74, 222, 128, 0.14)', '--accent-brass-line': '#F59E0B'
+        },
+        mascotSvg: `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><rect x="14" y="13" width="36" height="40" rx="6" fill="#0F1A2E"/><rect x="18" y="17" width="28" height="32" rx="3" fill="#FEF3C7"/><path d="M24 27H40M24 33H36M24 39H32" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><path d="M38 17V31L42 28L46 31V17" fill="#B45309"/><circle cx="44" cy="44" r="7" fill="#15803D"/><path d="M41 44L43 46L47 42" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        heroSvg: `<svg viewBox="0 0 280 180" fill="none" class="w-full h-full"><path d="M168 42H260M168 68H260M168 94H260M168 120H260M168 146H260" stroke="currentColor" stroke-width="0.9"/><path d="M220 28C198 52 198 92 220 120C242 92 242 52 220 28Z" stroke="currentColor" stroke-width="1.3"/><line x1="220" y1="28" x2="220" y2="146" stroke="currentColor" stroke-width="1.1"/></svg>`,
+        particles: ['🍂', '✦', '·']
+      }
+    };
+
+    // -------- STATE --------
+    let state = {
+      studioMode: 'prototype',
+      screen: 'dashboard',
+      theme: 'light',
+      viewport: 'desktop',
+      sidebarCollapsed: false,
+      diffFilter: 'all',
+      statusFilter: 'all',
+      chapterFilter: 'all',
+      searchQuery: '',
+      page: 1,
+      pageSize: 6,
+      selectedProblemId: 'so-nguyen-to',
+      loggedInDemo: true,
+      seasonalTheme: 'default',
+      particlesEnabled: true,
+      mascotEnabled: true,
+      focusReading: true,
+      mascotQuoteIdx: 0
+    };
+
+    try {
+      const savedTheme = localStorage.getItem('a2oj-proto-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+      const savedSeasonal = localStorage.getItem('a2oj-proto-seasonal');
+      if (savedSeasonal && SEASONAL_THEMES[savedSeasonal]) state.seasonalTheme = savedSeasonal;
+    } catch (e) {}
+
+    let activityChart = null;
+    let countdownSeconds = 1 * 3600 + 42 * 60 + 18;
+
+    // -------- HELPERS --------
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép: ' + (label || text))).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Đã sao chép: ' + (label || text));
+    }
+
+    function verdictBadgeHtml(verdict) {
+      const map = {
+        AC: 'background: var(--verdict-ac-bg); color: var(--verdict-ac);',
+        WA: 'background: var(--verdict-wa-bg); color: var(--verdict-wa);',
+        TLE: 'background: var(--verdict-tle-bg); color: var(--verdict-tle);',
+        PAC: 'background: var(--verdict-pac-bg); color: var(--verdict-pac);'
+      };
+      return `<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded" style="${map[verdict] || ''}">${verdict}</span>`;
+    }
+
+    function diffBarsHtml(diff, label) {
+      const cls = diff === 'easy' ? 'diff-easy' : diff === 'hard' ? 'diff-hard' : 'diff-med';
+      return `<span class="inline-flex items-center gap-2 text-xs font-medium"><span class="diff-bars ${cls}"><span class="diff-bar"></span><span class="diff-bar"></span><span class="diff-bar"></span></span><span>${label}</span></span>`;
+    }
+
+    function statusIconHtml(status) {
+      if (status === 'ac') return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center" style="background: var(--verdict-ac-bg); color: var(--verdict-ac);" title="Đã AC">✓</span>`;
+      if (status === 'tried') return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center font-mono text-xs font-bold" style="background: var(--verdict-tle-bg); color: var(--verdict-tle);" title="Đang làm">~</span>`;
+      return `<span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-xs" style="color: var(--text-muted);" title="Chưa làm">○</span>`;
+    }
+
+    function applySeasonalTheme(themeId, silent) {
+      if (!SEASONAL_THEMES[themeId]) themeId = 'default';
+      state.seasonalTheme = themeId;
+      try { localStorage.setItem('a2oj-proto-seasonal', themeId); } catch (e) {}
+      const cfg = SEASONAL_THEMES[themeId];
+      const palette = state.theme === 'dark' ? cfg.dark : cfg.light;
+      const rootStyle = document.documentElement.style;
+      Object.entries(palette).forEach(([k, v]) => rootStyle.setProperty(k, v));
+
+      const sel = document.getElementById('studio-seasonal-select');
+      if (sel) sel.value = themeId;
+      const badgeIcon = document.getElementById('header-seasonal-icon');
+      const badgeText = document.getElementById('header-seasonal-text');
+      if (badgeIcon) badgeIcon.textContent = cfg.icon;
+      if (badgeText) badgeText.textContent = cfg.badge;
+
+      const heroDeco = document.getElementById('hero-deco-layer');
+      if (heroDeco) heroDeco.innerHTML = cfg.heroSvg;
+
+      renderSeasonalParticles();
+      renderMascot();
+      renderSeasonalCards();
+      renderChart();
+      renderDesignSystemColors();
+      if (!silent) showToast('Đã áp dụng chủ đề: ' + cfg.name);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSeasonalParticles() {
+      const layer = document.getElementById('seasonal-particles');
+      if (!layer) return;
+      const cfg = SEASONAL_THEMES[state.seasonalTheme];
+      const shouldHide = !state.particlesEnabled || !cfg.particles.length || (state.focusReading && state.screen === 'detail') || state.studioMode !== 'prototype';
+      layer.classList.toggle('is-hidden', shouldHide);
+      if (shouldHide) {
+        layer.innerHTML = '';
+        return;
+      }
+      const colors = state.seasonalTheme === 'noel'
+        ? ['#94A3B8', '#E11D48', '#5EEAD4', '#CBD5E1']
+        : state.seasonalTheme === 'tet'
+          ? ['#F59E0B', '#FACC15', '#FB7185', '#FDE047']
+          : state.seasonalTheme === 'valentine'
+            ? ['#EC4899', '#F472B6', '#FB7185', '#FBCFE8']
+            : state.seasonalTheme === 'womensday'
+              ? ['#A855F7', '#C084FC', '#F472B6', '#E9D5FF']
+              : state.seasonalTheme === 'midautumn'
+                ? ['#FBBF24', '#FCD34D', '#FB923C', '#FEF08A']
+                : ['#D97706', '#EA580C', '#F59E0B', '#84CC16'];
+
+      const count = cfg.effectType === 'twinkle' ? 16 : 14;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const ch = cfg.particles[i % cfg.particles.length];
+        const left = ((i * 7.3 + (i % 3) * 11) % 96) + 2;
+        const size = ch === '·' ? 14 : (11 + (i % 4) * 3);
+        const dur = cfg.effectType === 'twinkle' ? (2.4 + (i % 4) * 0.8) : (8.5 + (i % 5) * 2.1);
+        const delay = -(i * 1.1);
+        const drift = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8);
+        const op = state.theme === 'dark' ? 0.58 : 0.48;
+        const cls = cfg.effectType === 'float-up' ? 's-particle is-float-up' : cfg.effectType === 'twinkle' ? 's-particle is-twinkle' : 's-particle';
+        const topStyle = cfg.effectType === 'twinkle' ? `top: ${(i * 17 + 8) % 82}%;` : '';
+        html += `<span class="${cls}" style="left:${left}%; ${topStyle} font-size:${size}px; color:${colors[i % colors.length]}; animation-duration:${dur}s; animation-delay:${delay}s; --p-drift:${drift}px; --p-opacity:${op};">${ch}</span>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    function renderMascot() {
+      const wrap = document.getElementById('mascot-companion');
+      const btn = document.getElementById('mascot-avatar-btn');
+      const bubble = document.getElementById('mascot-bubble');
+      if (!wrap || !btn || !bubble) return;
+      const cfg = SEASONAL_THEMES[state.seasonalTheme];
+      const show = state.mascotEnabled && state.seasonalTheme !== 'default' && state.studioMode === 'prototype';
+      wrap.classList.toggle('is-hidden', !show);
+      if (show) {
+        btn.innerHTML = cfg.mascotSvg;
+        const quote = cfg.greetings[state.mascotQuoteIdx % cfg.greetings.length];
+        bubble.textContent = quote;
+        bubble.classList.toggle('hidden', state.screen === 'detail' && state.focusReading);
+      }
+    }
+
+    function renderSeasonalCards() {
+      const grid = document.getElementById('seasonal-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = Object.values(SEASONAL_THEMES).map(t => {
+        const isSel = state.seasonalTheme === t.id;
+        return `
+          <div class="surface-card seasonal-card overflow-hidden flex flex-col ${isSel ? 'is-selected' : ''}">
+            <div class="p-4 flex items-center gap-3.5" style="background: ${t.swatches[0]}; color: #FFFFFF;">
+              <div class="w-16 h-16 rounded-2xl p-1.5 shrink-0 flex items-center justify-center" style="background: rgba(255,255,255,0.96); box-shadow: 0 6px 16px rgba(0,0,0,0.22);">
+                ${t.mascotSvg}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-white/75">
+                  <span>${t.icon}</span>
+                  <span>${t.period}</span>
+                </div>
+                <div class="font-display font-extrabold text-base leading-tight mt-0.5 truncate">${t.name}</div>
+                <div class="flex items-center gap-1.5 mt-2">
+                  ${t.swatches.map(hex => `<span class="w-4 h-4 rounded-full border border-white/30" style="background:${hex};" title="${hex}"></span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between text-xs">
+              <div class="space-y-1.5" style="color: var(--text-secondary);">
+                <div><strong style="color: var(--text-primary);">Linh vật:</strong> ${t.mascotName} — ${t.mascotNote}</div>
+                <div><strong style="color: var(--text-primary);">Hiệu ứng:</strong> ${t.effectLabel}</div>
+                <div><strong style="color: var(--text-primary);">Trang trí:</strong> ${t.decorLabel}</div>
+              </div>
+              <button type="button" class="w-full py-2 rounded-lg text-xs font-semibold transition cursor-pointer mt-2" style="${isSel ? 'background: var(--accent-primary-soft); color: var(--accent-primary-text); border: 1px solid var(--accent-primary);' : 'background: var(--accent-primary); color: #FFF;'}" onclick="applySeasonalTheme('${t.id}'); switchStudioMode('prototype');">
+                ${isSel ? 'Đang áp dụng · Xem Prototype' : 'Áp dụng &amp; xem Prototype →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------- THEME & STUDIO CONTROLS --------
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const label = document.getElementById('theme-label');
+      const icon = document.getElementById('theme-icon');
+      if (label) label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+      if (icon) icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+      try { localStorage.setItem('a2oj-proto-theme', theme); } catch (e) {}
+      applySeasonalTheme(state.seasonalTheme, true);
+    }
+
+    function switchStudioMode(mode) {
+      state.studioMode = mode;
+      document.querySelectorAll('.studio-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      document.querySelectorAll('.mode-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== 'mode-' + mode));
+      if (mode === 'prototype') {
+        setTimeout(() => { if (activityChart) activityChart.resize(); }, 60);
+      }
+      renderSeasonalParticles();
+      renderMascot();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchScreen(screenId, problemId) {
+      if (problemId) state.selectedProblemId = problemId;
+      state.screen = screenId;
+
+      document.querySelectorAll('.screen-view').forEach(el => el.classList.toggle('hidden', el.id !== 'screen-' + screenId));
+      document.querySelectorAll('.app-sidebar .nav-item[data-screen]').forEach(el => {
+        el.classList.toggle('active', el.dataset.screen === screenId);
+      });
+      document.querySelectorAll('#mobile-bottom-nav .mob-nav-btn').forEach(el => {
+        const isActive = el.dataset.screen === screenId;
+        el.style.color = isActive ? 'var(--accent-primary-text)' : 'var(--text-muted)';
+        el.style.fontWeight = isActive ? '700' : '500';
+      });
+
+      const crumbs = {
+        dashboard: 'A2OJ / TỔNG QUAN',
+        problems: 'A2OJ / BÀI TẬP',
+        detail: 'A2OJ / BÀI TẬP / ' + state.selectedProblemId.toUpperCase(),
+        contest: 'A2OJ / KỲ THI / WEEKLY #14'
+      };
+      document.getElementById('page-breadcrumb').textContent = crumbs[screenId] || 'A2OJ';
+
+      if (screenId === 'detail') renderProblemDetail();
+      if (screenId === 'problems') renderProblemsTable();
+      if (screenId === 'dashboard' && activityChart) setTimeout(() => activityChart.resize(), 40);
+      renderSeasonalParticles();
+      renderMascot();
+
+      document.getElementById('mobile-drawer').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setViewport(vp) {
+      state.viewport = vp;
+      const stage = document.getElementById('viewport-stage');
+      stage.classList.remove('is-desktop', 'is-tablet', 'is-mobile');
+      stage.classList.add('is-' + vp);
+      document.querySelectorAll('#vp-controls .vp-btn').forEach(b => b.classList.toggle('active', b.dataset.vp === vp));
+      setTimeout(() => { if (activityChart) activityChart.resize(); }, 280);
+    }
+
+    function toggleSidebar() {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('is-collapsed', state.sidebarCollapsed);
+      sb.classList.toggle('is-expanded', !state.sidebarCollapsed);
+      const ic = document.getElementById('sidebar-collapse-icon');
+      if (ic) ic.setAttribute('data-lucide', state.sidebarCollapsed ? 'panel-left-open' : 'panel-left-close');
+      setTimeout(() => { if (activityChart) activityChart.resize(); }, 240);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applySidebarPalette(theme) {
+      const root = document.documentElement.style;
+      if (theme === 'forest') {
+        root.setProperty('--sidebar-bg', '#0D1C19');
+        root.setProperty('--sidebar-surface', '#142925');
+        root.setProperty('--sidebar-border', '#1E3A35');
+        root.setProperty('--sidebar-active-bg', 'rgba(45, 212, 191, 0.14)');
+        root.setProperty('--sidebar-active-text', '#5EEAD4');
+        root.setProperty('--sidebar-active-bar', '#2DD4BF');
+      } else if (theme === 'cobalt') {
+        root.setProperty('--sidebar-bg', '#141E33');
+        root.setProperty('--sidebar-surface', '#1C2944');
+        root.setProperty('--sidebar-border', '#2A3B5E');
+        root.setProperty('--sidebar-active-bg', 'rgba(96, 165, 250, 0.16)');
+        root.setProperty('--sidebar-active-text', '#93C5FD');
+        root.setProperty('--sidebar-active-bar', '#60A5FA');
+      } else if (theme === 'espresso') {
+        root.setProperty('--sidebar-bg', '#1C1917');
+        root.setProperty('--sidebar-surface', '#292524');
+        root.setProperty('--sidebar-border', '#44403C');
+        root.setProperty('--sidebar-active-bg', 'rgba(245, 158, 11, 0.16)');
+        root.setProperty('--sidebar-active-text', '#FCD34D');
+        root.setProperty('--sidebar-active-bar', '#F59E0B');
+      }
+      document.querySelectorAll('#sidebar-palette-list button').forEach(btn => {
+        const isOn = btn.dataset.sbTheme === theme;
+        btn.style.borderColor = isOn ? 'var(--accent-primary)' : 'var(--border-default)';
+        btn.style.background = isOn ? 'var(--bg-subtle)' : 'var(--bg-surface)';
+      });
+      showToast('Đã đổi màu Sidebar sang: ' + theme.toUpperCase());
+    }
+
+    // -------- RENDERERS --------
+    function renderDashboard() {
+      const recentEl = document.getElementById('dashboard-recent-list');
+      recentEl.innerHTML = RECENT_ACTIVITY.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:opacity-80 transition" onclick="switchScreen('detail', '${item.slug}')">
+          <div class="min-w-0">
+            <div class="text-sm font-medium truncate">${item.title}</div>
+            <div class="text-[11px] font-mono mt-0.5" style="color: var(--text-muted);">${item.slug} · ${item.time}</div>
+          </div>
+          ${verdictBadgeHtml(item.verdict)}
+        </div>
+      `).join('');
+
+      const chEl = document.getElementById('chapter-cards');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const pct = Math.round((ch.done / ch.total) * 100);
+        return `
+          <div class="surface-card p-4 cursor-pointer transition hover:-translate-y-0.5" style="${ch.active ? 'border-color: var(--accent-primary);' : ''}" onclick="state.chapterFilter='${ch.code}'; document.getElementById('chapter-filter').value='${ch.code}'; switchScreen('problems');">
+            <div class="flex items-center justify-between text-[10.5px] font-mono mb-1.5">
+              <span style="color: ${ch.active ? 'var(--accent-primary-text)' : 'var(--text-muted)'}; font-weight: ${ch.active ? '700' : '500'};">${ch.code}</span>
+              <span style="color: var(--text-muted);">${ch.done}/${ch.total}</span>
+            </div>
+            <div class="font-display font-bold text-sm mb-3">${ch.name}</div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
+              <div class="h-full rounded-full" style="width:${pct}%; background: ${ch.active ? 'var(--accent-primary)' : 'var(--border-strong)'};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('activityChart');
+      if (!ctx || !window.Chart) return;
+      const isDark = state.theme === 'dark';
+      const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(13,28,25,0.06)';
+      const tickColor = isDark ? '#768B88' : '#707E7B';
+      const cs = getComputedStyle(document.documentElement);
+      const acColor = cs.getPropertyValue('--accent-primary').trim() || (isDark ? '#14B8A6' : '#0D9488');
+      const otherColor = cs.getPropertyValue('--accent-brass-line').trim() || (isDark ? '#F59E0B' : '#D97706');
+
+      if (activityChart) activityChart.destroy();
+      activityChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+          datasets: [
+            { label: 'AC', data: [2, 1, 3, 2, 1, 2, 0], backgroundColor: acColor, borderRadius: 4, barThickness: 18 },
+            { label: 'WA / TLE', data: [1, 2, 1, 0, 2, 1, 0], backgroundColor: otherColor, borderRadius: 4, barThickness: 18 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 11 } } },
+            y: { stacked: true, beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 1, font: { family: 'JetBrains Mono', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function getFilteredProblems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return PROBLEMS.filter(p => {
+        if (state.diffFilter !== 'all' && p.diff !== state.diffFilter) return false;
+        if (state.statusFilter !== 'all' && p.status !== state.statusFilter) return false;
+        if (state.chapterFilter !== 'all' && p.chapter !== state.chapterFilter) return false;
+        if (q && !(p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.chapter.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderProblemsTable() {
+      const list = getFilteredProblems();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const pageItems = list.slice(start, start + state.pageSize);
+
+      document.getElementById('problem-count-display').textContent = list.length;
+      const tbody = document.getElementById('problems-tbody');
+      const empty = document.getElementById('problems-empty');
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = pageItems.map(p => `
+          <tr class="cursor-pointer transition hover:opacity-90" style="background: transparent;" onclick="switchScreen('detail', '${p.id}')">
+            <td class="py-3.5 px-4 text-center">${statusIconHtml(p.status)}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold" style="color: var(--text-primary);">${p.title}</div>
+              <div class="flex items-center gap-2 mt-0.5 text-[11px] font-mono" style="color: var(--text-muted);">
+                <span>${p.id}</span>
+                <span>·</span>
+                <span>${p.chapter}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">${diffBarsHtml(p.diff, p.diffLabel)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs hide-in-mobile" style="color: var(--text-secondary);">${p.judge}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-14 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
+                  <div class="h-full rounded-full" style="width:${p.acRate}%; background: var(--accent-primary);"></div>
+                </div>
+                <span class="font-mono text-xs">${p.acRate}%</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right font-mono text-xs hide-in-mobile" style="color: var(--text-secondary);">${p.reward}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('pagination-info').textContent = `Trang ${state.page} / ${totalPages}`;
+      const pg = document.getElementById('pagination-controls');
+      let btns = '';
+      for (let i = 1; i <= totalPages; i++) {
+        btns += `<button class="w-7 h-7 rounded-md font-mono text-xs font-semibold" style="${i === state.page ? 'background: var(--accent-primary); color:#FFF;' : 'background: var(--bg-surface); border:1px solid var(--border-default);'}" onclick="state.page=${i}; renderProblemsTable();">${i}</button>`;
+      }
+      pg.innerHTML = btns;
+
+      document.querySelectorAll('#diff-filter-group .filter-pill').forEach(b => {
+        const active = b.dataset.diff === state.diffFilter;
+        b.style.background = active ? 'var(--bg-surface)' : 'transparent';
+        b.style.color = active ? 'var(--accent-primary-text)' : 'var(--text-secondary)';
+        b.style.boxShadow = active ? 'var(--shadow-sm)' : 'none';
+      });
+    }
+
+    function renderProblemDetail() {
+      const p = PROBLEMS.find(x => x.id === state.selectedProblemId) || PROBLEMS[0];
+      document.getElementById('detail-chapter').textContent = p.chapter;
+      document.getElementById('detail-title').textContent = p.title;
+      document.getElementById('detail-slug').textContent = p.id;
+      document.getElementById('detail-diff-badge').innerHTML = diffBarsHtml(p.diff, p.diffLabel);
+      document.getElementById('detail-tl').textContent = p.tl;
+      document.getElementById('detail-ml').textContent = p.ml;
+      document.getElementById('detail-judge').textContent = p.judge + ' · toàn bộ test';
+      document.getElementById('detail-author').textContent = p.author;
+      document.getElementById('detail-author-top').textContent = p.author.toUpperCase();
+      document.getElementById('detail-reward').textContent = p.reward;
+      document.getElementById('detail-body').innerHTML = `<p>${p.statement}</p><p class="mt-3" style="color: var(--text-secondary);">${p.note}</p>`;
+      document.getElementById('detail-input').textContent = p.input;
+      document.getElementById('detail-output').textContent = p.output;
+
+      const exEl = document.getElementById('detail-examples');
+      exEl.innerHTML = p.examples.map((ex, idx) => `
+        <div class="surface-card overflow-hidden">
+          <div class="px-4 py-2 border-b flex items-center justify-between text-[11px] font-mono" style="background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-muted);">
+            <span class="font-semibold" style="color: var(--accent-primary-text);">VÍ DỤ 0${idx + 1}</span>
+            <span>Dữ liệu vào / Kết quả</span>
+          </div>
+          <div class="proto-examples-grid grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x" style="border-color: var(--border-default);">
+            <div class="p-3.5" style="border-color: var(--border-default);">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10.5px] font-mono uppercase" style="color: var(--text-muted);">Input</span>
+                <button class="text-[10.5px] font-mono px-1.5 py-0.5 rounded hover:opacity-80" style="background: var(--bg-subtle); color: var(--text-secondary);" onclick="copyText(${JSON.stringify(ex.in)}, 'Input mẫu 0${idx+1}')">Copy</button>
+              </div>
+              <pre class="font-mono text-xs m-0 whitespace-pre-wrap">${ex.in}</pre>
+            </div>
+            <div class="p-3.5" style="border-color: var(--border-default);">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10.5px] font-mono uppercase" style="color: var(--text-muted);">Output</span>
+                <button class="text-[10.5px] font-mono px-1.5 py-0.5 rounded hover:opacity-80" style="background: var(--bg-subtle); color: var(--text-secondary);" onclick="copyText(${JSON.stringify(ex.out)}, 'Output mẫu 0${idx+1}')">Copy</button>
+              </div>
+              <pre class="font-mono text-xs m-0 whitespace-pre-wrap font-semibold">${ex.out}</pre>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderContest() {
+      const pb = document.getElementById('contest-problems-body');
+      pb.innerHTML = CONTEST_PROBLEMS.map(cp => `
+        <tr class="cursor-pointer transition hover:opacity-90" onclick="switchScreen('detail', '${cp.slug}')">
+          <td class="py-3.5 px-4 font-mono font-bold" style="color: var(--accent-primary-text);">${cp.code}</td>
+          <td class="py-3.5 px-4 font-semibold">${cp.title}</td>
+          <td class="py-3.5 px-4 font-mono text-xs" style="color: var(--text-muted);">${cp.limit}</td>
+          <td class="py-3.5 px-4 font-mono text-xs">${cp.solves}</td>
+          <td class="py-3.5 px-4 text-right">${statusIconHtml(cp.status)}</td>
+        </tr>
+      `).join('');
+
+      const sb = document.getElementById('contest-standings-body');
+      sb.innerHTML = STANDINGS.map(s => {
+        const rankStyle = s.rank === 1 ? 'color:#D97706; font-weight:800;' : s.rank === 2 ? 'color:#64748B; font-weight:700;' : s.rank === 3 ? 'color:#B45309; font-weight:700;' : '';
+        const rowHighlight = s.name.includes('Bạn') ? 'background: var(--accent-primary-soft);' : '';
+        return `
+          <tr style="${rowHighlight}">
+            <td class="py-3 px-4 text-center" style="${rankStyle}">${s.rank}</td>
+            <td class="py-3 px-4 font-sans font-semibold text-xs">${s.name}</td>
+            <td class="py-3 px-3 text-center font-bold">${s.ac}</td>
+            <td class="py-3 px-3 text-center" style="color: var(--text-muted);">${s.pen}</td>
+            ${s.cells.map(c => {
+              let st = 'color: var(--text-muted);';
+              if (c.startsWith('+')) st = 'background: var(--verdict-ac-bg); color: var(--verdict-ac); border-radius:6px; font-weight:700;';
+              else if (c.startsWith('-')) st = 'background: var(--verdict-wa-bg); color: var(--verdict-wa); border-radius:6px;';
+              return `<td class="py-2 px-1 text-center"><span class="inline-block w-9 py-1 text-[11px]" style="${st}">${c}</span></td>`;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDesignSystemColors() {
+      const container = document.getElementById('ds-colors');
+      if (!container) return;
+      container.innerHTML = DS_COLORS.map(c => {
+        const hex = state.theme === 'dark' ? c.dark : c.light;
+        return `
+          <button class="text-left rounded-xl overflow-hidden border transition hover:-translate-y-0.5" style="border-color: var(--border-default); background: var(--bg-subtle);" onclick="copyText('${hex}', '${c.name} ${hex}')">
+            <div class="h-14 w-full" style="background:${hex}; border-bottom: 1px solid var(--border-default);"></div>
+            <div class="p-2.5">
+              <div class="text-xs font-semibold truncate">${c.name}</div>
+              <div class="font-mono text-[10.5px] mt-0.5" style="color: var(--text-muted);">${hex}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDrawerLinks() {
+      const el = document.getElementById('drawer-nav-links');
+      const items = [
+        { screen: 'dashboard', icon: 'layout-dashboard', label: 'Tổng quan' },
+        { screen: 'problems', icon: 'book-open', label: 'Bài tập' },
+        { screen: 'detail', icon: 'code-2', label: 'Đề bài mẫu' },
+        { screen: 'contest', icon: 'trophy', label: 'Kỳ thi' }
+      ];
+      el.innerHTML = items.map(i => `
+        <button class="nav-item w-full text-left" onclick="switchScreen('${i.screen}')">
+          <i data-lucide="${i.icon}" class="w-4 h-4"></i>
+          <span>${i.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function tickCountdown() {
+      if (countdownSeconds > 0) countdownSeconds--;
+      const h = String(Math.floor(countdownSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((countdownSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(countdownSeconds % 60).padStart(2, '0');
+      document.querySelectorAll('.countdown-clock').forEach(el => { el.textContent = `${h}:${m}:${s}`; });
+    }
+
+    // -------- EVENT WIRING --------
+    document.querySelectorAll('.studio-tab').forEach(btn => btn.addEventListener('click', () => switchStudioMode(btn.dataset.mode)));
+    document.querySelectorAll('#vp-controls .vp-btn').forEach(btn => btn.addEventListener('click', () => setViewport(btn.dataset.vp)));
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('sidebar-collapse-btn').addEventListener('click', toggleSidebar);
+    document.getElementById('studio-sidebar-toggle').addEventListener('click', toggleSidebar);
+
+    document.querySelectorAll('[data-screen]').forEach(el => el.addEventListener('click', () => switchScreen(el.dataset.screen)));
+    document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => switchScreen(el.dataset.jump)));
+    document.querySelectorAll('[data-screen-action]').forEach(el => el.addEventListener('click', () => {
+      showToast('Prototype tập trung 4 màn hình chính (Tổng quan, Bài tập, Đề bài, Kỳ thi).');
+    }));
+
+    document.getElementById('header-search-btn').addEventListener('click', () => {
+      switchScreen('problems');
+      setTimeout(() => document.getElementById('problem-search').focus(), 100);
+    });
+
+    document.getElementById('mobile-menu-open').addEventListener('click', () => document.getElementById('mobile-drawer').classList.remove('hidden'));
+    document.getElementById('mobile-menu-close').addEventListener('click', () => document.getElementById('mobile-drawer').classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => document.getElementById('mobile-drawer').classList.add('hidden'));
+
+    // Problem list filters
+    document.getElementById('problem-search').addEventListener('input', e => { state.searchQuery = e.target.value; state.page = 1; renderProblemsTable(); });
+    document.querySelectorAll('#diff-filter-group .filter-pill').forEach(btn => btn.addEventListener('click', () => {
+      state.diffFilter = btn.dataset.diff; state.page = 1; renderProblemsTable();
+    }));
+    document.getElementById('status-filter').addEventListener('change', e => { state.statusFilter = e.target.value; state.page = 1; renderProblemsTable(); });
+    document.getElementById('chapter-filter').addEventListener('change', e => { state.chapterFilter = e.target.value; state.page = 1; renderProblemsTable(); });
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      state.searchQuery = ''; state.diffFilter = 'all'; state.statusFilter = 'all'; state.chapterFilter = 'all'; state.page = 1;
+      document.getElementById('problem-search').value = '';
+      document.getElementById('status-filter').value = 'all';
+      document.getElementById('chapter-filter').value = 'all';
+      renderProblemsTable();
+    });
+
+    // Problem detail tabs
+    document.querySelectorAll('.detail-tab').forEach(btn => btn.addEventListener('click', () => {
+      const target = btn.dataset.dtab;
+      document.querySelectorAll('.detail-tab').forEach(t => {
+        const active = t.dataset.dtab === target;
+        t.style.borderColor = active ? 'var(--accent-primary)' : 'transparent';
+        t.style.color = active ? 'var(--accent-primary-text)' : 'var(--text-muted)';
+        t.style.fontWeight = active ? '600' : '500';
+      });
+      ['statement', 'subs', 'notes'].forEach(id => document.getElementById('dtab-' + id).classList.toggle('hidden', id !== target));
+    }));
+
+    // Auth demo toggle inside Problem Detail
+    document.getElementById('auth-demo-toggle').addEventListener('click', () => {
+      state.loggedInDemo = !state.loggedInDemo;
+      document.getElementById('submit-active').classList.toggle('hidden', !state.loggedInDemo);
+      document.getElementById('submit-locked').classList.toggle('hidden', state.loggedInDemo);
+      document.getElementById('auth-demo-toggle').textContent = state.loggedInDemo ? 'Đổi: Đã đăng nhập' : 'Đổi: Chưa đăng nhập';
+    });
+
+    // Contest tabs
+    document.querySelectorAll('.contest-tab').forEach(btn => btn.addEventListener('click', () => {
+      const target = btn.dataset.ctab;
+      document.querySelectorAll('.contest-tab').forEach(t => {
+        const active = t.dataset.ctab === target;
+        t.style.borderColor = active ? 'var(--accent-primary)' : 'transparent';
+        t.style.color = active ? 'var(--accent-primary-text)' : 'var(--text-muted)';
+        t.style.fontWeight = active ? '600' : '500';
+      });
+      ['overview', 'standings', 'rules'].forEach(id => document.getElementById('ctab-' + id).classList.toggle('hidden', id !== target));
+    }));
+
+    // Sidebar Lab palette switcher
+    document.querySelectorAll('#sidebar-palette-list button').forEach(btn => btn.addEventListener('click', () => applySidebarPalette(btn.dataset.sbTheme)));
+
+    // Seasonal Theme Controls
+    document.getElementById('studio-seasonal-select').addEventListener('change', e => applySeasonalTheme(e.target.value));
+    document.getElementById('header-seasonal-badge').addEventListener('click', () => switchStudioMode('seasonal'));
+    document.getElementById('toggle-particles-btn').addEventListener('click', () => {
+      state.particlesEnabled = !state.particlesEnabled;
+      document.getElementById('toggle-particles-label').textContent = state.particlesEnabled ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt';
+      renderSeasonalParticles();
+      showToast(state.particlesEnabled ? 'Đã bật hiệu ứng rơi theo mùa' : 'Đã tắt hiệu ứng rơi');
+    });
+    document.getElementById('toggle-mascot-btn').addEventListener('click', () => {
+      state.mascotEnabled = !state.mascotEnabled;
+      document.getElementById('toggle-mascot-label').textContent = state.mascotEnabled ? 'Linh vật: Hiện' : 'Linh vật: Ẩn';
+      renderMascot();
+      showToast(state.mascotEnabled ? 'Đã hiện linh vật lễ hội' : 'Đã ẩn linh vật lễ hội');
+    });
+    document.getElementById('toggle-focus-btn').addEventListener('click', () => {
+      state.focusReading = !state.focusReading;
+      document.getElementById('toggle-focus-label').textContent = state.focusReading ? 'Tập trung đọc đề: Bật' : 'Tập trung đọc đề: Tắt';
+      renderSeasonalParticles();
+      renderMascot();
+      showToast(state.focusReading ? 'Tự ẩn hiệu ứng khi mở màn hình Đề bài' : 'Hiển thị hiệu ứng trên mọi màn hình');
+    });
+    document.getElementById('mascot-avatar-btn').addEventListener('click', () => {
+      state.mascotQuoteIdx++;
+      const bubble = document.getElementById('mascot-bubble');
+      const cfg = SEASONAL_THEMES[state.seasonalTheme];
+      bubble.textContent = cfg.greetings[state.mascotQuoteIdx % cfg.greetings.length];
+      bubble.classList.remove('hidden');
+    });
+
+    // -------- INIT --------
+    renderDashboard();
+    renderProblemsTable();
+    renderProblemDetail();
+    renderContest();
+    renderDrawerLinks();
+    applyTheme(state.theme);
+    switchScreen('dashboard');
+    setInterval(tickCountdown, 1000);
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

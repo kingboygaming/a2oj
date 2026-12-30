@@ -1,0 +1,19 @@
+const label = isOff
+    ? "MẶC ĐỊNH"
+    : isPreview
+      ? `MÙA LỄ · ${seasonName}`
+      : `MÙA LỄ · ${seasonName}`;
+  const ariaLabel = isOff
+    ? "Hiệu ứng mùa lễ đang tắt. Mở bảng điều khiển trải nghiệm mùa lễ"
+    : `${isPreview ? "Đang xem trước" : "Mùa lễ đang diễn ra"}: ${seasonName}. Mở bảng điều khiển trải nghiệm mùa lễ`;
+
+  return (
+    <button
+      type="button"
+      className={`ds-stamp a2-seasonal-badge${isOff ? " a2-seasonal-badge-off" : ""}`}
+      aria-label={ariaLabel}
+      aria-haspopup="true"
+      aria-expanded={expanded}
+      aria-controls="seasonal-controls"
+      title={ariaLabel}
+      

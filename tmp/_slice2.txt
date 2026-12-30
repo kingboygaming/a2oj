@@ -1,0 +1,100 @@
+1296:     animation-iteration-count: 1 !important;
+1297:     transition-duration: 0.01ms !important;
+1298:   }
+1299: }
+1300: 
+1301: ::selection {
+1302:   background: color-mix(in srgb, var(--teal) 35%, transparent);
+1303: }
+1304: 
+1305: :root:is([data-theme="dark"], [data-theme="lgbt"]) .bg-white {
+1306:   background-color: var(--paper);
+1307:   color: var(--ink);
+1308: }
+1309: 
+1310: :root:is([data-theme="dark"], [data-theme="lgbt"]) input,
+1311: :root:is([data-theme="dark"], [data-theme="lgbt"]) textarea,
+1312: :root:is([data-theme="dark"], [data-theme="lgbt"]) select {
+1313:   color-scheme: dark;
+1314: }
+1315: 
+1316: .problem-md {
+1317:   line-height: 1.7;
+1318: }
+1319: 
+1320: .problem-md h2 {
+1321:   margin: 1.25rem 0 0.5rem;
+1322:   font-size: 1.05rem;
+1323:   font-weight: 650;
+1324:   color: var(--navy);
+1325: }
+1326: 
+1327: .problem-md p,
+1328: .problem-md ul,
+1329: .problem-md pre {
+1330:   margin: 0.6rem 0;
+1331: }
+1332: 
+1333: .problem-md ul,
+1334: .problem-md ol {
+1335:   padding-left: 1.5rem;
+1336: }
+1337: 
+1338: .problem-md ul {
+1339:   list-style: disc;
+1340: }
+1341: 
+1342: .problem-md ol {
+1343:   list-style: decimal;
+1344: }
+1345: 
+1346: .problem-md blockquote {
+1347:   margin: 0.75rem 0;
+1348:   border-left: 3px solid var(--teal);
+1349:   padding-left: 1rem;
+1350:   color: var(--muted);
+1351: }
+1352: 
+1353: .problem-md code {
+1354:   font-family: var(--font-geist-mono), ui-monospace, monospace;
+1355:   font-size: 0.9em;
+1356:   background: color-mix(in srgb, var(--muted) 18%, var(--paper));
+1357:   padding: 0.1rem 0.3rem;
+1358:   border-radius: 4px;
+1359: }
+1360: 
+1361: .problem-md pre {
+1362:   background: #0b1220;
+1363:   color: #e2e8f0;
+1364:   padding: 0.9rem 1rem;
+1365:   border-radius: 8px;
+1366:   overflow: auto;
+1367: }
+1368: 
+1369: .problem-md pre code {
+1370:   background: transparent;
+1371:   color: inherit;
+1372:   padding: 0;
+1373: }
+1374: 
+1375: .problem-md .katex-display {
+1376:   margin: 1rem 0;
+1377:   overflow-x: auto;
+1378: }
+1379: 
+1380: .code-workspace {
+1381:   color-scheme: dark;
+1382:   background: #0b1220;
+1383:   color: #e2e8f0;
+1384: }
+1385: 
+1386: /* ── A2 Kingdom fullscreen game view ──────────────────────────────
+1387:    The game fills the viewport below the real OJ header. The header
+1388:    height is measured at runtime by useHeaderHeight() and published as
+1389:    --site-header-height; 64px is only the pre-measurement fallback. */
+1390: :root {
+1391:   --site-header-height: 64px;
+1392: }
+1393: 
+1394: .world-viewport {
+1395:   height: calc(100dvh - var(--site-header-height, 64px));
