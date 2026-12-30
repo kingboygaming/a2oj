@@ -51,7 +51,7 @@ export default async function NewProblemPage() {
   })]);
 
   return (
-    <div className="ds-page max-w-3xl">
+    <div className="ds-page max-w-5xl">
       <header className="ds-page-header">
         <div>
           <p className="ds-eyebrow">Kho đề · Đóng góp</p>
@@ -60,7 +60,7 @@ export default async function NewProblemPage() {
             Tạo / đóng góp bài tập
           </h1>
           <p className="ds-page-subtitle">
-            Viết đề Markdown (có KaTeX). Giáo viên được đăng luôn; học sinh chờ duyệt.
+            Import nhanh từ 1 file Markdown, JSON, ZIP (A2OJ/Polygon/Themis) hoặc soạn thủ công. Giáo viên/Admin đăng luôn; học sinh chờ duyệt.
           </p>
         </div>
       </header>

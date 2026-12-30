@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, Folder, Pencil, Target } from "lucide-react";
+import { ArrowLeft, FilePlus2, FileText, Folder, Pencil, Target } from "lucide-react";
 import {
   BulkProblemScoringModeQuickEdit,
   ProblemScoringModeQuickEdit,
@@ -50,10 +50,16 @@ export default async function AdminProblemsPage() {
             Xem và chỉnh sửa các đề đã đóng góp, kể cả đề đang chờ duyệt.
           </p>
         </div>
-        <Link href="/admin" className="ds-btn ds-btn-ghost">
-          <ArrowLeft aria-hidden="true" />
-          Quay lại quản trị
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/problems/new" className="ds-btn ds-btn-primary ds-btn-sm">
+            <FilePlus2 aria-hidden="true" />
+            Tạo / Import bài mới
+          </Link>
+          <Link href="/admin" className="ds-btn ds-btn-ghost">
+            <ArrowLeft aria-hidden="true" />
+            Quay lại quản trị
+          </Link>
+        </div>
       </header>
 
       <BulkProblemScoringModeQuickEdit />

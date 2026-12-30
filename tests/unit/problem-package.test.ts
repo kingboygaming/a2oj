@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { zipSync, strToU8 } from "fflate";
-import { parseProblemPackageZip } from "@/lib/problem-package";
+import {
+  SAMPLE_PROBLEM_JSON,
+  SAMPLE_PROBLEM_MARKDOWN,
+  createSamplePackageZip,
+  expandImportedTestCases,
+  parseBulkTestText,
+  parseProblemJson,
+  parseProblemMarkdown,
+  parseProblemPackageZip,
+  parseProblemSource,
+  slugifyProblemTitle,
+} from "@/lib/problem-package";
 
 function makeZip(files: Record<string, Uint8Array | string>): Uint8Array {
   const entries: Record<string, Uint8Array> = {};
@@ -119,5 +130,117 @@ describe("parseProblemPackageZip adversarial/edge", () => {
     for (let i=0;i<850;i++) files[`junk/${i}.txt`] = "x";
     files["tests/1.in"]="1"; files["tests/1.out"]="1";
     expect(() => parseProblemPackageZip(makeZip(files))).toThrow();
+  });
+});
+
+describe("slugifyProblemTitle", () => {
+  it("normalizes Vietnamese titles into URL-safe slugs", () => {
+    expect(slugifyProblemTitle("Tổng hai số nguyên!")).toBe("tong-hai-so-nguyen");
+    expect(slugifyProblemTitle("Đếm đường đi ngắn nhất")).toBe("dem-duong-di-ngan-nhat");
+    expect(slugifyProblemTitle("  A + B (Dễ)  ")).toBe("a-b-de");
+  });
+});
+
+describe("parseProblemMarkdown & parseBulkTestText", () => {
+  it("parses sample markdown template with frontmatter, LaTeX, sample+test and hidden tests", () => {
+    const pkg = parseProblemMarkdown(SAMPLE_PROBLEM_MARKDOWN);
+    expect(pkg.sourceFormat).toBe("A2OJ_MARKDOWN");
+    expect(pkg.title).toBe("Tổng hai số");
+    expect(pkg.slug).toBe("tong-hai-so");
+    expect(pkg.difficulty).toBe("EASY");
+    expect(pkg.timeLimitMs).toBe(1000);
+    expect(pkg.memoryLimitMb).toBe(256);
+    expect(pkg.tags).toEqual(["math", "implementation"]);
+    expect(pkg.statement).toContain("$a + b$");
+    expect(pkg.samples).toHaveLength(1);
+    expect(pkg.samples[0].input).toBe("1 2");
+    expect(pkg.samples[0].output).toBe("3");
+    // sample+test adds 1 grading copy + 2 hidden tests
+    expect(pkg.tests).toHaveLength(3);
+    expect(pkg.tests[0].input).toBe("1 2");
+    expect(pkg.tests[1].points).toBe(100);
+    expect(pkg.tests[2].input).toBe("-5 12");
+  });
+
+  it("handles CRLF, empty input, and rejects missing markers", () => {
+    const parsed = parseBulkTestText("=== sample\r\n--- in\r\n--- out\r\n42\r\n");
+    expect(parsed.samples).toHaveLength(1);
+    expect(parsed.samples[0].input).toBe("");
+    expect(parsed.samples[0].output).toBe("42");
+
+    expect(() => parseBulkTestText("no blocks here")).toThrow();
+    expect(() => parseBulkTestText("=== test\n--- in\n1 2\n")).toThrow();
+    expect(() => parseBulkTestText("=== test\n--- out\n3\n--- in\n1 2\n")).toThrow();
+  });
+
+  it("supports markdown without frontmatter and warns when no test blocks", () => {
+    const pkg = parseProblemMarkdown("Cho $n$, in $n^2$.");
+    expect(pkg.statement).toBe("Cho $n$, in $n^2$.");
+    expect(pkg.samples).toHaveLength(0);
+    expect(pkg.tests).toHaveLength(0);
+    expect(pkg.warnings.length).toBeGreaterThan(0);
+  });
+});
+
+describe("parseProblemJson & parseProblemSource", () => {
+  it("parses sample JSON with useSamplesAsTests deduplication", () => {
+    const pkg = parseProblemJson(SAMPLE_PROBLEM_JSON);
+    expect(pkg.sourceFormat).toBe("A2OJ_JSON");
+    expect(pkg.title).toBe("Tổng hai số");
+    expect(pkg.samples).toHaveLength(1);
+    expect(pkg.tests).toHaveLength(3);
+    const expanded = expandImportedTestCases(pkg, { useSamplesAsTests: true });
+    // Should not duplicate the sample grading copy already added by parseProblemJson
+    expect(expanded.filter((c) => c.isSample)).toHaveLength(1);
+    expect(expanded.filter((c) => !c.isSample)).toHaveLength(3);
+  });
+
+  it("auto-detects JSON vs Markdown via parseProblemSource", () => {
+    expect(parseProblemSource(SAMPLE_PROBLEM_JSON).sourceFormat).toBe("A2OJ_JSON");
+    expect(parseProblemSource(SAMPLE_PROBLEM_MARKDOWN).sourceFormat).toBe("A2OJ_MARKDOWN");
+    expect(() => parseProblemSource("   ")).toThrow();
+  });
+
+  it("supports unified testCases array inside JSON", () => {
+    const pkg = parseProblemJson(JSON.stringify({
+      title: "Demo",
+      statement: "In ra so 1.",
+      testCases: [
+        { input: "1", output: "1", isSample: true, points: 0 },
+        { input: "2", output: "2", isSample: false, points: 50 },
+      ],
+    }));
+    expect(pkg.samples).toHaveLength(1);
+    expect(pkg.tests).toHaveLength(1);
+    expect(pkg.tests[0].points).toBe(50);
+  });
+});
+
+describe("Themis/VNOI archive & template ZIP round-trip", () => {
+  it("imports plain Themis Test01/SUM.INP + SUM.OUT archive and detects FILE I/O", () => {
+    const zip = makeZip({
+      "Test01/SUM.INP": "1 2\n",
+      "Test01/SUM.OUT": "3\n",
+      "Test02/SUM.INP": "10 20\n",
+      "Test02/SUM.OUT": "30\n",
+    });
+    const pkg = parseProblemPackageZip(zip);
+    expect(pkg.sourceFormat).toBe("TEST_ARCHIVE_ZIP");
+    expect(pkg.ioMode).toBe("FILE");
+    expect(pkg.inputFile).toBe("SUM.INP");
+    expect(pkg.outputFile).toBe("SUM.OUT");
+    expect(pkg.tests).toHaveLength(2);
+    expect(pkg.samples).toHaveLength(0);
+    expect(pkg.tests[0].input).toBe("1 2\n");
+  });
+
+  it("round-trips createSamplePackageZip cleanly", () => {
+    const pkg = parseProblemPackageZip(createSamplePackageZip());
+    expect(pkg.sourceFormat).toBe("A2OJ_ZIP");
+    expect(pkg.title).toBe("Tổng hai số");
+    expect(pkg.slug).toBe("tong-hai-so");
+    expect(pkg.statement).toContain("$a + b$");
+    expect(pkg.samples).toHaveLength(1);
+    expect(pkg.tests).toHaveLength(3);
   });
 });

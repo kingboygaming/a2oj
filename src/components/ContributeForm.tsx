@@ -4,13 +4,20 @@ import { useState } from "react";
 import { Markdown } from "@/components/Markdown";
 import { useRouter } from "next/navigation";
 import { parseTestCaseZip } from "@/lib/testcase-zip";
-import { parseProblemPackageZip } from "@/lib/problem-package";
+import {
+  expandImportedTestCases,
+  parseBulkTestText,
+  parseProblemPackageZip,
+  slugifyProblemTitle,
+  type ImportedProblemPackage,
+} from "@/lib/problem-package";
 import {
   MAX_PROBLEM_STATEMENT_PDF_SIZE,
   PDF_STATEMENT_PLACEHOLDER,
 } from "@/lib/problem-statement-pdf-constants";
 import { uploadProblemStatementPdf } from "@/lib/problem-statement-pdf-upload";
 import { TestGeneratorPanel } from "@/components/TestGeneratorPanel";
+import { QuickProblemImport } from "@/components/QuickProblemImport";
 
 const DEFAULT_STATEMENT_TEMPLATE = "Cho $n$. Tính ...\n\n## Input\n\n## Output\n";
 
@@ -61,6 +68,8 @@ export function ContributeForm({
   specialCards?: { id: string; name: string; rarity: string }[];
 }) {
   const router = useRouter();
+  const [entryMode, setEntryMode] = useState<"quick" | "manual">(problem ? "manual" : "quick");
+  const [slugTouched, setSlugTouched] = useState(Boolean(problem?.slug));
   const [slug, setSlug] = useState(problem?.slug ?? "");
   const [title, setTitle] = useState(problem?.title ?? "");
   const [statement, setStatement] = useState(
@@ -111,6 +120,102 @@ export function ContributeForm({
   const [packageMessage, setPackageMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [packagePreview, setPackagePreview] = useState<{ title?: string; samples: number; tests: number; warnings: string[]; format: string } | null>(null);
   const [showPreview, setShowPreview] = useState(false);
+  const [showBulkPaste, setShowBulkPaste] = useState(false);
+  const [bulkPasteText, setBulkPasteText] = useState("");
+  const [bulkPasteMessage, setBulkPasteMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  function applyQuickImportToForm(
+    pkg: ImportedProblemPackage,
+    options: {
+      title: string;
+      slug: string;
+      difficulty: "EASY" | "MEDIUM" | "HARD";
+      timeLimitMs: number;
+      memoryLimitMb: number;
+      scoringMode: "ICPC" | "VNOI";
+      ioMode: "STDIO" | "FILE";
+      inputFile: string;
+      outputFile: string;
+      tags: string[];
+      useSamplesAsTests: boolean;
+    },
+  ) {
+    setTitle(options.title);
+    setSlug(options.slug);
+    setSlugTouched(Boolean(options.slug));
+    if (pkg.statement) {
+      setStatement(pkg.statement);
+      setStatementPdfFile(null);
+      setUploadedPdfPath("");
+      setHasStatementPdf(false);
+      setRemoveStatementPdf(true);
+    }
+    setDifficulty(options.difficulty);
+    setTimeLimitMs(options.timeLimitMs);
+    setMemoryLimitMb(options.memoryLimitMb);
+    setScoringMode(options.scoringMode);
+    setIoMode(options.ioMode);
+    setInputFile(options.inputFile);
+    setOutputFile(options.outputFile);
+    setTagsInput(options.tags.join(", "));
+    if (pkg.judgeType) setJudgeType(pkg.judgeType);
+    if (pkg.interactorSource) setInteractorSource(pkg.interactorSource);
+    if (typeof pkg.heuristicTolerancePercent === "number") {
+      setHeuristicTolerancePercent(pkg.heuristicTolerancePercent);
+    }
+    const expanded = expandImportedTestCases(pkg, {
+      useSamplesAsTests: options.useSamplesAsTests,
+    });
+    if (expanded.length > 0) {
+      setCases(
+        expanded.map((tc) => ({
+          input: tc.input,
+          output: tc.output,
+          isSample: tc.isSample,
+          points: tc.points,
+          name: tc.name,
+        })),
+      );
+    }
+    setPackagePreview({
+      title: options.title || pkg.title,
+      samples: expanded.filter((c) => c.isSample).length,
+      tests: expanded.filter((c) => !c.isSample).length,
+      warnings: pkg.warnings,
+      format: pkg.sourceFormat,
+    });
+    setPackageMessage({
+      type: "success",
+      text: `Đã nạp dữ liệu từ ${pkg.sourceFormat}. Kiểm tra lại rồi nhấn "Đăng đề".`,
+    });
+    setEntryMode("manual");
+  }
+
+  function handleBulkPasteImport(replace: boolean) {
+    setBulkPasteMessage(null);
+    if (!bulkPasteText.trim()) {
+      setBulkPasteMessage({ type: "error", text: "Hãy dán nội dung test trước." });
+      return;
+    }
+    try {
+      const parsed = parseBulkTestText(bulkPasteText);
+      const nextCases: Case[] = [
+        ...parsed.samples.map((s) => ({ input: s.input, output: s.output, isSample: true, points: 0, name: s.name })),
+        ...parsed.tests.map((t) => ({ input: t.input, output: t.output, isSample: false, points: t.points ?? 100, name: t.name })),
+      ];
+      setCases((prev) => (replace ? nextCases : [...prev, ...nextCases]));
+      setBulkPasteText("");
+      setBulkPasteMessage({
+        type: "success",
+        text: `Đã ${replace ? "thay thế bằng" : "thêm"} ${parsed.samples.length} ví dụ và ${parsed.tests.length} test ẩn.`,
+      });
+    } catch (err) {
+      setBulkPasteMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Không thể phân tích nội dung test.",
+      });
+    }
+  }
 
   function updateCase(i: number, patch: Partial<Case>) {
     setCases((prev) => prev.map((c, idx) => (idx === i ? { ...c, ...patch } : c)));
@@ -153,7 +258,13 @@ export function ContributeForm({
         if (!ok) return;
       }
       if (pkg.title) setTitle(pkg.title);
-      if (pkg.slug) setSlug(pkg.slug);
+      if (pkg.slug) {
+        setSlug(pkg.slug);
+        setSlugTouched(true);
+      } else if (pkg.title && !slugTouched) {
+        setSlug(slugifyProblemTitle(pkg.title));
+      }
+      if (pkg.tags?.length) setTagsInput(pkg.tags.join(", "));
       if (pkg.statement) {
         setStatement(pkg.statement);
         setStatementPdfFile(null);
@@ -168,6 +279,10 @@ export function ContributeForm({
       if (pkg.inputFile) setInputFile(pkg.inputFile);
       if (pkg.outputFile) setOutputFile(pkg.outputFile);
       if (pkg.judgeType) setJudgeType(pkg.judgeType);
+      if (pkg.interactorSource) setInteractorSource(pkg.interactorSource);
+      if (typeof pkg.heuristicTolerancePercent === "number") {
+        setHeuristicTolerancePercent(pkg.heuristicTolerancePercent);
+      }
       if (pkg.scoringMode) setScoringMode(pkg.scoringMode);
       const nextCases: Case[] = [
         ...pkg.samples.map((s) => ({ input: s.input, output: s.output, isSample: true, points: 0, name: s.name })),
@@ -304,29 +419,77 @@ export function ContributeForm({
   }
 
   return (
+    <div className="mt-6">
+      {!problem && (
+        <div
+          role="tablist"
+          aria-label="Chế độ tạo bài"
+          className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--paper)] p-1 text-sm"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={entryMode === "quick"}
+            onClick={() => setEntryMode("quick")}
+            className={`rounded-md px-3.5 py-1.5 font-medium transition-colors ${
+              entryMode === "quick"
+                ? "bg-[var(--teal)] text-[#0d141b]"
+                : "text-[var(--muted)] hover:text-[var(--navy)]"
+            }`}
+          >
+            Import nhanh (1 nguồn)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={entryMode === "manual"}
+            onClick={() => setEntryMode("manual")}
+            className={`rounded-md px-3.5 py-1.5 font-medium transition-colors ${
+              entryMode === "manual"
+                ? "bg-[var(--teal)] text-[#0d141b]"
+                : "text-[var(--muted)] hover:text-[var(--navy)]"
+            }`}
+          >
+            Form chi tiết / thủ công
+          </button>
+        </div>
+      )}
+
+      {!problem && entryMode === "quick" ? (
+        <QuickProblemImport onApplyToForm={applyQuickImportToForm} />
+      ) : (
     <form onSubmit={onSubmit} className="mt-6 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm">
-          Slug
-          <input
-            required
-            className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 font-mono text-sm"
-            value={slug}
-            onChange={(e) => setSlug(e.target.value.toLowerCase())}
-            placeholder="tong-day"
-          />
-          <span className="mt-1 block text-xs text-[var(--muted)]">
-            Dùng chữ thường, số và dấu gạch nối, ví dụ: hgb001.
-          </span>
-        </label>
         <label className="text-sm">
           Tiêu đề
           <input
             required
             className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 text-sm"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              const nextTitle = e.target.value;
+              setTitle(nextTitle);
+              if (!problem && !slugTouched) {
+                setSlug(slugifyProblemTitle(nextTitle));
+              }
+            }}
           />
+        </label>
+        <label className="text-sm">
+          Slug
+          <input
+            required
+            className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2 font-mono text-sm"
+            value={slug}
+            onChange={(e) => {
+              setSlugTouched(true);
+              setSlug(e.target.value.toLowerCase());
+            }}
+            placeholder="tong-day"
+          />
+          <span className="mt-1 block text-xs text-[var(--muted)]">
+            Tự sinh từ tiêu đề khi tạo mới; chỉ gồm chữ thường, số và dấu gạch nối.
+          </span>
         </label>
       </div>
       <label className="block text-sm">
@@ -706,19 +869,69 @@ export function ContributeForm({
       </div>
 
       <div>
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Test cases</h2>
-          <button
-            type="button"
-            className="text-xs text-[var(--teal)]"
-            onClick={() =>
-              setCases((c) => [...c, { input: "", output: "", isSample: false, points: 100 }])
-            }
-
-          >
-            + Thêm test
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">
+            Test cases ({cases.filter((c) => c.isSample).length} ví dụ · {cases.filter((c) => !c.isSample).length} test ẩn)
+          </h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              className="text-xs text-[var(--teal)] hover:underline"
+              onClick={() => setShowBulkPaste((v) => !v)}
+            >
+              {showBulkPaste ? "Ẩn dán nhanh" : "Dán nhanh nhiều test"}
+            </button>
+            <button
+              type="button"
+              className="text-xs text-[var(--teal)] hover:underline"
+              onClick={() =>
+                setCases((c) => [...c, { input: "", output: "", isSample: false, points: 100 }])
+              }
+            >
+              + Thêm test
+            </button>
+          </div>
         </div>
+        {showBulkPaste && (
+          <div className="mt-3 space-y-2 rounded-lg border border-[var(--teal)]/40 bg-[var(--paper)] p-3 text-xs">
+            <p className="text-[var(--muted)]">
+              Dùng <code>=== sample+test</code> để vừa hiển thị vừa chấm (không phải nhập lặp),{" "}
+              <code>=== sample</code> cho ví dụ chỉ hiển thị, hoặc <code>=== test points=100</code> cho test ẩn.
+            </p>
+            <textarea
+              rows={7}
+              value={bulkPasteText}
+              onChange={(e) => setBulkPasteText(e.target.value)}
+              spellCheck={false}
+              placeholder={"=== sample+test\n--- in\n1 2\n--- out\n3\n=== test points=100\n--- in\n5 7\n--- out\n12"}
+              className="w-full rounded-md border border-[var(--line)] bg-[var(--background)] p-2 font-mono text-xs"
+            />
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="ds-btn ds-btn-sm ds-btn-secondary"
+                onClick={() => handleBulkPasteImport(false)}
+              >
+                Thêm vào danh sách
+              </button>
+              <button
+                type="button"
+                className="ds-btn ds-btn-sm ds-btn-ghost"
+                onClick={() => handleBulkPasteImport(true)}
+              >
+                Thay thế toàn bộ test
+              </button>
+            </div>
+            {bulkPasteMessage && (
+              <p
+                role={bulkPasteMessage.type === "error" ? "alert" : "status"}
+                className={bulkPasteMessage.type === "error" ? "text-rose-500" : "text-emerald-500"}
+              >
+                {bulkPasteMessage.text}
+              </p>
+            )}
+          </div>
+        )}
                 <label className="mt-3 block rounded-lg border border-dashed border-[var(--line)] bg-[var(--paper)] p-4 text-sm">
           <span className="font-medium text-[var(--navy)]">Nhập package đề (ZIP)</span>
           <input
@@ -811,6 +1024,26 @@ export function ContributeForm({
                     onChange={(e) => updateCase(i, { points: Number(e.target.value) })}
                   />
                 </label>
+                {c.isSample && (
+                  <button
+                    type="button"
+                    className="text-[var(--teal)] hover:underline"
+                    onClick={() =>
+                      setCases((prev) => [
+                        ...prev,
+                        {
+                          input: c.input,
+                          output: c.output,
+                          isSample: false,
+                          points: c.points > 0 ? c.points : 100,
+                          name: `${c.name ?? `Test ${i + 1}`} (grade)`,
+                        },
+                      ])
+                    }
+                  >
+                    Nhân bản làm test chấm
+                  </button>
+                )}
                 {cases.length > 1 && (
                   <button
                     type="button"
@@ -848,6 +1081,8 @@ export function ContributeForm({
         {pending ? "Đang lưu..." : problem ? "Lưu thay đổi" : "Đăng đề"}
       </button>
     </form>
+      )}
+    </div>
   );
 }
 
