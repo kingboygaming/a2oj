@@ -225,6 +225,21 @@ export function ContestForm({
   const [quickParseError, setQuickParseError] = useState("");
   const [quickSubmitError, setQuickSubmitError] = useState("");
 
+  /* Batch quick-import: nhiều file cùng lúc */
+  const [quickBatchMode, setQuickBatchMode] = useState(false);
+  const [quickBatchFiles, setQuickBatchFiles] = useState<File[]>([]);
+  const [quickBatchParsed, setQuickBatchParsed] = useState<
+    Array<{
+      index: number;
+      file: File;
+      pkg: ImportedProblemPackage | null;
+      overrides: QuickOverrideState | null;
+      slugTouched: boolean;
+      error: string | null;
+    }>
+  >([]);
+  const [quickBatchPending, setQuickBatchPending] = useState(false);
+
   function toggle(id: string) {
     setProblemIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
@@ -528,6 +543,213 @@ export function ContestForm({
     setNewProblems((current) => [...current, draft]);
     setQuickImportOpen(false);
     clearQuickSource();
+  }
+
+  /* ===== Batch quick-import functions (nhiều file cùng lúc) ===== */
+
+  function handleBatchIncomingFiles(files: File[]) {
+    if (files.length === 0) return;
+    setQuickBatchMode(true);
+    setQuickBatchFiles(files);
+    setQuickBatchParsed([]);
+  }
+
+  function removeBatchFile(index: number) {
+    setQuickBatchFiles((prev) => prev.filter((_, i) => i !== index));
+    setQuickBatchParsed((prev) => prev.filter((p) => p.index !== index));
+  }
+
+  async function parseBatchFile(idx: number) {
+    const file = quickBatchFiles[idx];
+    if (!file) return;
+    const lower = file.name.toLowerCase();
+    try {
+      if (lower.endsWith(".zip")) {
+        const pkg = parseProblemPackageZip(new Uint8Array(await file.arrayBuffer()));
+        setQuickBatchParsed((prev) => {
+          const item = {
+            index: idx,
+            file,
+            pkg,
+            overrides: buildQuickInitialOverrides(pkg),
+            slugTouched: Boolean(pkg.slug),
+            error: null,
+          };
+          const exists = prev.find((p) => p.index === idx);
+          return exists ? prev.map((p) => (p.index === idx ? item : p)) : [...prev, item];
+        });
+      } else {
+        const text = await file.text();
+        const pkg = parseProblemSource(text, file.name);
+        setQuickBatchParsed((prev) => {
+          const item = {
+            index: idx,
+            file,
+            pkg,
+            overrides: buildQuickInitialOverrides(pkg),
+            slugTouched: Boolean(pkg.slug),
+            error: null,
+          };
+          const exists = prev.find((p) => p.index === idx);
+          return exists ? prev.map((p) => (p.index === idx ? item : p)) : [...prev, item];
+        });
+      }
+    } catch (err) {
+      setQuickBatchParsed((prev) => {
+        const item = {
+          index: idx,
+          file,
+          pkg: null,
+          overrides: null,
+          slugTouched: false,
+          error: err instanceof Error ? err.message : "Không thể đọc file.",
+        };
+        const exists = prev.find((p) => p.index === idx);
+        return exists ? prev.map((p) => (p.index === idx ? item : p)) : [...prev, item];
+      });
+    }
+  }
+
+  async function parseAllBatchFiles() {
+    setQuickBatchParsed([]);
+    await Promise.all(quickBatchFiles.map((_, idx) => parseBatchFile(idx)));
+  }
+
+  function updateBatchOverride(idx: number, patch: Partial<QuickOverrideState>) {
+    setQuickBatchParsed((prev) =>
+      prev.map((p) =>
+        p.index === idx && p.overrides ? { ...p, overrides: { ...p.overrides, ...patch } } : p,
+      ),
+    );
+  }
+
+  function updateBatchSlugTouched(idx: number, touched: boolean) {
+    setQuickBatchParsed((prev) =>
+      prev.map((p) => (p.index === idx ? { ...p, slugTouched: touched } : p)),
+    );
+  }
+
+  function batchExpandedCases(pkg: ImportedProblemPackage | null, overrides: QuickOverrideState | null) {
+    if (!pkg || !overrides) return [];
+    return expandImportedTestCases(pkg, { useSamplesAsTests: overrides.useSamplesAsTests });
+  }
+
+  function addBatchProblemToContest(idx: number) {
+    const item = quickBatchParsed.find((p) => p.index === idx);
+    if (!item || !item.pkg || !item.overrides) return;
+    const overrides = item.overrides;
+    const title = overrides.title.trim();
+    const slug = overrides.slug.trim().toLowerCase();
+    if (title.length < 2 || title.length > 120) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Tiêu đề phải dài từ 2 đến 120 ký tự." } : p)),
+      );
+      return;
+    }
+    if (slug.length < 2 || slug.length > 64 || !SLUG_REGEX.test(slug)) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Slug phải dài từ 2 đến 64 ký tự và chỉ gồm chữ thường, số, dấu gạch nối." } : p)),
+      );
+      return;
+    }
+    if (!Number.isInteger(overrides.timeLimitMs) || overrides.timeLimitMs < 100 || overrides.timeLimitMs > 15000) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Time limit phải là số nguyên từ 100 đến 15000 ms." } : p)),
+      );
+      return;
+    }
+    if (!Number.isInteger(overrides.memoryLimitMb) || overrides.memoryLimitMb < 16 || overrides.memoryLimitMb > 1024) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Memory limit phải là số nguyên từ 16 đến 1024 MB." } : p)),
+      );
+      return;
+    }
+    if (overrides.ioMode === "FILE") {
+      if (overrides.inputFile.trim() && !isSafeIoFilename(overrides.inputFile.trim())) {
+        setQuickBatchParsed((prev) =>
+          prev.map((p) => (p.index === idx ? { ...p, error: "Tên file input không hợp lệ." } : p)),
+        );
+        return;
+      }
+      if (overrides.outputFile.trim() && !isSafeIoFilename(overrides.outputFile.trim())) {
+        setQuickBatchParsed((prev) =>
+          prev.map((p) => (p.index === idx ? { ...p, error: "Tên file output không hợp lệ." } : p)),
+        );
+        return;
+      }
+    }
+    const tagCheck = parseTagsInput(overrides.tagsInput);
+    if (tagCheck.errors.length > 0) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: tagCheck.errors.join(" ") } : p)),
+      );
+      return;
+    }
+    const statement = (item.pkg.statement ?? "").trim();
+    if (statement.length < 10) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Đề bài (statement) cần ít nhất 10 ký tự từ nội dung file nhập." } : p)),
+      );
+      return;
+    }
+    const expanded = batchExpandedCases(item.pkg, overrides);
+    if (expanded.length === 0) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Cần ít nhất 1 sample hoặc test case để tạo bài." } : p)),
+      );
+      return;
+    }
+    if (overrides.judgeType === "INTERACTIVE" && !overrides.interactorSource.trim()) {
+      setQuickBatchParsed((prev) =>
+        prev.map((p) => (p.index === idx ? { ...p, error: "Bài Interactive cần mã interactor C++." } : p)),
+      );
+      return;
+    }
+
+    const draft: ProblemDraft = {
+      slug,
+      title,
+      statement,
+      statementPdfFile: null,
+      difficulty: overrides.difficulty,
+      timeLimitMs: overrides.timeLimitMs,
+      memoryLimitMb: overrides.memoryLimitMb,
+      judgeType: overrides.judgeType,
+      interactorSource: overrides.judgeType === "INTERACTIVE" ? overrides.interactorSource.trim() : "",
+      scoringMode: overrides.scoringMode,
+      ioMode: overrides.judgeType === "INTERACTIVE" ? "STDIO" : overrides.ioMode,
+      inputFile:
+        overrides.judgeType !== "INTERACTIVE" && overrides.ioMode === "FILE"
+          ? overrides.inputFile.trim() || `${slug.toUpperCase()}.INP`
+          : "",
+      outputFile:
+        overrides.judgeType !== "INTERACTIVE" && overrides.ioMode === "FILE"
+          ? overrides.outputFile.trim() || `${slug.toUpperCase()}.OUT`
+          : "",
+      testCases: expanded.map((tc) => ({
+        input: tc.input,
+        output: tc.output,
+        isSample: tc.isSample,
+        points: tc.points,
+      })),
+    };
+
+    setNewProblems((current) => [...current, draft]);
+  }
+
+  async function addAllBatchProblemsToContest() {
+    setQuickBatchPending(true);
+    try {
+      const validItems = quickBatchParsed.filter((p) => p.pkg && p.overrides && !p.error);
+      for (const item of validItems) {
+        addBatchProblemToContest(item.index);
+      }
+      setQuickBatchFiles([]);
+      setQuickBatchParsed([]);
+      setQuickBatchMode(false);
+    } finally {
+      setQuickBatchPending(false);
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -1499,7 +1721,32 @@ export function ContestForm({
         {quickImportOpen && (
           <div className="mt-4 space-y-4 rounded-lg border border-[var(--teal)]/40 bg-[var(--paper)] p-4 sm:p-5">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[var(--navy)]">Thêm bài nhanh từ file</h3>
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--navy)]">Thêm bài nhanh từ file</h3>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  {quickBatchMode ? "Nhiều file cùng lúc — mỗi file tạo một bài mới trong contest" : "Một file — tạo một bài mới trong contest"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setQuickBatchMode(false)}
+                  className={`text-xs font-medium transition-colors ${
+                    quickBatchMode ? "text-[var(--muted)] hover:text-[var(--navy)]" : "text-[var(--teal)]"
+                  }`}
+                >
+                  1 bài
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuickBatchMode(true)}
+                  className={`text-xs font-medium transition-colors ${
+                    quickBatchMode ? "text-[var(--teal)]" : "text-[var(--muted)] hover:text-[var(--navy)]"
+                  }`}
+                >
+                  Nhiều file (hàng loạt)
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setQuickImportOpen(false)}
@@ -1514,101 +1761,316 @@ export function ContestForm({
               vào danh sách bài mới của contest — bạn vẫn có thể chỉnh sửa trước khi lưu kỳ thi.
             </p>
 
-            <div className="grid gap-4 lg:grid-cols-12">
-              {/* Dropzone */}
-              <div className="lg:col-span-4">
-                <button
-                  type="button"
-                  onClick={() => quickFileInputRef.current?.click()}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                  }}
-                  onDragLeave={() => {}}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    handleQuickFile(Array.from(e.dataTransfer.files ?? [])[0]);
-                  }}
-                  className={`flex h-full min-h-[170px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)] ${
-                    quickSourceFile
-                      ? "border-[var(--teal)] bg-[var(--teal)]/10"
-                      : "border-[var(--line)] hover:border-[var(--teal)]/60 hover:bg-[var(--background)]/40"
-                  }`}
-                >
-                  {quickSourceFile ? (
-                    <>
-                      <div className="size-7 text-[var(--teal)]" aria-hidden="true">📦</div>
-                      <p className="mt-2 break-all text-sm font-medium text-[var(--navy)]">
-                        {quickSourceFile.name}
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--muted)]">
-                        nhấn để chọn file khác
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <div className="size-7 text-[var(--muted)]" aria-hidden="true">⬆</div>
-                      <p className="mt-2 text-sm font-medium text-[var(--navy)]">
-                        Kéo thả file vào đây
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--muted)]">.zip, .json, .md hoặc .txt</p>
-                    </>
-                  )}
-                </button>
-                <input
-                  ref={quickFileInputRef}
-                  type="file"
-                  tabIndex={-1}
-                  accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
-                  className="sr-only"
-                  onChange={(e) => {
-                    handleQuickFile(e.target.files?.[0]);
-                    e.currentTarget.value = "";
-                  }}
-                />
-              </div>
-
-              {/* Paste editor */}
-              <div className="flex flex-col lg:col-span-8">
-                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
-                  <label htmlFor="quick-contest-source" className="font-medium text-[var(--navy)]">
-                    Hoặc dán trực tiếp Markdown / JSON
-                  </label>
-                  <div className="flex items-center gap-2">
-                    {(quickSourceText || quickSourceFile) && (
-                      <button
-                        type="button"
-                        onClick={clearQuickSource}
-                        className="inline-flex items-center gap-1 text-[var(--muted)] hover:text-[var(--navy)]"
-                      >
-                        Xóa
-                      </button>
-                    )}
+            {quickBatchMode ? (
+              <div className="space-y-4">
+                <div className="grid gap-4 lg:grid-cols-12">
+                  {/* Dropzone */}
+                  <div className="lg:col-span-4">
                     <button
                       type="button"
-                      onClick={() => handleQuickParseText()}
+                      onClick={() => quickFileInputRef.current?.click()}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                      }}
+                      onDragLeave={() => {}}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        handleBatchIncomingFiles(Array.from(e.dataTransfer.files ?? []));
+                      }}
+                      className={`flex h-full min-h-[170px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)] ${
+                        quickBatchFiles.length > 0
+                          ? "border-[var(--teal)] bg-[var(--teal)]/10"
+                          : "border-[var(--line)] hover:border-[var(--teal)]/60 hover:bg-[var(--background)]/40"
+                      }`}
+                    >
+                      {quickBatchFiles.length > 0 ? (
+                        <>
+                          <div className="size-7 text-[var(--teal)]" aria-hidden="true">📦</div>
+                          <p className="mt-2 break-all text-sm font-medium text-[var(--navy)]">
+                            {quickBatchFiles.length} file đã chọn
+                          </p>
+                          <p className="mt-1 text-xs text-[var(--muted)]">
+                            nhấn để chọn lại file
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <div className="size-7 text-[var(--muted)]" aria-hidden="true">⬆</div>
+                          <p className="mt-2 text-sm font-medium text-[var(--navy)]">
+                            Kéo thả nhiều file vào đây
+                          </p>
+                          <p className="mt-1 text-xs text-[var(--muted)]">.zip, .json, .md hoặc .txt</p>
+                        </>
+                      )}
+                    </button>
+                    <input
+                      ref={quickFileInputRef}
+                      type="file"
+                      multiple
+                      tabIndex={-1}
+                      accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
+                      className="sr-only"
+                      onChange={(e) => {
+                        handleBatchIncomingFiles(Array.from(e.target.files ?? []));
+                        e.currentTarget.value = "";
+                      }}
+                    />
+                  </div>
+
+                  <div className="flex flex-col lg:col-span-8">
+                    <button
+                      type="button"
+                      disabled={quickBatchFiles.length === 0 || quickBatchPending}
+                      onClick={parseAllBatchFiles}
                       className="ds-btn ds-btn-sm ds-btn-secondary"
                     >
-                      Đọc & xem trước
+                      {quickBatchPending ? "Đang đọc..." : `Đọc & xem trước ${quickBatchFiles.length} file`}
                     </button>
+                    <p className="mt-1.5 text-[11px] text-[var(--muted)]">
+                      Mỗi file sẽ được phân tích thành một bài. Bạn có thể sửa tiêu đề/slug/thời gian trước khi thêm vào contest.
+                    </p>
                   </div>
                 </div>
-                <textarea
-                  id="quick-contest-source"
-                  value={quickSourceText}
-                  onChange={(e) => {
-                    setQuickSourceText(e.target.value);
-                    if (quickSourceFile) setQuickSourceFile(null);
-                  }}
-                  spellCheck={false}
-                  rows={8}
-                  placeholder={`---\ntitle: Tên bài\ndifficulty: EASY\ntimeLimitMs: 1000\n---\n\nMô tả đề bài...\n\n=== sample+test\n--- in\n1 2\n--- out\n3`}
-                  className="w-full flex-1 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3 font-mono text-xs leading-5 text-[var(--ink)] focus:border-[var(--teal)] focus:outline-none"
-                />
-                <p className="mt-1.5 text-[11px] text-[var(--muted)]">
-                  Mẹo: dùng <code>=== sample+test</code> để vừa hiển thị làm ví dụ vừa chấm điểm mà không phải nhập hai lần.
-                </p>
+
+                {quickBatchParsed.length > 0 && (
+                  <div className="space-y-3 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3">
+                    <h3 className="text-xs font-semibold text-[var(--navy)] mb-2">
+                      Danh sách bài ({quickBatchParsed.length})
+                    </h3>
+                    {quickBatchParsed.map((item) => {
+                      return (
+                        <div
+                          key={item.index}
+                          className="rounded border border-[var(--line)] bg-white p-2 text-xs space-y-2"
+                        >
+                          <div>
+                            <>
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-center gap-2 flex-1 min-w-0">
+                                  <span
+                                    className={`font-semibold truncate ${
+                                      item.pkg ? "text-[var(--navy)]" : "text-rose-600"
+                                    }`}
+                                  >
+                                    {item.file.name}
+                                  </span>
+                                  {item.pkg && (
+                                    <span className="text-[10px] text-[var(--muted)] ml-1">
+                                      · {item.pkg.sourceFormat}
+                                    </span>
+                                  )}
+                                  {item.error && (
+                                    <span className="text-[10px] text-rose-600 ml-1">⚠ {item.error}</span>
+                                  )}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => removeBatchFile(item.index)}
+                                  className="text-rose-600 hover:text-rose-800 underline"
+                                >
+                                  Xóa
+                                </button>
+                              </div>
+                              {(item.pkg && item.overrides) ? (
+                                <div className="grid gap-2 sm:grid-cols-4">
+                                  <label className="text-[10px] font-medium text-[var(--muted)] sm:col-span-2">
+                                    Tiêu đề
+                                    <input
+                                      type="text"
+                                      value={item.overrides!.title}
+                                      onChange={(e) => {
+                                        const nextTitle = e.target.value;
+                                        updateBatchOverride(item.index, {
+                                          title: nextTitle,
+                                          slug: item.slugTouched
+                                            ? item.overrides!.slug
+                                            : slugifyProblemTitle(nextTitle),
+                                        });
+                                      }}
+                                      className="mt-0.5 w-full rounded border border-[var(--line)] bg-[var(--background)] px-2 py-1 text-[var(--ink)]"
+                                    />
+                                  </label>
+                                  <label className="text-[10px] font-medium text-[var(--muted)] sm:col-span-2">
+                                    Slug
+                                    <input
+                                      type="text"
+                                      value={item.overrides!.slug}
+                                      onChange={(e) => {
+                                        updateBatchSlugTouched(item.index, true);
+                                        updateBatchOverride(item.index, {
+                                          slug: e.target.value.toLowerCase(),
+                                        });
+                                      }}
+                                      className="mt-0.5 w-full rounded border border-[var(--line)] bg-[var(--background)] px-2 py-1 font-mono text-[var(--ink)]"
+                                    />
+                                  </label>
+                                  <label className="text-[10px] font-medium text-[var(--muted)]">
+                                    Độ khó
+                                    <select
+                                      value={item.overrides!.difficulty}
+                                      onChange={(e) =>
+                                        updateBatchOverride(item.index, {
+                                          difficulty: e.target.value as "EASY" | "MEDIUM" | "HARD",
+                                        })
+                                      }
+                                      className="mt-0.5 w-full rounded border border-[var(--line)] bg-[var(--background)] px-2 py-1 text-[var(--ink)]"
+                                    >
+                                      <option value="EASY">Dễ</option>
+                                      <option value="MEDIUM">Trung bình</option>
+                                      <option value="HARD">Khó</option>
+                                    </select>
+                                  </label>
+                                  <label className="text-[10px] font-medium text-[var(--muted)]">
+                                    Kiểu chấm
+                                    <select
+                                      value={item.overrides!.scoringMode}
+                                      onChange={(e) =>
+                                        updateBatchOverride(item.index, {
+                                          scoringMode: e.target.value as "ICPC" | "VNOI",
+                                        })
+                                      }
+                                      className="mt-0.5 w-full rounded border border-[var(--line)] bg-[var(--background)] px-2 py-1 text-[var(--ink)]"
+                                    >
+                                      <option value="ICPC">ICPC</option>
+                                      <option value="VNOI">VNOI</option>
+                                    </select>
+                                  </label>
+                                </div>
+                              ) : <></>}
+                              <div className="flex items-center gap-2 pt-1 border-t border-[var(--line)]/60">
+                                <span className="text-[var(--muted)] text-[10px]">
+                                  {batchExpandedCases(item.pkg, item.overrides).filter((c) => c.isSample).length} ví dụ
+                                  · {batchExpandedCases(item.pkg, item.overrides).filter((c) => !c.isSample).length} test
+                                </span>
+                                {item.error ? null : (
+                                  <button
+                                    type="button"
+                                    disabled={!!item.error}
+                                    onClick={() => addBatchProblemToContest(item.index)}
+                                    className="text-[var(--teal)] hover:underline font-medium"
+                                  >
+                                    Thêm vào contest
+                                  </button>
+                                )}
+                              </div>
+                            </>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <div className="mt-2 flex justify-end">
+                      <button
+                        type="button"
+                        disabled={
+                          quickBatchPending ||
+                          quickBatchParsed.some((p) => !p.pkg || !p.overrides || p.error)
+                        }
+                        onClick={addAllBatchProblemsToContest}
+                        className="ds-btn ds-btn-sm ds-btn-primary"
+                      >
+                        {quickBatchPending ? "Đang thêm..." : "Thêm tất cả bài hợp lệ vào contest"}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
+            ) : (
+              <div className="grid gap-4 lg:grid-cols-12">
+                {/* Dropzone */}
+                <div className="lg:col-span-4">
+                  <button
+                    type="button"
+                    onClick={() => quickFileInputRef.current?.click()}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                    }}
+                    onDragLeave={() => {}}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      handleQuickFile(Array.from(e.dataTransfer.files ?? [])[0]);
+                    }}
+                    className={`flex h-full min-h-[170px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)] ${
+                      quickSourceFile
+                        ? "border-[var(--teal)] bg-[var(--teal)]/10"
+                        : "border-[var(--line)] hover:border-[var(--teal)]/60 hover:bg-[var(--background)]/40"
+                    }`}
+                  >
+                    {quickSourceFile ? (
+                      <>
+                        <div className="size-7 text-[var(--teal)]" aria-hidden="true">📦</div>
+                        <p className="mt-2 break-all text-sm font-medium text-[var(--navy)]">
+                          {quickSourceFile.name}
+                        </p>
+                        <p className="mt-1 text-xs text-[var(--muted)]">
+                          nhấn để chọn file khác
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="size-7 text-[var(--muted)]" aria-hidden="true">⬆</div>
+                        <p className="mt-2 text-sm font-medium text-[var(--navy)]">
+                          Kéo thả file vào đây
+                        </p>
+                        <p className="mt-1 text-xs text-[var(--muted)]">.zip, .json, .md hoặc .txt</p>
+                      </>
+                    )}
+                  </button>
+                  <input
+                    ref={quickFileInputRef}
+                    type="file"
+                    tabIndex={-1}
+                    accept=".zip,.json,.md,.txt,application/zip,application/json,text/markdown,text/plain"
+                    className="sr-only"
+                    onChange={(e) => {
+                      handleQuickFile(e.target.files?.[0]);
+                      e.currentTarget.value = "";
+                    }}
+                  />
+                </div>
+
+                {/* Paste editor */}
+                <div className="flex flex-col lg:col-span-8">
+                  <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
+                    <label htmlFor="quick-contest-source" className="font-medium text-[var(--navy)]">
+                      Hoặc dán trực tiếp Markdown / JSON
+                    </label>
+                    <div className="flex items-center gap-2">
+                      {(quickSourceText || quickSourceFile) && (
+                        <button
+                          type="button"
+                          onClick={clearQuickSource}
+                          className="inline-flex items-center gap-1 text-[var(--muted)] hover:text-[var(--navy)]"
+                        >
+                          Xóa
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleQuickParseText()}
+                        className="ds-btn ds-btn-sm ds-btn-secondary"
+                      >
+                        Đọc & xem trước
+                      </button>
+                    </div>
+                  </div>
+                  <textarea
+                    id="quick-contest-source"
+                    value={quickSourceText}
+                    onChange={(e) => {
+                      setQuickSourceText(e.target.value);
+                      if (quickSourceFile) setQuickSourceFile(null);
+                    }}
+                    spellCheck={false}
+                    rows={8}
+                    placeholder={`---\ntitle: Tên bài\ndifficulty: EASY\ntimeLimitMs: 1000\n---\n\nMô tả đề bài...\n\n=== sample+test\n--- in\n1 2\n--- out\n3`}
+                    className="w-full flex-1 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3 font-mono text-xs leading-5 text-[var(--ink)] focus:border-[var(--teal)] focus:outline-none"
+                  />
+                  <p className="mt-1.5 text-[11px] text-[var(--muted)]">
+                    Mẹo: dùng <code>=== sample+test</code> để vừa hiển thị làm ví dụ vừa chấm điểm mà không phải nhập hai lần.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {quickParseError && (
               <div role="alert" className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
@@ -1618,7 +2080,7 @@ export function ContestForm({
             )}
 
             {/* Preview & overrides */}
-            {quickParsed && quickOverrides && (
+            {!quickBatchMode && quickParsed && quickOverrides && (
               <section className="space-y-3 rounded-xl border border-[var(--teal)]/40 bg-[var(--paper)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-2">
                   <div className="flex flex-wrap items-center gap-2">
