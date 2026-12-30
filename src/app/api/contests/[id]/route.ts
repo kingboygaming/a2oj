@@ -6,6 +6,13 @@ import { hashContestPassword } from "@/lib/contest-password";
 import { SCORING_MODES } from "@/lib/scoring";
 import { verifyProblemPdf } from "@/lib/problem-statement-pdf";
 
+function isSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host) return false;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
@@ -118,6 +125,9 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Yêu cầu không hợp lệ (same-origin)." }, { status: 403 });
+  }
   const user = await getCurrentUser();
   if (!user || !canManageContests(user.role)) {
     return NextResponse.json({ error: "Không có quyền chỉnh sửa contest." }, { status: 403 });
@@ -370,6 +380,9 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Yêu cầu không hợp lệ (same-origin)." }, { status: 403 });
+  }
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập." }, { status: 401 });

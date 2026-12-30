@@ -39,7 +39,17 @@ export async function GET() {
   return NextResponse.json(items);
 }
 
+function isSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host) return false;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Yêu cầu không hợp lệ (same-origin)." }, { status: 403 });
+  }
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Cần đăng nhập để nộp bài." }, { status: 401 });
@@ -157,44 +167,24 @@ export async function POST(request: Request) {
         { status: 202 },
       );
     } catch (queueError) {
-      console.warn("QStash could not accept the submission; grading synchronously:", queueError);
+      console.error("QStash enqueue failed; submission remains QUEUED for reconciliation:", queueError);
       await prisma.submission.update({
         where: { id: queued.id },
-        data: { verdict: "RUNNING", judgeStartedAt: new Date() },
-      });
-
-      try {
-        const { result, totalTests } = await gradeStoredSubmission(queued.id);
-        const completed = await completeSubmission(queued.id, result, serializeJudgeResults(result, totalTests));
-        return NextResponse.json(
-          { ...completed.submission, log: result.log, queueFallback: true, gachaReward: completed.reward },
-          { status: 201 },
-        );
-      } catch (gradingError) {
-        const message = gradingError instanceof Error ? gradingError.message : String(gradingError);
-        const result = {
-          verdict: "RTE" as const,
-          score: 0,
-          timeMs: 0,
-          log: `QStash không nhận được bài và máy chấm trực tiếp gặp lỗi: ${message}`.slice(0, 4000),
-          testResults: [],
-        };
-        const updated = await prisma.submission.update({
-          where: { id: queued.id },
-          data: {
-            verdict: result.verdict,
-            score: result.score,
-            timeMs: result.timeMs,
-            log: serializeJudgeResults(result, 0),
-            judgeStartedAt: null,
-          },
-          include: { problem: { select: { slug: true, title: true } } },
-        });
-        return NextResponse.json(
-          { ...updated, log: result.log, queueFallback: true },
-          { status: 201 },
-        );
-      }
+        data: {
+          log: "Không thể đưa bài vào hàng đợi chấm lúc này. Hệ thống chưa xác nhận worker đã nhận bài.",
+          judgeNextAttemptAt: new Date(Date.now() + 60_000),
+          judgeStartedAt: null,
+        },
+      }).catch(() => undefined);
+      return NextResponse.json(
+        {
+          ...queued,
+          verdict: "QUEUED",
+          queueError: true,
+          log: "Không thể đưa bài vào hàng đợi chấm lúc này. Vui lòng thử lại hoặc liên hệ quản trị viên.",
+        },
+        { status: 503 },
+      );
     }
   }
 
