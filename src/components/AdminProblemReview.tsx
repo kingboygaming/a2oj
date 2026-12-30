@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Check, Pencil } from "lucide-react";
+import { Check, Pencil, Trash2 } from "lucide-react";
 
 type PendingProblem = {
   id: string;
@@ -20,11 +20,14 @@ export function AdminProblemReview({
   problems: PendingProblem[];
 }) {
   const router = useRouter();
-  const [pendingId, setPendingId] = useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<{
+    id: string;
+    type: "approve" | "delete";
+  } | null>(null);
   const [error, setError] = useState("");
 
   async function approve(problemId: string) {
-    setPendingId(problemId);
+    setPendingAction({ id: problemId, type: "approve" });
     setError("");
 
     try {
@@ -33,7 +36,7 @@ export function AdminProblemReview({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "approve" }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError(result.error ?? "Không thể duyệt đề. Hãy thử lại.");
         return;
@@ -43,7 +46,37 @@ export function AdminProblemReview({
     } catch {
       setError("Không thể kết nối để duyệt đề.");
     } finally {
-      setPendingId(null);
+      setPendingAction(null);
+    }
+  }
+
+  async function remove(problem: PendingProblem) {
+    if (
+      !window.confirm(
+        `Xóa đề chờ duyệt "${problem.title}"? Thao tác này sẽ xóa ${problem._count.testCases} test case và không thể hoàn tác.`,
+      )
+    ) {
+      return;
+    }
+
+    setPendingAction({ id: problem.id, type: "delete" });
+    setError("");
+
+    try {
+      const response = await fetch(`/api/admin/problems/${problem.id}`, {
+        method: "DELETE",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(result.error ?? "Không thể xóa đề. Hãy thử lại.");
+        return;
+      }
+
+      router.refresh();
+    } catch {
+      setError("Không thể kết nối để xóa đề.");
+    } finally {
+      setPendingAction(null);
     }
   }
 
@@ -103,12 +136,25 @@ export function AdminProblemReview({
                     </Link>
                     <button
                       type="button"
-                      disabled={pendingId !== null}
+                      disabled={pendingAction !== null}
                       onClick={() => approve(problem.id)}
                       className="ds-btn ds-btn-primary ds-btn-sm"
                     >
                       <Check aria-hidden="true" />
-                      {pendingId === problem.id ? "Đang duyệt…" : "Duyệt và xuất bản"}
+                      {pendingAction?.id === problem.id && pendingAction.type === "approve"
+                        ? "Đang duyệt…"
+                        : "Duyệt và xuất bản"}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={pendingAction !== null}
+                      onClick={() => remove(problem)}
+                      className="ds-btn ds-btn-danger ds-btn-sm"
+                    >
+                      <Trash2 aria-hidden="true" />
+                      {pendingAction?.id === problem.id && pendingAction.type === "delete"
+                        ? "Đang xóa…"
+                        : "Xóa"}
                     </button>
                   </div>
                 </td>

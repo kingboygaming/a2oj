@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { isSameOrigin, sameOriginError } from "@/lib/same-origin";
 import { prisma } from "@/lib/prisma";
+import { getProblemPdfStorage } from "@/lib/problem-statement-pdf";
 
 export const maxDuration = 60;
 
@@ -167,6 +168,45 @@ export async function POST(
       { error: "Không tìm thấy đề đang chờ duyệt." },
       { status: 404 },
     );
+  }
+
+  return NextResponse.json({ success: true });
+}
+
+export async function DELETE(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  if (!isSameOrigin(request)) return NextResponse.json(sameOriginError(), { status: 403 });
+  const user = await getCurrentUser();
+  if (user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Bạn không có quyền quản trị." }, { status: 403 });
+  }
+
+  const { id } = await context.params;
+  const problem = await prisma.problem.findUnique({
+    where: { id },
+    select: { id: true, statementPdfPath: true },
+  });
+  if (!problem) {
+    return NextResponse.json({ error: "Không tìm thấy bài tập." }, { status: 404 });
+  }
+
+  await prisma.$transaction(async (transaction) => {
+    await transaction.submission.deleteMany({ where: { problemId: problem.id } });
+    await transaction.contestProblem.deleteMany({ where: { problemId: problem.id } });
+    await transaction.problem.delete({ where: { id: problem.id } });
+  });
+
+  if (problem.statementPdfPath) {
+    try {
+      const { error } = await getProblemPdfStorage().remove([problem.statementPdfPath]);
+      if (error) {
+        console.error("Could not remove deleted problem PDF:", error);
+      }
+    } catch (error) {
+      console.error("Could not remove deleted problem PDF:", error);
+    }
   }
 
   return NextResponse.json({ success: true });

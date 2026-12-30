@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FilePlus2, FileText, Folder, Pencil, Target } from "lucide-react";
+import { ArrowLeft, FilePlus2, FileText, Folder, Pencil, Target, Trash2 } from "lucide-react";
+import { AdminDeleteButton } from "@/components/AdminDeleteButton";
 import {
   BulkProblemScoringModeQuickEdit,
   ProblemScoringModeQuickEdit,
@@ -36,7 +37,7 @@ export default async function AdminProblemsPage() {
       inputFile: true,
       outputFile: true,
       author: { select: { displayName: true, username: true } },
-      _count: { select: { testCases: true, submissions: true } },
+      _count: { select: { testCases: true, submissions: true, contestLinks: true } },
     },
   });
 
@@ -144,13 +145,21 @@ export default async function AdminProblemsPage() {
                       {problem._count.testCases} test · {problem._count.submissions} bài nộp
                     </td>
                     <td>
-                      <Link
-                        href={`/admin/problems/${problem.id}/edit`}
-                        className="ds-btn ds-btn-sm"
-                      >
-                        <Pencil aria-hidden="true" />
-                        Chỉnh sửa
-                      </Link>
+                      <div className="ds-toolbar justify-end">
+                        <Link
+                          href={`/admin/problems/${problem.id}/edit`}
+                          className="ds-btn ds-btn-sm"
+                        >
+                          <Pencil aria-hidden="true" />
+                          Chỉnh sửa
+                        </Link>
+                        <AdminDeleteButton
+                          endpoint={`/api/admin/problems/${problem.id}`}
+                          confirmation={`Xóa bài tập "${problem.title}"? Thao tác này sẽ xóa ${problem._count.testCases} test case, ${problem._count.submissions} bài nộp${problem._count.contestLinks > 0 ? `, gỡ khỏi ${problem._count.contestLinks} contest` : ""}. Không thể hoàn tác.`}
+                          className="ds-btn ds-btn-sm ds-btn-danger"
+                          icon={<Trash2 aria-hidden="true" />}
+                        />
+                      </div>
                     </td>
                   </tr>
                 ))}
