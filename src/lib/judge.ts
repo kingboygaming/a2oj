@@ -869,29 +869,71 @@ type WandboxResponse = {
   program_message?: string;
 };
 
+const WANDBOX_MAX_CONCURRENT_REQUESTS = 3;
+let activeWandboxRequests = 0;
+const queuedWandboxRequests: Array<() => void> = [];
+
+async function acquireWandboxRequestSlot(): Promise<void> {
+  if (activeWandboxRequests < WANDBOX_MAX_CONCURRENT_REQUESTS) {
+    activeWandboxRequests += 1;
+    return;
+  }
+
+  await new Promise<void>((resolve) => queuedWandboxRequests.push(resolve));
+}
+
+function releaseWandboxRequestSlot(): void {
+  const next = queuedWandboxRequests.shift();
+  if (next) {
+    next();
+  } else {
+    activeWandboxRequests -= 1;
+  }
+}
+
+async function withWandboxRequestSlot<T>(request: () => Promise<T>): Promise<T> {
+  await acquireWandboxRequestSlot();
+  try {
+    return await request();
+  } finally {
+    releaseWandboxRequestSlot();
+  }
+}
+
+function isWandboxCompilerUnavailable(error: unknown): boolean {
+  return error instanceof Error && /^HTTP (?:400|404)$/.test(error.message);
+}
+
 async function callWandboxOnce(
   compiler: string,
   code: string,
   stdin: string,
   options?: string,
-  timeoutMs = 15000,
+  timeoutMs = 20000,
 ): Promise<WandboxResponse> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch("https://wandbox.org/api/compile.json", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ compiler, code, stdin, options }),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+  return withWandboxRequestSlot(async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch("https://wandbox.org/api/compile.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ compiler, code, stdin, options }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return (await res.json()) as WandboxResponse;
+    } catch (error) {
+      if (controller.signal.aborted) {
+        throw new Error(`Wandbox không phản hồi trong ${Math.ceil(timeoutMs / 1000)} giây.`);
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
     }
-    return (await res.json()) as WandboxResponse;
-  } finally {
-    clearTimeout(timer);
-  }
+  });
 }
 
 function isInfrastructureError(res: WandboxResponse): boolean {
@@ -925,6 +967,7 @@ async function executeOnWandbox(
       await new Promise((resolve) => setTimeout(resolve, 300));
     } catch (error) {
       lastError = error;
+      if (!isWandboxCompilerUnavailable(error)) break;
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
   }
@@ -1054,7 +1097,7 @@ export async function runReferenceCodeOnWandbox(
   if (inputs.length < 1 || inputs.length > 10) {
     throw new Error("Số input phải từ 1 đến 10.");
   }
-  const timeoutMs = Math.min(Math.max(timeLimitMs + 5000, 16000), 30_000);
+  const timeoutMs = Math.min(Math.max(timeLimitMs + 10_000, 20_000), 30_000);
   const results = await Promise.all(
     inputs.map((input) => executeOnWandbox(language, source, input, timeoutMs)),
   );
@@ -1220,7 +1263,7 @@ async function gradeWithWandbox(
   judgeType?: string | null,
   heuristicTolerancePercent = 5,
 ): Promise<JudgeResult> {
-  const timeout = Math.max(timeLimitMs + 5000, 16000);
+  const timeout = Math.min(Math.max(timeLimitMs + 10_000, 20_000), 25_000);
 
   // Chạy song song các testcase trên Wandbox thay vì lặp tuần tự
   const executions = await Promise.all(
