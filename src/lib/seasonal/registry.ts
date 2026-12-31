@@ -39,6 +39,22 @@ export function motionProfileForTheme(themeId: ThemeId): MotionProfile {
 /** Dữ liệu lễ tích hợp sẵn - config-driven, mọi event đi qua cùng một resolver. */
 export const BUILTIN_EVENTS: SeasonalEventConfig[] = [
   {
+    eventId: "tet-nguyen-dan-2027",
+    name: "Spring of the Golden Goat — Tết Đinh Mùi 2027",
+    // Mùa Tết 2027 theo lịch sản phẩm: 01/01 đến hết 15/02, giờ Việt Nam.
+    rule: {
+      kind: "DATE_RANGE",
+      startAt: "2027-01-01T00:00:00.000+07:00",
+      endAt: "2027-02-15T23:59:59.999+07:00",
+    },
+    timezone: TET_TIMEZONE,
+    themeId: "tet-nguyen-dan",
+    priority: 130,
+    enabled: true,
+    source: "BUILTIN",
+    motionProfile: "lantern",
+  },
+  {
     eventId: "tet-nguyen-dan",
     name: "Tết Nguyên Đán",
     // 10 calendar days: starts 1 day before Mùng 1 (Giao thừa) through Mùng 8 (inclusive).

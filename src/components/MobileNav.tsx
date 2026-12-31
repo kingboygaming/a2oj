@@ -6,11 +6,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BookOpen,
   ChartNoAxesColumn,
-  FolderCode,
   Gamepad2,
   Gift,
   Home,
-  Map,
   Menu,
   Shield,
   ShoppingCart,
@@ -21,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useClickOutside } from "@/hooks/useClickOutside";
+import { SeasonalControl } from "./SeasonalControl";
 
 const groups = [
   {
@@ -100,6 +99,19 @@ export function MobileNav({ tools, auth, isAdmin = false }: MobileNavProps) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    const onOpenSeasonal = () => {
+      setOpenPathname(pathname);
+      window.requestAnimationFrame(() => {
+        menuRef.current
+          ?.querySelector<HTMLElement>("[data-mobile-seasonal-controls]")
+          ?.scrollIntoView({ block: "nearest" });
+      });
+    };
+    window.addEventListener("a2oj:open-seasonal-panel", onOpenSeasonal);
+    return () => window.removeEventListener("a2oj:open-seasonal-panel", onOpenSeasonal);
+  }, [menuRef, pathname]);
+
   const panelGroups = isAdmin
     ? [
         ...groups,
@@ -151,6 +163,9 @@ export function MobileNav({ tools, auth, isAdmin = false }: MobileNavProps) {
             </div>
           ))}
           {tools && <div className="ds-mobile-tools">{tools}</div>}
+          <div className="ds-mobile-seasonal" data-mobile-seasonal-controls>
+            <SeasonalControl />
+          </div>
           {auth && <div className="ds-mobile-auth">{auth}</div>}
         </div>
       )}

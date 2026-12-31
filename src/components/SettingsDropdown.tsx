@@ -27,6 +27,7 @@ export function SettingsDropdown({ isAdmin = false }: { isAdmin?: boolean }) {
   // SeasonalBadge requests opening the seasonal controls group.
   useEffect(() => {
     const onOpenSeasonal = () => {
+      if (!menuRef.current?.getClientRects().length) return;
       setOpen(true);
       window.requestAnimationFrame(() => {
         menuRef.current?.querySelector<HTMLElement>("[data-seasonal-controls]")?.scrollIntoView({ block: "nearest" });

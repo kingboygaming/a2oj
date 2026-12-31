@@ -15,6 +15,7 @@ import {
 import { CodeEditor, defaultSource } from "./CodeEditor";
 import { VerdictBadge } from "./VerdictBadge";
 import { EditorSettingsPanel } from "./EditorSettingsPanel";
+import { TetSubmissionCelebration } from "./TetAcCelebration";
 import { playSound } from "@/lib/sound";
 
 type Language = "CPP" | "PYTHON";
@@ -577,6 +578,9 @@ export function SubmitPanel({
               {result.score} điểm · {result.timeMs ?? 0} ms
             </span>
           </div>
+          {["AC", "PAC", "PARTIAL", "WA"].includes(result.verdict) && (
+            <TetSubmissionCelebration key={result.id} verdict={result.verdict} />
+          )}
           {["QUEUED", "RUNNING"].includes(result.verdict) ? (
             <p role="status" className="mt-2 text-xs text-[var(--ds-muted)]">
               {result.verdict === "QUEUED" ? "Đang chờ đến lượt chấm..." : "Đang chấm bài..."}

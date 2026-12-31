@@ -9,6 +9,7 @@ import {
 } from "@/lib/seasonal/preferences";
 import { BUILTIN_EVENTS, mergeAdminEvents } from "@/lib/seasonal/registry";
 import { computeSeasonalState, selectActiveEvent } from "@/lib/seasonal/resolver";
+import { hasCachedBoundaryPassed } from "@/lib/seasonal/calendar";
 import { isThemeId } from "@/lib/seasonal/theme-catalog";
 import type {
   ResolvedSeason,
@@ -27,7 +28,7 @@ export const SEASONAL_THEME_LABELS: Readonly<Record<ThemeId, string>> = {
   "labor-day": "Quốc tế Lao động",
   "vn-national-day": "Quốc khánh Việt Nam",
   halloween: "Halloween",
-  "tet-nguyen-dan": "Tết Nguyên Đán",
+  "tet-nguyen-dan": "Tết Đinh Mùi 2027",
 };
 
 export interface SeasonalUpcoming {
@@ -229,7 +230,7 @@ function findNextBoundary(view: SeasonalView): number | null {
     if (t > nowMs) candidates.push(t);
   }
   if (view.autoEvent?.endsAt) {
-    const t = new Date(view.autoEvent.endsAt).getTime();
+    const t = new Date(view.autoEvent.endsAt).getTime() + 1;
     if (t > nowMs) candidates.push(t);
   }
   for (const item of view.upcoming) {
@@ -255,6 +256,15 @@ function findNextBoundary(view: SeasonalView): number | null {
     }
   }
   return candidates.length > 0 ? Math.min(...candidates) : null;
+}
+
+function hasPassedCachedBoundary(view: SeasonalView, nowMs: number): boolean {
+  if (view.apiStatus !== "ready" || view.preference.mode !== "auto") return false;
+  return hasCachedBoundaryPassed(
+    view.autoEvent?.endsAt,
+    view.upcoming.map((event) => event.startsAt),
+    nowMs,
+  );
 }
 
 function NoelMotifs() {
@@ -376,26 +386,9 @@ function TetMotifs() {
         <circle cx="42" cy="42" r="3" />
         <path d="M42 18v8M42 58v8M18 42h8M58 42h8M25 25l6 6M53 53l6 6M59 25l-6 6M31 53l-6 6" />
       </svg>
-      {/* Đinh Mùi 2027 mascot: stylized goat, friendly and calm, decorative only. */}
-      <svg className="a2-s-goat" viewBox="0 0 220 180" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M34 132c8-22 18-40 40-52 16-8 34-10 52-6 14 3 28 10 38 22 8 10 14 24 16 40" />
-        <path d="M58 84c-6-10-10-22-8-34 10 2 18 8 24 18" />
-        <path d="M126 74c6-10 14-16 24-18 2 12-2 24-8 34" />
-        <path d="M72 92c-10 2-18 0-26-6 8-6 16-8 26-6" />
-        <path d="M128 92c10 2 18 0 26-6-8-6-16-8-26-6" />
-        <path d="M84 76c8-10 20-16 32-16s24 6 32 16" />
-        <path d="M78 102c0-14 10-26 26-30 10-2 22 0 30 8 8 6 12 16 12 26 0 10-4 18-12 24-10 8-24 10-36 6-12-4-20-16-20-34z" />
-        <path d="M92 98c2-2 5-3 8-2M120 96c3-1 6 0 8 2" />
-        <circle cx="98" cy="108" r="2.2" fill="currentColor" stroke="none" />
-        <circle cx="126" cy="108" r="2.2" fill="currentColor" stroke="none" />
-        <path d="M108 118c4 4 10 4 14 0" />
-        <path d="M112 124c2 2 4 2 6 0" />
-        <path d="M70 136l-4 24M96 140l-2 22M132 140l2 22M158 136l4 24" />
-        <path d="M64 160h14M90 162h14M126 162h14M152 160h14" />
-        <path d="M150 118c10 2 20 0 28-6" />
-        <path d="M52 120c-10 2-18 0-26-6" />
-        <path d="M106 58l6-10 6 10" />
-        <path d="M102 150c10 4 22 4 32 0" />
+      {/* Reuse the full A2OJ mascot as a quiet background stamp. */}
+      <svg className="a2-s-goat" viewBox="0 0 480 480" aria-hidden="true">
+        <image href="/seasonal/golden-goat.svg" width="480" height="480" />
       </svg>
       <span className="a2-s-tet-label" aria-hidden="true">Đinh Mùi · 2027</span>
     </>
@@ -510,16 +503,21 @@ export function SeasonalExperience() {
     let timer: ReturnType<typeof setTimeout> | null = null;
     const arm = () => {
       if (timer !== null) clearTimeout(timer);
-      const next = findNextBoundary(refreshSeasonalView());
+      const view = refreshSeasonalView();
+      const next = findNextBoundary(view);
       const nowMs = Date.now();
       const delay = next ? Math.max(1000, Math.min(next - nowMs, 60_000)) : 60_000;
       timer = setTimeout(() => {
+        const reachedBoundary = hasPassedCachedBoundary(currentView, Date.now());
         refreshSeasonalView();
+        if (reachedBoundary) void fetchSeasonalCalendar(true);
         arm();
       }, delay);
     };
     const onWake = () => {
+      const reachedBoundary = hasPassedCachedBoundary(currentView, Date.now());
       refreshSeasonalView();
+      if (reachedBoundary) void fetchSeasonalCalendar(true);
       arm();
     };
     arm();

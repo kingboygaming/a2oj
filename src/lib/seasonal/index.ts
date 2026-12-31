@@ -19,6 +19,7 @@ export {
 export {
   getNextBoundary,
   getUpcomingStart,
+  hasCachedBoundaryPassed,
   isActive,
   isValidMonthDay,
   isValidTimezone,

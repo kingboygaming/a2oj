@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { UserMenu } from "./UserMenu";
@@ -59,7 +60,16 @@ export async function Header() {
         <div className="mx-auto">
           <div className="masthead-main">
             <Link href="/" prefetch={true} className="ds-brand">
-              <span className="ds-brand-mark" aria-hidden="true">A2</span>
+              <span className="ds-brand-mark" aria-hidden="true">
+                <span className="a2-brand-initials">A2</span>
+                <Image
+                  className="a2-brand-mascot"
+                  src="/seasonal/golden-goat.svg"
+                  alt=""
+                  width={40}
+                  height={40}
+                />
+              </span>
               <span className="flex flex-col">
                 <span className="ds-brand-name">A2OJ</span>
                 <span className="ds-brand-sub">Online Judge · Chuyên Tin</span>

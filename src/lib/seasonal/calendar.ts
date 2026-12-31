@@ -319,7 +319,9 @@ export function getNextBoundary(
     if (!event.enabled) continue;
     const tz = event.rule.kind === "LUNAR_TET" ? TET_TIMEZONE : event.timezone || TET_TIMEZONE;
     for (const window of getRuleWindowsNear(event.rule, instant, tz)) {
-      for (const boundary of [window.startsAt, window.endsAt]) {
+      // Window ends are inclusive to millisecond precision; schedule the switch
+      // on the first instant after that final millisecond.
+      for (const boundary of [window.startsAt, new Date(window.endsAt.getTime() + 1)]) {
         const delta = boundary.getTime() - instant.getTime();
         if (delta > 0 && delta < nextDelta) {
           nextDelta = delta;
@@ -332,4 +334,27 @@ export function getNextBoundary(
   }
 
   return Number.isFinite(nextDelta) ? Math.max(0, Math.min(nextDelta, MAX_BOUNDARY_SCHEDULE_MS)) : null;
+}
+
+/**
+ * Whether a cached server calendar has crossed an event boundary.
+ * Window ends are inclusive, so an event is stale from the following millisecond.
+ */
+export function hasCachedBoundaryPassed(
+  endsAt: string | null | undefined,
+  upcomingStartsAt: readonly string[],
+  now: Date | number,
+): boolean {
+  const nowMs = toInstant(now).getTime();
+  if (Number.isNaN(nowMs)) return false;
+
+  if (endsAt) {
+    const endExclusive = new Date(endsAt).getTime() + 1;
+    if (Number.isFinite(endExclusive) && nowMs >= endExclusive) return true;
+  }
+
+  return upcomingStartsAt.some((startsAt) => {
+    const startMs = new Date(startsAt).getTime();
+    return Number.isFinite(startMs) && nowMs >= startMs;
+  });
 }

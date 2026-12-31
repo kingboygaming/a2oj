@@ -24,6 +24,7 @@ import { getGlobalAcmLeaderboard } from "@/lib/global-leaderboard";
 import { Markdown } from "@/components/Markdown";
 import { getRankColorClasses } from "@/lib/ranks";
 import { Reveal } from "@/components/Reveal";
+import { TetSeasonBanner } from "@/components/TetSeasonBanner";
 
 export const dynamic = "force-dynamic";
 
@@ -126,6 +127,7 @@ export default async function HomePage() {
 
   return (
     <div className="a2-home">
+      <TetSeasonBanner />
       <Reveal>
         <section className="a2-hero" aria-labelledby="home-heading">
           <div className="a2-hero-copy">
